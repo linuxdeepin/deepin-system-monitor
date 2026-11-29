@@ -13,14 +13,31 @@
 #include <QtDBus>
 #include <QDesktopServices>
 #include <QApplication>
+#include <QElapsedTimer>
 
 #include <cmath>
 #include <limits>
 
 namespace common {
 
+// Cooldown timer to prevent re-entrancy of displayShortcutHelpDialog.
+static QElapsedTimer s_lastShortcutLaunch;
+
+void resetShortcutCooldown()
+{
+    s_lastShortcutLaunch.invalidate();
+}
+
 void displayShortcutHelpDialog(const QRect &rect)
 {
+    // Prevent re-entrancy: skip if shortcut viewer was launched recently.
+    // Uses an in-app cooldown timer instead of a blocking pgrep call to
+    // avoid blocking the UI thread on repeated Ctrl+Shift+? presses.
+    if (s_lastShortcutLaunch.isValid() && !s_lastShortcutLaunch.hasExpired(3000)) {
+        return;
+    }
+    s_lastShortcutLaunch.start();
+
     QPoint pos(rect.x() + rect.width() / 2, rect.y() + rect.height() / 2);
 
     QJsonObject shortcutObj;
