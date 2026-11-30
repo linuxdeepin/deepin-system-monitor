@@ -21,6 +21,9 @@
 //c
 #include <sys/time.h>
 
+//c++
+#include <limits>
+
 using namespace core::system;
 
 /***************************************STUB begin*********************************************/
@@ -292,7 +295,7 @@ TEST_F(UT_BlockDevice, test_readDeviceModel_openFail)
  *   [line contains "loop" → 跳过] 用 loop 行过滤;
  *   [deviceInfo.size()>16 且 [2]==name → 命中] 两次采样;
  *   [read_iss/blk_read/blk_wrtn/read_merged/write_com/write_merged != 0 → 差分速率];
- *   [[3]!=0 → p_rrqm; [7]!=0 → p_wrqm（已知缺陷：整数除法恒 0）];
+ *   [[3]!=0 → p_rrqm; [7]!=0 → p_wrqm];
  *   [calcDiskIoStates interval=0 → 取 1]
  */
 TEST_F(UT_BlockDevice, test_readDeviceInfo_parses_and_rates)
@@ -328,8 +331,7 @@ TEST_F(UT_BlockDevice, test_readDeviceInfo_parses_and_rates)
     EXPECT_EQ(m_tester->bytesWritten(), 100u * 512);
     EXPECT_EQ(m_tester->transferPerSecond(), 150u);   // tps = reads + writes
     EXPECT_DOUBLE_EQ(m_tester->readRequestMergedPercent(), 10.0);  // 10/100*100
-    // 已知缺陷（Mode 5 已登记）：p_wrqm 用整数除法 20/50=0 → 恒 0，期望值应为 40.0
-    EXPECT_DOUBLE_EQ(m_tester->writeRequestMergedPercent(), 0.0);
+    EXPECT_DOUBLE_EQ(m_tester->writeRequestMergedPercent(), 40.0);  // 20/50*100
     EXPECT_EQ(m_tester->percentUtilization(), 0.0);
 
     // Act: 第二次采样（差分），interval 恒为 1
@@ -463,6 +465,150 @@ TEST_F(UT_BlockDevice, test_calcDiskIoStates_counterRollover)
     // Assert: 全部差值回绕为 0 → 速率为 0
     EXPECT_EQ(m_tester->readSpeed(), 0u);
     EXPECT_EQ(m_tester->writeSpeed(), 0u);
+}
+
+/**
+ * @brief 亚秒采样间隔必须保留小数精度，不能被整型截断
+ * 覆盖分支: calcDiskIoStates: [rtime - ltime 为小数 → interval 保持 double]
+ */
+TEST_F(UT_BlockDevice, test_calcDiskIoStates_subSecondInterval)
+{
+    m_tester->d->blk_read = 50;
+    m_tester->d->blk_wrtn = 100;
+    m_tester->d->discard_sector = 1;
+    m_tester->timevalList[0] = timeval { 10, 900000 };
+    m_tester->timevalList[1] = timeval { 11, 100000 };
+    QStringList diskInfo;
+    diskInfo << "8" << "0" << "sda" << "0" << "0" << "100" << "0" << "0" << "0" << "200"
+             << "0" << "0" << "0" << "0" << "0" << "0" << "5";
+
+    m_tester->calcDiskIoStates(diskInfo);
+
+    // 采样间隔 10.9s -> 11.1s，即 0.2 秒；亚秒间隔必须保留小数精度。
+    // 读：(100-50) 扇区 * 512 字节 / 0.2s = 128000 B/s
+    // 写：((200-100)+(5-1)) 扇区 * 512 字节 / 0.2s = 266240 B/s
+    EXPECT_EQ(static_cast<quint64>(128000), m_tester->readSpeed());
+    EXPECT_EQ(static_cast<quint64>(266240), m_tester->writeSpeed());
+}
+
+/**
+ * @brief /proc/diskstats 字段不足 17 个时不得越界读取 discard 扇区数
+ * 覆盖分支: calcDiskIoStates: [diskInfo.size() <= 16 → 速率清零并返回]
+ */
+TEST_F(UT_BlockDevice, test_calcDiskIoStates_truncatedInput)
+{
+    m_tester->d->blk_read = 50;
+    m_tester->d->blk_wrtn = 100;
+    m_tester->d->discard_sector = 1;
+    m_tester->timevalList[0] = timeval { 10, 900000 };
+    m_tester->timevalList[1] = timeval { 11, 100000 };
+
+    // 字段不足 17 个时不能越界读取 discard 扇区数
+    m_tester->calcDiskIoStates(QStringList {});
+    m_tester->calcDiskIoStates(QStringList { "8", "0", "sda" });
+
+    QStringList sixteenFields;
+    for (int i = 0; i < 16; ++i)
+        sixteenFields << "0";
+    m_tester->calcDiskIoStates(sixteenFields);
+
+    EXPECT_EQ(0ULL, m_tester->readSpeed());
+    EXPECT_EQ(0ULL, m_tester->writeSpeed());
+}
+
+/**
+ * @brief 采样间隔极小且增量巨大时，速率饱和到 quint64 上限而不是回绕/溢出
+ * 覆盖分支: calcDiskIoStates: [rate >= quint64 上限 → 饱和]
+ */
+TEST_F(UT_BlockDevice, test_calcDiskIoStates_tinyIntervalSaturates)
+{
+    QStringList diskInfo { "8", "0", "sda", "10", "0", "1099511627776", "0", "20", "0",
+                           "1099511627776", "0", "0", "0", "0", "0", "0", "1099511627776" };
+
+    m_tester->d->blk_read = 0;
+    m_tester->d->blk_wrtn = 0;
+    m_tester->d->discard_sector = 0;
+    // 1us 间隔配合巨大增量，速率超出 quint64 范围时饱和到上限
+    m_tester->timevalList[0] = timeval { 10, 999999 };
+    m_tester->timevalList[1] = timeval { 11, 0 };
+
+    m_tester->calcDiskIoStates(diskInfo);
+
+    EXPECT_EQ(std::numeric_limits<quint64>::max(), m_tester->readSpeed());
+    EXPECT_EQ(std::numeric_limits<quint64>::max(), m_tester->writeSpeed());
+}
+
+/**
+ * @brief 时间戳倒退时退化为 1 秒间隔，不应除零
+ * 覆盖分支: calcDiskIoStates: [rtime <= ltime → interval = 1.0]
+ */
+TEST_F(UT_BlockDevice, test_calcDiskIoStates_timeRollback)
+{
+    QStringList diskInfo { "8", "0", "sda", "10", "0", "100", "0", "20", "0", "200", "0", "0", "0", "0", "0", "0", "5" };
+
+    m_tester->d->blk_read = 50;
+    m_tester->d->blk_wrtn = 100;
+    m_tester->d->discard_sector = 1;
+    // 时间戳倒退时退化为 1 秒间隔，不应除零
+    m_tester->timevalList[0] = timeval { 20, 0 };
+    m_tester->timevalList[1] = timeval { 10, 0 };
+
+    m_tester->calcDiskIoStates(diskInfo);
+
+    // 间隔固定回退为 1 秒：读增量 100-50=50 扇区，写增量 (200-100)+(5-1)=104 扇区
+    EXPECT_EQ(static_cast<quint64>(50 * 512), m_tester->readSpeed());
+    EXPECT_EQ(static_cast<quint64>(104 * 512), m_tester->writeSpeed());
+}
+
+/**
+ * @brief 无效采样必须清零旧速率，不能继续展示上一轮的值
+ * 覆盖分支: calcDiskIoStates: [有效采样 → 速率非零]; [随后字段不足 → 速率清零]
+ */
+TEST_F(UT_BlockDevice, test_calcDiskIoStates_truncatedInputClearsStaleRates)
+{
+    QStringList valid { "8", "0", "sda", "10", "0", "100", "0", "20", "0", "200", "0", "0", "0", "0", "0", "0", "5" };
+
+    m_tester->d->blk_read = 50;
+    m_tester->d->blk_wrtn = 100;
+    m_tester->d->discard_sector = 1;
+    m_tester->timevalList[0] = timeval { 10, 0 };
+    m_tester->timevalList[1] = timeval { 11, 0 };
+
+    // 先完成一次有效采样，速率非零
+    m_tester->calcDiskIoStates(valid);
+    ASSERT_GT(m_tester->readSpeed(), 0ULL);
+    ASSERT_GT(m_tester->writeSpeed(), 0ULL);
+
+    // 后续采样字段不足时，旧速率必须清零，不能继续展示
+    m_tester->calcDiskIoStates(QStringList { "8", "0", "sda" });
+
+    EXPECT_EQ(0ULL, m_tester->readSpeed());
+    EXPECT_EQ(0ULL, m_tester->writeSpeed());
+}
+
+/**
+ * @brief 巨大扇区增量不得整数回绕：换算在 double 域完成，超限饱和
+ * 覆盖分支: calcDiskIoStates: [sectors * SECTOR_SIZE 超出 quint64 → 饱和而非回绕]
+ */
+TEST_F(UT_BlockDevice, test_calcDiskIoStates_largeCounterNoWrap)
+{
+    // 扇区增量足够大，乘以 512 后超出 quint64 范围；换算在 double 域完成，不能回绕成小值。
+    // 取 2^55 而非 2^55+1，是因为 quint64 转为 double 后超过 2^53 的整数会丢精度。
+    const quint64 hugeSectors = 1ULL << 55;
+    QStringList diskInfo { "8", "0", "sda", "10", "0", QString::number(hugeSectors), "0", "20", "0",
+                           QString::number(hugeSectors), "0", "0", "0", "0", "0", "0", "0" };
+
+    m_tester->d->blk_read = 0;
+    m_tester->d->blk_wrtn = 0;
+    m_tester->d->discard_sector = 0;
+    m_tester->timevalList[0] = timeval { 10, 0 };
+    m_tester->timevalList[1] = timeval { 11, 0 };
+
+    m_tester->calcDiskIoStates(diskInfo);
+
+    // 回绕会得到 512 这类小值，正确结果应饱和到上限
+    EXPECT_EQ(std::numeric_limits<quint64>::max(), m_tester->readSpeed());
+    EXPECT_EQ(std::numeric_limits<quint64>::max(), m_tester->writeSpeed());
 }
 
 /**

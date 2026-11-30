@@ -682,6 +682,14 @@ list(APPEND UT_CPP
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/ut_nl_link.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/private/ut_netif_p.cpp)
 
+# --- APPENDED (PMS-383487 安全修复 UT 回归，no existing lines changed) --------
+# ut_block_device.cpp 此前未被编入任何测试目标（V-6431 目录级排除后未重纳入），
+# 导致 calcDiskIoStates 的字段数校验、速率饱和、亚秒间隔精度等回归点长期无覆盖。
+# 该 TU 针对 Qt6 编写（stub.h 打桩 QFile/QTextStream/SysInfo），随本次安全修复一并编入。
+list(APPEND UT_CPP
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/ut_block_device.cpp)
+# --- end APPENDED block ------------------------------------------------------
+
 # --- APPENDED (remove-dmidecode refactor task, no existing lines changed) ----
 # DmiInfo（新 DMI 解析模块）单元测试，及适配 DMI 表注入后的 cpu_set 测试 TU。
 # 前者为新增文件；后者随 read_dmi_cache_info 改为直接解析 SMBIOS 表而更新
