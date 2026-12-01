@@ -1,3 +1,11 @@
+deepin-system-monitor (6.5.51) unstable; urgency=medium
+
+  * chore: Update version to 6.5.51
+  * fix(test): add lcov 2.x version-gated --ignore-errors for coverage scripts
+  * fix: port PMS-383487 security fixes to master
+
+ -- zhanghongyuan <zhanghongyuan@uniontech.com>  Tue, 01 Dec 2026 21:08:47 +0800
+
 deepin-system-monitor (6.5.50) unstable; urgency=medium
 
   * chore: Update version to 6.5.50
