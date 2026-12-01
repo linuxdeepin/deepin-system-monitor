@@ -41,7 +41,17 @@ TESTBIN=./tests/deepin-system-monitor-test
 mkdir -p report
 
 # 重置历史覆盖率计数
-lcov --directory "${build_path}" --zerocounters >/dev/null 2>&1 || true
+# CI 镜像 lcov 为 2.x：对 gcov 计数器与源码不一致（inconsistent/mismatch）
+# 直接报错中断，任一阶段失败都会导致覆盖率无法产出。
+# 因此每一步 lcov/genhtml 都需要带上 --ignore-errors
+# （lcov 1.x 不支持 --ignore-errors，保持原行为）。
+LCOV_MAJOR=$(lcov --version 2>/dev/null | grep -oE '[0-9]+(\.[0-9]+)+' | head -1 | cut -d. -f1)
+LCOV_IGN=""
+if [ "${LCOV_MAJOR:-0}" -ge 2 ]; then
+    LCOV_IGN="--ignore-errors inconsistent,mismatch"
+fi
+
+lcov $LCOV_IGN --directory "${build_path}" --zerocounters >/dev/null 2>&1 || true
 
 # 收集全部 gtest 套件名
 mapfile -t suites < <("${TESTBIN}" --gtest_list_tests 2>/dev/null | grep -E '^[A-Za-z0-9_]+\.$' | tr -d '.')
@@ -158,17 +168,17 @@ workdir="${build_path}"
 #统计代码覆盖率并生成html报告
 # 注：不按模块 extract，保留全部子模块生产代码的覆盖率；
 # 仅排除测试代码自身(tests//autotests/)与vendored第三方库(3rdparty/)
-lcov -d "${workdir}" -c -o ./coverage.info
+lcov $LCOV_IGN -d "${workdir}" -c -o ./coverage.info
 
-lcov --remove ./coverage.info '*/tests/*' -o ./coverage.info
-lcov --remove ./coverage.info '*/autotests/*' -o ./coverage.info
-lcov --remove ./coverage.info '*/3rdparty/*' -o ./coverage.info
+lcov $LCOV_IGN --remove ./coverage.info '*/tests/*' -o ./coverage.info
+lcov $LCOV_IGN --remove ./coverage.info '*/autotests/*' -o ./coverage.info
+lcov $LCOV_IGN --remove ./coverage.info '*/3rdparty/*' -o ./coverage.info
 # 剔除系统头文件（/usr/include 的 STL/Qt 模板实例化会被 gcov 记录，
 # 本机实测混入 228 个文件 7229 行，占报告总行数 24%，严重稀释项目真实覆盖率）
-lcov --remove ./coverage.info '/usr/include/*' -o ./coverage.info
-lcov --remove ./coverage.info '/usr/lib/*' -o ./coverage.info
+lcov $LCOV_IGN --remove ./coverage.info '/usr/include/*' -o ./coverage.info
+lcov $LCOV_IGN --remove ./coverage.info '/usr/lib/*' -o ./coverage.info
 
-genhtml -o ./html ./coverage.info
+genhtml $LCOV_IGN -o ./html ./coverage.info
 
 mv ./html/index.html ./html/cov_deepin-system-monitor.html
 
