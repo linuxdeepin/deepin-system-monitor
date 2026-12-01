@@ -32,7 +32,7 @@ mkdir -p report
 LCOV_MAJOR=$(lcov --version 2>/dev/null | grep -oE '[0-9]+(\.[0-9]+)+' | head -1 | cut -d. -f1)
 LCOV_IGN=""
 if [ "${LCOV_MAJOR:-0}" -ge 2 ]; then
-    LCOV_IGN="--ignore-errors inconsistent,mismatch"
+    LCOV_IGN="--ignore-errors inconsistent,mismatch,unused"
 fi
 
 lcov $LCOV_IGN -d $workdir -c -o ./report/coverage.info
