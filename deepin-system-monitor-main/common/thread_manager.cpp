@@ -1,5 +1,5 @@
 // Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2022 - 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -32,6 +32,11 @@ void ThreadManager::cleanup()
             continue;
 
         if (thread->isRunning()) {
+            // 先请求协作式停止（如设置退出标志、唤醒等待中的条件变量），
+            // 避免线程在条件变量 wait() 中被 terminate() 强杀——强杀会留下
+            // 被毒化的锁状态，导致后续析构中的 requestQuit()/wakeAll() 永久死锁，
+            // 进程无法退出并残留占用单实例 DBus 名。
+            thread->requestStop();
             thread->quit();
             if (!thread->wait(200)) {
                 qCWarning(app) << "Thread" << thread->threadKey()

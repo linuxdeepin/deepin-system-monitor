@@ -1,5 +1,5 @@
 // Copyright (C) 2019 ~ 2021 Uniontech Software Technology Co.,Ltd
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2022 - 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -31,8 +31,9 @@ using namespace core::system;
 // |threadKey|low|常量线程键|1|1|
 // |netifJobInstance|low|成员指针|1|1|
 // |run|mid|requestQuit 后退出消费循环|1|1|
+// |requestStop|mid|置位退出标志并唤醒消费循环|1|1|
 // 说明: dtor（B1）在每个用例 TearDown 的 delete m_tester 中执行，
-// 不单独设立用例。本 TU 共 4 个用例。
+// 不单独设立用例。本 TU 共 5 个用例。
 //
 // ============================ BRANCH MAP ============================
 // 来源: get_code_snippet model::NetifMonitorThread 全部方法
@@ -42,6 +43,8 @@ using namespace core::system;
 // B1   : dtor -> requestQuit + 内部线程 quit/wait(200)/terminate 兜底 + 自身退出
 // B2   : netifJobInstance -> m_netifMonitor
 // B3   : run -> m_netifMonitor->handleNetData()（quit 置位后循环退出返回）
+// B4   : requestStop -> m_netifMonitor->requestQuit()（cleanup 在 terminate
+//        前的协作式停止钩子，TASK-398635）
 // startNetmonitorJob 槽经 NetifPacketCapture::startNetifMonitorJob 打桩，
 // 测试不触碰真实 pcap 设备。
 // ====================================================================
@@ -174,5 +177,32 @@ TEST_F(UT_NetifMonitorThread, Run_QuitRequested_ReturnsFromLoop)
     // Assert: run 正常返回且 quit 标志保持置位
     EXPECT_EQ(1, int(finished.load()));
     EXPECT_EQ(true, exited);
+    EXPECT_EQ(1, int(job->m_quitRequested.load()));
+}
+
+// requestStop：cleanup 诉诸 terminate 前的协作式停止钩子，置位退出标志
+// 并唤醒消费循环，使 run() 正常返回（TASK-398635 退出死锁修复回归）
+TEST_F(UT_NetifMonitorThread, RequestStop_Called_SetsQuitFlagAndRunReturns)
+{
+    // Arrange
+    NetifMonitor *job = m_tester->netifJobInstance();
+    ASSERT_NE(job, nullptr);
+    std::atomic<bool> finished {false};
+    std::thread worker([&] {
+        m_tester->run();
+        finished.store(true);
+    });
+
+    // Act
+    // 反复 requestStop 直到 run 内的 handleNetData 退出（覆盖唤醒时序竞争）
+    bool stopped = utWaitFor([&] {
+        m_tester->requestStop();
+        return finished.load();
+    }, 3000);
+    worker.join();
+
+    // Assert: 协作式停止置位退出标志并使 run 正常返回
+    EXPECT_EQ(1, int(finished.load()));
+    EXPECT_EQ(true, stopped);
     EXPECT_EQ(1, int(job->m_quitRequested.load()));
 }

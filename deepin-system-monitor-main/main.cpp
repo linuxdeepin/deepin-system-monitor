@@ -27,8 +27,10 @@
 #include <QApplication>
 #include <QDateTime>
 #include <QAccessible>
-#include <QTimer>
+#include <QSocketNotifier>
+#include <fcntl.h>
 #include <signal.h>
+#include <unistd.h>
 #include "logger.h"
 DWIDGET_USE_NAMESPACE
 DCORE_USE_NAMESPACE
@@ -37,12 +39,22 @@ using namespace common::init;
 
 static Application *g_app = nullptr;
 
+// SIGTERM 自管道（self-pipe）的写端：信号处理器中只允许使用 async-signal-safe 的接口
+static int g_sigPipeFds[2] = { -1, -1 };
+
 void signalHandler(int signal)
 {
-    qCDebug(DDLog::app) << "Received signal:" << signal;
-    if (g_app) {
-        QTimer::singleShot(0, g_app, &Application::quit);
-    }
+    Q_UNUSED(signal)
+    // 信号处理器中不能调用 QTimer::singleShot()、qCDebug() 等非 async-signal-safe
+    // 的接口：信号可能恰好打断事件循环内部的中间状态，导致定时器事件永不触发、
+    // 进程收到 SIGTERM 后不退出。残留进程会一直占用单实例 DBus 名
+    // （com.deepin.systemMonitor），下一次启动时被 registerOrNotify() 误判为
+    // 已有实例而静默退出，表现为“系统监视器启动不起来”。
+    // 这里仅通过 write() 向自管道写入一个触发字节，真正的退出由主事件循环
+    // 通过 QSocketNotifier 感知后调用 quit() 完成。
+    const char trigger = 1;
+    ssize_t ret = ::write(g_sigPipeFds[1], &trigger, sizeof(trigger));
+    Q_UNUSED(ret)
 }
 
 int main(int argc, char *argv[])
@@ -70,9 +82,32 @@ int main(int argc, char *argv[])
     Application::setAttribute(Qt::AA_UseHighDpiPixmaps, true);
     Application app(argc, argv);
     g_app = &app;
-    
-    // 注册信号处理器以确保优雅退出
-    signal(SIGTERM, signalHandler);
+
+    // 注册 SIGTERM 处理器以确保优雅退出：信号处理器内仅做 async-signal-safe 的
+    // write()（自管道），由主事件循环通过 QSocketNotifier 感知后调用 quit()，
+    // 保证 QApplication 正常析构、DBus 服务名随进程退出而释放。
+    if (::pipe(g_sigPipeFds) == 0) {
+        for (int fd : g_sigPipeFds) {
+            ::fcntl(fd, F_SETFL, ::fcntl(fd, F_GETFL) | O_NONBLOCK);
+            ::fcntl(fd, F_SETFD, ::fcntl(fd, F_GETFD) | FD_CLOEXEC);
+        }
+        auto *sigNotifier = new QSocketNotifier(g_sigPipeFds[0], QSocketNotifier::Read, &app);
+        QObject::connect(sigNotifier, &QSocketNotifier::activated, &app, [sigNotifier] {
+            sigNotifier->setEnabled(false);
+            char buf[64];
+            while (::read(g_sigPipeFds[0], buf, sizeof(buf)) > 0) {
+            }
+            sigNotifier->setEnabled(true);
+            qCDebug(DDLog::app) << "Received SIGTERM, quitting gracefully";
+            if (g_app) {
+                g_app->quit();
+            }
+        });
+        ::signal(SIGTERM, signalHandler);
+    } else {
+        // 自管道创建失败时保持系统默认 SIGTERM 行为（直接终止），避免残留进程占用单实例 DBus 名
+        qCWarning(DDLog::app) << "Failed to create self-pipe for SIGTERM handling, fallback to default handler";
+    }
     
     qCDebug(DDLog::app) << "Application object created";
     QCommandLineParser parser;
