@@ -1,4 +1,4 @@
-// Copyright (C) 2011 ~ 2021 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2011 ~ 2026 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -130,6 +130,8 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createSettingLinkButtonHand
     QHBoxLayout *layout = new QHBoxLayout(widget);
     layout->addStretch();
     DCommandLinkButton *button = new DCommandLinkButton(tr("Settings"), widget);
+    button->setObjectName("NotificationSettingLinkButton");
+    button->setAccessibleName("NotificationSettingLinkButton");
     // 设置按钮字体大小，比系统标准字体小1.5号
     changeWidgetFontSizeByDiffWithSystem(button, ToolTipFontSizeDiff);
     layout->addWidget(button);
@@ -260,6 +262,8 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createAlarmUsgaeSettingHand
     QHBoxLayout *layout = new QHBoxLayout(widget);
     // 构建编辑框
     DLineEdit *edit = new DLineEdit(widget);
+    edit->setObjectName("AlarmUsageThresholdEdit");
+    edit->setAccessibleName("AlarmUsageThresholdEdit");
     edit->setFixedSize(lineEditWidth, lineEditHeight);
     edit->setClearButtonEnabled(false);
     // 为编辑框设置数字输入限制
