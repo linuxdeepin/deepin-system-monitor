@@ -1,5 +1,5 @@
 // Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2022 - 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -50,6 +50,17 @@ NetifMonitorThread::~NetifMonitorThread()
 NetifMonitor *NetifMonitorThread::netifJobInstance() const
 {
     return m_netifMonitor;
+}
+
+void NetifMonitorThread::requestStop()
+{
+    // 在 ThreadManager::cleanup 诉诸 terminate() 之前，先通知工作循环退出：
+    // run() 中的 handleNetData() 阻塞在 m_pktqWatcher 条件等待上，只有
+    // requestQuit() 能唤醒它并让其退出，否则 cleanup 的 wait 超时后 terminate()
+    // 强杀会毒化条件变量，随后析构中的 requestQuit() 将永久死锁。
+    if (m_netifMonitor) {
+        m_netifMonitor->requestQuit();
+    }
 }
 
 void NetifMonitorThread::run()

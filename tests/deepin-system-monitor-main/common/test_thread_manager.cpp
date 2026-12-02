@@ -8,6 +8,7 @@
 // | ThreadManager::instance    | low   | 单例幂等                        | 1   | 1      |
 // | ThreadManager::attach      | mid   | 分支: 重复 key 早退/新 key 插入 | 2   | 3      |
 // | ThreadManager::thread<T>   | low   | -                              | 1   | 1      |
+// | ThreadManager::cleanup     | mid   | 分支: 运行中协作停止/未运行跳过 | 2   | 2      |
 //
 // 最小清单完成情况（test-code-gen §最小清单）：
 // 1. 每个公开方法 ≥ 1 用例: [x]
@@ -27,8 +28,18 @@
 
 #include "common/base_thread.h"
 
+#include <QMutex>
+#include <QWaitCondition>
+
+#include <atomic>
+
 namespace common {
 namespace core {
+
+// cleanup 协作式停止回归记录（全局原子变量：cleanup 会 delete 线程对象，
+// 断言不能触碰已析构的成员，与 ut_netif_monitor.cpp 的 g_captureJobCount 同款）
+static std::atomic<bool> g_utStopCalled {false};
+static std::atomic<bool> g_utLoopFinished {false};
 
 // 可指定 key 的测试用线程（BaseThread 为具体类，虚函数 threadKey 可覆写）
 struct KeyedThread : public BaseThread
@@ -49,6 +60,11 @@ protected:
 // 分支清单（来源：ThreadManager::attach 真实分支 1 = if 1）
 // B1: if (m_threadDB.contains(key)) 已存在早退 → Attach_DuplicateKey_Ignored 用例；
 //     不存在 → AttachNewKey_Inserts 用例与 AttachDifferentKeys_InsertsBoth 用例
+//
+// cleanup 分支清单（TASK-398635 SIGTERM 退出死锁修复回归）：
+// B1: if (thread->isRunning()) 运行中 → 先 requestStop() 协作式停止再 quit/wait，
+//     避免 terminate 强杀毒化条件变量 → Cleanup_RunningCooperativeThread_StopsGracefully
+// B2: 未运行跳过 requestStop/quit → Cleanup_NotRunningThread_SkipsStopAndDeletes
 TEST_F(ThreadManagerTest, Instance_Twice_ReturnsSameSingleton)
 {
     // Arrange：无前置状态
@@ -108,6 +124,76 @@ TEST_F(ThreadManagerTest, ThreadTemplate_RegisteredKey_ReturnsPointer)
     // Assert：模板按 key 取回同一线程指针；未注册 key 取回 nullptr
     EXPECT_EQ(got, &threadA);
     EXPECT_EQ(mgr->thread<BaseThread>(static_cast<int>(BaseThread::kUserThread)), nullptr);
+}
+
+// 模拟 NetifMonitor 消费循环的阻塞模式：run() 在条件变量上等待，只有
+// requestStop() 置位退出标志并唤醒才能退出。wait 带超时兜底与修复后的
+// handleNetData 同款，保证在 cleanup 的 wait(200) 宽限期内确定退出。
+struct CooperativeStopThread : public BaseThread
+{
+    QMutex loopLock;
+    QWaitCondition loopWatcher;
+    std::atomic_bool quitRequested {false};
+
+    int threadKey() const override { return 200; }
+
+    void requestStop() override
+    {
+        g_utStopCalled.store(true);
+        quitRequested.store(true);
+        loopWatcher.wakeAll();
+    }
+
+    void run() override
+    {
+        while (!quitRequested.load()) {
+            loopLock.lock();
+            loopWatcher.wait(&loopLock, 50);
+            loopLock.unlock();
+        }
+        g_utLoopFinished.store(true);
+    }
+};
+
+// cleanup 运行中线程：先协作式停止再清理，线程优雅退出而非被 terminate 强杀。
+// 回归背景：cleanup 曾对条件等待中的线程 terminate 强杀，毒化条件变量内部锁，
+// 使后续析构 requestQuit 永久死锁，进程残留占用单实例 dbus 名。
+TEST_F(ThreadManagerTest, Cleanup_RunningCooperativeThread_StopsGracefully)
+{
+    // Arrange：独立 ThreadManager 实例，不触碰全局单例（其注册表由测试进程
+    // 启动时的 Application 填充）；cleanup 会 delete 线程，故堆上分配
+    g_utStopCalled.store(false);
+    g_utLoopFinished.store(false);
+    ThreadManager mgr;
+    auto *thread = new CooperativeStopThread();
+    mgr.attach(thread);
+    thread->start();
+    ASSERT_TRUE(thread->isRunning());
+
+    // Act
+    mgr.cleanup();
+
+    // Assert：requestStop 被调用且 run 循环正常退出（finished 置位），
+    // 说明线程在宽限期内优雅停止、未被 terminate 强杀
+    EXPECT_TRUE(g_utStopCalled.load());
+    EXPECT_TRUE(g_utLoopFinished.load());
+}
+
+// cleanup 未运行线程：跳过 requestStop/quit 直接清理，不崩溃
+TEST_F(ThreadManagerTest, Cleanup_NotRunningThread_SkipsStopAndDeletes)
+{
+    // Arrange：仅 attach 不 start，isRunning 为 false
+    g_utStopCalled.store(false);
+    ThreadManager mgr;
+    auto *thread = new KeyedThread(203);
+    mgr.attach(thread);
+    ASSERT_FALSE(thread->isRunning());
+
+    // Act
+    mgr.cleanup();
+
+    // Assert：未运行分支不触发协作式停止钩子，清理过程无异常
+    EXPECT_FALSE(g_utStopCalled.load());
 }
 
 }   // namespace core

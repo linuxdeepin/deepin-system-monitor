@@ -782,6 +782,12 @@ list(APPEND UT_CPP
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_application.cpp)
 # --- end APPENDED block ------------------------------------------------------
 
+# --- APPENDED (TASK-398635 SIGTERM 退出死锁修复 UT 回归，no existing lines changed) ----
+# 纳入 common 模块线程管理测试（cleanup 协作式停止回归用例）
+list(APPEND UT_CPP
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/common/test_thread_manager.cpp)
+# --- end APPENDED block ------------------------------------------------------
+
 # --- APPENDED (V-8171 UT-sysmonitor-44 gui re-include task, no existing lines changed) ----
 # gui 模块其余 15 个测试 TU 逐类重纳入主测试目标（本任务逐类核实编译+运行全绿后
 # 一笔一类提交；本块随对应类的提交逐文件追加）。

@@ -58,7 +58,10 @@ void NetifMonitor::handleNetData()
         m_pktqLock.lock();      // +++m_pktqLock+++
         // packets available for processing when pending queue mutex unlocked
         // qCDebug(app) << "Waiting for packets...";
-        m_pktqWatcher.wait(&m_pktqLock);
+        // 带超时等待，确保周期性醒来检查退出标志：即使退出唤醒被丢失（如
+        // requestQuit 与 wait 入场之间的窗口），也能在超时后自行感知退出，
+        // 避免 cleanup 等待超时后 terminate() 强杀毒化条件变量。
+        m_pktqWatcher.wait(&m_pktqLock, 50);
         // qCDebug(app) << "Woke up from wait";
 
         // check if quit requested again after wakeup by another thread, break the loop if need

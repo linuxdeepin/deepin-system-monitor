@@ -1,5 +1,5 @@
 // Copyright (C) 2019 ~ 2021 Uniontech Software Technology Co.,Ltd
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2022 - 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -309,5 +309,33 @@ TEST_F(UT_NetifMonitor, RequestQuit_Called_SetsFlagAndWakesLoop)
 
     // Assert
     EXPECT_TRUE(m_tester->m_quitRequested.load());
+    EXPECT_TRUE(exited);
+}
+
+// 退出兜底：仅置位退出标志、完全不唤醒条件变量时，消费循环凭带超时等待
+// 也能自行感知退出（TASK-398635 回归：handleNetData 原先无限等待，退出
+// 完全依赖单一唤醒路径，唤醒丢失则 cleanup 超时 terminate 强杀毒化条件变量）
+TEST_F(UT_NetifMonitor, HandleNetData_QuitFlagWithoutWakeup_ExitsViaTimedWait)
+{
+    // Arrange
+    std::atomic<bool> finished {false};
+    std::thread worker([&] {
+        m_tester->handleNetData();
+        finished.store(true);
+    });
+
+    // Act
+    // 等 worker 进入条件等待后仅置位退出标志，不调用 requestQuit/wakeAll
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    m_tester->m_quitRequested.store(true);
+    bool exited = utWaitFor([&] { return finished.load(); }, 3000);
+
+    // 救援路径：若循环未退出（回归场景），唤醒使其退出以便 join，避免用例挂死
+    if (!exited) {
+        m_tester->requestQuit();
+    }
+    worker.join();
+
+    // Assert
     EXPECT_TRUE(exited);
 }
