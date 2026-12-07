@@ -13,8 +13,6 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QCoreApplication>
-#include <QLabel>
-#include <QIcon>
 #include <DGuiApplicationHelper>
 #include <DStandardPaths>
 
@@ -68,37 +66,19 @@ void SystemMonitorPlugin::init(PluginProxyInterface *proxyInter)
 
 QWidget *SystemMonitorPlugin::itemWidget(const QString &itemKey)
 {
-    if (itemKey == QLatin1String(SYSTEM_MONITOR_KEY)) {
-        return trayCarrierWidget();
-    }
+    // 纯卡片插件：不提供任何停靠/托盘/快捷面板控件，卡片 surface 由加载器
+    // 经 cardWindow() 直接创建，不经过 itemWidget。
+    Q_UNUSED(itemKey)
     return nullptr;
-}
-
-QWidget *SystemMonitorPlugin::trayCarrierWidget()
-{
-    if (!m_trayCarrier) {
-        // 托盘占位仅作为 MSG_DOCK_FASHION_MODE 的消息载体：dock 只向已有
-        // surface 的客户端广播该消息，而卡片 surface 依赖它才会创建；其 surface
-        // id 已在 dock 的 hiddenSurfaceIds 中，不会实际显示。
-        auto label = new QLabel;
-        label->setObjectName(QStringLiteral("system-monitor-tray-carrier"));
-        const QPixmap pix = QIcon::fromTheme(QStringLiteral("deepin-system-monitor"),
-                                             QIcon::fromTheme(QStringLiteral("utilities-system-monitor")))
-                                 .pixmap(24, 24);
-        if (!pix.isNull()) {
-            label->setPixmap(pix);
-        }
-        label->setFixedSize(24, 24);
-        label->setToolTip(pluginDisplayName());
-        m_trayCarrier.reset(label);
-    }
-    return m_trayCarrier.data();
 }
 
 Dock::PluginFlags SystemMonitorPlugin::flags() const
 {
-    // Type_Tray 用于提供 fashion 消息载体（见 trayCarrierWidget()）
-    return Dock::Type_Tray | Dock::Attribute_HasCard;
+    // 仅声明 Attribute_HasCard：不声明 Type_Quick/Type_Tray，不向托盘/快捷
+    // 面板暴露任何项。卡片 surface 由加载器直接创建，其 create_plugin 应答
+    // 携带 MSG_DOCK_FASHION_MODE，加载器据此决定卡片显隐（见 dde-tray-loader
+    // WidgetPlugin::itemAdded 对纯卡片插件的处理）。
+    return Dock::Attribute_HasCard;
 }
 
 bool SystemMonitorPlugin::pluginIsDisable()

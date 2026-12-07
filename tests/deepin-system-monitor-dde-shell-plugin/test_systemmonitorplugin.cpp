@@ -15,11 +15,11 @@
 // | 函数 | 级别 | 因子 | min | actual |
 // |------|------|------|-----|--------|
 // | pluginName/pluginDisplayName/cardItemKey | high | 标识常量 | 2 | 2 |
-// | flags | high | 托盘+卡片属性 | 1 | 1 |
+// | flags | high | 纯卡片属性（无托盘/快捷面板项） | 1 | 1 |
 // | init | high | 启用/禁用/重复 | 3 | 3 |
 // | pluginStateSwitched | high | 切换翻转 | 2 | 2 |
 // | pluginIsDisable | high | 取反语义 | 1 | 1 |
-// | itemWidget | medium | 载体/未知键 | 2 | 2 |
+// | itemWidget | medium | 任意 key 恒空（纯卡片） | 1 | 1 |
 // | itemSortKey/setSortKey | medium | 默认/持久化 | 2 | 2 |
 // | itemContextMenu | medium | 菜单 JSON | 1 | 1 |
 // | invokedMenuItem | medium | 菜单转发 | 1 | 1 |
@@ -33,7 +33,7 @@
 // 3 边界值：itemSortKey 默认 -1、cardWindow 二次调用复用同实例；
 // 4 分支清单→用例映射：见下方【分支清单】；
 // 5 分支触发：禁用状态初始化不注册、状态切换增删卡片项；
-// 6 异常断言：未知 key 的 itemWidget/itemContextMenu 返回空；
+// 6 异常断言：itemWidget 对任意 key 返回空，未知 key 的 itemContextMenu 返回空；
 // 7 反向场景：QSettings 关闭 enable 后刷新移除注册项；
 // 8 强异常安全：重复 init/重复状态切换无残留；
 // 9 打桩选型：代理用 FakeProxy（接口实现类）；openSystemMonitor 用
@@ -51,8 +51,8 @@
 // pluginIsDisable：
 //   B6 读 settings enable 默认 false → PluginIsDisable_DefaultFalse_RoundTrip
 // itemWidget：
-//   B7 托盘载体 QLabel（仅构造一次）→ ItemWidget_TrayKey_ReturnsCarrierLabel
-//   B8 未知 key → nullptr → ItemWidget_UnknownKey_ReturnsNullptr
+//   B7 纯卡片：任意 key 恒返回 nullptr（卡片 surface 由加载器经 cardWindow() 直建）
+//      → ItemWidget_Always_ReturnsNullptr
 // cardWindow：
 //   B9 控制器未就绪 → QML 绑定失败但组件可创建（不崩溃）→ CardWindow_WithoutInit_DoesNotCrash
 //   B10 控制器就绪 → QML 加载成功、根对象非空 → CardWindow_Init_LoadsQmlCard
@@ -72,7 +72,6 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonArray>
-#include <QLabel>
 #include <QPointer>
 #include <QQmlContext>
 #include <QQuickView>
@@ -278,16 +277,17 @@ TEST_F(SystemMonitorPluginTest, Ctor_Basics_NameAndKeys)
 
 // ---- flags ----
 
-TEST_F(SystemMonitorPluginTest, Flags_Meta_TrayWithCardAttribute)
+TEST_F(SystemMonitorPluginTest, Flags_Meta_CardOnly)
 {
     // Arrange: 未初始化插件，flags 为纯元数据
     ASSERT_NE(plugin, nullptr);
     // Act
     const quint32 flags = plugin->flags();
-    // Assert: 托盘插件 + 拥有卡片（V3）
-    EXPECT_EQ(flags, Dock::Type_Tray | Dock::Attribute_HasCard);
-    EXPECT_TRUE(flags & Dock::Type_Tray);
+    // Assert: 纯卡片（V3）——拥有卡片 surface，但不暴露托盘/快捷面板项
     EXPECT_TRUE(flags & Dock::Attribute_HasCard);
+    EXPECT_FALSE(flags & Dock::Type_Tray);
+    EXPECT_FALSE(flags & Dock::Type_Quick);
+    EXPECT_FALSE(flags & Dock::Quick_Panel_Full);
 }
 
 // ---- init ----
@@ -377,33 +377,15 @@ TEST_F(SystemMonitorPluginTest, PluginStateSwitched_Toggle_PersistsAndRefreshes)
 
 // ---- itemWidget ----
 
-TEST_F(SystemMonitorPluginTest, ItemWidget_TrayKey_ReturnsCarrierLabel)
-{
-    // Arrange
-    stubOpenSystemMonitor();
-    plugin->init(proxy.get());
-    // Act
-    QWidget *widget = plugin->itemWidget(QStringLiteral("system-monitor"));
-    // Assert: 24x24 托盘载体，两次调用复用同实例
-    ASSERT_NE(widget, nullptr);
-    QLabel *label = qobject_cast<QLabel *>(widget);
-    ASSERT_NE(label, nullptr);
-    EXPECT_EQ(label->objectName(), QStringLiteral("system-monitor-tray-carrier"));
-    EXPECT_EQ(widget->size(), QSize(24, 24));
-    EXPECT_EQ(plugin->itemWidget(QStringLiteral("system-monitor")), widget);
-}
-
-TEST_F(SystemMonitorPluginTest, ItemWidget_UnknownKey_ReturnsNullptr)
+TEST_F(SystemMonitorPluginTest, ItemWidget_Always_ReturnsNullptr)
 {
     // Arrange: 已初始化（与真实 dock 生命周期一致）
     stubOpenSystemMonitor();
     plugin->init(proxy.get());
-    // Act: 未知 key 与已知 key 各取一次
-    QWidget *unknown = plugin->itemWidget(QStringLiteral("other-key"));
-    QWidget *known = plugin->itemWidget(QStringLiteral("system-monitor"));
-    // Assert: 未知 key 返回空，已知 key 非空
-    EXPECT_EQ(unknown, nullptr);
-    EXPECT_NE(known, nullptr);
+    // Act/Assert: 纯卡片插件不提供任何停靠/托盘/快捷面板控件，
+    // 卡片 surface 由加载器经 cardWindow() 直接创建；任意 key 恒空
+    EXPECT_EQ(plugin->itemWidget(QStringLiteral("system-monitor")), nullptr);
+    EXPECT_EQ(plugin->itemWidget(QStringLiteral("other-key")), nullptr);
 }
 
 // ---- itemSortKey / setSortKey ----
@@ -608,19 +590,16 @@ TEST_F(SystemMonitorPluginTest, Dtor_CardView_DestroyedWithPlugin)
     EXPECT_TRUE(watch.isNull());
 }
 
-TEST_F(SystemMonitorPluginTest, RefreshIcon_TrayKey_NoCrash)
+TEST_F(SystemMonitorPluginTest, RefreshIcon_AnyKey_NoCrash)
 {
-    // Arrange: 已初始化并取得托盘载体
+    // Arrange: 已初始化（纯卡片插件无载体）
     stubOpenSystemMonitor();
     plugin->init(proxy.get());
-    QWidget *before = plugin->itemWidget(QStringLiteral("system-monitor"));
-    ASSERT_NE(before, nullptr);
-    // Act: 刷新图标（托盘 key 与未知 key 各一次）
+    // Act: 刷新图标（任意 key 各一次）
     plugin->refreshIcon(QStringLiteral("system-monitor"));
     plugin->refreshIcon(QStringLiteral("other-key"));
-    // Assert: 当前实现为空操作（Q_UNUSED），载体实例不变、不崩溃
-    EXPECT_EQ(plugin->itemWidget(QStringLiteral("system-monitor")), before);
-    EXPECT_NE(before, nullptr);
+    // Assert: 当前实现为空操作（Q_UNUSED），无控件返回、不崩溃
+    EXPECT_EQ(plugin->itemWidget(QStringLiteral("system-monitor")), nullptr);
 }
 
 #include "test_systemmonitorplugin.moc"
