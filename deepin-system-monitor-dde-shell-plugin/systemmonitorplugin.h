@@ -11,12 +11,12 @@
 #include <QPointer>
 #include <QScopedPointer>
 
-class QLabel;
 class QQuickView;
 
 /**
  * @brief The SystemMonitorPlugin class
- * 系统监视器 dock 插件（V3 卡片插件）：托盘隐藏项作为 fashion 消息载体，
+ * 系统监视器 dock 插件（V3 纯卡片插件）：仅声明 Attribute_HasCard，
+ * 不向托盘/快捷面板暴露任何项；卡片 surface 由加载器直接创建，
  * 时尚模式下在卡片区域展示 SystemMonitorCard.qml。
  */
 class SystemMonitorPlugin : public QObject, public PluginsItemInterfaceV3
@@ -51,11 +51,9 @@ public:
 
 private:
     void refreshPluginItemsVisible();
-    QWidget *trayCarrierWidget();
 
     QScopedPointer<SystemMonitorController> m_controller;
     mutable QPointer<QQuickView> m_cardView;
-    QScopedPointer<QLabel> m_trayCarrier;
 };
 
 #endif // SYSTEMMONITORPLUGIN_H
