@@ -1,3 +1,14 @@
+deepin-system-monitor (6.5.52) unstable; urgency=medium
+
+  * chore: Update version to 6.5.52
+  * fix: reuse name row document height for start time text
+  * fix: wrong fontMetrics for start time text height
+  * feat(dock): make system-monitor plugin a pure-card plugin
+  * fix: add missing AT-SPI accessible names for system protection setting widgets
+  * fix: ensure graceful exit on SIGTERM to release dbus name
+
+ -- zhanghongyuan <zhanghongyuan@uniontech.com>  Tue, 08 Dec 2026 13:05:45 +0800
+
 deepin-system-monitor (6.5.51) unstable; urgency=medium
 
   * chore: Update version to 6.5.51
