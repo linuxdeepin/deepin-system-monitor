@@ -25,8 +25,10 @@ Item {
     readonly property string downloadSpeedText: systemMonitorController ? systemMonitorController.downloadSpeedText : ""
     readonly property bool networkConnected: systemMonitorController ? systemMonitorController.networkConnected : false
 
-    // PRD: 任务栏可用高度 < 28 时切换为单行紧凑态
-    readonly property bool compact: height > 0 && height < 28
+    // dock 最小 dockSize=37（constants.h MIN_DOCK_SIZE），hover 背景上下各内缩 3px，
+    // 卡片窗口最小高度 31；阈值须覆盖 31 才能在 dock 拖到最低时切为单行紧凑态
+    // （PRD 原 28 低于几何下限，永远不可达）
+    readonly property bool compact: height > 0 && height < 34
     // dock 时尚模式卡片区宽度有限（约 146px），不足以容纳双列布局时
     // 切换为合并双行：每行 = 负载 + 对应网速
     readonly property bool narrow: !compact && width > 0 && width < 180
@@ -35,6 +37,9 @@ Item {
     readonly property bool dark: D.DTK.themeType === D.ApplicationHelper.DarkType
     // 图标尺寸跟随任务栏调节范围 24-32px，与邮箱卡片实现保持一致
     readonly property int iconSize: Math.max(24, Math.min(32, Math.round(height * 0.8)))
+    // 上下留白：内容距边饰带最多 8px；但受最小 dock 高度约束
+    // （dockSize=37 时窗口仅 31px、图标占 25px），按剩余空间自适应收缩
+    readonly property int verticalMargin: Math.max(0, Math.min(8, Math.floor((height - iconSize) / 2)))
     readonly property int valueSize: compact ? (squeezed ? 10 : Math.max(11, Math.min(14, Math.round(height * 0.5))))
                                              : narrow ? Math.max(10, Math.min(11, Math.round(height * 0.26)))
                                              : Math.max(11, Math.min(15, Math.round(height * 0.3)))
@@ -94,11 +99,15 @@ Item {
 
     RowLayout {
         anchors.left: parent.left
-        anchors.leftMargin: 2
+        // dock hover 背景已将 surface 左缘内缩 3px，再留 5px 合计 8px，与右侧对称
+        anchors.leftMargin: 5
         anchors.right: parent.right
         // surface 右缘落在卡片边饰带上，多留 8px 避让防 /s 尾巴被遮
         anchors.rightMargin: 8
-        anchors.verticalCenter: parent.verticalCenter
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.topMargin: root.verticalMargin
+        anchors.bottomMargin: root.verticalMargin
         // 紧凑态间距收紧到 3，保证大数值网速不裁剪
         spacing: root.compact ? 3 : (root.narrow ? 4 : 8)
 
