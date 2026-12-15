@@ -55,6 +55,25 @@ if ! dbus-send --system --dest=org.freedesktop.DBus --type=method_call --print-r
         echo "WARNING: dbus-daemon --system failed; D-Bus related tests may abort"
 fi
 
+# ---- 环境准备：UOS 版本信息文件缺失时补一个最小合规样本 ----
+# /etc/os-version 是 UOS 系统专有文件，第三方基底镜像（如 CI 容器）不含：
+# - dtkcore DSysInfo::ensureOsVersion() 读该文件，缺失时 "OsBuild version invalid!"
+#   阻断 DTK 样式链，dynamic_cast<DStyle*> 得空指针，paintEvent 内解引用
+#   段错误（Gerrit-unittest-check #1130：plugin-popup 启动即崩 rc=139 取证实锤）；
+# - SysInfo::read_version() 的 majorVersion/uosEditionName 也读该文件。
+# OsBuild 格式要求（dtkcore dsysinfo.cpp）：首段 5 位数字。
+if [ ! -f /etc/os-version ] && [ -w /etc ]; then
+    cat > /etc/os-version << 'OSV'
+[Version]
+SystemName=UOS Desktop
+ProductType=Desktop
+EditionName=Professional
+MajorVersion=25
+OsBuild=20913.104.100
+OSV
+    echo "INFO: created minimal /etc/os-version for DTK/DSysInfo"
+fi
+
 # 重置历史覆盖率计数
 # CI 镜像 lcov 为 2.x：对 gcov 计数器与源码不一致（inconsistent/mismatch）
 # 直接报错中断，任一阶段失败都会导致覆盖率无法产出。
