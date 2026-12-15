@@ -1,4 +1,6 @@
-<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="en">
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="en">
 <context>
     <name>App.About</name>
     <message>
@@ -14,126 +16,129 @@
     <name>BaseDetailViewWidget</name>
     <message>
         <source>Hide details</source>
-        <translation>Hide details</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Overall utilization</source>
-        <translation>Overall utilization</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Individual utilization</source>
-        <translation>Individual utilization</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>BlockDevItemWidget</name>
     <message>
         <source>Read</source>
-        <translation>Read</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Write</source>
-        <translation>Write</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>CPUDetailGrapTableItem</name>
     <message>
         <source>60 seconds</source>
-        <translation>60 seconds</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>CPUInfoModel</name>
     <message>
         <source>%1 days %2 hours %3 minutes</source>
-        <translation>%1 days %2 hours %3 minutes</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>CPUSummaryTableModel</name>
     <message>
         <source>Utilization</source>
-        <translation>Utilization</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Current frequency</source>
-        <translation>Current frequency</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Frequency</source>
-        <translation>Frequency</translation>
-    </message>
-    <message>
-        <source>Vendor</source>
-        <translation>Vendor</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Sockets</source>
-        <translation>Sockets</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Logical processors</source>
-        <translation>Logical processors</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Virtualization</source>
-        <translation>Virtualization</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>L1i cache</source>
-        <translation>L1i cache</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>L1d cache</source>
-        <translation>L1d cache</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>L2 cache</source>
-        <translation>L2 cache</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>L3 cache</source>
-        <translation>L3 cache</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Load average</source>
-        <translation>Load average</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>File descriptors</source>
-        <translation>File descriptors</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Processes</source>
-        <translation>Processes</translation>
+        <translation type="unfinished">Processes</translation>
     </message>
     <message>
         <source>Threads</source>
-        <translation>Threads</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Host name</source>
-        <translation>Host name</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>OS type</source>
-        <translation>OS type</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Version</source>
-        <translation>Version</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Up time</source>
-        <translation>Up time</translation>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Cancel</name>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Cancel</translation>
     </message>
 </context>
 <context>
     <name>ChartViewWidget</name>
     <message>
         <source>60 seconds</source>
-        <translation>60 seconds</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -147,14 +152,14 @@
     <name>CompactCpuMonitor</name>
     <message>
         <source>Details</source>
-        <translation>Details</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>CpuMonitor</name>
     <message>
         <source>Details</source>
-        <translation>Details</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -333,117 +338,132 @@
     </message>
 </context>
 <context>
+    <name>DBusAlarmNotify</name>
+    <message>
+        <source>Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your CPU usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your memory usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation type="unfinished">View</translation>
+    </message>
+</context>
+<context>
     <name>DeailTableModel</name>
     <message>
         <source>Used</source>
-        <translation>Used</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Available</source>
-        <translation>Available</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Shared</source>
-        <translation>Shared</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Cached</source>
-        <translation>Cached</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Buffers</source>
-        <translation>Buffers</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Cached swap</source>
-        <translation>Cached swap</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Active</source>
-        <translation>Active</translation>
+        <translation type="unfinished">Active</translation>
     </message>
     <message>
         <source>Inactive</source>
-        <translation>Inactive</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Dirty</source>
-        <translation>Dirty</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Mapped</source>
-        <translation>Mapped</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Total swap</source>
-        <translation>Total swap</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Free swap</source>
-        <translation>Free swap</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Slab</source>
-        <translation>Slab</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>DeailTableModelBlock</name>
     <message>
-        <source>Model</source>
-        <translation>Model</translation>
-    </message>
-    <message>
         <source>Read speed</source>
-        <translation>Read speed</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Write speed</source>
-        <translation>Write speed</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Capacity</source>
-        <translation>Capacity</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Sectors read</source>
-        <translation>Sectors read</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Reads/s</source>
-        <translation>Reads/s</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Sectors read/s</source>
-        <translation>Sectors read/s</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Reads merged/s</source>
-        <translation>Reads merged/s</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Sectors written</source>
-        <translation>Sectors written</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Writes completed </source>
-        <translation>Writes completed </translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Writes merged</source>
-        <translation>Writes merged</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Writes/s</source>
-        <translation>Writes/s</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Sectors written/s</source>
-        <translation>Sectors written/s</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Writes merged/s</source>
-        <translation>Writes merged/s</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -451,7 +471,7 @@
     <message>
         <source>OK</source>
         <comment>button</comment>
-        <translation>OK</translation>
+        <translation type="unfinished">OK</translation>
     </message>
 </context>
 <context>
@@ -492,141 +512,148 @@ Are you sure you want to continue?</translation>
     <message>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation>Cancel</translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Force End</source>
         <comment>button</comment>
-        <translation>Force End</translation>
+        <translation type="unfinished">Force End</translation>
     </message>
     <message>
         <source>End</source>
         <comment>button</comment>
-        <translation>End</translation>
+        <translation type="unfinished">End</translation>
+    </message>
+</context>
+<context>
+    <name>Logout</name>
+    <message>
+        <source>Logout</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>MainWindow</name>
     <message>
         <source>Settings</source>
-        <translation>Settings</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>MemStatViewWidget</name>
     <message>
         <source>Size</source>
-        <translation>Size</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>NetInfoDetailItemDelegate</name>
     <message>
         <source>IP address:</source>
-        <translation>IP address:</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Netmask:</source>
-        <translation>Netmask:</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Broadcast:</source>
-        <translation>Broadcast:</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Prefixlen:</source>
-        <translation>Prefixlen:</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Scope:</source>
-        <translation>Scope:</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>NetInfoModel</name>
     <message>
         <source>Connection type</source>
-        <translation>Connection type</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>ESSID</source>
-        <translation>ESSID</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Link quality</source>
-        <translation>Link quality</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Signal strength</source>
-        <translation>Signal strength</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Noise level</source>
-        <translation>Noise level</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>MAC</source>
-        <translation>MAC</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Bandwidth</source>
-        <translation>Bandwidth</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>RX packets</source>
-        <translation>RX packets</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>RX bytes</source>
-        <translation>RX bytes</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>RX errors</source>
-        <translation>RX errors</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>RX dropped</source>
-        <translation>RX dropped</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>RX overruns</source>
-        <translation>RX overruns</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>RX frame</source>
-        <translation>RX frame</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>TX packets</source>
-        <translation>TX packets</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>TX bytes</source>
-        <translation>TX bytes</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>TX errors</source>
-        <translation>TX errors</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>TX overruns</source>
-        <translation>TX overruns</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>TX carrier</source>
-        <translation>TX carrier</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>IPv4</source>
-        <translation>IPv4</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>IPv6</source>
-        <translation>IPv6</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>TX dropped</source>
-        <translation>TX dropped</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -659,7 +686,7 @@ Are you sure you want to continue?</translation>
     </message>
     <message>
         <source>Receive</source>
-        <translation>Receive</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -710,11 +737,18 @@ Are you sure you want to continue?</translation>
     </message>
     <message>
         <source>Send</source>
-        <translation>Send</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Disks</source>
-        <translation>Disks</translation>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Process.Loading</name>
+    <message>
+        <source>Loading</source>
+        <translation>Loading</translation>
     </message>
 </context>
 <context>
@@ -772,13 +806,6 @@ Are you sure you want to continue?</translation>
     </message>
 </context>
 <context>
-    <name>Process.Loading</name>
-    <message>
-        <source>Loading</source>
-        <translation>Loading</translation>
-    </message>
-</context>
-<context>
     <name>Process.Signal</name>
     <message>
         <source>Failed to pause process</source>
@@ -802,7 +829,7 @@ Are you sure you want to continue?</translation>
     </message>
     <message>
         <source>Failed to end process</source>
-        <translation>Failed to end process</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -867,12 +894,12 @@ Are you sure you want to continue?</translation>
     <message>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation>Cancel</translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Change</source>
         <comment>button</comment>
-        <translation>Change</translation>
+        <translation type="unfinished">Change</translation>
     </message>
 </context>
 <context>
@@ -923,46 +950,46 @@ Are you sure you want to continue?</translation>
     </message>
     <message>
         <source>Shared memory</source>
-        <translation>Shared memory</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Virtual memory</source>
-        <translation>Virtual memory</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>QObject</name>
     <message>
         <source>Not support</source>
-        <translation>Not support</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Settings</source>
-        <translation>Settings</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>System Protection</source>
-        <translation>System Protection</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Show warnings when the usage exceeds the thresholds</source>
-        <translation>Show warnings when the usage exceeds the thresholds</translation>
-    </message>
-    <message>
-        <source>Notifications</source>
-        <translation>Notifications</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>CPU warning threshold (%)</source>
-        <translation>CPU warning threshold (%)</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Memory warning threshold (%)</source>
-        <translation>Memory warning threshold (%)</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Warning interval (min)</source>
-        <translation>Warning interval (min)</translation>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -984,13 +1011,11 @@ Are you sure you want to continue?</translation>
     </message>
     <message>
         <source>OK</source>
-        <comment>button</comment>
-        <translation>OK</translation>
+        <translation type="unfinished">OK</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <comment>button</comment>
-        <translation>Cancel</translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
 </context>
 <context>
@@ -1035,16 +1060,8 @@ Are you sure you want to continue?</translation>
         <translation>Load</translation>
     </message>
     <message>
-        <source>Start State</source>
-        <translation>Start State</translation>
-    </message>
-    <message>
         <source>Sub</source>
         <translation>Sub</translation>
-    </message>
-    <message>
-        <source>Start Tactic</source>
-        <translation>Start Tactic</translation>
     </message>
     <message>
         <source>Description</source>
@@ -1058,20 +1075,28 @@ Are you sure you want to continue?</translation>
         <source>Startup Type</source>
         <translation>Startup Type</translation>
     </message>
+    <message>
+        <source>Start State</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start Tactic</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>SystemProtectionSetting</name>
     <message>
         <source>Settings</source>
-        <translation>Settings</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>(Modifiable)</source>
-        <translation>(Modifiable)</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Range: %1-%2</source>
-        <translation>Range: %1-%2</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1110,9 +1135,16 @@ Are you sure you want to continue?</translation>
         <source>Services</source>
         <translation>Services</translation>
     </message>
-   <message>
+    <message>
         <source>Users</source>
         <translation>Users</translation>
+    </message>
+</context>
+<context>
+    <name>User.Account.Operation</name>
+    <message>
+        <source>Edit account information</source>
+        <translation>Edit account information</translation>
     </message>
 </context>
 <context>
@@ -1124,13 +1156,6 @@ Are you sure you want to continue?</translation>
     <message>
         <source>Standard User</source>
         <translation>Standard User</translation>
-    </message>
-</context>
-<context>
-    <name>User.Account.Operation</name>
-    <message>
-        <source>Edit account information</source>
-        <translation>Edit account information</translation>
     </message>
 </context>
 </TS>

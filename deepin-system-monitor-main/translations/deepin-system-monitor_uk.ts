@@ -1,4 +1,6 @@
-<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="uk">
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="uk">
 <context>
     <name>App.About</name>
     <message>
@@ -65,10 +67,6 @@
         <translation>Частота</translation>
     </message>
     <message>
-        <source>Vendor</source>
-        <translation>Виробник</translation>
-    </message>
-    <message>
         <source>Sockets</source>
         <translation>Сокети</translation>
     </message>
@@ -127,6 +125,13 @@
     <message>
         <source>Up time</source>
         <translation>Час роботи</translation>
+    </message>
+</context>
+<context>
+    <name>Cancel</name>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Скасувати</translation>
     </message>
 </context>
 <context>
@@ -333,6 +338,25 @@
     </message>
 </context>
 <context>
+    <name>DBusAlarmNotify</name>
+    <message>
+        <source>Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your CPU usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your memory usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation type="unfinished">Переглянути</translation>
+    </message>
+</context>
+<context>
     <name>DeailTableModel</name>
     <message>
         <source>Used</source>
@@ -389,10 +413,6 @@
 </context>
 <context>
     <name>DeailTableModelBlock</name>
-    <message>
-        <source>Model</source>
-        <translation>Модель</translation>
-    </message>
     <message>
         <source>Read speed</source>
         <translation>Швидкість читання</translation>
@@ -501,6 +521,13 @@ Are you sure you want to continue?</source>
         <source>End</source>
         <comment>button</comment>
         <translation>Завершити</translation>
+    </message>
+</context>
+<context>
+    <name>Logout</name>
+    <message>
+        <source>Logout</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -716,6 +743,13 @@ Are you sure you want to continue?</source>
     </message>
 </context>
 <context>
+    <name>Process.Loading</name>
+    <message>
+        <source>Loading</source>
+        <translation>Завантаження</translation>
+    </message>
+</context>
+<context>
     <name>Process.Priority</name>
     <message>
         <source>Very high</source>
@@ -767,13 +801,6 @@ Are you sure you want to continue?</source>
     <message>
         <source>All processes</source>
         <translation>Всі процеси</translation>
-    </message>
-</context>
-<context>
-    <name>Process.Loading</name>
-    <message>
-        <source>Loading</source>
-        <translation>Завантаження</translation>
     </message>
 </context>
 <context>
@@ -982,13 +1009,11 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>OK</source>
-        <comment>button</comment>
-        <translation>Гаразд</translation>
+        <translation type="unfinished">Гаразд</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <comment>button</comment>
-        <translation>Скасувати</translation>
+        <translation type="unfinished">Скасувати</translation>
     </message>
 </context>
 <context>
@@ -1033,16 +1058,8 @@ Are you sure you want to continue?</source>
         <translation>Завантажити</translation>
     </message>
     <message>
-        <source>Active</source>
-        <translation>Активний</translation>
-    </message>
-    <message>
         <source>Sub</source>
         <translation>Підпрограма</translation>
-    </message>
-    <message>
-        <source>State</source>
-        <translation>Стан</translation>
     </message>
     <message>
         <source>Description</source>
@@ -1055,6 +1072,14 @@ Are you sure you want to continue?</source>
     <message>
         <source>Startup Type</source>
         <translation>Тип запуску</translation>
+    </message>
+    <message>
+        <source>Start State</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start Tactic</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1108,9 +1133,16 @@ Are you sure you want to continue?</source>
         <source>Services</source>
         <translation>Служби</translation>
     </message>
-   <message>
+    <message>
         <source>Users</source>
         <translation>Користувачі</translation>
+    </message>
+</context>
+<context>
+    <name>User.Account.Operation</name>
+    <message>
+        <source>Edit account information</source>
+        <translation>Редагувати дані облікового запису</translation>
     </message>
 </context>
 <context>
@@ -1122,13 +1154,6 @@ Are you sure you want to continue?</source>
     <message>
         <source>Standard User</source>
         <translation>Стандартний користувач</translation>
-    </message>
-</context>
-<context>
-    <name>User.Account.Operation</name>
-    <message>
-        <source>Edit account information</source>
-        <translation>Редагувати дані облікового запису</translation>
     </message>
 </context>
 </TS>

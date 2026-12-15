@@ -1,4 +1,6 @@
-<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="fi">
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="fi">
 <context>
     <name>App.About</name>
     <message>
@@ -65,10 +67,6 @@
         <translation>Taajuus</translation>
     </message>
     <message>
-        <source>Vendor</source>
-        <translation>Valmistaja</translation>
-    </message>
-    <message>
         <source>Sockets</source>
         <translation>Korttipaikat</translation>
     </message>
@@ -127,6 +125,13 @@
     <message>
         <source>Up time</source>
         <translation>Käyntiaika</translation>
+    </message>
+</context>
+<context>
+    <name>Cancel</name>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Peru</translation>
     </message>
 </context>
 <context>
@@ -333,6 +338,25 @@
     </message>
 </context>
 <context>
+    <name>DBusAlarmNotify</name>
+    <message>
+        <source>Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your CPU usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your memory usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation type="unfinished">Katso</translation>
+    </message>
+</context>
+<context>
     <name>DeailTableModel</name>
     <message>
         <source>Used</source>
@@ -389,10 +413,6 @@
 </context>
 <context>
     <name>DeailTableModelBlock</name>
-    <message>
-        <source>Model</source>
-        <translation>Malli</translation>
-    </message>
     <message>
         <source>Read speed</source>
         <translation>Lukunopeus</translation>
@@ -503,6 +523,13 @@ Haluatko varmasti jatkaa?</translation>
         <source>End</source>
         <comment>button</comment>
         <translation>Loppu</translation>
+    </message>
+</context>
+<context>
+    <name>Logout</name>
+    <message>
+        <source>Logout</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -718,6 +745,13 @@ Haluatko varmasti jatkaa?</translation>
     </message>
 </context>
 <context>
+    <name>Process.Loading</name>
+    <message>
+        <source>Loading</source>
+        <translation>Ladataan</translation>
+    </message>
+</context>
+<context>
     <name>Process.Priority</name>
     <message>
         <source>Very high</source>
@@ -769,13 +803,6 @@ Haluatko varmasti jatkaa?</translation>
     <message>
         <source>All processes</source>
         <translation>Kaikki prosessit</translation>
-    </message>
-</context>
-<context>
-    <name>Process.Loading</name>
-    <message>
-        <source>Loading</source>
-        <translation>Ladataan</translation>
     </message>
 </context>
 <context>
@@ -984,13 +1011,11 @@ Haluatko varmasti jatkaa?</translation>
     </message>
     <message>
         <source>OK</source>
-        <comment>button</comment>
-        <translation>OK</translation>
+        <translation type="unfinished">OK</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <comment>button</comment>
-        <translation>Peru</translation>
+        <translation type="unfinished">Peru</translation>
     </message>
 </context>
 <context>
@@ -1035,16 +1060,8 @@ Haluatko varmasti jatkaa?</translation>
         <translation>Lataus</translation>
     </message>
     <message>
-        <source>Active</source>
-        <translation>Aktiivinen</translation>
-    </message>
-    <message>
         <source>Sub</source>
         <translation>Nyt</translation>
-    </message>
-    <message>
-        <source>State</source>
-        <translation>Tila</translation>
     </message>
     <message>
         <source>Description</source>
@@ -1057,6 +1074,14 @@ Haluatko varmasti jatkaa?</translation>
     <message>
         <source>Startup Type</source>
         <translation>Käynnistyksen tyyppi</translation>
+    </message>
+    <message>
+        <source>Start State</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start Tactic</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1110,9 +1135,16 @@ Haluatko varmasti jatkaa?</translation>
         <source>Services</source>
         <translation>Palvelut</translation>
     </message>
-   <message>
+    <message>
         <source>Users</source>
         <translation>Käyttäjät</translation>
+    </message>
+</context>
+<context>
+    <name>User.Account.Operation</name>
+    <message>
+        <source>Edit account information</source>
+        <translation>Muokkaa tilitietoja</translation>
     </message>
 </context>
 <context>
@@ -1124,13 +1156,6 @@ Haluatko varmasti jatkaa?</translation>
     <message>
         <source>Standard User</source>
         <translation>Tavallinen käyttäjä</translation>
-    </message>
-</context>
-<context>
-    <name>User.Account.Operation</name>
-    <message>
-        <source>Edit account information</source>
-        <translation>Muokkaa tilitietoja</translation>
     </message>
 </context>
 </TS>

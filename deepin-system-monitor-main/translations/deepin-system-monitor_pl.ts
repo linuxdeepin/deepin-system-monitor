@@ -1,4 +1,6 @@
-<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="pl">
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="pl">
 <context>
     <name>App.About</name>
     <message>
@@ -15,6 +17,14 @@
     <message>
         <source>Hide details</source>
         <translation>Ukryj szczegóły</translation>
+    </message>
+    <message>
+        <source>Overall utilization</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Individual utilization</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -55,10 +65,6 @@
     <message>
         <source>Frequency</source>
         <translation>Częstotliwość</translation>
-    </message>
-    <message>
-        <source>Vendor</source>
-        <translation>Producent</translation>
     </message>
     <message>
         <source>Sockets</source>
@@ -119,6 +125,13 @@
     <message>
         <source>Up time</source>
         <translation>Czas działania</translation>
+    </message>
+</context>
+<context>
+    <name>Cancel</name>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Anuluj</translation>
     </message>
 </context>
 <context>
@@ -325,6 +338,25 @@
     </message>
 </context>
 <context>
+    <name>DBusAlarmNotify</name>
+    <message>
+        <source>Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your CPU usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your memory usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation type="unfinished">Widok</translation>
+    </message>
+</context>
+<context>
     <name>DeailTableModel</name>
     <message>
         <source>Used</source>
@@ -381,10 +413,6 @@
 </context>
 <context>
     <name>DeailTableModelBlock</name>
-    <message>
-        <source>Model</source>
-        <translation>Model</translation>
-    </message>
     <message>
         <source>Read speed</source>
         <translation>Prędkość odczytu</translation>
@@ -495,6 +523,20 @@ Czy na pewno chcesz kontynuować?</translation>
         <source>End</source>
         <comment>button</comment>
         <translation>Zakończ</translation>
+    </message>
+</context>
+<context>
+    <name>Logout</name>
+    <message>
+        <source>Logout</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>Settings</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -703,6 +745,13 @@ Czy na pewno chcesz kontynuować?</translation>
     </message>
 </context>
 <context>
+    <name>Process.Loading</name>
+    <message>
+        <source>Loading</source>
+        <translation>Wczytywanie</translation>
+    </message>
+</context>
+<context>
     <name>Process.Priority</name>
     <message>
         <source>Very high</source>
@@ -754,13 +803,6 @@ Czy na pewno chcesz kontynuować?</translation>
     <message>
         <source>All processes</source>
         <translation>Wszystkie procesy</translation>
-    </message>
-</context>
-<context>
-    <name>Process.Loading</name>
-    <message>
-        <source>Loading</source>
-        <translation>Wczytywanie</translation>
     </message>
 </context>
 <context>
@@ -921,6 +963,34 @@ Czy na pewno chcesz kontynuować?</translation>
         <source>Not support</source>
         <translation>Brak wsparcia</translation>
     </message>
+    <message>
+        <source>Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>System Protection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show warnings when the usage exceeds the thresholds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CPU warning threshold (%)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Memory warning threshold (%)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Warning interval (min)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Service.Action.Set.Startup.Mode</name>
@@ -941,13 +1011,11 @@ Czy na pewno chcesz kontynuować?</translation>
     </message>
     <message>
         <source>OK</source>
-        <comment>button</comment>
-        <translation>OK</translation>
+        <translation type="unfinished">OK</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <comment>button</comment>
-        <translation>Anuluj</translation>
+        <translation type="unfinished">Anuluj</translation>
     </message>
 </context>
 <context>
@@ -992,16 +1060,8 @@ Czy na pewno chcesz kontynuować?</translation>
         <translation>Załadowany</translation>
     </message>
     <message>
-        <source>Active</source>
-        <translation>Aktywny</translation>
-    </message>
-    <message>
         <source>Sub</source>
         <translation>Pod-proces</translation>
-    </message>
-    <message>
-        <source>State</source>
-        <translation>Stan</translation>
     </message>
     <message>
         <source>Description</source>
@@ -1014,6 +1074,29 @@ Czy na pewno chcesz kontynuować?</translation>
     <message>
         <source>Startup Type</source>
         <translation>Typ uruchomienia</translation>
+    </message>
+    <message>
+        <source>Start State</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start Tactic</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>SystemProtectionSetting</name>
+    <message>
+        <source>Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(Modifiable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Range: %1-%2</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1052,9 +1135,16 @@ Czy na pewno chcesz kontynuować?</translation>
         <source>Services</source>
         <translation>Usługi</translation>
     </message>
-   <message>
+    <message>
         <source>Users</source>
         <translation>Użytkownicy</translation>
+    </message>
+</context>
+<context>
+    <name>User.Account.Operation</name>
+    <message>
+        <source>Edit account information</source>
+        <translation>Edytuj informacje konta</translation>
     </message>
 </context>
 <context>
@@ -1066,13 +1156,6 @@ Czy na pewno chcesz kontynuować?</translation>
     <message>
         <source>Standard User</source>
         <translation>Standardowy użytkownik</translation>
-    </message>
-</context>
-<context>
-    <name>User.Account.Operation</name>
-    <message>
-        <source>Edit account information</source>
-        <translation>Edytuj informacje konta</translation>
     </message>
 </context>
 </TS>

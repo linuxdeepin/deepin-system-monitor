@@ -1,4 +1,6 @@
-<?xml version="1.0" ?><!DOCTYPE TS><TS language="pt" version="2.1">
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="pt">
 <context>
     <name>App.About</name>
     <message>
@@ -65,10 +67,6 @@
         <translation>Frequência</translation>
     </message>
     <message>
-        <source>Vendor</source>
-        <translation>Fornecedor</translation>
-    </message>
-    <message>
         <source>Sockets</source>
         <translation>Sockets</translation>
     </message>
@@ -127,6 +125,13 @@
     <message>
         <source>Up time</source>
         <translation>Tempo ligado</translation>
+    </message>
+</context>
+<context>
+    <name>Cancel</name>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Cancelar</translation>
     </message>
 </context>
 <context>
@@ -333,6 +338,25 @@
     </message>
 </context>
 <context>
+    <name>DBusAlarmNotify</name>
+    <message>
+        <source>Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your CPU usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your memory usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation type="unfinished">Ver</translation>
+    </message>
+</context>
+<context>
     <name>DeailTableModel</name>
     <message>
         <source>Used</source>
@@ -389,10 +413,6 @@
 </context>
 <context>
     <name>DeailTableModelBlock</name>
-    <message>
-        <source>Model</source>
-        <translation>Modelo</translation>
-    </message>
     <message>
         <source>Read speed</source>
         <translation>Velocidade de leitura</translation>
@@ -503,6 +523,13 @@ Tem a certeza de que deseja continuar?</translation>
         <source>End</source>
         <comment>button</comment>
         <translation>Terminar</translation>
+    </message>
+</context>
+<context>
+    <name>Logout</name>
+    <message>
+        <source>Logout</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -718,6 +745,13 @@ Tem a certeza de que deseja continuar?</translation>
     </message>
 </context>
 <context>
+    <name>Process.Loading</name>
+    <message>
+        <source>Loading</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Process.Priority</name>
     <message>
         <source>Very high</source>
@@ -769,13 +803,6 @@ Tem a certeza de que deseja continuar?</translation>
     <message>
         <source>All processes</source>
         <translation>Todos os processos</translation>
-    </message>
-</context>
-<context>
-    <name>Process.Loading</name>
-    <message>
-        <source>Loading</source>
-        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1033,16 +1060,8 @@ Tem a certeza de que deseja continuar?</translation>
         <translation>Carregar</translation>
     </message>
     <message>
-        <source>Active</source>
-        <translation>Ativo</translation>
-    </message>
-    <message>
         <source>Sub</source>
         <translation>Sub</translation>
-    </message>
-    <message>
-        <source>State</source>
-        <translation>Estado</translation>
     </message>
     <message>
         <source>Description</source>
@@ -1055,6 +1074,14 @@ Tem a certeza de que deseja continuar?</translation>
     <message>
         <source>Startup Type</source>
         <translation>Tipo de arranque</translation>
+    </message>
+    <message>
+        <source>Start State</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start Tactic</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1107,6 +1134,28 @@ Tem a certeza de que deseja continuar?</translation>
     <message>
         <source>Services</source>
         <translation>Serviços</translation>
+    </message>
+    <message>
+        <source>Users</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>User.Account.Operation</name>
+    <message>
+        <source>Edit account information</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>User.Account.Type</name>
+    <message>
+        <source>Administrator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Standard User</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

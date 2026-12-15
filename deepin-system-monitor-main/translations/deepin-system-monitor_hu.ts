@@ -1,4 +1,6 @@
-<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="hu">
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="hu">
 <context>
     <name>App.About</name>
     <message>
@@ -65,10 +67,6 @@
         <translation>Frekvencia</translation>
     </message>
     <message>
-        <source>Vendor</source>
-        <translation>Kereskedő</translation>
-    </message>
-    <message>
         <source>Sockets</source>
         <translation>Foglalatok</translation>
     </message>
@@ -127,6 +125,13 @@
     <message>
         <source>Up time</source>
         <translation>Futásidő</translation>
+    </message>
+</context>
+<context>
+    <name>Cancel</name>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Mégsem</translation>
     </message>
 </context>
 <context>
@@ -333,6 +338,25 @@
     </message>
 </context>
 <context>
+    <name>DBusAlarmNotify</name>
+    <message>
+        <source>Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your CPU usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your memory usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation type="unfinished">Nézet</translation>
+    </message>
+</context>
+<context>
     <name>DeailTableModel</name>
     <message>
         <source>Used</source>
@@ -389,10 +413,6 @@
 </context>
 <context>
     <name>DeailTableModelBlock</name>
-    <message>
-        <source>Model</source>
-        <translation>Modell</translation>
-    </message>
     <message>
         <source>Read speed</source>
         <translation>Olvasási sebesség</translation>
@@ -502,6 +522,13 @@ Are you sure you want to continue?</source>
         <source>End</source>
         <comment>button</comment>
         <translation>Befejezés</translation>
+    </message>
+</context>
+<context>
+    <name>Logout</name>
+    <message>
+        <source>Logout</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -717,6 +744,13 @@ Are you sure you want to continue?</source>
     </message>
 </context>
 <context>
+    <name>Process.Loading</name>
+    <message>
+        <source>Loading</source>
+        <translation>Betöltés</translation>
+    </message>
+</context>
+<context>
     <name>Process.Priority</name>
     <message>
         <source>Very high</source>
@@ -768,13 +802,6 @@ Are you sure you want to continue?</source>
     <message>
         <source>All processes</source>
         <translation>Minden folyamat</translation>
-    </message>
-</context>
-<context>
-    <name>Process.Loading</name>
-    <message>
-        <source>Loading</source>
-        <translation>Betöltés</translation>
     </message>
 </context>
 <context>
@@ -983,13 +1010,11 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>OK</source>
-        <comment>button</comment>
-        <translation>OK</translation>
+        <translation type="unfinished">OK</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <comment>button</comment>
-        <translation>Mégsem</translation>
+        <translation type="unfinished">Mégsem</translation>
     </message>
 </context>
 <context>
@@ -1034,16 +1059,8 @@ Are you sure you want to continue?</source>
         <translation>Betöltés</translation>
     </message>
     <message>
-        <source>Active</source>
-        <translation>Aktív</translation>
-    </message>
-    <message>
         <source>Sub</source>
         <translation>Al</translation>
-    </message>
-    <message>
-        <source>State</source>
-        <translation>Állapot</translation>
     </message>
     <message>
         <source>Description</source>
@@ -1056,6 +1073,14 @@ Are you sure you want to continue?</source>
     <message>
         <source>Startup Type</source>
         <translation>Indítási típus</translation>
+    </message>
+    <message>
+        <source>Start State</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start Tactic</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1109,9 +1134,16 @@ Are you sure you want to continue?</source>
         <source>Services</source>
         <translation>Szolgáltatások</translation>
     </message>
-   <message>
+    <message>
         <source>Users</source>
         <translation>Felhasználók</translation>
+    </message>
+</context>
+<context>
+    <name>User.Account.Operation</name>
+    <message>
+        <source>Edit account information</source>
+        <translation>Felhasználói fiók adatainak szerkesztése</translation>
     </message>
 </context>
 <context>
@@ -1123,13 +1155,6 @@ Are you sure you want to continue?</source>
     <message>
         <source>Standard User</source>
         <translation>Alap Felhasználó</translation>
-    </message>
-</context>
-<context>
-    <name>User.Account.Operation</name>
-    <message>
-        <source>Edit account information</source>
-        <translation>Felhasználói fiók adatainak szerkesztése</translation>
     </message>
 </context>
 </TS>

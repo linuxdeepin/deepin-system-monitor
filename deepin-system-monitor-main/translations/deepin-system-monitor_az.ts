@@ -1,4 +1,6 @@
-<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="az">
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="az">
 <context>
     <name>App.About</name>
     <message>
@@ -65,10 +67,6 @@
         <translation>Tezlik</translation>
     </message>
     <message>
-        <source>Vendor</source>
-        <translation>İstehsalçı</translation>
-    </message>
-    <message>
         <source>Sockets</source>
         <translation>Soketlər</translation>
     </message>
@@ -127,6 +125,13 @@
     <message>
         <source>Up time</source>
         <translation>İşləmə müddəti</translation>
+    </message>
+</context>
+<context>
+    <name>Cancel</name>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">İmtina</translation>
     </message>
 </context>
 <context>
@@ -333,6 +338,25 @@
     </message>
 </context>
 <context>
+    <name>DBusAlarmNotify</name>
+    <message>
+        <source>Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your CPU usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your memory usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation type="unfinished">Görünüş</translation>
+    </message>
+</context>
+<context>
     <name>DeailTableModel</name>
     <message>
         <source>Used</source>
@@ -389,10 +413,6 @@
 </context>
 <context>
     <name>DeailTableModelBlock</name>
-    <message>
-        <source>Model</source>
-        <translation>Model</translation>
-    </message>
     <message>
         <source>Read speed</source>
         <translation>Oxuma sürəti</translation>
@@ -503,6 +523,13 @@ Davam etmək istədiyinizə əminsiniz?</translation>
         <source>End</source>
         <comment>button</comment>
         <translation>Sonlandırmaq</translation>
+    </message>
+</context>
+<context>
+    <name>Logout</name>
+    <message>
+        <source>Logout</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -718,6 +745,13 @@ Davam etmək istədiyinizə əminsiniz?</translation>
     </message>
 </context>
 <context>
+    <name>Process.Loading</name>
+    <message>
+        <source>Loading</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Process.Priority</name>
     <message>
         <source>Very high</source>
@@ -769,13 +803,6 @@ Davam etmək istədiyinizə əminsiniz?</translation>
     <message>
         <source>All processes</source>
         <translation>Bütün proseslər</translation>
-    </message>
-</context>
-<context>
-    <name>Process.Loading</name>
-    <message>
-        <source>Loading</source>
-        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -984,13 +1011,11 @@ Davam etmək istədiyinizə əminsiniz?</translation>
     </message>
     <message>
         <source>OK</source>
-        <comment>button</comment>
-        <translation>OLDU</translation>
+        <translation type="unfinished">OLDU</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <comment>button</comment>
-        <translation>İmtina</translation>
+        <translation type="unfinished">İmtina</translation>
     </message>
 </context>
 <context>
@@ -1035,16 +1060,8 @@ Davam etmək istədiyinizə əminsiniz?</translation>
         <translation>Yükləmək</translation>
     </message>
     <message>
-        <source>Active</source>
-        <translation>Aktiv</translation>
-    </message>
-    <message>
         <source>Sub</source>
         <translation>Tabe olan</translation>
-    </message>
-    <message>
-        <source>State</source>
-        <translation>Vəziyyət</translation>
     </message>
     <message>
         <source>Description</source>
@@ -1057,6 +1074,14 @@ Davam etmək istədiyinizə əminsiniz?</translation>
     <message>
         <source>Startup Type</source>
         <translation>Başladılma növü</translation>
+    </message>
+    <message>
+        <source>Start State</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start Tactic</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1109,6 +1134,28 @@ Davam etmək istədiyinizə əminsiniz?</translation>
     <message>
         <source>Services</source>
         <translation>Xidmətlər</translation>
+    </message>
+    <message>
+        <source>Users</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>User.Account.Operation</name>
+    <message>
+        <source>Edit account information</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>User.Account.Type</name>
+    <message>
+        <source>Administrator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Standard User</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

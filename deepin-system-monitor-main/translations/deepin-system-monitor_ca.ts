@@ -1,4 +1,6 @@
-<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="ca">
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="ca">
 <context>
     <name>App.About</name>
     <message>
@@ -65,10 +67,6 @@
         <translation>Freqüència</translation>
     </message>
     <message>
-        <source>Vendor</source>
-        <translation>Proveïdor</translation>
-    </message>
-    <message>
         <source>Sockets</source>
         <translation>Sòcols</translation>
     </message>
@@ -127,6 +125,13 @@
     <message>
         <source>Up time</source>
         <translation>Temps d&apos;activitat</translation>
+    </message>
+</context>
+<context>
+    <name>Cancel</name>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Cancel·la</translation>
     </message>
 </context>
 <context>
@@ -333,6 +338,25 @@
     </message>
 </context>
 <context>
+    <name>DBusAlarmNotify</name>
+    <message>
+        <source>Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your CPU usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your memory usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation type="unfinished">Visualització</translation>
+    </message>
+</context>
+<context>
     <name>DeailTableModel</name>
     <message>
         <source>Used</source>
@@ -389,10 +413,6 @@
 </context>
 <context>
     <name>DeailTableModelBlock</name>
-    <message>
-        <source>Model</source>
-        <translation>Model</translation>
-    </message>
     <message>
         <source>Read speed</source>
         <translation>Velocitat de lectura</translation>
@@ -503,6 +523,13 @@ Segur que voleu continuar?</translation>
         <source>End</source>
         <comment>button</comment>
         <translation>Acaba</translation>
+    </message>
+</context>
+<context>
+    <name>Logout</name>
+    <message>
+        <source>Logout</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -718,6 +745,13 @@ Segur que voleu continuar?</translation>
     </message>
 </context>
 <context>
+    <name>Process.Loading</name>
+    <message>
+        <source>Loading</source>
+        <translation>Es carrega</translation>
+    </message>
+</context>
+<context>
     <name>Process.Priority</name>
     <message>
         <source>Very high</source>
@@ -769,13 +803,6 @@ Segur que voleu continuar?</translation>
     <message>
         <source>All processes</source>
         <translation>Tots els processos</translation>
-    </message>
-</context>
-<context>
-    <name>Process.Loading</name>
-    <message>
-        <source>Loading</source>
-        <translation>Es carrega</translation>
     </message>
 </context>
 <context>
@@ -984,13 +1011,11 @@ Segur que voleu continuar?</translation>
     </message>
     <message>
         <source>OK</source>
-        <comment>button</comment>
-        <translation>D&apos;acord</translation>
+        <translation type="unfinished">D&apos;acord</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <comment>button</comment>
-        <translation>Cancel·la</translation>
+        <translation type="unfinished">Cancel·la</translation>
     </message>
 </context>
 <context>
@@ -1035,16 +1060,8 @@ Segur que voleu continuar?</translation>
         <translation>Carrega</translation>
     </message>
     <message>
-        <source>Active</source>
-        <translation>Actiu</translation>
-    </message>
-    <message>
         <source>Sub</source>
         <translation>Sub</translation>
-    </message>
-    <message>
-        <source>State</source>
-        <translation>Estat</translation>
     </message>
     <message>
         <source>Description</source>
@@ -1057,6 +1074,14 @@ Segur que voleu continuar?</translation>
     <message>
         <source>Startup Type</source>
         <translation>Tipus d&apos;inici</translation>
+    </message>
+    <message>
+        <source>Start State</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start Tactic</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1110,9 +1135,16 @@ Segur que voleu continuar?</translation>
         <source>Services</source>
         <translation>Serveis</translation>
     </message>
-   <message>
+    <message>
         <source>Users</source>
         <translation>Usuaris</translation>
+    </message>
+</context>
+<context>
+    <name>User.Account.Operation</name>
+    <message>
+        <source>Edit account information</source>
+        <translation>Edita la informació del compte</translation>
     </message>
 </context>
 <context>
@@ -1124,13 +1156,6 @@ Segur que voleu continuar?</translation>
     <message>
         <source>Standard User</source>
         <translation>Usuari estàndard</translation>
-    </message>
-</context>
-<context>
-    <name>User.Account.Operation</name>
-    <message>
-        <source>Edit account information</source>
-        <translation>Edita la informació del compte</translation>
     </message>
 </context>
 </TS>

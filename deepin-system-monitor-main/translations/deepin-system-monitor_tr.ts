@@ -1,4 +1,6 @@
-<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="tr">
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="tr">
 <context>
     <name>App.About</name>
     <message>
@@ -18,11 +20,11 @@
     </message>
     <message>
         <source>Overall utilization</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Individual utilization</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -63,10 +65,6 @@
     <message>
         <source>Frequency</source>
         <translation>Frekans</translation>
-    </message>
-    <message>
-        <source>Vendor</source>
-        <translation>Sağlayan</translation>
     </message>
     <message>
         <source>Sockets</source>
@@ -127,6 +125,13 @@
     <message>
         <source>Up time</source>
         <translation>Açık kalma süresi</translation>
+    </message>
+</context>
+<context>
+    <name>Cancel</name>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">İptal</translation>
     </message>
 </context>
 <context>
@@ -333,6 +338,25 @@
     </message>
 </context>
 <context>
+    <name>DBusAlarmNotify</name>
+    <message>
+        <source>Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your CPU usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your memory usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation type="unfinished">Görünüm</translation>
+    </message>
+</context>
+<context>
     <name>DeailTableModel</name>
     <message>
         <source>Used</source>
@@ -389,10 +413,6 @@
 </context>
 <context>
     <name>DeailTableModelBlock</name>
-    <message>
-        <source>Model</source>
-        <translation>Model</translation>
-    </message>
     <message>
         <source>Read speed</source>
         <translation>Okuma hızı</translation>
@@ -503,6 +523,13 @@ Devam etmek istediğine emin misin?</translation>
         <source>End</source>
         <comment>button</comment>
         <translation>Sonlandır</translation>
+    </message>
+</context>
+<context>
+    <name>Logout</name>
+    <message>
+        <source>Logout</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -718,6 +745,13 @@ Devam etmek istediğine emin misin?</translation>
     </message>
 </context>
 <context>
+    <name>Process.Loading</name>
+    <message>
+        <source>Loading</source>
+        <translation>Yükleniyor</translation>
+    </message>
+</context>
+<context>
     <name>Process.Priority</name>
     <message>
         <source>Very high</source>
@@ -769,13 +803,6 @@ Devam etmek istediğine emin misin?</translation>
     <message>
         <source>All processes</source>
         <translation>Tüm işlemler</translation>
-    </message>
-</context>
-<context>
-    <name>Process.Loading</name>
-    <message>
-        <source>Loading</source>
-        <translation>Yükleniyor</translation>
     </message>
 </context>
 <context>
@@ -984,13 +1011,11 @@ Devam etmek istediğine emin misin?</translation>
     </message>
     <message>
         <source>OK</source>
-        <comment>button</comment>
-        <translation>Tamam</translation>
+        <translation type="unfinished">Tamam</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <comment>button</comment>
-        <translation>İptal</translation>
+        <translation type="unfinished">İptal</translation>
     </message>
 </context>
 <context>
@@ -1035,16 +1060,8 @@ Devam etmek istediğine emin misin?</translation>
         <translation>Yükle</translation>
     </message>
     <message>
-        <source>Active</source>
-        <translation>Aktif</translation>
-    </message>
-    <message>
         <source>Sub</source>
         <translation>Alt</translation>
-    </message>
-    <message>
-        <source>State</source>
-        <translation>Durum</translation>
     </message>
     <message>
         <source>Description</source>
@@ -1057,6 +1074,14 @@ Devam etmek istediğine emin misin?</translation>
     <message>
         <source>Startup Type</source>
         <translation>Başlangıç Türü</translation>
+    </message>
+    <message>
+        <source>Start State</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start Tactic</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1109,6 +1134,28 @@ Devam etmek istediğine emin misin?</translation>
     <message>
         <source>Services</source>
         <translation>Hizmetler</translation>
+    </message>
+    <message>
+        <source>Users</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>User.Account.Operation</name>
+    <message>
+        <source>Edit account information</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>User.Account.Type</name>
+    <message>
+        <source>Administrator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Standard User</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

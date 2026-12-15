@@ -1,4 +1,6 @@
-<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="it">
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="it">
 <context>
     <name>App.About</name>
     <message>
@@ -19,11 +21,11 @@ Localizzazione italiana a cura di Massimo A. Carofano.</translation>
     </message>
     <message>
         <source>Overall utilization</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Individual utilization</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -64,10 +66,6 @@ Localizzazione italiana a cura di Massimo A. Carofano.</translation>
     <message>
         <source>Frequency</source>
         <translation>Frequenza</translation>
-    </message>
-    <message>
-        <source>Vendor</source>
-        <translation>Marca</translation>
     </message>
     <message>
         <source>Sockets</source>
@@ -128,6 +126,13 @@ Localizzazione italiana a cura di Massimo A. Carofano.</translation>
     <message>
         <source>Up time</source>
         <translation>Utilizzo</translation>
+    </message>
+</context>
+<context>
+    <name>Cancel</name>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Annulla</translation>
     </message>
 </context>
 <context>
@@ -334,6 +339,25 @@ Localizzazione italiana a cura di Massimo A. Carofano.</translation>
     </message>
 </context>
 <context>
+    <name>DBusAlarmNotify</name>
+    <message>
+        <source>Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your CPU usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your memory usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation type="unfinished">Visualizza</translation>
+    </message>
+</context>
+<context>
     <name>DeailTableModel</name>
     <message>
         <source>Used</source>
@@ -390,10 +414,6 @@ Localizzazione italiana a cura di Massimo A. Carofano.</translation>
 </context>
 <context>
     <name>DeailTableModelBlock</name>
-    <message>
-        <source>Model</source>
-        <translation>Modello</translation>
-    </message>
     <message>
         <source>Read speed</source>
         <translation>Velocità di lettura</translation>
@@ -504,6 +524,20 @@ Sicuro di voler terminarla?</translation>
         <source>End</source>
         <comment>button</comment>
         <translation>Termina</translation>
+    </message>
+</context>
+<context>
+    <name>Logout</name>
+    <message>
+        <source>Logout</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>Settings</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -712,6 +746,13 @@ Sicuro di voler terminarla?</translation>
     </message>
 </context>
 <context>
+    <name>Process.Loading</name>
+    <message>
+        <source>Loading</source>
+        <translation>Caricamento</translation>
+    </message>
+</context>
+<context>
     <name>Process.Priority</name>
     <message>
         <source>Very high</source>
@@ -763,13 +804,6 @@ Sicuro di voler terminarla?</translation>
     <message>
         <source>All processes</source>
         <translation>Tutti i Processi</translation>
-    </message>
-</context>
-<context>
-    <name>Process.Loading</name>
-    <message>
-        <source>Loading</source>
-        <translation>Caricamento</translation>
     </message>
 </context>
 <context>
@@ -932,31 +966,31 @@ Sicuro di voler terminarla?</translation>
     </message>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>System Protection</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Show warnings when the usage exceeds the thresholds</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Notifications</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>CPU warning threshold (%)</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Memory warning threshold (%)</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Warning interval (min)</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -978,13 +1012,11 @@ Sicuro di voler terminarla?</translation>
     </message>
     <message>
         <source>OK</source>
-        <comment>button</comment>
-        <translation>OK</translation>
+        <translation type="unfinished">OK</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <comment>button</comment>
-        <translation>Annulla</translation>
+        <translation type="unfinished">Annulla</translation>
     </message>
 </context>
 <context>
@@ -1029,16 +1061,8 @@ Sicuro di voler terminarla?</translation>
         <translation>Carica</translation>
     </message>
     <message>
-        <source>Active</source>
-        <translation>Attivo</translation>
-    </message>
-    <message>
         <source>Sub</source>
         <translation>In esecuzione</translation>
-    </message>
-    <message>
-        <source>State</source>
-        <translation>Stato</translation>
     </message>
     <message>
         <source>Description</source>
@@ -1052,20 +1076,28 @@ Sicuro di voler terminarla?</translation>
         <source>Startup Type</source>
         <translation>Tipo di avvio</translation>
     </message>
+    <message>
+        <source>Start State</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start Tactic</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>SystemProtectionSetting</name>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>(Modifiable)</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Range: %1-%2</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1104,9 +1136,16 @@ Sicuro di voler terminarla?</translation>
         <source>Services</source>
         <translation>Servizi</translation>
     </message>
-   <message>
+    <message>
         <source>Users</source>
         <translation>Utenti</translation>
+    </message>
+</context>
+<context>
+    <name>User.Account.Operation</name>
+    <message>
+        <source>Edit account information</source>
+        <translation>Modifica info account</translation>
     </message>
 </context>
 <context>
@@ -1118,13 +1157,6 @@ Sicuro di voler terminarla?</translation>
     <message>
         <source>Standard User</source>
         <translation>Utente standard</translation>
-    </message>
-</context>
-<context>
-    <name>User.Account.Operation</name>
-    <message>
-        <source>Edit account information</source>
-        <translation>Modifica info account</translation>
     </message>
 </context>
 </TS>
