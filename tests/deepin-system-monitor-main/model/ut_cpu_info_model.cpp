@@ -16,6 +16,7 @@
 #include <QRegularExpression>
 #include <QtMath>
 #include <QtDBus/QDBusConnection>
+#include <QtDBus/QDBusConnectionInterface>
 #include <unistd.h>
 
 /***************************************STUB begin*********************************************/
