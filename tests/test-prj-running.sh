@@ -74,6 +74,17 @@ OSV
     echo "INFO: created minimal /etc/os-version for DTK/DSysInfo"
 fi
 
+# ---- 环境准备：避免容器内样式链未初始化导致 DStyle 空指针崩溃 ----
+# dtkwidget DApplicationPrivate::init：仅当「非 deepin platform theme 且非 deepin
+# 环境」时才强制 setStyle("chameleon")（DStyle 实现）；若容器因 QT_QPA_PLATFORMTHEME
+# 加载了 QDeepinTheme，其在无 DDE 会话/DConfig 全局主题的环境下样式创建回退 Qt 默认
+# 样式，dynamic_cast<DStyle*> 得空指针，paintEvent 解引用段错误
+# （Gerrit-unittest-check #1134：base_table_view.cpp:146 SEGV 实锤）。
+# 清空两者使容器走 force chameleon 分支；真实桌面环境（platform theme 正常提供
+# DStyle，与 chameleon 等价）行为不变。
+unset QT_QPA_PLATFORMTHEME
+unset XDG_CURRENT_DESKTOP
+
 # 重置历史覆盖率计数
 # CI 镜像 lcov 为 2.x：对 gcov 计数器与源码不一致（inconsistent/mismatch）
 # 直接报错中断，任一阶段失败都会导致覆盖率无法产出。
