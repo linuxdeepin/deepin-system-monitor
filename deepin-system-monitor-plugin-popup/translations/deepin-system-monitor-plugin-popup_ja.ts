@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE TS>
+<TS language="ja" version="2.1">
+    <context>
+        <name>Common.Search</name>
+        <message>
+            <source>No search results</source>
+            <translation>検索結果はありません</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cpu.Widget</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuWidget</name>
+        <message>
+            <source>Utilization</source>
+            <translation>利用率</translation>
+        </message>
+    </context>
+    <context>
+        <name>Disk.Widget</name>
+        <message>
+            <source>Disk</source>
+            <translation>ディスク</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>読み取り</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>書き込み</translation>
+        </message>
+    </context>
+    <context>
+        <name>Memory.Widget</name>
+        <message>
+            <source>Memory</source>
+            <translation>メモリ</translation>
+        </message>
+        <message>
+            <source>Swap</source>
+            <translation>スワップ</translation>
+        </message>
+        <message>
+            <source>Not enabled</source>
+            <translation>未有効</translation>
+        </message>
+    </context>
+    <context>
+        <name>Net.Widget</name>
+        <message>
+            <source>Download</source>
+            <translation>ダウンロード</translation>
+        </message>
+        <message>
+            <source>Total received</source>
+            <translation>合計受信</translation>
+        </message>
+        <message>
+            <source>Total sent</source>
+            <translation>合計送信</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>アップロード</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetWidget</name>
+        <message>
+            <source>Network</source>
+            <translation>ネットワーク</translation>
+        </message>
+    </context>
+    <context>
+        <name>Process.Priority</name>
+        <message>
+            <source>Very high</source>
+            <translation>非常に高い</translation>
+        </message>
+        <message>
+            <source>High</source>
+            <translation>高い</translation>
+        </message>
+        <message>
+            <source>Normal</source>
+            <translation>普通</translation>
+        </message>
+        <message>
+            <source>Low</source>
+            <translation>低い</translation>
+        </message>
+        <message>
+            <source>Very low</source>
+            <translation>非常に低い</translation>
+        </message>
+        <message>
+            <source>Custom</source>
+            <translation>カスタム</translation>
+        </message>
+        <message>
+            <source>Invalid</source>
+            <translation>利用不可</translation>
+        </message>
+    </context>
+    <context>
+        <name>Process.Signal</name>
+        <message>
+            <source>Failed to end process</source>
+            <translation>プロセスを終了できませんでした</translation>
+        </message>
+        <message>
+            <source>Failed to pause process</source>
+            <translation>プロセスを一時停止できませんでした</translation>
+        </message>
+        <message>
+            <source>Failed to resume process</source>
+            <translation>プロセスを再開できませんでした</translation>
+        </message>
+        <message>
+            <source>Failed to kill process</source>
+            <translation>プロセスを強制終了できませんでした</translation>
+        </message>
+        <message>
+            <source>Unknown error</source>
+            <translation>不明なエラー</translation>
+        </message>
+        <message>
+            <source>Failed in sending signal to process</source>
+            <translation>プロセスに情報を送信できませんでした</translation>
+        </message>
+    </context>
+    <context>
+        <name>Process.Table</name>
+        <message>
+            <source>No response</source>
+            <translation>応答なし</translation>
+        </message>
+        <message>
+            <source>Suspend</source>
+            <translation>サスペンド</translation>
+        </message>
+    </context>
+    <context>
+        <name>Process.Table.Header</name>
+        <message>
+            <source>Name</source>
+            <translation>名前</translation>
+        </message>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>User</source>
+            <translation>ユーザー</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>メモリ</translation>
+        </message>
+        <message>
+            <source>Shared memory</source>
+            <translation>共有メモリ</translation>
+        </message>
+        <message>
+            <source>Virtual memory</source>
+            <translation>仮想メモリ</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>アップロード</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>ダウンロード</translation>
+        </message>
+        <message>
+            <source>Disk read</source>
+            <translation>ディスク読込</translation>
+        </message>
+        <message>
+            <source>Disk write</source>
+            <translation>ディスク書込</translation>
+        </message>
+        <message>
+            <source>PID</source>
+            <translation>PID</translation>
+        </message>
+        <message>
+            <source>Nice</source>
+            <translation>良好</translation>
+        </message>
+        <message>
+            <source>Priority</source>
+            <translation>優先度</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProcessWidget</name>
+        <message>
+            <source>Name</source>
+            <translation>名前</translation>
+        </message>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>Processes</source>
+            <translation>プロセス</translation>
+        </message>
+    </context>
+    <context>
+        <name>QObject</name>
+        <message>
+            <source>Not support</source>
+            <translation>未対応</translation>
+        </message>
+    </context>
+</TS>

@@ -20,11 +20,11 @@
     </message>
     <message>
         <source>Overall utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>Укупна употреба</translation>
     </message>
     <message>
         <source>Individual utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>Индивидуална употреба</translation>
     </message>
 </context>
 <context>
@@ -131,7 +131,7 @@
     <name>Cancel</name>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Откажи</translation>
+        <translation>Откажи</translation>
     </message>
 </context>
 <context>
@@ -341,19 +341,19 @@
     <name>DBusAlarmNotify</name>
     <message>
         <source>Warning</source>
-        <translation type="unfinished"></translation>
+        <translation>Предупреди</translation>
     </message>
     <message>
         <source>Your CPU usage is higher than %1%!</source>
-        <translation type="unfinished"></translation>
+        <translation>Ваша употреба ЦП је већа од %1%!</translation>
     </message>
     <message>
         <source>Your memory usage is higher than %1%!</source>
-        <translation type="unfinished"></translation>
+        <translation>Ваша употреба памети је већа од %1%!</translation>
     </message>
     <message>
         <source>View</source>
-        <translation type="unfinished">Приказ</translation>
+        <translation>Приказ</translation>
     </message>
 </context>
 <context>
@@ -529,7 +529,7 @@ Are you sure you want to continue?</source>
     <name>Logout</name>
     <message>
         <source>Logout</source>
-        <translation type="unfinished"></translation>
+        <translation>Одјави се</translation>
     </message>
 </context>
 <context>
@@ -748,7 +748,7 @@ Are you sure you want to continue?</source>
     <name>Process.Loading</name>
     <message>
         <source>Loading</source>
-        <translation type="unfinished"></translation>
+        <translation>Учитавање</translation>
     </message>
 </context>
 <context>
@@ -973,7 +973,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Show warnings when the usage exceeds the thresholds</source>
-        <translation type="unfinished"></translation>
+        <translation>Прикажи предупредбе када се употреба превеличава од порочних вредности</translation>
     </message>
     <message>
         <source>Notifications</source>
@@ -981,15 +981,15 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>CPU warning threshold (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Порочна вредност предупредбе за ЦП (%)</translation>
     </message>
     <message>
         <source>Memory warning threshold (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Порочна вредност предупредбе за памет (%)</translation>
     </message>
     <message>
         <source>Warning interval (min)</source>
-        <translation type="unfinished"></translation>
+        <translation>Интервал предупредби (мин)</translation>
     </message>
 </context>
 <context>
@@ -1077,11 +1077,11 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Start State</source>
-        <translation type="unfinished"></translation>
+        <translation>Стартно стање</translation>
     </message>
     <message>
         <source>Start Tactic</source>
-        <translation type="unfinished"></translation>
+        <translation>Стартна тактика</translation>
     </message>
 </context>
 <context>
@@ -1092,11 +1092,11 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>(Modifiable)</source>
-        <translation type="unfinished"></translation>
+        <translation>(Модификујући)</translation>
     </message>
     <message>
         <source>Range: %1-%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Обим: %1-%2</translation>
     </message>
 </context>
 <context>
@@ -1137,25 +1137,25 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Users</source>
-        <translation type="unfinished"></translation>
+        <translation>Корисници</translation>
     </message>
 </context>
 <context>
     <name>User.Account.Operation</name>
     <message>
         <source>Edit account information</source>
-        <translation type="unfinished"></translation>
+        <translation>Уреди информације о налогу</translation>
     </message>
 </context>
 <context>
     <name>User.Account.Type</name>
     <message>
         <source>Administrator</source>
-        <translation type="unfinished"></translation>
+        <translation>Администратор</translation>
     </message>
     <message>
         <source>Standard User</source>
-        <translation type="unfinished"></translation>
+        <translation>Стандардни корисник</translation>
     </message>
 </context>
 </TS>

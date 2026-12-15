@@ -19,7 +19,7 @@
     <name>CpuWidget</name>
     <message>
         <source>Utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>Korist</translation>
     </message>
 </context>
 <context>
@@ -121,11 +121,11 @@
     </message>
     <message>
         <source>Failed to resume process</source>
-        <translation type="unfinished"></translation>
+        <translation>Nije moguće ponovno pokrenuti proces</translation>
     </message>
     <message>
         <source>Failed to kill process</source>
-        <translation type="unfinished"></translation>
+        <translation>Nije moguće zatvoriti proces</translation>
     </message>
     <message>
         <source>Unknown error</source>
@@ -133,7 +133,7 @@
     </message>
     <message>
         <source>Failed in sending signal to process</source>
-        <translation type="unfinished"></translation>
+        <translation>Nije moguće poslati signal procesu</translation>
     </message>
 </context>
 <context>
@@ -183,11 +183,11 @@
     </message>
     <message>
         <source>Disk read</source>
-        <translation type="unfinished"></translation>
+        <translation>Čitanje diska</translation>
     </message>
     <message>
         <source>Disk write</source>
-        <translation type="unfinished"></translation>
+        <translation>Pisanje diska</translation>
     </message>
     <message>
         <source>PID</source>
@@ -195,7 +195,7 @@
     </message>
     <message>
         <source>Nice</source>
-        <translation type="unfinished"></translation>
+        <translation>Nice</translation>
     </message>
     <message>
         <source>Priority</source>

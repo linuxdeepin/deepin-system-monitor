@@ -16,129 +16,129 @@
     <name>BaseDetailViewWidget</name>
     <message>
         <source>Hide details</source>
-        <translation type="unfinished"></translation>
+        <translation>상세 정보 숨기기</translation>
     </message>
     <message>
         <source>Overall utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>전체 사용률</translation>
     </message>
     <message>
         <source>Individual utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>개별 사용률</translation>
     </message>
 </context>
 <context>
     <name>BlockDevItemWidget</name>
     <message>
         <source>Read</source>
-        <translation type="unfinished"></translation>
+        <translation>읽기</translation>
     </message>
     <message>
         <source>Write</source>
-        <translation type="unfinished"></translation>
+        <translation>쓰기</translation>
     </message>
 </context>
 <context>
     <name>CPUDetailGrapTableItem</name>
     <message>
         <source>60 seconds</source>
-        <translation type="unfinished"></translation>
+        <translation>60초</translation>
     </message>
 </context>
 <context>
     <name>CPUInfoModel</name>
     <message>
         <source>%1 days %2 hours %3 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>%1일 %2시간 %3분</translation>
     </message>
 </context>
 <context>
     <name>CPUSummaryTableModel</name>
     <message>
         <source>Utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>사용률</translation>
     </message>
     <message>
         <source>Current frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>현재 주파수</translation>
     </message>
     <message>
         <source>Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>주파수</translation>
     </message>
     <message>
         <source>Up time</source>
-        <translation type="unfinished"></translation>
+        <translation>운영 시간</translation>
     </message>
     <message>
         <source>Sockets</source>
-        <translation type="unfinished"></translation>
+        <translation>소켓</translation>
     </message>
     <message>
         <source>Logical processors</source>
-        <translation type="unfinished"></translation>
+        <translation>논리적 프로세서</translation>
     </message>
     <message>
         <source>Virtualization</source>
-        <translation type="unfinished"></translation>
+        <translation>가상화</translation>
     </message>
     <message>
         <source>L1i cache</source>
-        <translation type="unfinished"></translation>
+        <translation>L1i 캐시</translation>
     </message>
     <message>
         <source>L1d cache</source>
-        <translation type="unfinished"></translation>
+        <translation>L1d 캐시</translation>
     </message>
     <message>
         <source>L2 cache</source>
-        <translation type="unfinished"></translation>
+        <translation>L2 캐시</translation>
     </message>
     <message>
         <source>L3 cache</source>
-        <translation type="unfinished"></translation>
+        <translation>L3 캐시</translation>
     </message>
     <message>
         <source>Load average</source>
-        <translation type="unfinished"></translation>
+        <translation>부하 평균</translation>
     </message>
     <message>
         <source>File descriptors</source>
-        <translation type="unfinished"></translation>
+        <translation>파일 디스크립터</translation>
     </message>
     <message>
         <source>Processes</source>
-        <translation type="unfinished">프로세스</translation>
+        <translation>프로세스</translation>
     </message>
     <message>
         <source>Threads</source>
-        <translation type="unfinished"></translation>
+        <translation>스레드</translation>
     </message>
     <message>
         <source>Host name</source>
-        <translation type="unfinished"></translation>
+        <translation>호스트 이름</translation>
     </message>
     <message>
         <source>OS type</source>
-        <translation type="unfinished"></translation>
+        <translation>OS 유형</translation>
     </message>
     <message>
         <source>Version</source>
-        <translation type="unfinished"></translation>
+        <translation>버전</translation>
     </message>
 </context>
 <context>
     <name>Cancel</name>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">취소</translation>
+        <translation>취소</translation>
     </message>
 </context>
 <context>
     <name>ChartViewWidget</name>
     <message>
         <source>60 seconds</source>
-        <translation type="unfinished"></translation>
+        <translation>60초</translation>
     </message>
 </context>
 <context>
@@ -152,14 +152,14 @@
     <name>CompactCpuMonitor</name>
     <message>
         <source>Details</source>
-        <translation type="unfinished"></translation>
+        <translation>상세 정보</translation>
     </message>
 </context>
 <context>
     <name>CpuMonitor</name>
     <message>
         <source>Details</source>
-        <translation type="unfinished"></translation>
+        <translation>상세 정보</translation>
     </message>
 </context>
 <context>
@@ -341,129 +341,129 @@
     <name>DBusAlarmNotify</name>
     <message>
         <source>Warning</source>
-        <translation type="unfinished"></translation>
+        <translation>경고</translation>
     </message>
     <message>
         <source>Your CPU usage is higher than %1%!</source>
-        <translation type="unfinished"></translation>
+        <translation>당신의 CPU 사용량이 %1%를 초과했습니다!</translation>
     </message>
     <message>
         <source>Your memory usage is higher than %1%!</source>
-        <translation type="unfinished"></translation>
+        <translation>당신의 메모리 사용량이 %1%를 초과했습니다!</translation>
     </message>
     <message>
         <source>View</source>
-        <translation type="unfinished">보기</translation>
+        <translation>보기</translation>
     </message>
 </context>
 <context>
     <name>DeailTableModel</name>
     <message>
         <source>Used</source>
-        <translation type="unfinished"></translation>
+        <translation>사용 중</translation>
     </message>
     <message>
         <source>Available</source>
-        <translation type="unfinished"></translation>
+        <translation>사용 가능</translation>
     </message>
     <message>
         <source>Shared</source>
-        <translation type="unfinished"></translation>
+        <translation>공유</translation>
     </message>
     <message>
         <source>Cached</source>
-        <translation type="unfinished"></translation>
+        <translation>캐시</translation>
     </message>
     <message>
         <source>Buffers</source>
-        <translation type="unfinished"></translation>
+        <translation>버퍼</translation>
     </message>
     <message>
         <source>Cached swap</source>
-        <translation type="unfinished"></translation>
+        <translation>캐시 교환</translation>
     </message>
     <message>
         <source>Active</source>
-        <translation type="unfinished">활성</translation>
+        <translation>활성</translation>
     </message>
     <message>
         <source>Inactive</source>
-        <translation type="unfinished"></translation>
+        <translation>비활성</translation>
     </message>
     <message>
         <source>Dirty</source>
-        <translation type="unfinished"></translation>
+        <translation>骯髒</translation>
     </message>
     <message>
         <source>Mapped</source>
-        <translation type="unfinished"></translation>
+        <translation>매핑됨</translation>
     </message>
     <message>
         <source>Total swap</source>
-        <translation type="unfinished"></translation>
+        <translation>총 교환</translation>
     </message>
     <message>
         <source>Free swap</source>
-        <translation type="unfinished"></translation>
+        <translation>사용 가능한 교환</translation>
     </message>
     <message>
         <source>Slab</source>
-        <translation type="unfinished"></translation>
+        <translation>슬레브</translation>
     </message>
 </context>
 <context>
     <name>DeailTableModelBlock</name>
     <message>
         <source>Read speed</source>
-        <translation type="unfinished"></translation>
+        <translation>읽기 속도</translation>
     </message>
     <message>
         <source>Write speed</source>
-        <translation type="unfinished"></translation>
+        <translation>쓰기 속도</translation>
     </message>
     <message>
         <source>Capacity</source>
-        <translation type="unfinished"></translation>
+        <translation>용량</translation>
     </message>
     <message>
         <source>Sectors read</source>
-        <translation type="unfinished"></translation>
+        <translation>읽은 섹터</translation>
     </message>
     <message>
         <source>Reads/s</source>
-        <translation type="unfinished"></translation>
+        <translation>읽기/초</translation>
     </message>
     <message>
         <source>Sectors read/s</source>
-        <translation type="unfinished"></translation>
+        <translation>읽은 섹터/초</translation>
     </message>
     <message>
         <source>Reads merged/s</source>
-        <translation type="unfinished"></translation>
+        <translation>병합된 읽기/초</translation>
     </message>
     <message>
         <source>Sectors written</source>
-        <translation type="unfinished"></translation>
+        <translation>작성된 섹터</translation>
     </message>
     <message>
         <source>Writes completed </source>
-        <translation type="unfinished"></translation>
+        <translation>작업 완료 </translation>
     </message>
     <message>
         <source>Writes merged</source>
-        <translation type="unfinished"></translation>
+        <translation>병합된 쓰기</translation>
     </message>
     <message>
         <source>Writes/s</source>
-        <translation type="unfinished"></translation>
+        <translation>쓰기/초</translation>
     </message>
     <message>
         <source>Sectors written/s</source>
-        <translation type="unfinished"></translation>
+        <translation>작성된 섹터/초</translation>
     </message>
     <message>
         <source>Writes merged/s</source>
-        <translation type="unfinished"></translation>
+        <translation>병합된 쓰기/초</translation>
     </message>
 </context>
 <context>
@@ -471,7 +471,7 @@
     <message>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">확인</translation>
+        <translation>확인</translation>
     </message>
 </context>
 <context>
@@ -512,148 +512,148 @@ Are you sure you want to continue?</source>
     <message>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">취소</translation>
+        <translation>취소</translation>
     </message>
     <message>
         <source>Force End</source>
         <comment>button</comment>
-        <translation type="unfinished">강제 종료</translation>
+        <translation>강제 종료</translation>
     </message>
     <message>
         <source>End</source>
         <comment>button</comment>
-        <translation type="unfinished">종료</translation>
+        <translation>종료</translation>
     </message>
 </context>
 <context>
     <name>Logout</name>
     <message>
         <source>Logout</source>
-        <translation type="unfinished"></translation>
+        <translation>로그아웃</translation>
     </message>
 </context>
 <context>
     <name>MainWindow</name>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>설정</translation>
     </message>
 </context>
 <context>
     <name>MemStatViewWidget</name>
     <message>
         <source>Size</source>
-        <translation type="unfinished"></translation>
+        <translation>크기</translation>
     </message>
 </context>
 <context>
     <name>NetInfoDetailItemDelegate</name>
     <message>
         <source>IP address:</source>
-        <translation type="unfinished"></translation>
+        <translation>IP 주소:</translation>
     </message>
     <message>
         <source>Netmask:</source>
-        <translation type="unfinished"></translation>
+        <translation>넷마스크:</translation>
     </message>
     <message>
         <source>Broadcast:</source>
-        <translation type="unfinished"></translation>
+        <translation>브로드캐스트:</translation>
     </message>
     <message>
         <source>Prefixlen:</source>
-        <translation type="unfinished"></translation>
+        <translation>프리픽스 길이:</translation>
     </message>
     <message>
         <source>Scope:</source>
-        <translation type="unfinished"></translation>
+        <translation>범위:</translation>
     </message>
 </context>
 <context>
     <name>NetInfoModel</name>
     <message>
         <source>IPv4</source>
-        <translation type="unfinished"></translation>
+        <translation>IPv4</translation>
     </message>
     <message>
         <source>IPv6</source>
-        <translation type="unfinished"></translation>
+        <translation>IPv6</translation>
     </message>
     <message>
         <source>Connection type</source>
-        <translation type="unfinished"></translation>
+        <translation>연결 유형</translation>
     </message>
     <message>
         <source>ESSID</source>
-        <translation type="unfinished"></translation>
+        <translation>ESSID</translation>
     </message>
     <message>
         <source>Link quality</source>
-        <translation type="unfinished"></translation>
+        <translation>링크 품질</translation>
     </message>
     <message>
         <source>Signal strength</source>
-        <translation type="unfinished"></translation>
+        <translation>신호 강도</translation>
     </message>
     <message>
         <source>Noise level</source>
-        <translation type="unfinished"></translation>
+        <translation>노이즈 레벨</translation>
     </message>
     <message>
         <source>MAC</source>
-        <translation type="unfinished"></translation>
+        <translation>MAC</translation>
     </message>
     <message>
         <source>Bandwidth</source>
-        <translation type="unfinished"></translation>
+        <translation>대역폭</translation>
     </message>
     <message>
         <source>RX packets</source>
-        <translation type="unfinished"></translation>
+        <translation>수신 패킷</translation>
     </message>
     <message>
         <source>RX bytes</source>
-        <translation type="unfinished"></translation>
+        <translation>수신 바이트</translation>
     </message>
     <message>
         <source>RX errors</source>
-        <translation type="unfinished"></translation>
+        <translation>수신 오류</translation>
     </message>
     <message>
         <source>RX dropped</source>
-        <translation type="unfinished"></translation>
+        <translation>수신 손실</translation>
     </message>
     <message>
         <source>RX overruns</source>
-        <translation type="unfinished"></translation>
+        <translation>수신 과부하</translation>
     </message>
     <message>
         <source>RX frame</source>
-        <translation type="unfinished"></translation>
+        <translation>수신 프레임</translation>
     </message>
     <message>
         <source>TX packets</source>
-        <translation type="unfinished"></translation>
+        <translation>전송 패킷</translation>
     </message>
     <message>
         <source>TX bytes</source>
-        <translation type="unfinished"></translation>
+        <translation>전송 바이트</translation>
     </message>
     <message>
         <source>TX errors</source>
-        <translation type="unfinished"></translation>
+        <translation>전송 오류</translation>
     </message>
     <message>
         <source>TX dropped</source>
-        <translation type="unfinished"></translation>
+        <translation>전송 손실</translation>
     </message>
     <message>
         <source>TX overruns</source>
-        <translation type="unfinished"></translation>
+        <translation>전송 과부하</translation>
     </message>
     <message>
         <source>TX carrier</source>
-        <translation type="unfinished"></translation>
+        <translation>전송 캐리어</translation>
     </message>
 </context>
 <context>
@@ -686,7 +686,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Receive</source>
-        <translation type="unfinished"></translation>
+        <translation>수신</translation>
     </message>
 </context>
 <context>
@@ -737,18 +737,18 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Disks</source>
-        <translation type="unfinished"></translation>
+        <translation>디스크</translation>
     </message>
     <message>
         <source>Send</source>
-        <translation type="unfinished"></translation>
+        <translation>전송</translation>
     </message>
 </context>
 <context>
     <name>Process.Loading</name>
     <message>
         <source>Loading</source>
-        <translation type="unfinished"></translation>
+        <translation>로딩 중</translation>
     </message>
 </context>
 <context>
@@ -894,12 +894,12 @@ Are you sure you want to continue?</source>
     <message>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">취소</translation>
+        <translation>취소</translation>
     </message>
     <message>
         <source>Change</source>
         <comment>button</comment>
-        <translation type="unfinished">변경</translation>
+        <translation>변경</translation>
     </message>
 </context>
 <context>
@@ -950,46 +950,46 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Shared memory</source>
-        <translation type="unfinished"></translation>
+        <translation>공유 메모리</translation>
     </message>
     <message>
         <source>Virtual memory</source>
-        <translation type="unfinished"></translation>
+        <translation> virtually memory</translation>
     </message>
 </context>
 <context>
     <name>QObject</name>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>설정</translation>
     </message>
     <message>
         <source>System Protection</source>
-        <translation type="unfinished"></translation>
+        <translation>시스템 보호</translation>
     </message>
     <message>
         <source>Show warnings when the usage exceeds the thresholds</source>
-        <translation type="unfinished"></translation>
+        <translation>사용량이 임계값을 초과할 때 경고 표시</translation>
     </message>
     <message>
         <source>CPU warning threshold (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU 경고 임계값 (%)</translation>
     </message>
     <message>
         <source>Memory warning threshold (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>메모리 경고 임계값 (%)</translation>
     </message>
     <message>
         <source>Warning interval (min)</source>
-        <translation type="unfinished"></translation>
+        <translation>경고 간격 (분)</translation>
     </message>
     <message>
         <source>Notifications</source>
-        <translation type="unfinished"></translation>
+        <translation>알림</translation>
     </message>
     <message>
         <source>Not support</source>
-        <translation type="unfinished"></translation>
+        <translation>지원하지 않음</translation>
     </message>
 </context>
 <context>
@@ -1077,26 +1077,26 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Start State</source>
-        <translation type="unfinished"></translation>
+        <translation>시작 상태</translation>
     </message>
     <message>
         <source>Start Tactic</source>
-        <translation type="unfinished"></translation>
+        <translation>시작 전략</translation>
     </message>
 </context>
 <context>
     <name>SystemProtectionSetting</name>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>설정</translation>
     </message>
     <message>
         <source>(Modifiable)</source>
-        <translation type="unfinished"></translation>
+        <translation>(수정 가능)</translation>
     </message>
     <message>
         <source>Range: %1-%2</source>
-        <translation type="unfinished"></translation>
+        <translation>범위: %1-%2</translation>
     </message>
 </context>
 <context>
@@ -1137,25 +1137,25 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Users</source>
-        <translation type="unfinished"></translation>
+        <translation>사용자</translation>
     </message>
 </context>
 <context>
     <name>User.Account.Operation</name>
     <message>
         <source>Edit account information</source>
-        <translation type="unfinished"></translation>
+        <translation>계정 정보 수정</translation>
     </message>
 </context>
 <context>
     <name>User.Account.Type</name>
     <message>
         <source>Administrator</source>
-        <translation type="unfinished"></translation>
+        <translation>관리자</translation>
     </message>
     <message>
         <source>Standard User</source>
-        <translation type="unfinished"></translation>
+        <translation>일반 사용자</translation>
     </message>
 </context>
 </TS>

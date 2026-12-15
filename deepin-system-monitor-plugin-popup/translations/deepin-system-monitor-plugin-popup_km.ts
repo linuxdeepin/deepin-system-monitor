@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE TS>
+<TS language="km" version="2.1">
+    <context>
+        <name>Common.Search</name>
+        <message>
+            <source>No search results</source>
+            <translation>គ្មានលទ្ធផលស្វែងរក</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cpu.Widget</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuWidget</name>
+        <message>
+            <source>Utilization</source>
+            <translation>ការប្រើប្រាស់</translation>
+        </message>
+    </context>
+    <context>
+        <name>Disk.Widget</name>
+        <message>
+            <source>Disk</source>
+            <translation>ថាស</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>អាន</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>សរសេរ</translation>
+        </message>
+    </context>
+    <context>
+        <name>Memory.Widget</name>
+        <message>
+            <source>Memory</source>
+            <translation>អង្គចងចាំ</translation>
+        </message>
+        <message>
+            <source>Swap</source>
+            <translation>Swap</translation>
+        </message>
+        <message>
+            <source>Not enabled</source>
+            <translation>មិនបានបើក</translation>
+        </message>
+    </context>
+    <context>
+        <name>Net.Widget</name>
+        <message>
+            <source>Download</source>
+            <translation>ទាញយក</translation>
+        </message>
+        <message>
+            <source>Total received</source>
+            <translation>ទទួលបានសរុប</translation>
+        </message>
+        <message>
+            <source>Total sent</source>
+            <translation>បានផ្ញើសរុប</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>ផ្ទុកឡើង</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetWidget</name>
+        <message>
+            <source>Network</source>
+            <translation>បណ្តាញ</translation>
+        </message>
+    </context>
+    <context>
+        <name>Process.Priority</name>
+        <message>
+            <source>Very high</source>
+            <translation>ខ្ពស់ណាស់</translation>
+        </message>
+        <message>
+            <source>High</source>
+            <translation>ខ្ពស់</translation>
+        </message>
+        <message>
+            <source>Normal</source>
+            <translation>ធម្មតា</translation>
+        </message>
+        <message>
+            <source>Low</source>
+            <translation>ទាប</translation>
+        </message>
+        <message>
+            <source>Very low</source>
+            <translation>ទាបណាស់</translation>
+        </message>
+        <message>
+            <source>Custom</source>
+            <translation>មួយសំnton</translation>
+        </message>
+        <message>
+            <source>Invalid</source>
+            <translation>មិនត្រឹមត្រូវ</translation>
+        </message>
+    </context>
+    <context>
+        <name>Process.Signal</name>
+        <message>
+            <source>Failed to end process</source>
+            <translation>មិនអាចបញ្ចប់ដំណើរការបានទេ</translation>
+        </message>
+        <message>
+            <source>Failed to pause process</source>
+            <translation>មិនអាចផ្អាកដំណើរការបានទេ</translation>
+        </message>
+        <message>
+            <source>Failed to resume process</source>
+            <translation>មិនអាចបន្តដំណើរការបានទេ</translation>
+        </message>
+        <message>
+            <source>Failed to kill process</source>
+            <translation>មិនអាចសម្លាប់ដំណើរការបានទេ</translation>
+        </message>
+        <message>
+            <source>Unknown error</source>
+            <translation>កំហុសមិនស្គាល់</translation>
+        </message>
+        <message>
+            <source>Failed in sending signal to process</source>
+            <translation>បរាជ័យក្នុងការផ្ញើសញ្ញាទៅដំណើរការ</translation>
+        </message>
+    </context>
+    <context>
+        <name>Process.Table</name>
+        <message>
+            <source>No response</source>
+            <translation>គ្មានការឆ្លើយតប</translation>
+        </message>
+        <message>
+            <source>Suspend</source>
+            <translation>ផ្អាក</translation>
+        </message>
+    </context>
+    <context>
+        <name>Process.Table.Header</name>
+        <message>
+            <source>Name</source>
+            <translation>ឈ្មោះ</translation>
+        </message>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>User</source>
+            <translation>អក្សរប្រើប្រាស់</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>អង្គចងចាំ</translation>
+        </message>
+        <message>
+            <source>Shared memory</source>
+            <translation>អង្គចងចាំរួម</translation>
+        </message>
+        <message>
+            <source>Virtual memory</source>
+            <translation>អង្គចងចាំនិមិត្ត</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>ផ្ទុកឡើង</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>ទាញយក</translation>
+        </message>
+        <message>
+            <source>Disk read</source>
+            <translation>អានឌីស</translation>
+        </message>
+        <message>
+            <source>Disk write</source>
+            <translation>សរសេរឌីស</translation>
+        </message>
+        <message>
+            <source>PID</source>
+            <translation>PID</translation>
+        </message>
+        <message>
+            <source>Nice</source>
+            <translation>Nice</translation>
+        </message>
+        <message>
+            <source>Priority</source>
+            <translation>អាទិភាព</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProcessWidget</name>
+        <message>
+            <source>Name</source>
+            <translation>ឈ្មោះ</translation>
+        </message>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>Processes</source>
+            <translation>ដំណើរការ</translation>
+        </message>
+    </context>
+    <context>
+        <name>QObject</name>
+        <message>
+            <source>Not support</source>
+            <translation>មិនគាំទ្រ</translation>
+        </message>
+    </context>
+</TS>

@@ -16,129 +16,129 @@
     <name>BaseDetailViewWidget</name>
     <message>
         <source>Hide details</source>
-        <translation type="unfinished"></translation>
+        <translation>Skjul detaljer</translation>
     </message>
     <message>
         <source>Overall utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>Samlet anvendelse</translation>
     </message>
     <message>
         <source>Individual utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>Individuel anvendelse</translation>
     </message>
 </context>
 <context>
     <name>BlockDevItemWidget</name>
     <message>
         <source>Read</source>
-        <translation type="unfinished"></translation>
+        <translation>Læs</translation>
     </message>
     <message>
         <source>Write</source>
-        <translation type="unfinished"></translation>
+        <translation>Skriv</translation>
     </message>
 </context>
 <context>
     <name>CPUDetailGrapTableItem</name>
     <message>
         <source>60 seconds</source>
-        <translation type="unfinished"></translation>
+        <translation>60 sekunder</translation>
     </message>
 </context>
 <context>
     <name>CPUInfoModel</name>
     <message>
         <source>%1 days %2 hours %3 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 dage %2 timer %3 minutter</translation>
     </message>
 </context>
 <context>
     <name>CPUSummaryTableModel</name>
     <message>
         <source>Utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>Anvendelse</translation>
     </message>
     <message>
         <source>Current frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktuel frekvens</translation>
     </message>
     <message>
         <source>Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvens</translation>
     </message>
     <message>
         <source>Up time</source>
-        <translation type="unfinished"></translation>
+        <translation>Op-time</translation>
     </message>
     <message>
         <source>Sockets</source>
-        <translation type="unfinished"></translation>
+        <translation>Sockets</translation>
     </message>
     <message>
         <source>Logical processors</source>
-        <translation type="unfinished"></translation>
+        <translation>Logiske processeur</translation>
     </message>
     <message>
         <source>Virtualization</source>
-        <translation type="unfinished"></translation>
+        <translation>Virtualisering</translation>
     </message>
     <message>
         <source>L1i cache</source>
-        <translation type="unfinished"></translation>
+        <translation>L1i cache</translation>
     </message>
     <message>
         <source>L1d cache</source>
-        <translation type="unfinished"></translation>
+        <translation>L1d cache</translation>
     </message>
     <message>
         <source>L2 cache</source>
-        <translation type="unfinished"></translation>
+        <translation>L2 cache</translation>
     </message>
     <message>
         <source>L3 cache</source>
-        <translation type="unfinished"></translation>
+        <translation>L3 cache</translation>
     </message>
     <message>
         <source>Load average</source>
-        <translation type="unfinished"></translation>
+        <translation>Lastgennemsnit</translation>
     </message>
     <message>
         <source>File descriptors</source>
-        <translation type="unfinished"></translation>
+        <translation>Filbeskrivelser</translation>
     </message>
     <message>
         <source>Processes</source>
-        <translation type="unfinished">Processer</translation>
+        <translation>Processer</translation>
     </message>
     <message>
         <source>Threads</source>
-        <translation type="unfinished"></translation>
+        <translation>Tråde</translation>
     </message>
     <message>
         <source>Host name</source>
-        <translation type="unfinished"></translation>
+        <translation>Vært-navn</translation>
     </message>
     <message>
         <source>OS type</source>
-        <translation type="unfinished"></translation>
+        <translation>OS type</translation>
     </message>
     <message>
         <source>Version</source>
-        <translation type="unfinished"></translation>
+        <translation>Version</translation>
     </message>
 </context>
 <context>
     <name>Cancel</name>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
 </context>
 <context>
     <name>ChartViewWidget</name>
     <message>
         <source>60 seconds</source>
-        <translation type="unfinished"></translation>
+        <translation>60 sekunder</translation>
     </message>
 </context>
 <context>
@@ -152,14 +152,14 @@
     <name>CompactCpuMonitor</name>
     <message>
         <source>Details</source>
-        <translation type="unfinished"></translation>
+        <translation>Detaljer</translation>
     </message>
 </context>
 <context>
     <name>CpuMonitor</name>
     <message>
         <source>Details</source>
-        <translation type="unfinished"></translation>
+        <translation>Detaljer</translation>
     </message>
 </context>
 <context>
@@ -341,129 +341,129 @@
     <name>DBusAlarmNotify</name>
     <message>
         <source>Warning</source>
-        <translation type="unfinished"></translation>
+        <translation>Advarsel</translation>
     </message>
     <message>
         <source>Your CPU usage is higher than %1%!</source>
-        <translation type="unfinished"></translation>
+        <translation>Din CPU-brug er højere end %1%!</translation>
     </message>
     <message>
         <source>Your memory usage is higher than %1%!</source>
-        <translation type="unfinished"></translation>
+        <translation>Din hukommelse-brug er højere end %1%!</translation>
     </message>
     <message>
         <source>View</source>
-        <translation type="unfinished">Vis</translation>
+        <translation>Vis</translation>
     </message>
 </context>
 <context>
     <name>DeailTableModel</name>
     <message>
         <source>Used</source>
-        <translation type="unfinished"></translation>
+        <translation>Brugt</translation>
     </message>
     <message>
         <source>Available</source>
-        <translation type="unfinished"></translation>
+        <translation>Tilgængelig</translation>
     </message>
     <message>
         <source>Shared</source>
-        <translation type="unfinished"></translation>
+        <translation>Delvist</translation>
     </message>
     <message>
         <source>Cached</source>
-        <translation type="unfinished"></translation>
+        <translation>Cache</translation>
     </message>
     <message>
         <source>Buffers</source>
-        <translation type="unfinished"></translation>
+        <translation>Buffer</translation>
     </message>
     <message>
         <source>Cached swap</source>
-        <translation type="unfinished"></translation>
+        <translation>Cache swap</translation>
     </message>
     <message>
         <source>Active</source>
-        <translation type="unfinished">Aktiv</translation>
+        <translation>Aktiv</translation>
     </message>
     <message>
         <source>Inactive</source>
-        <translation type="unfinished"></translation>
+        <translation>Inaktiv</translation>
     </message>
     <message>
         <source>Dirty</source>
-        <translation type="unfinished"></translation>
+        <translation>Bøvret</translation>
     </message>
     <message>
         <source>Mapped</source>
-        <translation type="unfinished"></translation>
+        <translation>Kartlagt</translation>
     </message>
     <message>
         <source>Total swap</source>
-        <translation type="unfinished"></translation>
+        <translation>Total swap</translation>
     </message>
     <message>
         <source>Free swap</source>
-        <translation type="unfinished"></translation>
+        <translation>Ledig swap</translation>
     </message>
     <message>
         <source>Slab</source>
-        <translation type="unfinished"></translation>
+        <translation>Slab</translation>
     </message>
 </context>
 <context>
     <name>DeailTableModelBlock</name>
     <message>
         <source>Read speed</source>
-        <translation type="unfinished"></translation>
+        <translation>Læsespeed</translation>
     </message>
     <message>
         <source>Write speed</source>
-        <translation type="unfinished"></translation>
+        <translation>Skribespeed</translation>
     </message>
     <message>
         <source>Capacity</source>
-        <translation type="unfinished"></translation>
+        <translation>Kapasitet</translation>
     </message>
     <message>
         <source>Sectors read</source>
-        <translation type="unfinished"></translation>
+        <translation>Sektorer læst</translation>
     </message>
     <message>
         <source>Reads/s</source>
-        <translation type="unfinished"></translation>
+        <translation>Læsninger/s</translation>
     </message>
     <message>
         <source>Sectors read/s</source>
-        <translation type="unfinished"></translation>
+        <translation>Sektorer læst/s</translation>
     </message>
     <message>
         <source>Reads merged/s</source>
-        <translation type="unfinished"></translation>
+        <translation>Samlet læsning/s</translation>
     </message>
     <message>
         <source>Sectors written</source>
-        <translation type="unfinished"></translation>
+        <translation>Sektorer skrevet</translation>
     </message>
     <message>
         <source>Writes completed </source>
-        <translation type="unfinished"></translation>
+        <translation>Skribesæt færdig </translation>
     </message>
     <message>
         <source>Writes merged</source>
-        <translation type="unfinished"></translation>
+        <translation>Samlet skrivning</translation>
     </message>
     <message>
         <source>Writes/s</source>
-        <translation type="unfinished"></translation>
+        <translation>Skribesæt/s</translation>
     </message>
     <message>
         <source>Sectors written/s</source>
-        <translation type="unfinished"></translation>
+        <translation>Sektorer skrevet/s</translation>
     </message>
     <message>
         <source>Writes merged/s</source>
-        <translation type="unfinished"></translation>
+        <translation>Samlet skrivning/s</translation>
     </message>
 </context>
 <context>
@@ -471,7 +471,7 @@
     <message>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -512,148 +512,148 @@ Er du sikker på, at du vil fortsætte?</translation>
     <message>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <source>Force End</source>
         <comment>button</comment>
-        <translation type="unfinished">Tving afslutning</translation>
+        <translation>Tving afslutning</translation>
     </message>
     <message>
         <source>End</source>
         <comment>button</comment>
-        <translation type="unfinished">Afslut</translation>
+        <translation>Afslut</translation>
     </message>
 </context>
 <context>
     <name>Logout</name>
     <message>
         <source>Logout</source>
-        <translation type="unfinished"></translation>
+        <translation>Log ud</translation>
     </message>
 </context>
 <context>
     <name>MainWindow</name>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Indstillinger</translation>
     </message>
 </context>
 <context>
     <name>MemStatViewWidget</name>
     <message>
         <source>Size</source>
-        <translation type="unfinished"></translation>
+        <translation>Størrelse</translation>
     </message>
 </context>
 <context>
     <name>NetInfoDetailItemDelegate</name>
     <message>
         <source>IP address:</source>
-        <translation type="unfinished"></translation>
+        <translation>IP adresse:</translation>
     </message>
     <message>
         <source>Netmask:</source>
-        <translation type="unfinished"></translation>
+        <translation>Netmask:</translation>
     </message>
     <message>
         <source>Broadcast:</source>
-        <translation type="unfinished"></translation>
+        <translation>Broadcast:</translation>
     </message>
     <message>
         <source>Prefixlen:</source>
-        <translation type="unfinished"></translation>
+        <translation>Prefixlen:</translation>
     </message>
     <message>
         <source>Scope:</source>
-        <translation type="unfinished"></translation>
+        <translation>Scope:</translation>
     </message>
 </context>
 <context>
     <name>NetInfoModel</name>
     <message>
         <source>IPv4</source>
-        <translation type="unfinished"></translation>
+        <translation>IPv4</translation>
     </message>
     <message>
         <source>IPv6</source>
-        <translation type="unfinished"></translation>
+        <translation>IPv6</translation>
     </message>
     <message>
         <source>Connection type</source>
-        <translation type="unfinished"></translation>
+        <translation>Forbindelsesart</translation>
     </message>
     <message>
         <source>ESSID</source>
-        <translation type="unfinished"></translation>
+        <translation>ESSID</translation>
     </message>
     <message>
         <source>Link quality</source>
-        <translation type="unfinished"></translation>
+        <translation>Link quality</translation>
     </message>
     <message>
         <source>Signal strength</source>
-        <translation type="unfinished"></translation>
+        <translation>Signalstyrke</translation>
     </message>
     <message>
         <source>Noise level</source>
-        <translation type="unfinished"></translation>
+        <translation>Støjniveau</translation>
     </message>
     <message>
         <source>MAC</source>
-        <translation type="unfinished"></translation>
+        <translation>MAC</translation>
     </message>
     <message>
         <source>Bandwidth</source>
-        <translation type="unfinished"></translation>
+        <translation>Båndbredde</translation>
     </message>
     <message>
         <source>RX packets</source>
-        <translation type="unfinished"></translation>
+        <translation>RX-pakker</translation>
     </message>
     <message>
         <source>RX bytes</source>
-        <translation type="unfinished"></translation>
+        <translation>RX-byter</translation>
     </message>
     <message>
         <source>RX errors</source>
-        <translation type="unfinished"></translation>
+        <translation>RX-fejl</translation>
     </message>
     <message>
         <source>RX dropped</source>
-        <translation type="unfinished"></translation>
+        <translation>RX-faldet</translation>
     </message>
     <message>
         <source>RX overruns</source>
-        <translation type="unfinished"></translation>
+        <translation>RX-overruns</translation>
     </message>
     <message>
         <source>RX frame</source>
-        <translation type="unfinished"></translation>
+        <translation>RX-frame</translation>
     </message>
     <message>
         <source>TX packets</source>
-        <translation type="unfinished"></translation>
+        <translation>TX-pakker</translation>
     </message>
     <message>
         <source>TX bytes</source>
-        <translation type="unfinished"></translation>
+        <translation>TX-byter</translation>
     </message>
     <message>
         <source>TX errors</source>
-        <translation type="unfinished"></translation>
+        <translation>TX-fejl</translation>
     </message>
     <message>
         <source>TX dropped</source>
-        <translation type="unfinished"></translation>
+        <translation>TX-faldet</translation>
     </message>
     <message>
         <source>TX overruns</source>
-        <translation type="unfinished"></translation>
+        <translation>TX-overruns</translation>
     </message>
     <message>
         <source>TX carrier</source>
-        <translation type="unfinished"></translation>
+        <translation>TX-carrier</translation>
     </message>
 </context>
 <context>
@@ -686,7 +686,7 @@ Er du sikker på, at du vil fortsætte?</translation>
     </message>
     <message>
         <source>Receive</source>
-        <translation type="unfinished"></translation>
+        <translation>Modtag</translation>
     </message>
 </context>
 <context>
@@ -737,18 +737,18 @@ Er du sikker på, at du vil fortsætte?</translation>
     </message>
     <message>
         <source>Disks</source>
-        <translation type="unfinished"></translation>
+        <translation>Diske</translation>
     </message>
     <message>
         <source>Send</source>
-        <translation type="unfinished"></translation>
+        <translation>Send</translation>
     </message>
 </context>
 <context>
     <name>Process.Loading</name>
     <message>
         <source>Loading</source>
-        <translation type="unfinished"></translation>
+        <translation>Indlæsning</translation>
     </message>
 </context>
 <context>
@@ -894,12 +894,12 @@ Er du sikker på, at du vil fortsætte?</translation>
     <message>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <source>Change</source>
         <comment>button</comment>
-        <translation type="unfinished">Skift</translation>
+        <translation>Skift</translation>
     </message>
 </context>
 <context>
@@ -950,46 +950,46 @@ Er du sikker på, at du vil fortsætte?</translation>
     </message>
     <message>
         <source>Shared memory</source>
-        <translation type="unfinished"></translation>
+        <translation>Delte minde</translation>
     </message>
     <message>
         <source>Virtual memory</source>
-        <translation type="unfinished"></translation>
+        <translation>Virtual memory</translation>
     </message>
 </context>
 <context>
     <name>QObject</name>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Indstillinger</translation>
     </message>
     <message>
         <source>System Protection</source>
-        <translation type="unfinished"></translation>
+        <translation>Systembeskyttelse</translation>
     </message>
     <message>
         <source>Show warnings when the usage exceeds the thresholds</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis advarsler, når brugen overstiger grænserne</translation>
     </message>
     <message>
         <source>CPU warning threshold (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU-advarselstærskel (%) </translation>
     </message>
     <message>
         <source>Memory warning threshold (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Minde-advarselstærskel (%) </translation>
     </message>
     <message>
         <source>Warning interval (min)</source>
-        <translation type="unfinished"></translation>
+        <translation>Advarselstid (min)</translation>
     </message>
     <message>
         <source>Notifications</source>
-        <translation type="unfinished"></translation>
+        <translation>Beskeder</translation>
     </message>
     <message>
         <source>Not support</source>
-        <translation type="unfinished"></translation>
+        <translation>Ikke understøttet</translation>
     </message>
 </context>
 <context>
@@ -1077,26 +1077,26 @@ Er du sikker på, at du vil fortsætte?</translation>
     </message>
     <message>
         <source>Start State</source>
-        <translation type="unfinished"></translation>
+        <translation>Starttilstand</translation>
     </message>
     <message>
         <source>Start Tactic</source>
-        <translation type="unfinished"></translation>
+        <translation>Startstrategi</translation>
     </message>
 </context>
 <context>
     <name>SystemProtectionSetting</name>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Indstillinger</translation>
     </message>
     <message>
         <source>(Modifiable)</source>
-        <translation type="unfinished"></translation>
+        <translation>(Ændelig)</translation>
     </message>
     <message>
         <source>Range: %1-%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Interval: %1-%2</translation>
     </message>
 </context>
 <context>
@@ -1137,25 +1137,25 @@ Er du sikker på, at du vil fortsætte?</translation>
     </message>
     <message>
         <source>Users</source>
-        <translation type="unfinished"></translation>
+        <translation>Brugere</translation>
     </message>
 </context>
 <context>
     <name>User.Account.Operation</name>
     <message>
         <source>Edit account information</source>
-        <translation type="unfinished"></translation>
+        <translation>Rediger brugerkontoinformation</translation>
     </message>
 </context>
 <context>
     <name>User.Account.Type</name>
     <message>
         <source>Administrator</source>
-        <translation type="unfinished"></translation>
+        <translation>Administratør</translation>
     </message>
     <message>
         <source>Standard User</source>
-        <translation type="unfinished"></translation>
+        <translation>Standardbruger</translation>
     </message>
 </context>
 </TS>

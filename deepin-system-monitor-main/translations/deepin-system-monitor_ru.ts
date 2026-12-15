@@ -16,129 +16,129 @@
     <name>BaseDetailViewWidget</name>
     <message>
         <source>Hide details</source>
-        <translation type="unfinished"></translation>
+        <translation>Скрыть подробности</translation>
     </message>
     <message>
         <source>Overall utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>Общее использование</translation>
     </message>
     <message>
         <source>Individual utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>Индивидуальное использование</translation>
     </message>
 </context>
 <context>
     <name>BlockDevItemWidget</name>
     <message>
         <source>Read</source>
-        <translation type="unfinished"></translation>
+        <translation>Чтение</translation>
     </message>
     <message>
         <source>Write</source>
-        <translation type="unfinished"></translation>
+        <translation>Запись</translation>
     </message>
 </context>
 <context>
     <name>CPUDetailGrapTableItem</name>
     <message>
         <source>60 seconds</source>
-        <translation type="unfinished"></translation>
+        <translation>60 секунд</translation>
     </message>
 </context>
 <context>
     <name>CPUInfoModel</name>
     <message>
         <source>%1 days %2 hours %3 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 дн. %2 ч %3 мин</translation>
     </message>
 </context>
 <context>
     <name>CPUSummaryTableModel</name>
     <message>
         <source>Utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>Использование</translation>
     </message>
     <message>
         <source>Current frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Текущая частота</translation>
     </message>
     <message>
         <source>Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Частота</translation>
     </message>
     <message>
         <source>Up time</source>
-        <translation type="unfinished"></translation>
+        <translation>Время работы</translation>
     </message>
     <message>
         <source>Sockets</source>
-        <translation type="unfinished"></translation>
+        <translation>Сокеты</translation>
     </message>
     <message>
         <source>Logical processors</source>
-        <translation type="unfinished"></translation>
+        <translation>Логические процессоры</translation>
     </message>
     <message>
         <source>Virtualization</source>
-        <translation type="unfinished"></translation>
+        <translation>Виртуализация</translation>
     </message>
     <message>
         <source>L1i cache</source>
-        <translation type="unfinished"></translation>
+        <translation>Кэш L1i</translation>
     </message>
     <message>
         <source>L1d cache</source>
-        <translation type="unfinished"></translation>
+        <translation>Кэш L1d</translation>
     </message>
     <message>
         <source>L2 cache</source>
-        <translation type="unfinished"></translation>
+        <translation>Кэш L2</translation>
     </message>
     <message>
         <source>L3 cache</source>
-        <translation type="unfinished"></translation>
+        <translation>Кэш L3</translation>
     </message>
     <message>
         <source>Load average</source>
-        <translation type="unfinished"></translation>
+        <translation>Средняя нагрузка</translation>
     </message>
     <message>
         <source>File descriptors</source>
-        <translation type="unfinished"></translation>
+        <translation>Файловые дескрипторы</translation>
     </message>
     <message>
         <source>Processes</source>
-        <translation type="unfinished">Процессы</translation>
+        <translation>Процессы</translation>
     </message>
     <message>
         <source>Threads</source>
-        <translation type="unfinished"></translation>
+        <translation>Потоки</translation>
     </message>
     <message>
         <source>Host name</source>
-        <translation type="unfinished"></translation>
+        <translation>Имя хоста</translation>
     </message>
     <message>
         <source>OS type</source>
-        <translation type="unfinished"></translation>
+        <translation>Тип ОС</translation>
     </message>
     <message>
         <source>Version</source>
-        <translation type="unfinished"></translation>
+        <translation>Версия</translation>
     </message>
 </context>
 <context>
     <name>Cancel</name>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Отмена</translation>
+        <translation>Отмена</translation>
     </message>
 </context>
 <context>
     <name>ChartViewWidget</name>
     <message>
         <source>60 seconds</source>
-        <translation type="unfinished"></translation>
+        <translation>60 секунд</translation>
     </message>
 </context>
 <context>
@@ -152,14 +152,14 @@
     <name>CompactCpuMonitor</name>
     <message>
         <source>Details</source>
-        <translation type="unfinished"></translation>
+        <translation>Подробности</translation>
     </message>
 </context>
 <context>
     <name>CpuMonitor</name>
     <message>
         <source>Details</source>
-        <translation type="unfinished"></translation>
+        <translation>Подробности</translation>
     </message>
 </context>
 <context>
@@ -341,129 +341,129 @@
     <name>DBusAlarmNotify</name>
     <message>
         <source>Warning</source>
-        <translation type="unfinished"></translation>
+        <translation>Предупреждение</translation>
     </message>
     <message>
         <source>Your CPU usage is higher than %1%!</source>
-        <translation type="unfinished"></translation>
+        <translation>Загрузка вашего процессора превышает %1%!</translation>
     </message>
     <message>
         <source>Your memory usage is higher than %1%!</source>
-        <translation type="unfinished"></translation>
+        <translation>Использование вашей памяти превышает %1%!</translation>
     </message>
     <message>
         <source>View</source>
-        <translation type="unfinished">Вид</translation>
+        <translation>Просмотр</translation>
     </message>
 </context>
 <context>
     <name>DeailTableModel</name>
     <message>
         <source>Used</source>
-        <translation type="unfinished"></translation>
+        <translation>Использовано</translation>
     </message>
     <message>
         <source>Available</source>
-        <translation type="unfinished"></translation>
+        <translation>Доступно</translation>
     </message>
     <message>
         <source>Shared</source>
-        <translation type="unfinished"></translation>
+        <translation>Разделяемая</translation>
     </message>
     <message>
         <source>Cached</source>
-        <translation type="unfinished"></translation>
+        <translation>Кэшировано</translation>
     </message>
     <message>
         <source>Buffers</source>
-        <translation type="unfinished"></translation>
+        <translation>Буферы</translation>
     </message>
     <message>
         <source>Cached swap</source>
-        <translation type="unfinished"></translation>
+        <translation>Кэшированный swap</translation>
     </message>
     <message>
         <source>Active</source>
-        <translation type="unfinished">Активный</translation>
+        <translation>Активная</translation>
     </message>
     <message>
         <source>Inactive</source>
-        <translation type="unfinished"></translation>
+        <translation>Неактивная</translation>
     </message>
     <message>
         <source>Dirty</source>
-        <translation type="unfinished"></translation>
+        <translation>Грязная</translation>
     </message>
     <message>
         <source>Mapped</source>
-        <translation type="unfinished"></translation>
+        <translation>Отображено</translation>
     </message>
     <message>
         <source>Total swap</source>
-        <translation type="unfinished"></translation>
+        <translation>Всего swap</translation>
     </message>
     <message>
         <source>Free swap</source>
-        <translation type="unfinished"></translation>
+        <translation>Свободно swap</translation>
     </message>
     <message>
         <source>Slab</source>
-        <translation type="unfinished"></translation>
+        <translation>Slab</translation>
     </message>
 </context>
 <context>
     <name>DeailTableModelBlock</name>
     <message>
         <source>Read speed</source>
-        <translation type="unfinished"></translation>
+        <translation>Скорость чтения</translation>
     </message>
     <message>
         <source>Write speed</source>
-        <translation type="unfinished"></translation>
+        <translation>Скорость записи</translation>
     </message>
     <message>
         <source>Capacity</source>
-        <translation type="unfinished"></translation>
+        <translation>Ёмкость</translation>
     </message>
     <message>
         <source>Sectors read</source>
-        <translation type="unfinished"></translation>
+        <translation>Прочитано секторов</translation>
     </message>
     <message>
         <source>Reads/s</source>
-        <translation type="unfinished"></translation>
+        <translation>Чтений/с</translation>
     </message>
     <message>
         <source>Sectors read/s</source>
-        <translation type="unfinished"></translation>
+        <translation>Чтение секторов/с</translation>
     </message>
     <message>
         <source>Reads merged/s</source>
-        <translation type="unfinished"></translation>
+        <translation>Объединённых чтений/с</translation>
     </message>
     <message>
         <source>Sectors written</source>
-        <translation type="unfinished"></translation>
+        <translation>Записано секторов</translation>
     </message>
     <message>
         <source>Writes completed </source>
-        <translation type="unfinished"></translation>
+        <translation>Записей завершено </translation>
     </message>
     <message>
         <source>Writes merged</source>
-        <translation type="unfinished"></translation>
+        <translation>Объединённых записей</translation>
     </message>
     <message>
         <source>Writes/s</source>
-        <translation type="unfinished"></translation>
+        <translation>Записей/с</translation>
     </message>
     <message>
         <source>Sectors written/s</source>
-        <translation type="unfinished"></translation>
+        <translation>Запись секторов/с</translation>
     </message>
     <message>
         <source>Writes merged/s</source>
-        <translation type="unfinished"></translation>
+        <translation>Объединённых записей/с</translation>
     </message>
 </context>
 <context>
@@ -471,7 +471,7 @@
     <message>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation>Хорошо</translation>
     </message>
 </context>
 <context>
@@ -511,148 +511,148 @@ Are you sure you want to continue?</source>
     <message>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Отмена</translation>
+        <translation>Отмена</translation>
     </message>
     <message>
         <source>Force End</source>
         <comment>button</comment>
-        <translation type="unfinished">Принудительное закрытие</translation>
+        <translation>Принудительно завершить</translation>
     </message>
     <message>
         <source>End</source>
         <comment>button</comment>
-        <translation type="unfinished">Завершение</translation>
+        <translation>Завершить</translation>
     </message>
 </context>
 <context>
     <name>Logout</name>
     <message>
         <source>Logout</source>
-        <translation type="unfinished"></translation>
+        <translation>Выйти</translation>
     </message>
 </context>
 <context>
     <name>MainWindow</name>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Настройки</translation>
     </message>
 </context>
 <context>
     <name>MemStatViewWidget</name>
     <message>
         <source>Size</source>
-        <translation type="unfinished"></translation>
+        <translation>Размер</translation>
     </message>
 </context>
 <context>
     <name>NetInfoDetailItemDelegate</name>
     <message>
         <source>IP address:</source>
-        <translation type="unfinished"></translation>
+        <translation>IP-адрес:</translation>
     </message>
     <message>
         <source>Netmask:</source>
-        <translation type="unfinished"></translation>
+        <translation>Маска сети:</translation>
     </message>
     <message>
         <source>Broadcast:</source>
-        <translation type="unfinished"></translation>
+        <translation>Широковещательный:</translation>
     </message>
     <message>
         <source>Prefixlen:</source>
-        <translation type="unfinished"></translation>
+        <translation>Длина префикса:</translation>
     </message>
     <message>
         <source>Scope:</source>
-        <translation type="unfinished"></translation>
+        <translation>Область действия:</translation>
     </message>
 </context>
 <context>
     <name>NetInfoModel</name>
     <message>
         <source>IPv4</source>
-        <translation type="unfinished"></translation>
+        <translation>IPv4</translation>
     </message>
     <message>
         <source>IPv6</source>
-        <translation type="unfinished"></translation>
+        <translation>IPv6</translation>
     </message>
     <message>
         <source>Connection type</source>
-        <translation type="unfinished"></translation>
+        <translation>Тип подключения</translation>
     </message>
     <message>
         <source>ESSID</source>
-        <translation type="unfinished"></translation>
+        <translation>ESSID</translation>
     </message>
     <message>
         <source>Link quality</source>
-        <translation type="unfinished"></translation>
+        <translation>Качество связи</translation>
     </message>
     <message>
         <source>Signal strength</source>
-        <translation type="unfinished"></translation>
+        <translation>Уровень сигнала</translation>
     </message>
     <message>
         <source>Noise level</source>
-        <translation type="unfinished"></translation>
+        <translation>Уровень шума</translation>
     </message>
     <message>
         <source>MAC</source>
-        <translation type="unfinished"></translation>
+        <translation>MAC</translation>
     </message>
     <message>
         <source>Bandwidth</source>
-        <translation type="unfinished"></translation>
+        <translation>Пропускная способность</translation>
     </message>
     <message>
         <source>RX packets</source>
-        <translation type="unfinished"></translation>
+        <translation>Принято пакетов</translation>
     </message>
     <message>
         <source>RX bytes</source>
-        <translation type="unfinished"></translation>
+        <translation>Принято байт</translation>
     </message>
     <message>
         <source>RX errors</source>
-        <translation type="unfinished"></translation>
+        <translation>Ошибок приёма</translation>
     </message>
     <message>
         <source>RX dropped</source>
-        <translation type="unfinished"></translation>
+        <translation>Потерь при приёме</translation>
     </message>
     <message>
         <source>RX overruns</source>
-        <translation type="unfinished"></translation>
+        <translation>Переполнений при приёме</translation>
     </message>
     <message>
         <source>RX frame</source>
-        <translation type="unfinished"></translation>
+        <translation>Кадровых ошибок приёма</translation>
     </message>
     <message>
         <source>TX packets</source>
-        <translation type="unfinished"></translation>
+        <translation>Передано пакетов</translation>
     </message>
     <message>
         <source>TX bytes</source>
-        <translation type="unfinished"></translation>
+        <translation>Передано байт</translation>
     </message>
     <message>
         <source>TX errors</source>
-        <translation type="unfinished"></translation>
+        <translation>Ошибок передачи</translation>
     </message>
     <message>
         <source>TX dropped</source>
-        <translation type="unfinished"></translation>
+        <translation>Потерь при передаче</translation>
     </message>
     <message>
         <source>TX overruns</source>
-        <translation type="unfinished"></translation>
+        <translation>Переполнений при передаче</translation>
     </message>
     <message>
         <source>TX carrier</source>
-        <translation type="unfinished"></translation>
+        <translation>Потерь несущей при передаче</translation>
     </message>
 </context>
 <context>
@@ -685,7 +685,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Receive</source>
-        <translation type="unfinished"></translation>
+        <translation>Приём</translation>
     </message>
 </context>
 <context>
@@ -736,18 +736,18 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Disks</source>
-        <translation type="unfinished"></translation>
+        <translation>Диски</translation>
     </message>
     <message>
         <source>Send</source>
-        <translation type="unfinished"></translation>
+        <translation>Передача</translation>
     </message>
 </context>
 <context>
     <name>Process.Loading</name>
     <message>
         <source>Loading</source>
-        <translation type="unfinished"></translation>
+        <translation>Загрузка</translation>
     </message>
 </context>
 <context>
@@ -893,12 +893,12 @@ Are you sure you want to continue?</source>
     <message>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Отмена</translation>
+        <translation>Отмена</translation>
     </message>
     <message>
         <source>Change</source>
         <comment>button</comment>
-        <translation type="unfinished">Изменить</translation>
+        <translation>Изменить</translation>
     </message>
 </context>
 <context>
@@ -949,46 +949,46 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Shared memory</source>
-        <translation type="unfinished"></translation>
+        <translation>Разделяемая память</translation>
     </message>
     <message>
         <source>Virtual memory</source>
-        <translation type="unfinished"></translation>
+        <translation>Виртуальная память</translation>
     </message>
 </context>
 <context>
     <name>QObject</name>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Настройки</translation>
     </message>
     <message>
         <source>System Protection</source>
-        <translation type="unfinished"></translation>
+        <translation>Защита системы</translation>
     </message>
     <message>
         <source>Show warnings when the usage exceeds the thresholds</source>
-        <translation type="unfinished"></translation>
+        <translation>Показывать предупреждения при превышении пороговых значений</translation>
     </message>
     <message>
         <source>CPU warning threshold (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Порог предупреждения ЦП (%)</translation>
     </message>
     <message>
         <source>Memory warning threshold (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Порог предупреждения памяти (%)</translation>
     </message>
     <message>
         <source>Warning interval (min)</source>
-        <translation type="unfinished"></translation>
+        <translation>Интервал предупреждения (мин)</translation>
     </message>
     <message>
         <source>Notifications</source>
-        <translation type="unfinished"></translation>
+        <translation>Уведомления</translation>
     </message>
     <message>
         <source>Not support</source>
-        <translation type="unfinished"></translation>
+        <translation>Не поддерживается</translation>
     </message>
 </context>
 <context>
@@ -1076,26 +1076,26 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Start State</source>
-        <translation type="unfinished"></translation>
+        <translation>Состояние запуска</translation>
     </message>
     <message>
         <source>Start Tactic</source>
-        <translation type="unfinished"></translation>
+        <translation>Тактика запуска</translation>
     </message>
 </context>
 <context>
     <name>SystemProtectionSetting</name>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Настройки</translation>
     </message>
     <message>
         <source>(Modifiable)</source>
-        <translation type="unfinished"></translation>
+        <translation>(Изменяемо)</translation>
     </message>
     <message>
         <source>Range: %1-%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Диапазон: %1-%2</translation>
     </message>
 </context>
 <context>
@@ -1136,25 +1136,25 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Users</source>
-        <translation type="unfinished"></translation>
+        <translation>Пользователи</translation>
     </message>
 </context>
 <context>
     <name>User.Account.Operation</name>
     <message>
         <source>Edit account information</source>
-        <translation type="unfinished"></translation>
+        <translation>Править учётную запись</translation>
     </message>
 </context>
 <context>
     <name>User.Account.Type</name>
     <message>
         <source>Administrator</source>
-        <translation type="unfinished"></translation>
+        <translation>Администратор</translation>
     </message>
     <message>
         <source>Standard User</source>
-        <translation type="unfinished"></translation>
+        <translation>Обычный пользователь</translation>
     </message>
 </context>
 </TS>

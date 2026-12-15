@@ -4,12 +4,12 @@
 		<message>
 			<location filename="org.deepin.systemmonitor.systemserver.set!message" line="0"/>
 			<source>Authentication is required to set service startup type</source>
-			<translation type="unfinished"/>
+			<translation>ต้องมีการตรวจสอบสิทธิ์เพื่อตั้งค่าประเภทการเริ่มต้นบริการ</translation>
 		</message>
 		<message>
 			<location filename="org.deepin.systemmonitor.systemserver.set!description" line="0"/>
 			<source>Set service startup type</source>
-			<translation type="unfinished"/>
+			<translation>ตั้งค่าประเภทการเริ่มต้นบริการ</translation>
 		</message>
 	</context>
 </TS>

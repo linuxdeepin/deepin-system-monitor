@@ -19,7 +19,7 @@
     <name>CpuWidget</name>
     <message>
         <source>Utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>사용률</translation>
     </message>
 </context>
 <context>
@@ -30,11 +30,11 @@
     </message>
     <message>
         <source>Read</source>
-        <translation type="unfinished"></translation>
+        <translation>읽기</translation>
     </message>
     <message>
         <source>Write</source>
-        <translation type="unfinished"></translation>
+        <translation>쓰기</translation>
     </message>
 </context>
 <context>
@@ -60,11 +60,11 @@
     </message>
     <message>
         <source>Total received</source>
-        <translation type="unfinished"></translation>
+        <translation>총 수신</translation>
     </message>
     <message>
         <source>Total sent</source>
-        <translation type="unfinished"></translation>
+        <translation>총 송신</translation>
     </message>
     <message>
         <source>Upload</source>
@@ -167,11 +167,11 @@
     </message>
     <message>
         <source>Shared memory</source>
-        <translation type="unfinished"></translation>
+        <translation>공유 메모리</translation>
     </message>
     <message>
         <source>Virtual memory</source>
-        <translation type="unfinished"></translation>
+        <translation>가상 메모리</translation>
     </message>
     <message>
         <source>Upload</source>
@@ -221,7 +221,7 @@
     <name>QObject</name>
     <message>
         <source>Not support</source>
-        <translation type="unfinished"></translation>
+        <translation>지원하지 않음</translation>
     </message>
 </context>
 </TS>

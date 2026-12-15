@@ -6,22 +6,22 @@
 		<message>
 			<location filename="com.deepin.pkexec.deepin-system-monitor.renice!message" line="0" />
 			<source>Authentication is required to change process priority</source>
-			<translation type="unfinished" />
+			<translation>Απαιτείται έλεγχος ταυτότητας για την αλλαγή προτεραιότητας διεργασίας</translation>
 		</message>
 		<message>
 			<location filename="com.deepin.pkexec.deepin-system-monitor.renice!description" line="0" />
 			<source>Renice process</source>
-			<translation type="unfinished" />
+			<translation>Αλλαγή προτεραιότητας διεργασίας</translation>
 		</message>
 		<message>
 			<location filename="com.deepin.pkexec.deepin-system-monitor.kill!message" line="0" />
 			<source>Authentication is required to control other users' processes</source>
-			<translation type="unfinished" />
+			<translation>Απαιτείται έλεγχος ταυτότητας για τον έλεγχο διεργασιών άλλων χρηστών</translation>
 		</message>
 		<message>
 			<location filename="com.deepin.pkexec.deepin-system-monitor.kill!description" line="0" />
 			<source>Kill process</source>
-			<translation type="unfinished" />
+			<translation>Τερματισμός διεργασίας</translation>
 		</message>
 	</context>
 </TS>

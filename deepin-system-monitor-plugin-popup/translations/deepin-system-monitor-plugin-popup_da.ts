@@ -19,7 +19,7 @@
     <name>CpuWidget</name>
     <message>
         <source>Utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>Brug</translation>
     </message>
 </context>
 <context>
@@ -30,11 +30,11 @@
     </message>
     <message>
         <source>Read</source>
-        <translation type="unfinished"></translation>
+        <translation>Læs</translation>
     </message>
     <message>
         <source>Write</source>
-        <translation type="unfinished"></translation>
+        <translation>Skriv</translation>
     </message>
 </context>
 <context>
@@ -60,11 +60,11 @@
     </message>
     <message>
         <source>Total received</source>
-        <translation type="unfinished"></translation>
+        <translation>Total modtaget</translation>
     </message>
     <message>
         <source>Total sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Total sendt</translation>
     </message>
     <message>
         <source>Upload</source>
@@ -167,11 +167,11 @@
     </message>
     <message>
         <source>Shared memory</source>
-        <translation type="unfinished"></translation>
+        <translation>Delte hukommelse</translation>
     </message>
     <message>
         <source>Virtual memory</source>
-        <translation type="unfinished"></translation>
+        <translation>Virtual hukommelse</translation>
     </message>
     <message>
         <source>Upload</source>
@@ -221,7 +221,7 @@
     <name>QObject</name>
     <message>
         <source>Not support</source>
-        <translation type="unfinished"></translation>
+        <translation>Ikke understøttet</translation>
     </message>
 </context>
 </TS>
