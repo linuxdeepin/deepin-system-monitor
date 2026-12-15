@@ -25,9 +25,7 @@ Item {
     readonly property string downloadSpeedText: systemMonitorController ? systemMonitorController.downloadSpeedText : ""
     readonly property bool networkConnected: systemMonitorController ? systemMonitorController.networkConnected : false
 
-    // dock 最小 dockSize=37（constants.h MIN_DOCK_SIZE），hover 背景上下各内缩 3px，
-    // 卡片窗口最小高度 31；阈值须覆盖 31 才能在 dock 拖到最低时切为单行紧凑态
-    // （PRD 原 28 低于几何下限，永远不可达）
+    // dock 最小 dockSize=37 → 卡片最小 31px，阈值需覆盖 31 才能切单行
     readonly property bool compact: height > 0 && height < 34
     // dock 时尚模式卡片区宽度有限（约 146px），不足以容纳双列布局时
     // 切换为合并双行：每行 = 负载 + 对应网速
@@ -35,11 +33,15 @@ Item {
     // 宽度不足时整体压缩：网速数值降为次级字号，保证不裁剪
     readonly property bool squeezed: width > 0 && width < 180
     readonly property bool dark: D.DTK.themeType === D.ApplicationHelper.DarkType
-    // 图标尺寸跟随任务栏调节范围 24-32px，与邮箱卡片实现保持一致
-    readonly property int iconSize: Math.max(24, Math.min(32, Math.round(height * 0.8)))
-    // 上下留白：内容距边饰带最多 8px；但受最小 dock 高度约束
-    // （dockSize=37 时窗口仅 31px、图标占 25px），按剩余空间自适应收缩
-    readonly property int verticalMargin: Math.max(0, Math.min(8, Math.floor((height - iconSize) / 2)))
+    // 先算内容区（上下各内缩 16%、最少 4px），图标取内容区 86%，范围 22-34px
+    readonly property int contentHeight: {
+        const cardHeight = Math.max(30, height)
+        const inset = Math.max(4, Math.round(cardHeight * 0.16))
+        return Math.max(24, cardHeight - inset * 2)
+    }
+    readonly property int iconSize: Math.max(22, Math.min(34, Math.round(contentHeight * 0.86)))
+    // 左边距跟随图标的垂直留白（同 media 卡片），封顶 8px
+    readonly property int sideMargin: Math.max(0, Math.min(8, Math.floor((height - iconSize) / 2)))
     readonly property int valueSize: compact ? (squeezed ? 10 : Math.max(11, Math.min(14, Math.round(height * 0.5))))
                                              : narrow ? Math.max(10, Math.min(11, Math.round(height * 0.26)))
                                              : Math.max(11, Math.min(15, Math.round(height * 0.3)))
@@ -99,15 +101,16 @@ Item {
 
     RowLayout {
         anchors.left: parent.left
-        // dock hover 背景已将 surface 左缘内缩 3px，再留 5px 合计 8px，与右侧对称
-        anchors.leftMargin: 5
+        // 与 media 卡片一致：左边距跟随图标垂直留白，不再写死 5px
+        anchors.leftMargin: root.sideMargin
         anchors.right: parent.right
         // surface 右缘落在卡片边饰带上，多留 8px 避让防 /s 尾巴被遮
         anchors.rightMargin: 8
         anchors.top: parent.top
         anchors.bottom: parent.bottom
-        anchors.topMargin: root.verticalMargin
-        anchors.bottomMargin: root.verticalMargin
+        // 文本块可贴近边饰带，图标由 Layout 自行垂直居中
+        anchors.topMargin: 2
+        anchors.bottomMargin: 2
         // 紧凑态间距收紧到 3，保证大数值网速不裁剪
         spacing: root.compact ? 3 : (root.narrow ? 4 : 8)
 
