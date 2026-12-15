@@ -1,3 +1,17 @@
+deepin-system-monitor (6.5.53) unstable; urgency=medium
+
+  * chore: Update version to 6.5.53
+  * fix(dock): align system monitor card metrics with media card
+  * fix(ut): unset platform theme env so containers force chameleon DStyle
+  * fix(ut): include QDBusConnectionInterface explicitly for Qt6
+  * fix(ut): provide /etc/os-version in CI and skip hostname test without hostnamed
+  * fix(ut): suppress lcov 2.x unused error for extract patterns
+  * fix(ut): dump module crash log tail to console when XML missing
+  * fix(ut): start dbus-daemon for CI containers and keep module UT logs
+  * fix(dock): fix unreachable compact mode and add card content margins
+
+ -- zhanghongyuan <zhanghongyuan@uniontech.com>  Tue, 15 Dec 2026 21:08:39 +0800
+
 deepin-system-monitor (6.5.52) unstable; urgency=medium
 
   * chore: Update version to 6.5.52
