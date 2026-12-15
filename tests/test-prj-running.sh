@@ -85,6 +85,20 @@ fi
 unset QT_QPA_PLATFORMTHEME
 unset XDG_CURRENT_DESKTOP
 
+# ---- 环境准备：补齐 DTK chameleon 样式插件 ----
+# dtkwidget DApplicationPrivate::init 在非 DDE 环境强制 setStyle("chameleon")，
+# 但 chameleon 样式插件位于 dde-qt6integration 包（不属于 libdtk6widget 依赖链），
+# 最小编译容器无此包：QApplication::setStyle("chameleon") 因插件缺失静默回退
+# Qt 默认样式，dynamic_cast<DStyle*> 得空指针，paintEvent 解引用段错误
+# （Gerrit-unittest-check #1134/#1138：base_table_view.cpp:146 SEGV 同点实锤）。
+# 已有插件的环境（桌面/集群）自动跳过，零副作用；安装失败不阻断测试，
+# 仅提示相关用例可能崩溃。
+if ! ls /usr/lib/*/qt6/plugins/styles/libchameleon.so >/dev/null 2>&1; then
+    apt-get install -y --no-install-recommends dde-qt6integration >/dev/null 2>&1 \
+        && echo "INFO: installed dde-qt6integration for DTK chameleon style" \
+        || echo "WARNING: failed to install dde-qt6integration; DStyle-dependent tests may crash"
+fi
+
 # 重置历史覆盖率计数
 # CI 镜像 lcov 为 2.x：对 gcov 计数器与源码不一致（inconsistent/mismatch）
 # 直接报错中断，任一阶段失败都会导致覆盖率无法产出。
