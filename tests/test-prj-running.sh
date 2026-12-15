@@ -40,6 +40,21 @@ TESTBIN=./tests/deepin-system-monitor-test
 
 mkdir -p report
 
+# ---- 环境准备：在无 init 系统的执行环境（如 CI 容器）中拉起 D-Bus system bus ----
+# 本套件部分用例经 QDBusConnection::systemBus() 访问系统总线：system bus 不存在时
+# 库内对空连接的调用会触发 libdbus 断言失败直接 abort
+# （Gerrit-unittest-check #816：UT_SystemServiceClient rc=134 被剔除，少统计 25 个用例）。
+# 容器内 systemd 无法作为 1 号进程运行，改为手动拉起 dbus-daemon：
+# - 桌面/systemd 环境 system bus 已存在（dbus-send 探测成功），dbus-daemon 不启动，无副作用；
+# - 无总线环境（CI 容器）时启动 system bus，D-Bus 相关用例可正常执行。
+mkdir -p /run/dbus 2>/dev/null || true
+dbus-uuidgen --ensure 2>/dev/null || true
+if ! dbus-send --system --dest=org.freedesktop.DBus --type=method_call --print-reply \
+        / org.freedesktop.DBus.ListNames >/dev/null 2>&1; then
+    dbus-daemon --system --fork --nopidfile >/dev/null 2>&1 || \
+        echo "WARNING: dbus-daemon --system failed; D-Bus related tests may abort"
+fi
+
 # 重置历史覆盖率计数
 # CI 镜像 lcov 为 2.x：对 gcov 计数器与源码不一致（inconsistent/mismatch）
 # 直接报错中断，任一阶段失败都会导致覆盖率无法产出。
@@ -142,7 +157,9 @@ for entry in "${MODULE_UTS[@]}"; do
     m_name="${entry##*:}"
     m_xml="./report/report_${m_name}.xml"
     echo ">>> module UT ${m_name}: ${m_bin}"
-    ASAN_OPTIONS=detect_leaks=0 timeout -k 5 300 "${m_bin}" --gtest_output="xml:${m_xml}" >/dev/null 2>&1
+    # 输出落盘而非丢弃：模块二进制启动即崩（如 #816 的 plugin-popup rc=139，无 XML）时
+    # 需要完整 stdout/stderr 取证崩溃栈；日志位于 report 目录，与构建同步清理
+    ASAN_OPTIONS=detect_leaks=0 timeout -k 5 300 "${m_bin}" --gtest_output="xml:${m_xml}" > "./report/${m_name}.log" 2>&1
     m_rc=$?
     if grep -q '<testsuite' "${m_xml}" 2>/dev/null; then
         # 只取根节点 <testsuites ...> 开标签,再单独提取各属性数字;
