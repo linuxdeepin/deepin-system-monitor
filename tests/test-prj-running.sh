@@ -174,6 +174,13 @@ for entry in "${MODULE_UTS[@]}"; do
         fi
     else
         echo "WARNING: module UT ${m_name} produced no XML (rc=${m_rc}), excluded from stats"
+        # 崩溃取证：将完整 stdout/stderr 尾部（含 ASan 报告）输出到流水线控制台，
+        # 否则日志只留在容器内 report 目录，无法拿到崩溃栈定位
+        if [ -s "./report/${m_name}.log" ]; then
+            echo "----- crash log tail (${m_name}) -----"
+            tail -80 "./report/${m_name}.log"
+            echo "----- end crash log -----"
+        fi
         rm -f "${m_xml}"
         test_exit_code=1
     fi
