@@ -1,4 +1,6 @@
-<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="nl">
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="nl">
 <context>
     <name>App.About</name>
     <message>
@@ -65,10 +67,6 @@
         <translation>Snelheid</translation>
     </message>
     <message>
-        <source>Vendor</source>
-        <translation>Maker</translation>
-    </message>
-    <message>
         <source>Sockets</source>
         <translation>Sockets</translation>
     </message>
@@ -127,6 +125,13 @@
     <message>
         <source>Up time</source>
         <translation>Uptime</translation>
+    </message>
+</context>
+<context>
+    <name>Cancel</name>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Annuleren</translation>
     </message>
 </context>
 <context>
@@ -333,6 +338,25 @@
     </message>
 </context>
 <context>
+    <name>DBusAlarmNotify</name>
+    <message>
+        <source>Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your CPU usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your memory usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation type="unfinished">Weergave</translation>
+    </message>
+</context>
+<context>
     <name>DeailTableModel</name>
     <message>
         <source>Used</source>
@@ -389,10 +413,6 @@
 </context>
 <context>
     <name>DeailTableModelBlock</name>
-    <message>
-        <source>Model</source>
-        <translation>Model</translation>
-    </message>
     <message>
         <source>Read speed</source>
         <translation>Leessnelheid</translation>
@@ -503,6 +523,20 @@ Weet je zeker dat je door wilt gaan?</translation>
         <source>End</source>
         <comment>button</comment>
         <translation>Beëindigen</translation>
+    </message>
+</context>
+<context>
+    <name>Logout</name>
+    <message>
+        <source>Logout</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>Settings</source>
+        <translation type="unfinished">Instellingen</translation>
     </message>
 </context>
 <context>
@@ -711,6 +745,13 @@ Weet je zeker dat je door wilt gaan?</translation>
     </message>
 </context>
 <context>
+    <name>Process.Loading</name>
+    <message>
+        <source>Loading</source>
+        <translation>Bezig met laden…</translation>
+    </message>
+</context>
+<context>
     <name>Process.Priority</name>
     <message>
         <source>Very high</source>
@@ -762,13 +803,6 @@ Weet je zeker dat je door wilt gaan?</translation>
     <message>
         <source>All processes</source>
         <translation>Alle processen</translation>
-    </message>
-</context>
-<context>
-    <name>Process.Loading</name>
-    <message>
-        <source>Loading</source>
-        <translation>Bezig met laden…</translation>
     </message>
 </context>
 <context>
@@ -977,13 +1011,11 @@ Weet je zeker dat je door wilt gaan?</translation>
     </message>
     <message>
         <source>OK</source>
-        <comment>button</comment>
-        <translation>Oké</translation>
+        <translation type="unfinished">Oké</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <comment>button</comment>
-        <translation>Annuleren</translation>
+        <translation type="unfinished">Annuleren</translation>
     </message>
 </context>
 <context>
@@ -1028,16 +1060,8 @@ Weet je zeker dat je door wilt gaan?</translation>
         <translation>Laden</translation>
     </message>
     <message>
-        <source>Active</source>
-        <translation>Actief</translation>
-    </message>
-    <message>
         <source>Sub</source>
         <translation>Onderliggend</translation>
-    </message>
-    <message>
-        <source>State</source>
-        <translation>Status</translation>
     </message>
     <message>
         <source>Description</source>
@@ -1050,6 +1074,14 @@ Weet je zeker dat je door wilt gaan?</translation>
     <message>
         <source>Startup Type</source>
         <translation>Soort opstart</translation>
+    </message>
+    <message>
+        <source>Start State</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start Tactic</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1103,9 +1135,16 @@ Weet je zeker dat je door wilt gaan?</translation>
         <source>Services</source>
         <translation>Diensten</translation>
     </message>
-   <message>
+    <message>
         <source>Users</source>
         <translation>Gebruikers</translation>
+    </message>
+</context>
+<context>
+    <name>User.Account.Operation</name>
+    <message>
+        <source>Edit account information</source>
+        <translation>Accountinformatie bewerken</translation>
     </message>
 </context>
 <context>
@@ -1117,13 +1156,6 @@ Weet je zeker dat je door wilt gaan?</translation>
     <message>
         <source>Standard User</source>
         <translation>Standaardgebruiker</translation>
-    </message>
-</context>
-<context>
-    <name>User.Account.Operation</name>
-    <message>
-        <source>Edit account information</source>
-        <translation>Accountinformatie bewerken</translation>
     </message>
 </context>
 </TS>

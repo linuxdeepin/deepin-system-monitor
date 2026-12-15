@@ -1,4 +1,6 @@
-<?xml version="1.0" ?><!DOCTYPE TS><TS language="sr" version="2.1">
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="sr">
 <context>
     <name>App.About</name>
     <message>
@@ -18,11 +20,11 @@
     </message>
     <message>
         <source>Overall utilization</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Individual utilization</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -63,10 +65,6 @@
     <message>
         <source>Frequency</source>
         <translation>Радни такт</translation>
-    </message>
-    <message>
-        <source>Vendor</source>
-        <translation>Произвиђач</translation>
     </message>
     <message>
         <source>Sockets</source>
@@ -127,6 +125,13 @@
     <message>
         <source>Up time</source>
         <translation>Време у раду</translation>
+    </message>
+</context>
+<context>
+    <name>Cancel</name>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Откажи</translation>
     </message>
 </context>
 <context>
@@ -333,6 +338,25 @@
     </message>
 </context>
 <context>
+    <name>DBusAlarmNotify</name>
+    <message>
+        <source>Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your CPU usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your memory usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation type="unfinished">Приказ</translation>
+    </message>
+</context>
+<context>
     <name>DeailTableModel</name>
     <message>
         <source>Used</source>
@@ -389,10 +413,6 @@
 </context>
 <context>
     <name>DeailTableModelBlock</name>
-    <message>
-        <source>Model</source>
-        <translation>Модел</translation>
-    </message>
     <message>
         <source>Read speed</source>
         <translation>Брзина читања</translation>
@@ -503,6 +523,13 @@ Are you sure you want to continue?</source>
         <source>End</source>
         <comment>button</comment>
         <translation>Окончај</translation>
+    </message>
+</context>
+<context>
+    <name>Logout</name>
+    <message>
+        <source>Logout</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -718,6 +745,13 @@ Are you sure you want to continue?</source>
     </message>
 </context>
 <context>
+    <name>Process.Loading</name>
+    <message>
+        <source>Loading</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Process.Priority</name>
     <message>
         <source>Very high</source>
@@ -769,13 +803,6 @@ Are you sure you want to continue?</source>
     <message>
         <source>All processes</source>
         <translation>Сви процеси</translation>
-    </message>
-</context>
-<context>
-    <name>Process.Loading</name>
-    <message>
-        <source>Loading</source>
-        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -946,7 +973,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Show warnings when the usage exceeds the thresholds</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Notifications</source>
@@ -954,15 +981,15 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>CPU warning threshold (%)</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Memory warning threshold (%)</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Warning interval (min)</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1033,16 +1060,8 @@ Are you sure you want to continue?</source>
         <translation>Учитај</translation>
     </message>
     <message>
-        <source>Active</source>
-        <translation>Активност</translation>
-    </message>
-    <message>
         <source>Sub</source>
         <translation>Подстање</translation>
-    </message>
-    <message>
-        <source>State</source>
-        <translation>Стање</translation>
     </message>
     <message>
         <source>Description</source>
@@ -1056,6 +1075,14 @@ Are you sure you want to continue?</source>
         <source>Startup Type</source>
         <translation>Режим покретања</translation>
     </message>
+    <message>
+        <source>Start State</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start Tactic</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>SystemProtectionSetting</name>
@@ -1065,11 +1092,11 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>(Modifiable)</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Range: %1-%2</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1107,6 +1134,28 @@ Are you sure you want to continue?</source>
     <message>
         <source>Services</source>
         <translation>Услуге</translation>
+    </message>
+    <message>
+        <source>Users</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>User.Account.Operation</name>
+    <message>
+        <source>Edit account information</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>User.Account.Type</name>
+    <message>
+        <source>Administrator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Standard User</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

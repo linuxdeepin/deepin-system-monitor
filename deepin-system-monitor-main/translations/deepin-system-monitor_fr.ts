@@ -1,4 +1,6 @@
-<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="fr">
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="fr">
 <context>
     <name>App.About</name>
     <message>
@@ -18,11 +20,11 @@
     </message>
     <message>
         <source>Overall utilization</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Individual utilization</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -63,10 +65,6 @@
     <message>
         <source>Frequency</source>
         <translation>Fréquence</translation>
-    </message>
-    <message>
-        <source>Vendor</source>
-        <translation>Vendeur</translation>
     </message>
     <message>
         <source>Sockets</source>
@@ -127,6 +125,13 @@
     <message>
         <source>Up time</source>
         <translation>Temps écoulé</translation>
+    </message>
+</context>
+<context>
+    <name>Cancel</name>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Annuler</translation>
     </message>
 </context>
 <context>
@@ -333,6 +338,25 @@
     </message>
 </context>
 <context>
+    <name>DBusAlarmNotify</name>
+    <message>
+        <source>Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your CPU usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your memory usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation type="unfinished">Afficher</translation>
+    </message>
+</context>
+<context>
     <name>DeailTableModel</name>
     <message>
         <source>Used</source>
@@ -389,10 +413,6 @@
 </context>
 <context>
     <name>DeailTableModelBlock</name>
-    <message>
-        <source>Model</source>
-        <translation>Modèle</translation>
-    </message>
     <message>
         <source>Read speed</source>
         <translation>Vitesse de lecture</translation>
@@ -506,10 +526,17 @@ Es-tu sûr de vouloir continuer ?</translation>
     </message>
 </context>
 <context>
+    <name>Logout</name>
+    <message>
+        <source>Logout</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -718,6 +745,13 @@ Es-tu sûr de vouloir continuer ?</translation>
     </message>
 </context>
 <context>
+    <name>Process.Loading</name>
+    <message>
+        <source>Loading</source>
+        <translation>Chargement</translation>
+    </message>
+</context>
+<context>
     <name>Process.Priority</name>
     <message>
         <source>Very high</source>
@@ -769,13 +803,6 @@ Es-tu sûr de vouloir continuer ?</translation>
     <message>
         <source>All processes</source>
         <translation>Tous les processus</translation>
-    </message>
-</context>
-<context>
-    <name>Process.Loading</name>
-    <message>
-        <source>Loading</source>
-        <translation>Chargement</translation>
     </message>
 </context>
 <context>
@@ -938,31 +965,31 @@ Es-tu sûr de vouloir continuer ?</translation>
     </message>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>System Protection</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Show warnings when the usage exceeds the thresholds</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Notifications</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>CPU warning threshold (%)</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Memory warning threshold (%)</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Warning interval (min)</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -984,13 +1011,11 @@ Es-tu sûr de vouloir continuer ?</translation>
     </message>
     <message>
         <source>OK</source>
-        <comment>button</comment>
-        <translation>OK</translation>
+        <translation type="unfinished">OK</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <comment>button</comment>
-        <translation>Annuler</translation>
+        <translation type="unfinished">Annuler</translation>
     </message>
 </context>
 <context>
@@ -1035,16 +1060,8 @@ Es-tu sûr de vouloir continuer ?</translation>
         <translation>Charger</translation>
     </message>
     <message>
-        <source>Active</source>
-        <translation>Actif</translation>
-    </message>
-    <message>
         <source>Sub</source>
         <translation>Sous</translation>
-    </message>
-    <message>
-        <source>State</source>
-        <translation>État</translation>
     </message>
     <message>
         <source>Description</source>
@@ -1058,20 +1075,28 @@ Es-tu sûr de vouloir continuer ?</translation>
         <source>Startup Type</source>
         <translation>Type de démarrage</translation>
     </message>
+    <message>
+        <source>Start State</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start Tactic</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>SystemProtectionSetting</name>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>(Modifiable)</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Range: %1-%2</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1110,20 +1135,9 @@ Es-tu sûr de vouloir continuer ?</translation>
         <source>Services</source>
         <translation>Services</translation>
     </message>
-   <message>
+    <message>
         <source>Users</source>
         <translation>Utilisateurs</translation>
-    </message>
-</context>
-<context>
-    <name>User.Account.Type</name>
-    <message>
-        <source>Administrator</source>
-        <translation>Administrateur </translation>
-    </message>
-    <message>
-        <source>Standard User</source>
-        <translation>Utilisateur standard</translation>
     </message>
 </context>
 <context>
@@ -1131,6 +1145,17 @@ Es-tu sûr de vouloir continuer ?</translation>
     <message>
         <source>Edit account information</source>
         <translation>Éditer les informations du compte</translation>
+    </message>
+</context>
+<context>
+    <name>User.Account.Type</name>
+    <message>
+        <source>Administrator</source>
+        <translation>Administrateur&#xa0;</translation>
+    </message>
+    <message>
+        <source>Standard User</source>
+        <translation>Utilisateur standard</translation>
     </message>
 </context>
 </TS>

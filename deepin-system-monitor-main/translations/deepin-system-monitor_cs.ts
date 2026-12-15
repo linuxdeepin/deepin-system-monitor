@@ -1,4 +1,6 @@
-<?xml version="1.0" ?><!DOCTYPE TS><TS language="cs" version="2.1">
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="cs">
 <context>
     <name>App.About</name>
     <message>
@@ -18,11 +20,11 @@
     </message>
     <message>
         <source>Overall utilization</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Individual utilization</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -63,10 +65,6 @@
     <message>
         <source>Frequency</source>
         <translation>Frekvence</translation>
-    </message>
-    <message>
-        <source>Vendor</source>
-        <translation>Výrobce</translation>
     </message>
     <message>
         <source>Sockets</source>
@@ -127,6 +125,13 @@
     <message>
         <source>Up time</source>
         <translation>Doba chodu od minulého zapnutí</translation>
+    </message>
+</context>
+<context>
+    <name>Cancel</name>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Storno</translation>
     </message>
 </context>
 <context>
@@ -333,6 +338,25 @@
     </message>
 </context>
 <context>
+    <name>DBusAlarmNotify</name>
+    <message>
+        <source>Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your CPU usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your memory usage is higher than %1%!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation type="unfinished">Zobrazení</translation>
+    </message>
+</context>
+<context>
     <name>DeailTableModel</name>
     <message>
         <source>Used</source>
@@ -389,10 +413,6 @@
 </context>
 <context>
     <name>DeailTableModelBlock</name>
-    <message>
-        <source>Model</source>
-        <translation>Model</translation>
-    </message>
     <message>
         <source>Read speed</source>
         <translation>Rychlost čtení</translation>
@@ -503,6 +523,13 @@ Opravdu chcete pokračovat?</translation>
         <source>End</source>
         <comment>button</comment>
         <translation>Ukončit</translation>
+    </message>
+</context>
+<context>
+    <name>Logout</name>
+    <message>
+        <source>Logout</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -718,6 +745,13 @@ Opravdu chcete pokračovat?</translation>
     </message>
 </context>
 <context>
+    <name>Process.Loading</name>
+    <message>
+        <source>Loading</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Process.Priority</name>
     <message>
         <source>Very high</source>
@@ -769,13 +803,6 @@ Opravdu chcete pokračovat?</translation>
     <message>
         <source>All processes</source>
         <translation>Všechny procesy</translation>
-    </message>
-</context>
-<context>
-    <name>Process.Loading</name>
-    <message>
-        <source>Loading</source>
-        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1033,16 +1060,8 @@ Opravdu chcete pokračovat?</translation>
         <translation>Načtení</translation>
     </message>
     <message>
-        <source>Active</source>
-        <translation>Aktivita</translation>
-    </message>
-    <message>
         <source>Sub</source>
         <translation>Stav chodu</translation>
-    </message>
-    <message>
-        <source>State</source>
-        <translation>Status</translation>
     </message>
     <message>
         <source>Description</source>
@@ -1055,6 +1074,14 @@ Opravdu chcete pokračovat?</translation>
     <message>
         <source>Startup Type</source>
         <translation>Typ spouštění</translation>
+    </message>
+    <message>
+        <source>Start State</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start Tactic</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1107,6 +1134,28 @@ Opravdu chcete pokračovat?</translation>
     <message>
         <source>Services</source>
         <translation>Služby</translation>
+    </message>
+    <message>
+        <source>Users</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>User.Account.Operation</name>
+    <message>
+        <source>Edit account information</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>User.Account.Type</name>
+    <message>
+        <source>Administrator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Standard User</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

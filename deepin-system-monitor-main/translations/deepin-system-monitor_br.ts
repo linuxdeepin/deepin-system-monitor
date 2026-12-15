@@ -13,6 +13,135 @@
     </message>
 </context>
 <context>
+    <name>BaseDetailViewWidget</name>
+    <message>
+        <source>Hide details</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Overall utilization</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Individual utilization</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>BlockDevItemWidget</name>
+    <message>
+        <source>Read</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Write</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CPUDetailGrapTableItem</name>
+    <message>
+        <source>60 seconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CPUInfoModel</name>
+    <message>
+        <source>%1 days %2 hours %3 minutes</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CPUSummaryTableModel</name>
+    <message>
+        <source>Utilization</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Current frequency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Up time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sockets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Logical processors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Virtualization</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>L1i cache</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>L1d cache</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>L2 cache</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>L3 cache</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Load average</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>File descriptors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Processes</source>
+        <translation type="unfinished">Prosesus</translation>
+    </message>
+    <message>
+        <source>Threads</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Host name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OS type</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Cancel</name>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Nullañ</translation>
+    </message>
+</context>
+<context>
+    <name>ChartViewWidget</name>
+    <message>
+        <source>60 seconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Common.Search</name>
     <message>
         <source>No search results</source>
@@ -20,17 +149,16 @@
     </message>
 </context>
 <context>
-    <name>Core</name>
+    <name>CompactCpuMonitor</name>
     <message>
-        <source>60 seconds</source>
+        <source>Details</source>
         <translation type="unfinished"></translation>
     </message>
+</context>
+<context>
+    <name>CpuMonitor</name>
     <message>
-        <source>5 minutes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>15 minutes</source>
+        <source>Details</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -210,29 +338,131 @@
     </message>
 </context>
 <context>
-    <name>DetailViewStackedWidget</name>
+    <name>DBusAlarmNotify</name>
     <message>
-        <source>View performance parameters</source>
+        <source>Warning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Hiding performance parameters</source>
+        <source>Your CPU usage is higher than %1%!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>CPU</source>
-        <translation type="unfinished">CPU</translation>
-    </message>
-    <message>
-        <source>Memory</source>
-        <translation type="unfinished">Memor</translation>
-    </message>
-    <message>
-        <source>Netif</source>
+        <source>Your memory usage is higher than %1%!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>BlockDev</source>
+        <source>View</source>
+        <translation type="unfinished">Gwelet</translation>
+    </message>
+</context>
+<context>
+    <name>DeailTableModel</name>
+    <message>
+        <source>Used</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Available</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shared</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cached</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Buffers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cached swap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Active</source>
+        <translation type="unfinished">Oberiant</translation>
+    </message>
+    <message>
+        <source>Inactive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dirty</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mapped</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total swap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Free swap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Slab</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>DeailTableModelBlock</name>
+    <message>
+        <source>Read speed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Write speed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Capacity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sectors read</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reads/s</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sectors read/s</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reads merged/s</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sectors written</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Writes completed </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Writes merged</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Writes/s</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sectors written/s</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Writes merged/s</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -240,7 +470,8 @@
     <name>Error.Dialog</name>
     <message>
         <source>OK</source>
-        <translation>Mat eo</translation>
+        <comment>button</comment>
+        <translation type="unfinished">Mat eo</translation>
     </message>
 </context>
 <context>
@@ -263,10 +494,6 @@ Are you sure you want to continue?</source>
 Ha c&apos;hoant ho peus kenderc&apos;hel ganti?</translation>
     </message>
     <message>
-        <source>Cancel</source>
-        <translation>Nullañ</translation>
-    </message>
-    <message>
         <source>End process</source>
         <translation>Echuiñ ar prosesus</translation>
     </message>
@@ -277,18 +504,156 @@ Are you sure you want to continue?</source>
 Ha sur oc&apos;h ho peus c&apos;hoant da genderc&apos;hel ganti?</translation>
     </message>
     <message>
-        <source>End</source>
-        <translation>Fin</translation>
-    </message>
-    <message>
         <source>Force ending this application may cause data loss.
 Are you sure you want to continue?</source>
         <translation>Roadennoù a c&apos;hallfe bezañ kollet en ur rediañ paouez an arload-mañ.
 Ha sur ho peus c&apos;hoant da genderc&apos;hel ganti?</translation>
     </message>
     <message>
+        <source>Cancel</source>
+        <comment>button</comment>
+        <translation type="unfinished">Nullañ</translation>
+    </message>
+    <message>
         <source>Force End</source>
-        <translation>Rediañ kuitaat</translation>
+        <comment>button</comment>
+        <translation type="unfinished">Rediañ kuitaat</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <comment>button</comment>
+        <translation type="unfinished">Fin</translation>
+    </message>
+</context>
+<context>
+    <name>Logout</name>
+    <message>
+        <source>Logout</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MemStatViewWidget</name>
+    <message>
+        <source>Size</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>NetInfoDetailItemDelegate</name>
+    <message>
+        <source>IP address:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Netmask:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Broadcast:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Prefixlen:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scope:</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>NetInfoModel</name>
+    <message>
+        <source>IPv4</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>IPv6</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Connection type</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ESSID</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Link quality</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Signal strength</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Noise level</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MAC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bandwidth</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RX packets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RX bytes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RX errors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RX dropped</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RX overruns</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RX frame</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TX packets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TX bytes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TX errors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TX dropped</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TX overruns</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TX carrier</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -318,6 +683,10 @@ Ha sur ho peus c&apos;hoant da genderc&apos;hel ganti?</translation>
     <message>
         <source>Memory</source>
         <translation>Memor</translation>
+    </message>
+    <message>
+        <source>Receive</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -355,10 +724,6 @@ Ha sur ho peus c&apos;hoant da genderc&apos;hel ganti?</translation>
         <translation>Pellgas</translation>
     </message>
     <message>
-        <source>Disk</source>
-        <translation>Disk</translation>
-    </message>
-    <message>
         <source>Network</source>
         <translation>Rouedad</translation>
     </message>
@@ -369,6 +734,21 @@ Ha sur ho peus c&apos;hoant da genderc&apos;hel ganti?</translation>
     <message>
         <source>Total Sent</source>
         <translation>Kaset en holl</translation>
+    </message>
+    <message>
+        <source>Disks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Process.Loading</name>
+    <message>
+        <source>Loading</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -508,16 +888,18 @@ Ha sur ho peus c&apos;hoant da genderc&apos;hel ganti?</translation>
 <context>
     <name>Process.Table.Custom.Priority.Dialog</name>
     <message>
+        <source>Custom Priority</source>
+        <translation>Priorelezh personelaet</translation>
+    </message>
+    <message>
         <source>Cancel</source>
-        <translation>Nullañ</translation>
+        <comment>button</comment>
+        <translation type="unfinished">Nullañ</translation>
     </message>
     <message>
         <source>Change</source>
-        <translation>Cheñch</translation>
-    </message>
-    <message>
-        <source>Custom Priority</source>
-        <translation>Priorelezh personelaet</translation>
+        <comment>button</comment>
+        <translation type="unfinished">Cheñch</translation>
     </message>
 </context>
 <context>
@@ -565,6 +947,49 @@ Ha sur ho peus c&apos;hoant da genderc&apos;hel ganti?</translation>
     <message>
         <source>Priority</source>
         <translation>Priorelezh</translation>
+    </message>
+    <message>
+        <source>Shared memory</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Virtual memory</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>QObject</name>
+    <message>
+        <source>Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>System Protection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show warnings when the usage exceeds the thresholds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CPU warning threshold (%)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Memory warning threshold (%)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Warning interval (min)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not support</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -635,16 +1060,8 @@ Ha sur ho peus c&apos;hoant da genderc&apos;hel ganti?</translation>
         <translation>Kargañ</translation>
     </message>
     <message>
-        <source>Active</source>
-        <translation>Oberiant</translation>
-    </message>
-    <message>
         <source>Sub</source>
         <translation>Dindan</translation>
-    </message>
-    <message>
-        <source>State</source>
-        <translation>Statud</translation>
     </message>
     <message>
         <source>Description</source>
@@ -657,6 +1074,29 @@ Ha sur ho peus c&apos;hoant da genderc&apos;hel ganti?</translation>
     <message>
         <source>Startup Type</source>
         <translation>Doareoù loc&apos;hañ</translation>
+    </message>
+    <message>
+        <source>Start State</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start Tactic</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>SystemProtectionSetting</name>
+    <message>
+        <source>Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(Modifiable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Range: %1-%2</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -695,15 +1135,27 @@ Ha sur ho peus c&apos;hoant da genderc&apos;hel ganti?</translation>
         <source>Services</source>
         <translation>Servijoù</translation>
     </message>
+    <message>
+        <source>Users</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
-    <name>up %1 days(s)</name>
-    <message numerus="yes">
-        <source>SysInfo.Uptime</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+    <name>User.Account.Operation</name>
+    <message>
+        <source>Edit account information</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>User.Account.Type</name>
+    <message>
+        <source>Administrator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Standard User</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>
