@@ -15,6 +15,7 @@
 #include <QSignalSpy>
 #include <QRegularExpression>
 #include <QtMath>
+#include <QtDBus/QDBusConnection>
 #include <unistd.h>
 
 /***************************************STUB begin*********************************************/
@@ -234,6 +235,11 @@ TEST_F(UT_CPUInfoModel, NFileDescriptors_SystemRunning_ReturnsPositive)
 // hostname(): 非空且与 SysInfo 来源一致
 TEST_F(UT_CPUInfoModel, Hostname_SystemRunning_ReturnsNonEmpty)
 {
+    // 前提：真实桌面环境有 systemd-hostnamed 提供的 org.freedesktop.hostname1
+    // 服务；无 systemd 的环境（如 CI 干净容器，无 1 号进程）服务不存在，
+    // hostname1 接口无响应，用例前提不成立，显式跳过
+    if (!QDBusConnection::systemBus().interface()->isServiceRegistered("org.freedesktop.hostname1"))
+        GTEST_SKIP() << "org.freedesktop.hostname1 service not available";
     // Arrange: 真实系统存在主机名
     ASSERT_NE(m_tester, nullptr);
     // Act: 读取主机名
