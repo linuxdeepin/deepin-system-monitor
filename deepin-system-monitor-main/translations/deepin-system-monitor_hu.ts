@@ -131,7 +131,7 @@
     <name>Cancel</name>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Mégsem</translation>
+        <translation>Mégsem</translation>
     </message>
 </context>
 <context>
@@ -341,19 +341,19 @@
     <name>DBusAlarmNotify</name>
     <message>
         <source>Warning</source>
-        <translation type="unfinished"></translation>
+        <translation>Figyelmeztetés</translation>
     </message>
     <message>
         <source>Your CPU usage is higher than %1%!</source>
-        <translation type="unfinished"></translation>
+        <translation>A processzor használat nagyobb, mint %1%!</translation>
     </message>
     <message>
         <source>Your memory usage is higher than %1%!</source>
-        <translation type="unfinished"></translation>
+        <translation>A memóriahasználat nagyobb, mint %1%!</translation>
     </message>
     <message>
         <source>View</source>
-        <translation type="unfinished">Nézet</translation>
+        <translation>Nézet</translation>
     </message>
 </context>
 <context>
@@ -528,7 +528,7 @@ Are you sure you want to continue?</source>
     <name>Logout</name>
     <message>
         <source>Logout</source>
-        <translation type="unfinished"></translation>
+        <translation>Kijelentkezés</translation>
     </message>
 </context>
 <context>
@@ -1010,11 +1010,11 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>OK</source>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Mégsem</translation>
+        <translation>Mégsem</translation>
     </message>
 </context>
 <context>
@@ -1076,11 +1076,11 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Start State</source>
-        <translation type="unfinished"></translation>
+        <translation>Kezdési állapot</translation>
     </message>
     <message>
         <source>Start Tactic</source>
-        <translation type="unfinished"></translation>
+        <translation>Kezdési taktika</translation>
     </message>
 </context>
 <context>

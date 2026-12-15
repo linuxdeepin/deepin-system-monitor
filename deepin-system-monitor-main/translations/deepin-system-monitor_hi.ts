@@ -5,465 +5,465 @@
     <name>App.About</name>
     <message>
         <source>System Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>सिस्टम मॉनिटर</translation>
     </message>
     <message>
         <source>System Monitor is a tool to monitor realtime system load, view and control processes and services running on your system.</source>
-        <translation type="unfinished"></translation>
+        <translation>सिस्टम मॉनिटर एक ऐसा टूल है जो वास्तविक समय में सिस्टम लोड की निगरानी करता है, और आपके सिस्टम पर चल रही प्रक्रियाओं और सेवाओं को देखने और नियंत्रित करने की सुविधा देता है।</translation>
     </message>
 </context>
 <context>
     <name>BaseDetailViewWidget</name>
     <message>
         <source>Hide details</source>
-        <translation type="unfinished"></translation>
+        <translation>विवरण छिपाएं</translation>
     </message>
     <message>
         <source>Overall utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>कुल उपयोग</translation>
     </message>
     <message>
         <source>Individual utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>व्यक्तिगत उपयोग</translation>
     </message>
 </context>
 <context>
     <name>BlockDevItemWidget</name>
     <message>
         <source>Read</source>
-        <translation type="unfinished"></translation>
+        <translation>पढ़ें</translation>
     </message>
     <message>
         <source>Write</source>
-        <translation type="unfinished"></translation>
+        <translation>लिखें</translation>
     </message>
 </context>
 <context>
     <name>CPUDetailGrapTableItem</name>
     <message>
         <source>60 seconds</source>
-        <translation type="unfinished"></translation>
+        <translation>60 सेकंड</translation>
     </message>
 </context>
 <context>
     <name>CPUInfoModel</name>
     <message>
         <source>%1 days %2 hours %3 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 दिन %2 घंटे %3 मिनट</translation>
     </message>
 </context>
 <context>
     <name>CPUSummaryTableModel</name>
     <message>
         <source>Utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>उपयोग</translation>
     </message>
     <message>
         <source>Current frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>वर्तमान आवृत्ति</translation>
     </message>
     <message>
         <source>Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>आवृत्ति</translation>
     </message>
     <message>
         <source>Sockets</source>
-        <translation type="unfinished"></translation>
+        <translation>सॉकेट</translation>
     </message>
     <message>
         <source>Logical processors</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉजिकल प्रोसेसर</translation>
     </message>
     <message>
         <source>Virtualization</source>
-        <translation type="unfinished"></translation>
+        <translation>वर्चुअलाइजेशन</translation>
     </message>
     <message>
         <source>L1i cache</source>
-        <translation type="unfinished"></translation>
+        <translation>L1i कैश</translation>
     </message>
     <message>
         <source>L1d cache</source>
-        <translation type="unfinished"></translation>
+        <translation>L1d कैश</translation>
     </message>
     <message>
         <source>L2 cache</source>
-        <translation type="unfinished"></translation>
+        <translation>L2 कैश</translation>
     </message>
     <message>
         <source>L3 cache</source>
-        <translation type="unfinished"></translation>
+        <translation>L3 कैश</translation>
     </message>
     <message>
         <source>Load average</source>
-        <translation type="unfinished"></translation>
+        <translation>औसत लोड</translation>
     </message>
     <message>
         <source>File descriptors</source>
-        <translation type="unfinished"></translation>
+        <translation>फ़ाइल डिस्क्रिप्टर</translation>
     </message>
     <message>
         <source>Processes</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रक्रियाएँ</translation>
     </message>
     <message>
         <source>Threads</source>
-        <translation type="unfinished"></translation>
+        <translation>थ्रेड्स</translation>
     </message>
     <message>
         <source>Host name</source>
-        <translation type="unfinished"></translation>
+        <translation>होस्ट नाम</translation>
     </message>
     <message>
         <source>OS type</source>
-        <translation type="unfinished"></translation>
+        <translation>OS प्रकार</translation>
     </message>
     <message>
         <source>Version</source>
-        <translation type="unfinished"></translation>
+        <translation>संस्करण</translation>
     </message>
     <message>
         <source>Up time</source>
-        <translation type="unfinished"></translation>
+        <translation>अपटाइम</translation>
     </message>
 </context>
 <context>
     <name>Cancel</name>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>रद्द करें</translation>
     </message>
 </context>
 <context>
     <name>ChartViewWidget</name>
     <message>
         <source>60 seconds</source>
-        <translation type="unfinished"></translation>
+        <translation>60 सेकंड</translation>
     </message>
 </context>
 <context>
     <name>Common.Search</name>
     <message>
         <source>No search results</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई खोज परिणाम नहीं</translation>
     </message>
 </context>
 <context>
     <name>CompactCpuMonitor</name>
     <message>
         <source>Details</source>
-        <translation type="unfinished"></translation>
+        <translation>विवरण</translation>
     </message>
 </context>
 <context>
     <name>CpuMonitor</name>
     <message>
         <source>Details</source>
-        <translation type="unfinished"></translation>
+        <translation>विवरण</translation>
     </message>
 </context>
 <context>
     <name>DBus.Unit.Active.State</name>
     <message>
         <source>active</source>
-        <translation type="unfinished"></translation>
+        <translation>सक्रिय</translation>
     </message>
     <message>
         <source>reloading</source>
-        <translation type="unfinished"></translation>
+        <translation>पुनः लोड हो रहा है</translation>
     </message>
     <message>
         <source>inactive</source>
-        <translation type="unfinished"></translation>
+        <translation>निष्क्रिय</translation>
     </message>
     <message>
         <source>failed</source>
-        <translation type="unfinished"></translation>
+        <translation>विफल</translation>
     </message>
     <message>
         <source>activating</source>
-        <translation type="unfinished"></translation>
+        <translation>सक्रिय हो रहा है</translation>
     </message>
     <message>
         <source>deactivating</source>
-        <translation type="unfinished"></translation>
+        <translation>निष्क्रिय हो रहा है</translation>
     </message>
 </context>
 <context>
     <name>DBus.Unit.Load.State</name>
     <message>
         <source>stub</source>
-        <translation type="unfinished"></translation>
+        <translation>स्टब</translation>
     </message>
     <message>
         <source>not-found</source>
-        <translation type="unfinished"></translation>
+        <translation>नहीं मिला</translation>
     </message>
     <message>
         <source>bad-setting</source>
-        <translation type="unfinished"></translation>
+        <translation>गलत सेटिंग</translation>
     </message>
     <message>
         <source>error</source>
-        <translation type="unfinished"></translation>
+        <translation>त्रुटि</translation>
     </message>
     <message>
         <source>merged</source>
-        <translation type="unfinished"></translation>
+        <translation>मर्ज किया गया</translation>
     </message>
     <message>
         <source>masked</source>
-        <translation type="unfinished"></translation>
+        <translation>मास्क किया गया</translation>
     </message>
     <message>
         <source>loaded</source>
-        <translation type="unfinished"></translation>
+        <translation>लोड किया गया</translation>
     </message>
 </context>
 <context>
     <name>DBus.Unit.Startup.Mode</name>
     <message>
         <source>N/A</source>
-        <translation type="unfinished"></translation>
+        <translation>लागू नहीं</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>स्वचालित</translation>
     </message>
     <message>
         <source>Manual</source>
-        <translation type="unfinished"></translation>
+        <translation>मैनुअल</translation>
     </message>
 </context>
 <context>
     <name>DBus.Unit.State</name>
     <message>
         <source>enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>सक्षम</translation>
     </message>
     <message>
         <source>disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>अक्षम</translation>
     </message>
     <message>
         <source>static</source>
-        <translation type="unfinished"></translation>
+        <translation>स्थिर</translation>
     </message>
     <message>
         <source>transient</source>
-        <translation type="unfinished"></translation>
+        <translation>अस्थायी</translation>
     </message>
     <message>
         <source>indirect</source>
-        <translation type="unfinished"></translation>
+        <translation>अप्रत्यक्ष</translation>
     </message>
     <message>
         <source>enabled-runtime</source>
-        <translation type="unfinished"></translation>
+        <translation>रनटाइम सक्षम</translation>
     </message>
     <message>
         <source>masked</source>
-        <translation type="unfinished"></translation>
+        <translation>मास्क किया गया</translation>
     </message>
     <message>
         <source>generated</source>
-        <translation type="unfinished"></translation>
+        <translation>उत्पन्न</translation>
     </message>
 </context>
 <context>
     <name>DBus.Unit.Sub.State</name>
     <message>
         <source>dead</source>
-        <translation type="unfinished"></translation>
+        <translation>बंद</translation>
     </message>
     <message>
         <source>start-pre</source>
-        <translation type="unfinished"></translation>
+        <translation>प्री-स्टार्ट</translation>
     </message>
     <message>
         <source>start</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रारंभ</translation>
     </message>
     <message>
         <source>start-post</source>
-        <translation type="unfinished"></translation>
+        <translation>पोस्ट-स्टार्ट</translation>
     </message>
     <message>
         <source>running</source>
-        <translation type="unfinished"></translation>
+        <translation>चल रहा है</translation>
     </message>
     <message>
         <source>exited</source>
-        <translation type="unfinished"></translation>
+        <translation>बाहर निकला</translation>
     </message>
     <message>
         <source>reload</source>
-        <translation type="unfinished"></translation>
+        <translation>पुनः लोड करें</translation>
     </message>
     <message>
         <source>stop</source>
-        <translation type="unfinished"></translation>
+        <translation>रोकें</translation>
     </message>
     <message>
         <source>stop-watchdog</source>
-        <translation type="unfinished"></translation>
+        <translation>वॉचडॉग रोकें</translation>
     </message>
     <message>
         <source>stop-sigterm</source>
-        <translation type="unfinished"></translation>
+        <translation>SIGTERM रोकें</translation>
     </message>
     <message>
         <source>stop-sigkill</source>
-        <translation type="unfinished"></translation>
+        <translation>SIGKILL रोकें</translation>
     </message>
     <message>
         <source>stop-post</source>
-        <translation type="unfinished"></translation>
+        <translation>पोस्ट-स्टॉप</translation>
     </message>
     <message>
         <source>final-sigterm</source>
-        <translation type="unfinished"></translation>
+        <translation>अंतिम SIGTERM</translation>
     </message>
     <message>
         <source>final-sigkill</source>
-        <translation type="unfinished"></translation>
+        <translation>अंतिम SIGKILL</translation>
     </message>
     <message>
         <source>failed</source>
-        <translation type="unfinished"></translation>
+        <translation>विफल</translation>
     </message>
     <message>
         <source>auto-restart</source>
-        <translation type="unfinished"></translation>
+        <translation>ऑटो-रीस्टार्ट</translation>
     </message>
 </context>
 <context>
     <name>DBusAlarmNotify</name>
     <message>
         <source>Warning</source>
-        <translation type="unfinished"></translation>
+        <translation>चेतावनी</translation>
     </message>
     <message>
         <source>Your CPU usage is higher than %1%!</source>
-        <translation type="unfinished"></translation>
+        <translation>आपका CPU उपयोग %1% से अधिक है!</translation>
     </message>
     <message>
         <source>Your memory usage is higher than %1%!</source>
-        <translation type="unfinished"></translation>
+        <translation>आपका मेमोरी उपयोग %1% से अधिक है!</translation>
     </message>
     <message>
         <source>View</source>
-        <translation type="unfinished"></translation>
+        <translation>देखें</translation>
     </message>
 </context>
 <context>
     <name>DeailTableModel</name>
     <message>
         <source>Used</source>
-        <translation type="unfinished"></translation>
+        <translation>उपयोग किया गया</translation>
     </message>
     <message>
         <source>Available</source>
-        <translation type="unfinished"></translation>
+        <translation>उपलब्ध</translation>
     </message>
     <message>
         <source>Shared</source>
-        <translation type="unfinished"></translation>
+        <translation>साझा</translation>
     </message>
     <message>
         <source>Cached</source>
-        <translation type="unfinished"></translation>
+        <translation>कैश किया गया</translation>
     </message>
     <message>
         <source>Buffers</source>
-        <translation type="unfinished"></translation>
+        <translation>बफ़र्स</translation>
     </message>
     <message>
         <source>Cached swap</source>
-        <translation type="unfinished"></translation>
+        <translation>कैश स्वैप</translation>
     </message>
     <message>
         <source>Active</source>
-        <translation type="unfinished"></translation>
+        <translation>सक्रिय</translation>
     </message>
     <message>
         <source>Inactive</source>
-        <translation type="unfinished"></translation>
+        <translation>निष्क्रिय</translation>
     </message>
     <message>
         <source>Dirty</source>
-        <translation type="unfinished"></translation>
+        <translation>गंदा</translation>
     </message>
     <message>
         <source>Mapped</source>
-        <translation type="unfinished"></translation>
+        <translation>मैप किया गया</translation>
     </message>
     <message>
         <source>Total swap</source>
-        <translation type="unfinished"></translation>
+        <translation>कुल स्वैप</translation>
     </message>
     <message>
         <source>Free swap</source>
-        <translation type="unfinished"></translation>
+        <translation>मुक्त स्वैप</translation>
     </message>
     <message>
         <source>Slab</source>
-        <translation type="unfinished"></translation>
+        <translation>स्लैब</translation>
     </message>
 </context>
 <context>
     <name>DeailTableModelBlock</name>
     <message>
         <source>Read speed</source>
-        <translation type="unfinished"></translation>
+        <translation>पढ़ने की गति</translation>
     </message>
     <message>
         <source>Write speed</source>
-        <translation type="unfinished"></translation>
+        <translation>लिखने की गति</translation>
     </message>
     <message>
         <source>Capacity</source>
-        <translation type="unfinished"></translation>
+        <translation>क्षमता</translation>
     </message>
     <message>
         <source>Sectors read</source>
-        <translation type="unfinished"></translation>
+        <translation>पढ़े गए सेक्टर</translation>
     </message>
     <message>
         <source>Reads/s</source>
-        <translation type="unfinished"></translation>
+        <translation>रीड्स/से</translation>
     </message>
     <message>
         <source>Sectors read/s</source>
-        <translation type="unfinished"></translation>
+        <translation>सेक्टर रीड/से</translation>
     </message>
     <message>
         <source>Reads merged/s</source>
-        <translation type="unfinished"></translation>
+        <translation>मर्ज रीड्स/से</translation>
     </message>
     <message>
         <source>Sectors written</source>
-        <translation type="unfinished"></translation>
+        <translation>लिखे गए सेक्टर</translation>
     </message>
     <message>
         <source>Writes completed </source>
-        <translation type="unfinished"></translation>
+        <translation>पूर्ण लिखाई </translation>
     </message>
     <message>
         <source>Writes merged</source>
-        <translation type="unfinished"></translation>
+        <translation>मर्ज लिखाई</translation>
     </message>
     <message>
         <source>Writes/s</source>
-        <translation type="unfinished"></translation>
+        <translation>राइट्स/से</translation>
     </message>
     <message>
         <source>Sectors written/s</source>
-        <translation type="unfinished"></translation>
+        <translation>सेक्टर राइट/से</translation>
     </message>
     <message>
         <source>Writes merged/s</source>
-        <translation type="unfinished"></translation>
+        <translation>मर्ज राइट्स/से</translation>
     </message>
 </context>
 <context>
@@ -471,18 +471,18 @@
     <message>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>ठीक है</translation>
     </message>
 </context>
 <context>
     <name>Help.Shortcut.System</name>
     <message>
         <source>System</source>
-        <translation type="unfinished"></translation>
+        <translation>सिस्टम</translation>
     </message>
     <message>
         <source>Display shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>शॉर्टकट दिखाएँ</translation>
     </message>
 </context>
 <context>
@@ -490,669 +490,672 @@
     <message>
         <source>Ending this process may cause data loss.
 Are you sure you want to continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>इस प्रक्रिया को समाप्त करने से डेटा हानि हो सकती है।
+क्या आप वाकई जारी रखना चाहते हैं?</translation>
     </message>
     <message>
         <source>End process</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रक्रिया समाप्त करें</translation>
     </message>
     <message>
         <source>Force ending this process may cause data loss.
 Are you sure you want to continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>इस प्रक्रिया को ज़बरदस्ती समाप्त करने से डेटा हानि हो सकती है।
+क्या आप वाकई जारी रखना चाहते हैं?</translation>
     </message>
     <message>
         <source>Force ending this application may cause data loss.
 Are you sure you want to continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>इस एप्लिकेशन को ज़बरदस्ती समाप्त करने से डेटा हानि हो सकती है।
+क्या आप वाकई जारी रखना चाहते हैं?</translation>
     </message>
     <message>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>रद्द करें</translation>
     </message>
     <message>
         <source>Force End</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>ज़बरदस्ती समाप्त करें</translation>
     </message>
     <message>
         <source>End</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>अंदर</translation>
     </message>
 </context>
 <context>
     <name>Logout</name>
     <message>
         <source>Logout</source>
-        <translation type="unfinished"></translation>
+        <translation>लॉग आउट</translation>
     </message>
 </context>
 <context>
     <name>MainWindow</name>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>सेटिंग्स</translation>
     </message>
 </context>
 <context>
     <name>MemStatViewWidget</name>
     <message>
         <source>Size</source>
-        <translation type="unfinished"></translation>
+        <translation>आकार</translation>
     </message>
 </context>
 <context>
     <name>NetInfoDetailItemDelegate</name>
     <message>
         <source>IP address:</source>
-        <translation type="unfinished"></translation>
+        <translation>IP पता:</translation>
     </message>
     <message>
         <source>Netmask:</source>
-        <translation type="unfinished"></translation>
+        <translation>नेटमास्क:</translation>
     </message>
     <message>
         <source>Broadcast:</source>
-        <translation type="unfinished"></translation>
+        <translation>ब्रॉडकास्ट:</translation>
     </message>
     <message>
         <source>Prefixlen:</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रीफ़िक्सलेन:</translation>
     </message>
     <message>
         <source>Scope:</source>
-        <translation type="unfinished"></translation>
+        <translation>स्कोप:</translation>
     </message>
 </context>
 <context>
     <name>NetInfoModel</name>
     <message>
         <source>Connection type</source>
-        <translation type="unfinished"></translation>
+        <translation>कनेक्शन प्रकार</translation>
     </message>
     <message>
         <source>ESSID</source>
-        <translation type="unfinished"></translation>
+        <translation>ESSID</translation>
     </message>
     <message>
         <source>Link quality</source>
-        <translation type="unfinished"></translation>
+        <translation>लिंक गुणवत्ता</translation>
     </message>
     <message>
         <source>Signal strength</source>
-        <translation type="unfinished"></translation>
+        <translation>सिग्नल शक्ति</translation>
     </message>
     <message>
         <source>Noise level</source>
-        <translation type="unfinished"></translation>
+        <translation>शोर स्तर</translation>
     </message>
     <message>
         <source>MAC</source>
-        <translation type="unfinished"></translation>
+        <translation>MAC</translation>
     </message>
     <message>
         <source>Bandwidth</source>
-        <translation type="unfinished"></translation>
+        <translation>बैंडविड्थ</translation>
     </message>
     <message>
         <source>RX packets</source>
-        <translation type="unfinished"></translation>
+        <translation>RX पैकेट</translation>
     </message>
     <message>
         <source>RX bytes</source>
-        <translation type="unfinished"></translation>
+        <translation>RX बाइट्स</translation>
     </message>
     <message>
         <source>RX errors</source>
-        <translation type="unfinished"></translation>
+        <translation>RX त्रुटियाँ</translation>
     </message>
     <message>
         <source>RX dropped</source>
-        <translation type="unfinished"></translation>
+        <translation>RX ड्रॉप</translation>
     </message>
     <message>
         <source>RX overruns</source>
-        <translation type="unfinished"></translation>
+        <translation>RX ओवररन</translation>
     </message>
     <message>
         <source>RX frame</source>
-        <translation type="unfinished"></translation>
+        <translation>RX फ़्रेम</translation>
     </message>
     <message>
         <source>TX packets</source>
-        <translation type="unfinished"></translation>
+        <translation>TX पैकेट</translation>
     </message>
     <message>
         <source>TX bytes</source>
-        <translation type="unfinished"></translation>
+        <translation>TX बाइट्स</translation>
     </message>
     <message>
         <source>TX errors</source>
-        <translation type="unfinished"></translation>
+        <translation>TX त्रुटियाँ</translation>
     </message>
     <message>
         <source>TX overruns</source>
-        <translation type="unfinished"></translation>
+        <translation>TX ओवररन</translation>
     </message>
     <message>
         <source>TX carrier</source>
-        <translation type="unfinished"></translation>
+        <translation>TX कैरियर</translation>
     </message>
     <message>
         <source>IPv4</source>
-        <translation type="unfinished"></translation>
+        <translation>IPv4</translation>
     </message>
     <message>
         <source>IPv6</source>
-        <translation type="unfinished"></translation>
+        <translation>IPv6</translation>
     </message>
     <message>
         <source>TX dropped</source>
-        <translation type="unfinished"></translation>
+        <translation>TX ड्रॉप</translation>
     </message>
 </context>
 <context>
     <name>Process.Attributes.Dialog</name>
     <message>
         <source>Command line</source>
-        <translation type="unfinished"></translation>
+        <translation>कमांड लाइन</translation>
     </message>
     <message>
         <source>Start time</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रारंभ समय</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>नाम</translation>
     </message>
 </context>
 <context>
     <name>Process.Choose.Window.Dialog</name>
     <message>
         <source>Click the application you want to end</source>
-        <translation type="unfinished"></translation>
+        <translation>उस एप्लिकेशन पर क्लिक करें जिसे आप समाप्त करना चाहते हैं</translation>
     </message>
 </context>
 <context>
     <name>Process.Graph.Title</name>
     <message>
         <source>Memory</source>
-        <translation type="unfinished"></translation>
+        <translation>मेमोरी</translation>
     </message>
     <message>
         <source>Receive</source>
-        <translation type="unfinished"></translation>
+        <translation>प्राप्त करें</translation>
     </message>
 </context>
 <context>
     <name>Process.Graph.View</name>
     <message>
         <source>CPU</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU</translation>
     </message>
     <message>
         <source>Disk read</source>
-        <translation type="unfinished"></translation>
+        <translation>डिस्क पठन</translation>
     </message>
     <message>
         <source>Disk write</source>
-        <translation type="unfinished"></translation>
+        <translation>डिस्क लेखन</translation>
     </message>
     <message>
         <source>Memory</source>
-        <translation type="unfinished"></translation>
+        <translation>मेमोरी</translation>
     </message>
     <message>
         <source>Swap</source>
-        <translation type="unfinished"></translation>
+        <translation>स्वैप</translation>
     </message>
     <message>
         <source>Not enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>सक्षम नहीं</translation>
     </message>
     <message>
         <source>Download</source>
-        <translation type="unfinished"></translation>
+        <translation>डाउनलोड</translation>
     </message>
     <message>
         <source>Upload</source>
-        <translation type="unfinished"></translation>
+        <translation>अपलोड करें</translation>
     </message>
     <message>
         <source>Network</source>
-        <translation type="unfinished"></translation>
+        <translation>नेटवर्क</translation>
     </message>
     <message>
         <source>Total Received</source>
-        <translation type="unfinished"></translation>
+        <translation>कुल प्राप्त</translation>
     </message>
     <message>
         <source>Total Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>कुल भेजा गया</translation>
     </message>
     <message>
         <source>Send</source>
-        <translation type="unfinished"></translation>
+        <translation>भेजें</translation>
     </message>
     <message>
         <source>Disks</source>
-        <translation type="unfinished"></translation>
+        <translation>डिस्क</translation>
     </message>
 </context>
 <context>
     <name>Process.Loading</name>
     <message>
         <source>Loading</source>
-        <translation type="unfinished"></translation>
+        <translation>लोड हो रहा है</translation>
     </message>
 </context>
 <context>
     <name>Process.Priority</name>
     <message>
         <source>Very high</source>
-        <translation type="unfinished"></translation>
+        <translation>बहुत उच्च</translation>
     </message>
     <message>
         <source>High</source>
-        <translation type="unfinished"></translation>
+        <translation>उच्च</translation>
     </message>
     <message>
         <source>Normal</source>
-        <translation type="unfinished"></translation>
+        <translation>सामान्य</translation>
     </message>
     <message>
         <source>Low</source>
-        <translation type="unfinished"></translation>
+        <translation>निम्न</translation>
     </message>
     <message>
         <source>Very low</source>
-        <translation type="unfinished"></translation>
+        <translation>बहुत निम्न</translation>
     </message>
     <message>
         <source>Custom</source>
-        <translation type="unfinished"></translation>
+        <translation>स्वयं के द्वारा</translation>
     </message>
     <message>
         <source>Invalid</source>
-        <translation type="unfinished"></translation>
+        <translation>अमान्य</translation>
     </message>
     <message>
         <source>PID: %1, Error: [%2] %3</source>
-        <translation type="unfinished"></translation>
+        <translation>PID: %1, त्रुटि: [%2] %3</translation>
     </message>
     <message>
         <source>Failed to change process priority</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रक्रिया की प्राथमिकता बदलने में विफल</translation>
     </message>
 </context>
 <context>
     <name>Process.Show.Mode</name>
     <message>
         <source>Applications</source>
-        <translation type="unfinished"></translation>
+        <translation>अनुप्रयोग</translation>
     </message>
     <message>
         <source>My processes</source>
-        <translation type="unfinished"></translation>
+        <translation>मेरी प्रक्रियाएँ</translation>
     </message>
     <message>
         <source>All processes</source>
-        <translation type="unfinished"></translation>
+        <translation>सभी प्रक्रियाएँ</translation>
     </message>
 </context>
 <context>
     <name>Process.Signal</name>
     <message>
         <source>Failed to pause process</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रक्रिया को रोकने में विफल</translation>
     </message>
     <message>
         <source>Failed to resume process</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रक्रिया फिर से शुरू करने में विफल</translation>
     </message>
     <message>
         <source>Failed to kill process</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रक्रिया को मारने में विफल</translation>
     </message>
     <message>
         <source>Unknown error</source>
-        <translation type="unfinished"></translation>
+        <translation>अज्ञात त्रुटि</translation>
     </message>
     <message>
         <source>Failed in sending signal to process</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रक्रिया को सिग्नल भेजने में विफल</translation>
     </message>
     <message>
         <source>Failed to end process</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रक्रिया समाप्त करने में विफल</translation>
     </message>
 </context>
 <context>
     <name>Process.Summary</name>
     <message>
         <source>(%1 applications and %2 processes are running)</source>
-        <translation type="unfinished"></translation>
+        <translation>(%1 एप्लिकेशन और %2 प्रक्रियाएँ चल रही हैं)</translation>
     </message>
 </context>
 <context>
     <name>Process.Table</name>
     <message>
         <source>No response</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई जवाब नहीं</translation>
     </message>
     <message>
         <source>Suspend</source>
-        <translation type="unfinished"></translation>
+        <translation>सस्पेंड</translation>
     </message>
     <message>
         <source>Tray</source>
-        <translation type="unfinished"></translation>
+        <translation>ट्रे</translation>
     </message>
 </context>
 <context>
     <name>Process.Table.Context.Menu</name>
     <message>
         <source>View command location</source>
-        <translation type="unfinished"></translation>
+        <translation>कमांड स्थान देखें</translation>
     </message>
     <message>
         <source>Properties</source>
-        <translation type="unfinished"></translation>
+        <translation>विशेषताएँ</translation>
     </message>
     <message>
         <source>End process</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रक्रिया समाप्त करें</translation>
     </message>
     <message>
         <source>Resume process</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रक्रिया फिर से शुरू करें</translation>
     </message>
     <message>
         <source>Kill process</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रक्रिया को मारें</translation>
     </message>
     <message>
         <source>Change priority</source>
-        <translation type="unfinished"></translation>
+        <translation>प्राथमिकता बदलें</translation>
     </message>
     <message>
         <source>Suspend process</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रक्रिया सस्पेंड करें</translation>
     </message>
 </context>
 <context>
     <name>Process.Table.Custom.Priority.Dialog</name>
     <message>
         <source>Custom Priority</source>
-        <translation type="unfinished"></translation>
+        <translation>कस्टम प्राथमिकता</translation>
     </message>
     <message>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>रद्द करें</translation>
     </message>
     <message>
         <source>Change</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>बदलें</translation>
     </message>
 </context>
 <context>
     <name>Process.Table.Header</name>
     <message>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>नाम</translation>
     </message>
     <message>
         <source>CPU</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU</translation>
     </message>
     <message>
         <source>Memory</source>
-        <translation type="unfinished"></translation>
+        <translation>मेमोरी</translation>
     </message>
     <message>
         <source>Disk write</source>
-        <translation type="unfinished"></translation>
+        <translation>डिस्क लेखन</translation>
     </message>
     <message>
         <source>Disk read</source>
-        <translation type="unfinished"></translation>
+        <translation>डिस्क पठन</translation>
     </message>
     <message>
         <source>Download</source>
-        <translation type="unfinished"></translation>
+        <translation>डाउनलोड</translation>
     </message>
     <message>
         <source>Upload</source>
-        <translation type="unfinished"></translation>
+        <translation>अपलोड करें</translation>
     </message>
     <message>
         <source>PID</source>
-        <translation type="unfinished"></translation>
+        <translation>PID</translation>
     </message>
     <message>
         <source>User</source>
-        <translation type="unfinished"></translation>
+        <translation>उपयोक्ता</translation>
     </message>
     <message>
         <source>Nice</source>
-        <translation type="unfinished"></translation>
+        <translation>Nice</translation>
     </message>
     <message>
         <source>Priority</source>
-        <translation type="unfinished"></translation>
+        <translation>प्राथमिकता</translation>
     </message>
     <message>
         <source>Shared memory</source>
-        <translation type="unfinished"></translation>
+        <translation>साझा मेमोरी</translation>
     </message>
     <message>
         <source>Virtual memory</source>
-        <translation type="unfinished"></translation>
+        <translation>वर्चुअल मेमोरी</translation>
     </message>
 </context>
 <context>
     <name>QObject</name>
     <message>
         <source>Not support</source>
-        <translation type="unfinished"></translation>
+        <translation>समर्थित नहीं</translation>
     </message>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>सेटिंग्स</translation>
     </message>
     <message>
         <source>System Protection</source>
-        <translation type="unfinished"></translation>
+        <translation>सिस्टम सुरक्षा</translation>
     </message>
     <message>
         <source>Show warnings when the usage exceeds the thresholds</source>
-        <translation type="unfinished"></translation>
+        <translation>उपयोग सीमा से अधिक होने पर चेतावनी दिखाएँ</translation>
     </message>
     <message>
         <source>CPU warning threshold (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU चेतावनी सीमा (%)</translation>
     </message>
     <message>
         <source>Memory warning threshold (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>मेमोरी चेतावनी सीमा (%)</translation>
     </message>
     <message>
         <source>Warning interval (min)</source>
-        <translation type="unfinished"></translation>
+        <translation>चेतावनी अंतराल (मिनट)</translation>
     </message>
     <message>
         <source>Notifications</source>
-        <translation type="unfinished"></translation>
+        <translation>सूचनाएँ</translation>
     </message>
 </context>
 <context>
     <name>Service.Action.Set.Startup.Mode</name>
     <message>
         <source>Failed to set service startup type</source>
-        <translation type="unfinished"></translation>
+        <translation>सेवा प्रारंभ प्रकार सेट करने में विफल</translation>
     </message>
     <message>
         <source>Error: Failed to set service startup type due to the crashed sub process.</source>
-        <translation type="unfinished"></translation>
+        <translation>त्रुटि: उप-प्रक्रिया क्रैश होने के कारण सेवा प्रारंभ प्रकार सेट करने में विफल।</translation>
     </message>
 </context>
 <context>
     <name>Service.Instance.Name.Dialog</name>
     <message>
         <source>Service instance name</source>
-        <translation type="unfinished"></translation>
+        <translation>सेवा इंस्टेंस नाम</translation>
     </message>
     <message>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>ठीक है</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>रद्द करें</translation>
     </message>
 </context>
 <context>
     <name>Service.Table.Context.Menu</name>
     <message>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>रिफ्रेश करें</translation>
     </message>
     <message>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>आरंभ करें</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>रोकें</translation>
     </message>
     <message>
         <source>Restart</source>
-        <translation type="unfinished"></translation>
+        <translation>पुनः प्रारंभ करें</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>स्वचालित</translation>
     </message>
     <message>
         <source>Manual</source>
-        <translation type="unfinished"></translation>
+        <translation>मैनुअल</translation>
     </message>
     <message>
         <source>Startup type</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रारंभ प्रकार</translation>
     </message>
 </context>
 <context>
     <name>Service.Table.Header</name>
     <message>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>नाम</translation>
     </message>
     <message>
         <source>Load</source>
-        <translation type="unfinished"></translation>
+        <translation>लोड</translation>
     </message>
     <message>
         <source>Sub</source>
-        <translation type="unfinished"></translation>
+        <translation>उप</translation>
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished"></translation>
+        <translation>विवरण</translation>
     </message>
     <message>
         <source>PID</source>
-        <translation type="unfinished"></translation>
+        <translation>PID</translation>
     </message>
     <message>
         <source>Startup Type</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रारंभ प्रकार</translation>
     </message>
     <message>
         <source>Start State</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रारंभ स्थिति</translation>
     </message>
     <message>
         <source>Start Tactic</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रारंभ रणनीति</translation>
     </message>
 </context>
 <context>
     <name>SystemProtectionSetting</name>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>सेटिंग्स</translation>
     </message>
     <message>
         <source>(Modifiable)</source>
-        <translation type="unfinished"></translation>
+        <translation>(संशोधन योग्य)</translation>
     </message>
     <message>
         <source>Range: %1-%2</source>
-        <translation type="unfinished"></translation>
+        <translation>सीमा: %1-%2</translation>
     </message>
 </context>
 <context>
     <name>Title.Bar.Context.Menu</name>
     <message>
         <source>Force end application</source>
-        <translation type="unfinished"></translation>
+        <translation>एप्लिकेशन ज़बरदस्ती समाप्त करें</translation>
     </message>
     <message>
         <source>Expand</source>
-        <translation type="unfinished"></translation>
+        <translation>विस्तारित करें</translation>
     </message>
     <message>
         <source>Compact</source>
-        <translation type="unfinished"></translation>
+        <translation>संक्षिप्त करें</translation>
     </message>
     <message>
         <source>View</source>
-        <translation type="unfinished"></translation>
+        <translation>देखें</translation>
     </message>
 </context>
 <context>
     <name>Title.Bar.Search</name>
     <message>
         <source>Search</source>
-        <translation type="unfinished"></translation>
+        <translation>खोजें</translation>
     </message>
 </context>
 <context>
     <name>Title.Bar.Switch</name>
     <message>
         <source>Processes</source>
-        <translation type="unfinished"></translation>
+        <translation>प्रक्रियाएँ</translation>
     </message>
     <message>
         <source>Services</source>
-        <translation type="unfinished"></translation>
+        <translation>सेवाएँ</translation>
     </message>
     <message>
         <source>Users</source>
-        <translation type="unfinished"></translation>
+        <translation>उपयोगकर्ता</translation>
     </message>
 </context>
 <context>
     <name>User.Account.Operation</name>
     <message>
         <source>Edit account information</source>
-        <translation type="unfinished"></translation>
+        <translation>खाता जानकारी संपादित करें</translation>
     </message>
 </context>
 <context>
     <name>User.Account.Type</name>
     <message>
         <source>Administrator</source>
-        <translation type="unfinished"></translation>
+        <translation>व्यवस्थापक</translation>
     </message>
     <message>
         <source>Standard User</source>
-        <translation type="unfinished"></translation>
+        <translation>मानक उपयोगकर्ता</translation>
     </message>
 </context>
 </TS>

@@ -5,465 +5,465 @@
     <name>App.About</name>
     <message>
         <source>System Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕິດຕາມລະບົບ</translation>
     </message>
     <message>
         <source>System Monitor is a tool to monitor realtime system load, view and control processes and services running on your system.</source>
-        <translation type="unfinished"></translation>
+        <translation>ບັນທຶກລະບົບແມ່ນເຄື່ອງມືເພື່ອຕິດຕາມການໂຫຼດລະບົບຕົວຈິງ, ຕິດຕາມແລະຄຸ້ມຄອງຂະບວນການແລະບໍລິການທີ່ແທນຄວາມຮູ້ສຶກໃນລະບົບຂອງທ່ານ.</translation>
     </message>
 </context>
 <context>
     <name>BaseDetailViewWidget</name>
     <message>
         <source>Hide details</source>
-        <translation type="unfinished"></translation>
+        <translation>ດຶບລາຍລະອຽດ</translation>
     </message>
     <message>
         <source>Overall utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>ການໃຊ້ງານທັງໝົດ</translation>
     </message>
     <message>
         <source>Individual utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>ການໃຊ້ງານຕົວຕົນ</translation>
     </message>
 </context>
 <context>
     <name>BlockDevItemWidget</name>
     <message>
         <source>Read</source>
-        <translation type="unfinished"></translation>
+        <translation>ອ່ານ</translation>
     </message>
     <message>
         <source>Write</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂຽນ</translation>
     </message>
 </context>
 <context>
     <name>CPUDetailGrapTableItem</name>
     <message>
         <source>60 seconds</source>
-        <translation type="unfinished"></translation>
+        <translation>60 ວິນາທີ</translation>
     </message>
 </context>
 <context>
     <name>CPUInfoModel</name>
     <message>
         <source>%1 days %2 hours %3 minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ວັນ %2 ຊົ່ວໂມງ %3 ນາທີ</translation>
     </message>
 </context>
 <context>
     <name>CPUSummaryTableModel</name>
     <message>
         <source>Utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>ການໃຊ້ງານ</translation>
     </message>
     <message>
         <source>Current frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມຖີ່ປັດຈຸບັນ</translation>
     </message>
     <message>
         <source>Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມຖີ່ສະເລ່ຍ</translation>
     </message>
     <message>
         <source>Sockets</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຄື່ອງຕິດຕໍ່</translation>
     </message>
     <message>
         <source>Logical processors</source>
-        <translation type="unfinished"></translation>
+        <translation>ໂປຣເຊສເຊີຕົກລົງ</translation>
     </message>
     <message>
         <source>Virtualization</source>
-        <translation type="unfinished"></translation>
+        <translation>ການຈັດຕັ້ງເຄື່ອງຈັກຈຳເພາະ</translation>
     </message>
     <message>
         <source>L1i cache</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄີ່ງ L1i</translation>
     </message>
     <message>
         <source>L1d cache</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄີ່ງ L1d</translation>
     </message>
     <message>
         <source>L2 cache</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄີ່ງ L2</translation>
     </message>
     <message>
         <source>L3 cache</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄີ່ງ L3</translation>
     </message>
     <message>
         <source>Load average</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມເຊື່ອມຕໍ່ຄວາມຮັບຜິດຊອບ</translation>
     </message>
     <message>
         <source>File descriptors</source>
-        <translation type="unfinished"></translation>
+        <translation>ການອ້າງອິງຟາຍ</translation>
     </message>
     <message>
         <source>Processes</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະບວນການ</translation>
     </message>
     <message>
         <source>Threads</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນທາງ</translation>
     </message>
     <message>
         <source>Host name</source>
-        <translation type="unfinished"></translation>
+        <translation>ຊື່ເຄື່ອງໝາຍ</translation>
     </message>
     <message>
         <source>OS type</source>
-        <translation type="unfinished"></translation>
+        <translation>ປະເພດລະບົບປະຕິບັດການ</translation>
     </message>
     <message>
         <source>Version</source>
-        <translation type="unfinished"></translation>
+        <translation>ເວີຊັ່ນ</translation>
     </message>
     <message>
         <source>Up time</source>
-        <translation type="unfinished"></translation>
+        <translation>ເວລາເປີດໃຊ້ງານ</translation>
     </message>
 </context>
 <context>
     <name>Cancel</name>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>ຍົກເລີກ</translation>
     </message>
 </context>
 <context>
     <name>ChartViewWidget</name>
     <message>
         <source>60 seconds</source>
-        <translation type="unfinished"></translation>
+        <translation>60 ວິນາທີ</translation>
     </message>
 </context>
 <context>
     <name>Common.Search</name>
     <message>
         <source>No search results</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ມີຜົນໄດ້ຮັບການຄົ້ນຫາ</translation>
     </message>
 </context>
 <context>
     <name>CompactCpuMonitor</name>
     <message>
         <source>Details</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍ້ມູນລາຍລະອຽດ</translation>
     </message>
 </context>
 <context>
     <name>CpuMonitor</name>
     <message>
         <source>Details</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍ້ມູນລາຍລະອຽດ</translation>
     </message>
 </context>
 <context>
     <name>DBus.Unit.Active.State</name>
     <message>
         <source>active</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຄື່ອນໄຫວ</translation>
     </message>
     <message>
         <source>reloading</source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳລັງໂຫຼດເພີ່ມ</translation>
     </message>
     <message>
         <source>inactive</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ເຄື່ອນໄຫວ</translation>
     </message>
     <message>
         <source>failed</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ສຳເລັດ</translation>
     </message>
     <message>
         <source>activating</source>
-        <translation type="unfinished"></translation>
+        <translation>ເປີດໃຊ້ງານ</translation>
     </message>
     <message>
         <source>deactivating</source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳລັງກຳຈັດ</translation>
     </message>
 </context>
 <context>
     <name>DBus.Unit.Load.State</name>
     <message>
         <source>stub</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະມາຊິກ</translation>
     </message>
     <message>
         <source>not-found</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ພົບ</translation>
     </message>
     <message>
         <source>bad-setting</source>
-        <translation type="unfinished"></translation>
+        <translation>ການຕັ້ງຄ່າບໍ່ຖືກຕ້ອງ</translation>
     </message>
     <message>
         <source>error</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍ້ຜິດພາດ</translation>
     </message>
     <message>
         <source>merged</source>
-        <translation type="unfinished"></translation>
+        <translation>ລວມ</translation>
     </message>
     <message>
         <source>masked</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖືກກັກ</translation>
     </message>
     <message>
         <source>loaded</source>
-        <translation type="unfinished"></translation>
+        <translation>ໂຫຼດ</translation>
     </message>
 </context>
 <context>
     <name>DBus.Unit.Startup.Mode</name>
     <message>
         <source>N/A</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ມີ</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>ອັດຕິໂມຕິ</translation>
     </message>
     <message>
         <source>Manual</source>
-        <translation type="unfinished"></translation>
+        <translation>ມື້ນ</translation>
     </message>
 </context>
 <context>
     <name>DBus.Unit.State</name>
     <message>
         <source>enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>ເປີດໃຊ້ງານ</translation>
     </message>
     <message>
         <source>disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>ປິດໃຊ້ງານ</translation>
     </message>
     <message>
         <source>static</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງລາຍຊື່ການເຂົ້າເຖິງ</translation>
     </message>
     <message>
         <source>transient</source>
-        <translation type="unfinished"></translation>
+        <translation>ຊົ່ວຄາວ</translation>
     </message>
     <message>
         <source>indirect</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ໂດດເດັ່ນ</translation>
     </message>
     <message>
         <source>enabled-runtime</source>
-        <translation type="unfinished"></translation>
+        <translation>ເປີດໃຊ້ງານຊີ້ວານ</translation>
     </message>
     <message>
         <source>masked</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖືກກັກ</translation>
     </message>
     <message>
         <source>generated</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖືກສ້າງ</translation>
     </message>
 </context>
 <context>
     <name>DBus.Unit.Sub.State</name>
     <message>
         <source>dead</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສຍ</translation>
     </message>
     <message>
         <source>start-pre</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລີ່ມຕົ້ນກ່ອນ</translation>
     </message>
     <message>
         <source>start</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລີ່ມ</translation>
     </message>
     <message>
         <source>start-post</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລີ່ມຫລັງ</translation>
     </message>
     <message>
         <source>running</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຄື່ອນໄຫວ</translation>
     </message>
     <message>
         <source>exited</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄດ້ອອກ</translation>
     </message>
     <message>
         <source>reload</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຊື່ອມຕໍ່ໃໝ່</translation>
     </message>
     <message>
         <source>stop</source>
-        <translation type="unfinished"></translation>
+        <translation>ຢຸດ</translation>
     </message>
     <message>
         <source>stop-watchdog</source>
-        <translation type="unfinished"></translation>
+        <translation>ຢຸດ-ຕິດຕາມ</translation>
     </message>
     <message>
         <source>stop-sigterm</source>
-        <translation type="unfinished"></translation>
+        <translation>ຢຸດໂດຍ SIGTERM</translation>
     </message>
     <message>
         <source>stop-sigkill</source>
-        <translation type="unfinished"></translation>
+        <translation>ຢຸດ-ກໍາຈັດ</translation>
     </message>
     <message>
         <source>stop-post</source>
-        <translation type="unfinished"></translation>
+        <translation>ຢຸດ-ຫລັງ</translation>
     </message>
     <message>
         <source>final-sigterm</source>
-        <translation type="unfinished"></translation>
+        <translation>ສິ້ນສຸດ-ສິ້ນສຸດ</translation>
     </message>
     <message>
         <source>final-sigkill</source>
-        <translation type="unfinished"></translation>
+        <translation>ສິ້ນສຸດ-ກໍາຈັດ</translation>
     </message>
     <message>
         <source>failed</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ສຳເລັດ</translation>
     </message>
     <message>
         <source>auto-restart</source>
-        <translation type="unfinished"></translation>
+        <translation>ເປີດໃໝ່ອັດຕະໂນມັດ</translation>
     </message>
 </context>
 <context>
     <name>DBusAlarmNotify</name>
     <message>
         <source>Warning</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມເຕືອນ</translation>
     </message>
     <message>
         <source>Your CPU usage is higher than %1%!</source>
-        <translation type="unfinished"></translation>
+        <translation>ການໃຊ້ CPU ຂອງທ່ານສູງກວ່າ %1%!</translation>
     </message>
     <message>
         <source>Your memory usage is higher than %1%!</source>
-        <translation type="unfinished"></translation>
+        <translation>ການໃຊ້ຫນ່ວຍຄໍາຈຳນວນຂອງທ່ານສູງກວ່າ %1%!</translation>
     </message>
     <message>
         <source>View</source>
-        <translation type="unfinished"></translation>
+        <translation>ເບິ່ງ</translation>
     </message>
 </context>
 <context>
     <name>DeailTableModel</name>
     <message>
         <source>Used</source>
-        <translation type="unfinished"></translation>
+        <translation>ໃຊ້</translation>
     </message>
     <message>
         <source>Available</source>
-        <translation type="unfinished"></translation>
+        <translation>ມີຢູ່</translation>
     </message>
     <message>
         <source>Shared</source>
-        <translation type="unfinished"></translation>
+        <translation>ຮ່ວມກັນ</translation>
     </message>
     <message>
         <source>Cached</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖືກເກັບໄວ້</translation>
     </message>
     <message>
         <source>Buffers</source>
-        <translation type="unfinished"></translation>
+        <translation>ບັຟເຟ</translation>
     </message>
     <message>
         <source>Cached swap</source>
-        <translation type="unfinished"></translation>
+        <translation>ບັນທຶກ swap</translation>
     </message>
     <message>
         <source>Active</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຄື່ອນໄຫວ</translation>
     </message>
     <message>
         <source>Inactive</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ເຄື່ອນໄຫວ</translation>
     </message>
     <message>
         <source>Dirty</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສຍ</translation>
     </message>
     <message>
         <source>Mapped</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງລາຍຊື່ການເຂົ້າເຖິງ</translation>
     </message>
     <message>
         <source>Total swap</source>
-        <translation type="unfinished"></translation>
+        <translation>ທັງໝົດ swap</translation>
     </message>
     <message>
         <source>Free swap</source>
-        <translation type="unfinished"></translation>
+        <translation>ຟີ swap</translation>
     </message>
     <message>
         <source>Slab</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະລັບ</translation>
     </message>
 </context>
 <context>
     <name>DeailTableModelBlock</name>
     <message>
         <source>Read speed</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມໄວຂອງການອ່ານ</translation>
     </message>
     <message>
         <source>Write speed</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມໄວຂອງການຂຽນ</translation>
     </message>
     <message>
         <source>Capacity</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມສາມາດ</translation>
     </message>
     <message>
         <source>Sectors read</source>
-        <translation type="unfinished"></translation>
+        <translation>ການອ່ານສະມາຊິກ</translation>
     </message>
     <message>
         <source>Reads/s</source>
-        <translation type="unfinished"></translation>
+        <translation>ອ່ານ/ວິນາທີ</translation>
     </message>
     <message>
         <source>Sectors read/s</source>
-        <translation type="unfinished"></translation>
+        <translation>ການອ່ານສະມາຊິກ/ວິນາທີ</translation>
     </message>
     <message>
         <source>Reads merged/s</source>
-        <translation type="unfinished"></translation>
+        <translation>ອ່ານທີ່ເຊື່ອມຕໍ່/ວິນາທີ</translation>
     </message>
     <message>
         <source>Sectors written</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຳນວນເຊັກຕ້ອນທີ່ຂຽນ</translation>
     </message>
     <message>
         <source>Writes completed </source>
-        <translation type="unfinished"></translation>
+        <translation>ການຂຽນທີ່ສຳເລັດ </translation>
     </message>
     <message>
         <source>Writes merged</source>
-        <translation type="unfinished"></translation>
+        <translation>ການຂຽນທີ່ເຊື່ອມຕໍ່</translation>
     </message>
     <message>
         <source>Writes/s</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂຽນ/ວິນາທີ</translation>
     </message>
     <message>
         <source>Sectors written/s</source>
-        <translation type="unfinished"></translation>
+        <translation>ການຂຽນສະມາຊິກ/ວິນາທີ</translation>
     </message>
     <message>
         <source>Writes merged/s</source>
-        <translation type="unfinished"></translation>
+        <translation>ການຂຽນທີ່ເຊື່ອມຕໍ່/ວິນາທີ</translation>
     </message>
 </context>
 <context>
@@ -471,18 +471,18 @@
     <message>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>ຕົກລົງ</translation>
     </message>
 </context>
 <context>
     <name>Help.Shortcut.System</name>
     <message>
         <source>System</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບົບ</translation>
     </message>
     <message>
         <source>Display shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງຄຳສັ່ງເວົ້າສັ້ນ</translation>
     </message>
 </context>
 <context>
@@ -490,669 +490,672 @@
     <message>
         <source>Ending this process may cause data loss.
 Are you sure you want to continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>ການສິ້ນສຸດຂະບວນການນີ້ອາດຈະເຮັດໃຫ້ຂໍ້ມູນສູນເສຍ.
+ທ່ານແນ່ໃຈບໍ່ວ່າຈະຕໍ່ຕ້ານ?</translation>
     </message>
     <message>
         <source>End process</source>
-        <translation type="unfinished"></translation>
+        <translation>ຢຸດຂະບວນການ</translation>
     </message>
     <message>
         <source>Force ending this process may cause data loss.
 Are you sure you want to continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>ການຢຸດຂະບວນການນີ້ໂດຍບໍ່ມີການຄຸ້ມຄອງອາດຈະເຮັດໃຫ້ຂໍ້ມູນເສຍ.
+ທ່ານແນ່ໃຈບໍ່ທີ່ຈະຕໍ່ເນື່ອງ?</translation>
     </message>
     <message>
         <source>Force ending this application may cause data loss.
 Are you sure you want to continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>ການຢຸດໂປຼແກຼມນີ້ໂດຍບໍ່ມີການຄຸ້ມຄອງອາດຈະເຮັດໃຫ້ຂໍ້ມູນເສຍ.
+ທ່ານແນ່ໃຈບໍ່ທີ່ຈະຕໍ່ເນື່ອງ?</translation>
     </message>
     <message>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>ຍົກເລີກ</translation>
     </message>
     <message>
         <source>Force End</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>ປິດໃນທີ່ບໍ່ບໍ່ໄດ້</translation>
     </message>
     <message>
         <source>End</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>ຢຸດ</translation>
     </message>
 </context>
 <context>
     <name>Logout</name>
     <message>
         <source>Logout</source>
-        <translation type="unfinished"></translation>
+        <translation>ອອກຈາກລະບົບ</translation>
     </message>
 </context>
 <context>
     <name>MainWindow</name>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>ການຕັ້ງຄ່າ</translation>
     </message>
 </context>
 <context>
     <name>MemStatViewWidget</name>
     <message>
         <source>Size</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດ</translation>
     </message>
 </context>
 <context>
     <name>NetInfoDetailItemDelegate</name>
     <message>
         <source>IP address:</source>
-        <translation type="unfinished"></translation>
+        <translation>ທີ່ຢູ່ IP:</translation>
     </message>
     <message>
         <source>Netmask:</source>
-        <translation type="unfinished"></translation>
+        <translation>Netmask:</translation>
     </message>
     <message>
         <source>Broadcast:</source>
-        <translation type="unfinished"></translation>
+        <translation>ການສົ່ງເຊີດ:</translation>
     </message>
     <message>
         <source>Prefixlen:</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມຍືດຊີ່ງ:</translation>
     </message>
     <message>
         <source>Scope:</source>
-        <translation type="unfinished"></translation>
+        <translation>ຊີ່ງ:</translation>
     </message>
 </context>
 <context>
     <name>NetInfoModel</name>
     <message>
         <source>Connection type</source>
-        <translation type="unfinished"></translation>
+        <translation>ປະເພດການເຊື່ອມຕໍ່</translation>
     </message>
     <message>
         <source>ESSID</source>
-        <translation type="unfinished"></translation>
+        <translation>ESSID</translation>
     </message>
     <message>
         <source>Link quality</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄຸນນະພາບການເຊື່ອມຕໍ່</translation>
     </message>
     <message>
         <source>Signal strength</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມເຂັ້ມແຂງຂອງສິນນິ້ວ</translation>
     </message>
     <message>
         <source>Noise level</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະດັບຂອງສຽງ</translation>
     </message>
     <message>
         <source>MAC</source>
-        <translation type="unfinished"></translation>
+        <translation>MAC</translation>
     </message>
     <message>
         <source>Bandwidth</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມຍືດຊີ່ງ</translation>
     </message>
     <message>
         <source>RX packets</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຳນວນເອີ້ນຂໍ້ມູນ</translation>
     </message>
     <message>
         <source>RX bytes</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍ້ມູນທີ່ໄດ້ຮັບ</translation>
     </message>
     <message>
         <source>RX errors</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍ້ຜິດພາດໃນການຮັບ</translation>
     </message>
     <message>
         <source>RX dropped</source>
-        <translation type="unfinished"></translation>
+        <translation>ການຍົກເລີກການຮັບ</translation>
     </message>
     <message>
         <source>RX overruns</source>
-        <translation type="unfinished"></translation>
+        <translation>ການເກີນການຮັບ</translation>
     </message>
     <message>
         <source>RX frame</source>
-        <translation type="unfinished"></translation>
+        <translation>ການຮັບຂໍ້ມູນທີ່ສະແດງລາຍຊື່ການເຂົ້າເຖິງ</translation>
     </message>
     <message>
         <source>TX packets</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຳນວນເອີ້ນຂໍ້ມູນທີ່ສົ່ງ</translation>
     </message>
     <message>
         <source>TX bytes</source>
-        <translation type="unfinished"></translation>
+        <translation>ບັນທຶກ TX</translation>
     </message>
     <message>
         <source>TX errors</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍ້ຜິດພາດ TX</translation>
     </message>
     <message>
         <source>TX overruns</source>
-        <translation type="unfinished"></translation>
+        <translation>ການເກີນ TX</translation>
     </message>
     <message>
         <source>TX carrier</source>
-        <translation type="unfinished"></translation>
+        <translation>ການສົ່ງຂໍ້ມູນທີ່ສະແດງລາຍຊື່ການເຂົ້າເຖິງ</translation>
     </message>
     <message>
         <source>IPv4</source>
-        <translation type="unfinished"></translation>
+        <translation>IPv4</translation>
     </message>
     <message>
         <source>IPv6</source>
-        <translation type="unfinished"></translation>
+        <translation>IPv6</translation>
     </message>
     <message>
         <source>TX dropped</source>
-        <translation type="unfinished"></translation>
+        <translation>TX ທີ່ຖືກຍົກເລີກ</translation>
     </message>
 </context>
 <context>
     <name>Process.Attributes.Dialog</name>
     <message>
         <source>Command line</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄຳສັ່ງທີ່ສະແດງລາຍຊື່ການເຂົ້າເຖິງ</translation>
     </message>
     <message>
         <source>Start time</source>
-        <translation type="unfinished"></translation>
+        <translation>ເວລາເລີ່ມຕົ້ນ</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>ຊື່</translation>
     </message>
 </context>
 <context>
     <name>Process.Choose.Window.Dialog</name>
     <message>
         <source>Click the application you want to end</source>
-        <translation type="unfinished"></translation>
+        <translation>ກົດປຸ່ມປະຕິບັດທີ່ທ່ານຕ້ອງການປິດ</translation>
     </message>
 </context>
 <context>
     <name>Process.Graph.Title</name>
     <message>
         <source>Memory</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມຈຳ</translation>
     </message>
     <message>
         <source>Receive</source>
-        <translation type="unfinished"></translation>
+        <translation>ຮັບ</translation>
     </message>
 </context>
 <context>
     <name>Process.Graph.View</name>
     <message>
         <source>CPU</source>
-        <translation type="unfinished"></translation>
+        <translation>ຊີພີຢ</translation>
     </message>
     <message>
         <source>Disk read</source>
-        <translation type="unfinished"></translation>
+        <translation>ການອ່ານດິສ</translation>
     </message>
     <message>
         <source>Disk write</source>
-        <translation type="unfinished"></translation>
+        <translation>ການຂຽນດິສ</translation>
     </message>
     <message>
         <source>Memory</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມຈຳ</translation>
     </message>
     <message>
         <source>Swap</source>
-        <translation type="unfinished"></translation>
+        <translation>ແລກປ່ຽນ</translation>
     </message>
     <message>
         <source>Not enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ໄດ້ເປີດໃຊ້</translation>
     </message>
     <message>
         <source>Download</source>
-        <translation type="unfinished"></translation>
+        <translation>ດາວນ໌ໂລດ</translation>
     </message>
     <message>
         <source>Upload</source>
-        <translation type="unfinished"></translation>
+        <translation>ອັບໂຫຼດ</translation>
     </message>
     <message>
         <source>Network</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຄື່ອຂ່າວ</translation>
     </message>
     <message>
         <source>Total Received</source>
-        <translation type="unfinished"></translation>
+        <translation>ທັງໝົດທີ່ຮັບ</translation>
     </message>
     <message>
         <source>Total Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>ທັງໝົດທີ່ສົ່ງ</translation>
     </message>
     <message>
         <source>Send</source>
-        <translation type="unfinished"></translation>
+        <translation>ສົ່ງ</translation>
     </message>
     <message>
         <source>Disks</source>
-        <translation type="unfinished"></translation>
+        <translation>ດິສ</translation>
     </message>
 </context>
 <context>
     <name>Process.Loading</name>
     <message>
         <source>Loading</source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳລັງໂຫຼດ</translation>
     </message>
 </context>
 <context>
     <name>Process.Priority</name>
     <message>
         <source>Very high</source>
-        <translation type="unfinished"></translation>
+        <translation>ສູງຫຼາຍ</translation>
     </message>
     <message>
         <source>High</source>
-        <translation type="unfinished"></translation>
+        <translation>ສູງ</translation>
     </message>
     <message>
         <source>Normal</source>
-        <translation type="unfinished"></translation>
+        <translation>ປົກກະຕິ</translation>
     </message>
     <message>
         <source>Low</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕຳ່</translation>
     </message>
     <message>
         <source>Very low</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕຳ່ໆ</translation>
     </message>
     <message>
         <source>Custom</source>
-        <translation type="unfinished"></translation>
+        <translation>ປັບແຕ່ງ</translation>
     </message>
     <message>
         <source>Invalid</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ຖືກຕ້ອງ</translation>
     </message>
     <message>
         <source>PID: %1, Error: [%2] %3</source>
-        <translation type="unfinished"></translation>
+        <translation>PID: %1, ອັນດັບຂໍ້ຜິດພາດ: [%2] %3</translation>
     </message>
     <message>
         <source>Failed to change process priority</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ສາມາດປ່ຽນຄວາມສຳຄັນຂອງຂະບວນການ</translation>
     </message>
 </context>
 <context>
     <name>Process.Show.Mode</name>
     <message>
         <source>Applications</source>
-        <translation type="unfinished"></translation>
+        <translation>ໂປລິການ</translation>
     </message>
     <message>
         <source>My processes</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະບວນການຂອງຂ້ອຍ</translation>
     </message>
     <message>
         <source>All processes</source>
-        <translation type="unfinished"></translation>
+        <translation>ທຸກຂະບວນການ</translation>
     </message>
 </context>
 <context>
     <name>Process.Signal</name>
     <message>
         <source>Failed to pause process</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ສາມາດຢຸດຂະບວນການ</translation>
     </message>
     <message>
         <source>Failed to resume process</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ສາມາດເລີ່ມຕົ້ນການປະຕິບັດອີກຄັ້ງ</translation>
     </message>
     <message>
         <source>Failed to kill process</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ສາມາດຍິງຂະບວນການ</translation>
     </message>
     <message>
         <source>Unknown error</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍ້ຜິດພາດບໍ່ຮູ້ຈັກ</translation>
     </message>
     <message>
         <source>Failed in sending signal to process</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ສາມາດສົ່ງສັນຍານໄປຫາຂະບວນການ</translation>
     </message>
     <message>
         <source>Failed to end process</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ສາມາດສິ້ນສຸດຂະບວນການ</translation>
     </message>
 </context>
 <context>
     <name>Process.Summary</name>
     <message>
         <source>(%1 applications and %2 processes are running)</source>
-        <translation type="unfinished"></translation>
+        <translation> (ມີ %1 ໂປແກຼມແລະ %2 ການປະຕິບັດງານ ກຳລັງເຮັດວຽກ)</translation>
     </message>
 </context>
 <context>
     <name>Process.Table</name>
     <message>
         <source>No response</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ມີການຕອບສະໜູນ</translation>
     </message>
     <message>
         <source>Suspend</source>
-        <translation type="unfinished"></translation>
+        <translation>ຢຸດ</translation>
     </message>
     <message>
         <source>Tray</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕູ້</translation>
     </message>
 </context>
 <context>
     <name>Process.Table.Context.Menu</name>
     <message>
         <source>View command location</source>
-        <translation type="unfinished"></translation>
+        <translation>ເບິ່ງບ່ອນຕັ້ງຄ່າບັນທຶກການບັນທຶກ</translation>
     </message>
     <message>
         <source>Properties</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄຸນສົມບັດ</translation>
     </message>
     <message>
         <source>End process</source>
-        <translation type="unfinished"></translation>
+        <translation>ຢຸດຂະບວນການ</translation>
     </message>
     <message>
         <source>Resume process</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລີ່ມຕົ້ນການປະຕິບັດອີກຄັ້ງ</translation>
     </message>
     <message>
         <source>Kill process</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂ້າການປະຕິບັດ</translation>
     </message>
     <message>
         <source>Change priority</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ່ຽນຄວາມສຳຄັນ</translation>
     </message>
     <message>
         <source>Suspend process</source>
-        <translation type="unfinished"></translation>
+        <translation>ຢຸດການປະຕິບັດ</translation>
     </message>
 </context>
 <context>
     <name>Process.Table.Custom.Priority.Dialog</name>
     <message>
         <source>Custom Priority</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມສຳຄັນທີ່ຕັ້ງຄ່າ</translation>
     </message>
     <message>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>ຍົກເລີກ</translation>
     </message>
     <message>
         <source>Change</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>ປ່ຽນ</translation>
     </message>
 </context>
 <context>
     <name>Process.Table.Header</name>
     <message>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>ຊື່</translation>
     </message>
     <message>
         <source>CPU</source>
-        <translation type="unfinished"></translation>
+        <translation>ຊີພີຢ</translation>
     </message>
     <message>
         <source>Memory</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມຈຳ</translation>
     </message>
     <message>
         <source>Disk write</source>
-        <translation type="unfinished"></translation>
+        <translation>ການຂຽນດິສ</translation>
     </message>
     <message>
         <source>Disk read</source>
-        <translation type="unfinished"></translation>
+        <translation>ການອ່ານດິສ</translation>
     </message>
     <message>
         <source>Download</source>
-        <translation type="unfinished"></translation>
+        <translation>ດາວນ໌ໂລດ</translation>
     </message>
     <message>
         <source>Upload</source>
-        <translation type="unfinished"></translation>
+        <translation>ອັບໂຫຼດ</translation>
     </message>
     <message>
         <source>PID</source>
-        <translation type="unfinished"></translation>
+        <translation>PID</translation>
     </message>
     <message>
         <source>User</source>
-        <translation type="unfinished"></translation>
+        <translation>ຜູ້ໃຊ້</translation>
     </message>
     <message>
         <source>Nice</source>
-        <translation type="unfinished"></translation>
+        <translation>Nice</translation>
     </message>
     <message>
         <source>Priority</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມສຳຄັນ</translation>
     </message>
     <message>
         <source>Shared memory</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມຈຳຮ່ວມ</translation>
     </message>
     <message>
         <source>Virtual memory</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມຈຳເວີເຊີວາ</translation>
     </message>
 </context>
 <context>
     <name>QObject</name>
     <message>
         <source>Not support</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ສະໜັບສະໜູນ</translation>
     </message>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>ການຕັ້ງຄ່າ</translation>
     </message>
     <message>
         <source>System Protection</source>
-        <translation type="unfinished"></translation>
+        <translation>ການປົກປ້ອງລະບົບ</translation>
     </message>
     <message>
         <source>Show warnings when the usage exceeds the thresholds</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງຄວາມເຕືອນເມື່ອການໃຊ້ຈ່າຍເກີນຄ່າເຄື່ອງມື</translation>
     </message>
     <message>
         <source>CPU warning threshold (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມສຳຄັນການໃຊ້ງານໂປໂລສເຊອຣ์ (%)</translation>
     </message>
     <message>
         <source>Memory warning threshold (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມສຳຄັນການໃຊ້ງານໂປໂລສເຊອຣ์ (%)</translation>
     </message>
     <message>
         <source>Warning interval (min)</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະເວລາເຕືອນ (ນາທີ)</translation>
     </message>
     <message>
         <source>Notifications</source>
-        <translation type="unfinished"></translation>
+        <translation>ການແຈ້ງເຕືອນ</translation>
     </message>
 </context>
 <context>
     <name>Service.Action.Set.Startup.Mode</name>
     <message>
         <source>Failed to set service startup type</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ສາມາດຕັ້ງປະເພດການເລີ່ມຕົ້ນຂອງບໍລິການໄດ້</translation>
     </message>
     <message>
         <source>Error: Failed to set service startup type due to the crashed sub process.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂອງພາສາ: ไม่สามารถຕັ້ງປະເພດການເລີ່ມຕົ້ນຂອງບໍລິການໄດ້ເນື່ອງຈາກຂໍ້ຜິດພາດຂອງລະບົບຍ່ອຍ</translation>
     </message>
 </context>
 <context>
     <name>Service.Instance.Name.Dialog</name>
     <message>
         <source>Service instance name</source>
-        <translation type="unfinished"></translation>
+        <translation>ຊື່ຕົວຢ່າງບໍລິການ</translation>
     </message>
     <message>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕົກລົງ</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>ຍົກເລີກ</translation>
     </message>
 </context>
 <context>
     <name>Service.Table.Context.Menu</name>
     <message>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕັ້ງຄ່າອີກຄັ້ງ</translation>
     </message>
     <message>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລີ່ມ</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>ຢຸດ</translation>
     </message>
     <message>
         <source>Restart</source>
-        <translation type="unfinished"></translation>
+        <translation>ຮັບປະກັນອີກຄັ້ງ</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>ອັດຕິໂມຕິ</translation>
     </message>
     <message>
         <source>Manual</source>
-        <translation type="unfinished"></translation>
+        <translation>ມື້ນ</translation>
     </message>
     <message>
         <source>Startup type</source>
-        <translation type="unfinished"></translation>
+        <translation>ປະເພດການເປີດຕົ້ນ</translation>
     </message>
 </context>
 <context>
     <name>Service.Table.Header</name>
     <message>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>ຊື່</translation>
     </message>
     <message>
         <source>Load</source>
-        <translation type="unfinished"></translation>
+        <translation>ໂຫຼດ</translation>
     </message>
     <message>
         <source>Sub</source>
-        <translation type="unfinished"></translation>
+        <translation>ຍ່ອຍ</translation>
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄຳອະທິບາຍ</translation>
     </message>
     <message>
         <source>PID</source>
-        <translation type="unfinished"></translation>
+        <translation>PID</translation>
     </message>
     <message>
         <source>Startup Type</source>
-        <translation type="unfinished"></translation>
+        <translation>ປະເພດການເປີດຕົ້ນ</translation>
     </message>
     <message>
         <source>Start State</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະພາບການເປີດ</translation>
     </message>
     <message>
         <source>Start Tactic</source>
-        <translation type="unfinished"></translation>
+        <translation>ຍຸດທະສາດການເປີດ</translation>
     </message>
 </context>
 <context>
     <name>SystemProtectionSetting</name>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>ການຕັ້ງຄ່າ</translation>
     </message>
     <message>
         <source>(Modifiable)</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ່ອຍແກ້ໄຂ</translation>
     </message>
     <message>
         <source>Range: %1-%2</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຄື່ອງໝາຍ: %1-%2</translation>
     </message>
 </context>
 <context>
     <name>Title.Bar.Context.Menu</name>
     <message>
         <source>Force end application</source>
-        <translation type="unfinished"></translation>
+        <translation>ປິດໂປຼແກຼມດ້ວຍການບັງຄັບ</translation>
     </message>
     <message>
         <source>Expand</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະຫຍາຍ</translation>
     </message>
     <message>
         <source>Compact</source>
-        <translation type="unfinished"></translation>
+        <translation>ຮູບແບບຄີ້</translation>
     </message>
     <message>
         <source>View</source>
-        <translation type="unfinished"></translation>
+        <translation>ເບິ່ງ</translation>
     </message>
 </context>
 <context>
     <name>Title.Bar.Search</name>
     <message>
         <source>Search</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄົ້ນຫາ</translation>
     </message>
 </context>
 <context>
     <name>Title.Bar.Switch</name>
     <message>
         <source>Processes</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະບວນການ</translation>
     </message>
     <message>
         <source>Services</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍລິການ</translation>
     </message>
     <message>
         <source>Users</source>
-        <translation type="unfinished"></translation>
+        <translation>ຜູ້ໃຊ້</translation>
     </message>
 </context>
 <context>
     <name>User.Account.Operation</name>
     <message>
         <source>Edit account information</source>
-        <translation type="unfinished"></translation>
+        <translation>ແກ້ໄຂຂໍ້ມູນບັນຊີ</translation>
     </message>
 </context>
 <context>
     <name>User.Account.Type</name>
     <message>
         <source>Administrator</source>
-        <translation type="unfinished"></translation>
+        <translation>ຜູ້ບໍລິຫານ</translation>
     </message>
     <message>
         <source>Standard User</source>
-        <translation type="unfinished"></translation>
+        <translation>ຜູ້ໃຊ້ທົ່ວໄປ</translation>
     </message>
 </context>
 </TS>

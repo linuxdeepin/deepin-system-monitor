@@ -20,11 +20,11 @@
     </message>
     <message>
         <source>Overall utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilisation globale</translation>
     </message>
     <message>
         <source>Individual utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilisation individuelle</translation>
     </message>
 </context>
 <context>
@@ -131,7 +131,7 @@
     <name>Cancel</name>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annuler</translation>
+        <translation>Annuler</translation>
     </message>
 </context>
 <context>
@@ -341,19 +341,19 @@
     <name>DBusAlarmNotify</name>
     <message>
         <source>Warning</source>
-        <translation type="unfinished"></translation>
+        <translation>Avertissement</translation>
     </message>
     <message>
         <source>Your CPU usage is higher than %1%!</source>
-        <translation type="unfinished"></translation>
+        <translation>L'utilisation du processeur est supérieure à %1% !</translation>
     </message>
     <message>
         <source>Your memory usage is higher than %1%!</source>
-        <translation type="unfinished"></translation>
+        <translation>L'utilisation de la mémoire est supérieure à %1% !</translation>
     </message>
     <message>
         <source>View</source>
-        <translation type="unfinished">Afficher</translation>
+        <translation>Affichage</translation>
     </message>
 </context>
 <context>
@@ -529,14 +529,14 @@ Es-tu sûr de vouloir continuer ?</translation>
     <name>Logout</name>
     <message>
         <source>Logout</source>
-        <translation type="unfinished"></translation>
+        <translation>Déconnexion</translation>
     </message>
 </context>
 <context>
     <name>MainWindow</name>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Préférences</translation>
     </message>
 </context>
 <context>
@@ -965,31 +965,31 @@ Es-tu sûr de vouloir continuer ?</translation>
     </message>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Préférences</translation>
     </message>
     <message>
         <source>System Protection</source>
-        <translation type="unfinished"></translation>
+        <translation>Protection du système</translation>
     </message>
     <message>
         <source>Show warnings when the usage exceeds the thresholds</source>
-        <translation type="unfinished"></translation>
+        <translation>Afficher les avertissements que l'utilisation dépasse les seuils</translation>
     </message>
     <message>
         <source>Notifications</source>
-        <translation type="unfinished"></translation>
+        <translation>Notifications</translation>
     </message>
     <message>
         <source>CPU warning threshold (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Seuil d'avertissement du processeur (%)</translation>
     </message>
     <message>
         <source>Memory warning threshold (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Seuil d'avertissement de la mémoire (%)</translation>
     </message>
     <message>
         <source>Warning interval (min)</source>
-        <translation type="unfinished"></translation>
+        <translation>Intervalle des avertissements (min)</translation>
     </message>
 </context>
 <context>
@@ -1011,11 +1011,11 @@ Es-tu sûr de vouloir continuer ?</translation>
     </message>
     <message>
         <source>OK</source>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annuler</translation>
+        <translation>Annuler</translation>
     </message>
 </context>
 <context>
@@ -1077,26 +1077,26 @@ Es-tu sûr de vouloir continuer ?</translation>
     </message>
     <message>
         <source>Start State</source>
-        <translation type="unfinished"></translation>
+        <translation>État de début</translation>
     </message>
     <message>
         <source>Start Tactic</source>
-        <translation type="unfinished"></translation>
+        <translation>Tactique de début</translation>
     </message>
 </context>
 <context>
     <name>SystemProtectionSetting</name>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Préférences</translation>
     </message>
     <message>
         <source>(Modifiable)</source>
-        <translation type="unfinished"></translation>
+        <translation>(Modifiable)</translation>
     </message>
     <message>
         <source>Range: %1-%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Intervalle : %1-%2</translation>
     </message>
 </context>
 <context>

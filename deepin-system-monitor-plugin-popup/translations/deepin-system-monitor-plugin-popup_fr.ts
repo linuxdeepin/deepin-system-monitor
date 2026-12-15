@@ -60,11 +60,11 @@
     </message>
     <message>
         <source>Total received</source>
-        <translation type="unfinished"></translation>
+        <translation>Total reçu</translation>
     </message>
     <message>
         <source>Total sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Total envoyé</translation>
     </message>
     <message>
         <source>Upload</source>

@@ -6,22 +6,22 @@
 		<message>
 			<location filename="com.deepin.pkexec.deepin-system-monitor.renice!message" line="0" />
 			<source>Authentication is required to change process priority</source>
-			<translation type="unfinished" />
+			<translation>Potrebna je provjera autentičnosti za promjenu prioriteta procesa</translation>
 		</message>
 		<message>
 			<location filename="com.deepin.pkexec.deepin-system-monitor.renice!description" line="0" />
 			<source>Renice process</source>
-			<translation type="unfinished" />
+			<translation>Promijeni prioritet procesa</translation>
 		</message>
 		<message>
 			<location filename="com.deepin.pkexec.deepin-system-monitor.kill!message" line="0" />
 			<source>Authentication is required to control other users' processes</source>
-			<translation type="unfinished" />
+			<translation>Potrebna je provjera autentičnosti za upravljanje procesima drugih korisnika</translation>
 		</message>
 		<message>
 			<location filename="com.deepin.pkexec.deepin-system-monitor.kill!description" line="0" />
 			<source>Kill process</source>
-			<translation type="unfinished" />
+			<translation>Prekini proces</translation>
 		</message>
 	</context>
 </TS>

@@ -20,11 +20,11 @@
     </message>
     <message>
         <source>Overall utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>Celková výbava</translation>
     </message>
     <message>
         <source>Individual utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>Individuální výbava</translation>
     </message>
 </context>
 <context>
@@ -131,7 +131,7 @@
     <name>Cancel</name>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Storno</translation>
+        <translation>Zrušit</translation>
     </message>
 </context>
 <context>
@@ -341,19 +341,19 @@
     <name>DBusAlarmNotify</name>
     <message>
         <source>Warning</source>
-        <translation type="unfinished"></translation>
+        <translation>Varování</translation>
     </message>
     <message>
         <source>Your CPU usage is higher than %1%!</source>
-        <translation type="unfinished"></translation>
+        <translation>Vaše využití procesoru je vyšší než %1%!</translation>
     </message>
     <message>
         <source>Your memory usage is higher than %1%!</source>
-        <translation type="unfinished"></translation>
+        <translation>Vaše využití paměti je vyšší než %1%!</translation>
     </message>
     <message>
         <source>View</source>
-        <translation type="unfinished">Zobrazení</translation>
+        <translation>Zobrazení</translation>
     </message>
 </context>
 <context>
@@ -529,7 +529,7 @@ Opravdu chcete pokračovat?</translation>
     <name>Logout</name>
     <message>
         <source>Logout</source>
-        <translation type="unfinished"></translation>
+        <translation>Odhlásit se</translation>
     </message>
 </context>
 <context>
@@ -748,7 +748,7 @@ Opravdu chcete pokračovat?</translation>
     <name>Process.Loading</name>
     <message>
         <source>Loading</source>
-        <translation type="unfinished"></translation>
+        <translation>Načítání</translation>
     </message>
 </context>
 <context>
@@ -1077,11 +1077,11 @@ Opravdu chcete pokračovat?</translation>
     </message>
     <message>
         <source>Start State</source>
-        <translation type="unfinished"></translation>
+        <translation>Stav spuštění</translation>
     </message>
     <message>
         <source>Start Tactic</source>
-        <translation type="unfinished"></translation>
+        <translation>Taktika spuštění</translation>
     </message>
 </context>
 <context>
@@ -1137,25 +1137,25 @@ Opravdu chcete pokračovat?</translation>
     </message>
     <message>
         <source>Users</source>
-        <translation type="unfinished"></translation>
+        <translation>Uživatelé</translation>
     </message>
 </context>
 <context>
     <name>User.Account.Operation</name>
     <message>
         <source>Edit account information</source>
-        <translation type="unfinished"></translation>
+        <translation>Upravit informace o účtu</translation>
     </message>
 </context>
 <context>
     <name>User.Account.Type</name>
     <message>
         <source>Administrator</source>
-        <translation type="unfinished"></translation>
+        <translation>Administrátor</translation>
     </message>
     <message>
         <source>Standard User</source>
-        <translation type="unfinished"></translation>
+        <translation>Standardní uživatel</translation>
     </message>
 </context>
 </TS>

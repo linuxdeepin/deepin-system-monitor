@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE TS>
+<TS language="th" version="2.1">
+    <context>
+        <name>Common.Search</name>
+        <message>
+            <source>No search results</source>
+            <translation>ไม่มีผลลัพธ์การค้นหา</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cpu.Widget</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuWidget</name>
+        <message>
+            <source>Utilization</source>
+            <translation>การใช้งาน</translation>
+        </message>
+    </context>
+    <context>
+        <name>Disk.Widget</name>
+        <message>
+            <source>Disk</source>
+            <translation>ฮาร์ดดิสก์</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>อ่าน</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>เขียน</translation>
+        </message>
+    </context>
+    <context>
+        <name>Memory.Widget</name>
+        <message>
+            <source>Memory</source>
+            <translation>หน่วยความจำ</translation>
+        </message>
+        <message>
+            <source>Swap</source>
+            <translation>สลับ</translation>
+        </message>
+        <message>
+            <source>Not enabled</source>
+            <translation>ไม่ได้เปิดใช้งาน</translation>
+        </message>
+    </context>
+    <context>
+        <name>Net.Widget</name>
+        <message>
+            <source>Download</source>
+            <translation>ดาวน์โหลด</translation>
+        </message>
+        <message>
+            <source>Total received</source>
+            <translation>จำนวนที่รับได้ทั้งหมด</translation>
+        </message>
+        <message>
+            <source>Total sent</source>
+            <translation>จำนวนที่ส่งทั้งหมด</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>อัปโหลด</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetWidget</name>
+        <message>
+            <source>Network</source>
+            <translation>เครือข่าย</translation>
+        </message>
+    </context>
+    <context>
+        <name>Process.Priority</name>
+        <message>
+            <source>Very high</source>
+            <translation>สูงมาก</translation>
+        </message>
+        <message>
+            <source>High</source>
+            <translation>สูง</translation>
+        </message>
+        <message>
+            <source>Normal</source>
+            <translation>ปกติ</translation>
+        </message>
+        <message>
+            <source>Low</source>
+            <translation>ต่ำ</translation>
+        </message>
+        <message>
+            <source>Very low</source>
+            <translation>ต่ำมาก</translation>
+        </message>
+        <message>
+            <source>Custom</source>
+            <translation>กำหนดเอง</translation>
+        </message>
+        <message>
+            <source>Invalid</source>
+            <translation>ไม่ถูกต้อง</translation>
+        </message>
+    </context>
+    <context>
+        <name>Process.Signal</name>
+        <message>
+            <source>Failed to end process</source>
+            <translation>ไม่สามารถสิ้นสุดกระบวนการได้</translation>
+        </message>
+        <message>
+            <source>Failed to pause process</source>
+            <translation>ไม่สามารถหยุดพักกระบวนการได้</translation>
+        </message>
+        <message>
+            <source>Failed to resume process</source>
+            <translation>ไม่สามารถเริ่มต้นกระบวนการต่อได้</translation>
+        </message>
+        <message>
+            <source>Failed to kill process</source>
+            <translation>ไม่สามารถสังหารกระบวนการได้</translation>
+        </message>
+        <message>
+            <source>Unknown error</source>
+            <translation>ข้อผิดพลาดที่ไม่ทราบ</translation>
+        </message>
+        <message>
+            <source>Failed in sending signal to process</source>
+            <translation>ส่งสัญญาณไปยังกระบวนการไม่สำเร็จ</translation>
+        </message>
+    </context>
+    <context>
+        <name>Process.Table</name>
+        <message>
+            <source>No response</source>
+            <translation>ไม่มีการตอบสนอง</translation>
+        </message>
+        <message>
+            <source>Suspend</source>
+            <translation>หยุดพัก</translation>
+        </message>
+    </context>
+    <context>
+        <name>Process.Table.Header</name>
+        <message>
+            <source>Name</source>
+            <translation>ชื่อ</translation>
+        </message>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>User</source>
+            <translation>ผู้ใช้งาน</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>หน่วยความจำ</translation>
+        </message>
+        <message>
+            <source>Shared memory</source>
+            <translation>หน่วยความจำร่วม</translation>
+        </message>
+        <message>
+            <source>Virtual memory</source>
+            <translation>หน่วยความจำเสมือน</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>อัปโหลด</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>ดาวน์โหลด</translation>
+        </message>
+        <message>
+            <source>Disk read</source>
+            <translation>อ่านจากดิสก์</translation>
+        </message>
+        <message>
+            <source>Disk write</source>
+            <translation>เขียนไปยังดิสก์</translation>
+        </message>
+        <message>
+            <source>PID</source>
+            <translation>PID</translation>
+        </message>
+        <message>
+            <source>Nice</source>
+            <translation>Nice</translation>
+        </message>
+        <message>
+            <source>Priority</source>
+            <translation>ลำดับความสำคัญ</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProcessWidget</name>
+        <message>
+            <source>Name</source>
+            <translation>ชื่อ</translation>
+        </message>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>Processes</source>
+            <translation>กระบวนการทำงาน</translation>
+        </message>
+    </context>
+    <context>
+        <name>QObject</name>
+        <message>
+            <source>Not support</source>
+            <translation>ไม่รองรับ</translation>
+        </message>
+    </context>
+</TS>

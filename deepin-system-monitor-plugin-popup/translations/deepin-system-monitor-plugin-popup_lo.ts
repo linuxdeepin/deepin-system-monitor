@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE TS>
+<TS language="lo" version="2.1">
+    <context>
+        <name>Common.Search</name>
+        <message>
+            <source>No search results</source>
+            <translation>ບໍ່ມີຜົນກຳໄລການຄົ້ນຫາ</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cpu.Widget</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuWidget</name>
+        <message>
+            <source>Utilization</source>
+            <translation>ການໃຊ້ສະພາບ</translation>
+        </message>
+    </context>
+    <context>
+        <name>Disk.Widget</name>
+        <message>
+            <source>Disk</source>
+            <translation>ດິສກ</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>ອ່ານ</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>ຂຽນ</translation>
+        </message>
+    </context>
+    <context>
+        <name>Memory.Widget</name>
+        <message>
+            <source>Memory</source>
+            <translation>ຄວາມຈຳ</translation>
+        </message>
+        <message>
+            <source>Swap</source>
+            <translation>ປ່ຽນ</translation>
+        </message>
+        <message>
+            <source>Not enabled</source>
+            <translation>ບໍ່ໄດ້ເປີດໃຊ້</translation>
+        </message>
+    </context>
+    <context>
+        <name>Net.Widget</name>
+        <message>
+            <source>Download</source>
+            <translation>ດາວນ໌ໂລດ</translation>
+        </message>
+        <message>
+            <source>Total received</source>
+            <translation>ທັງໝົດທີ່ໄດ້ຮັບ</translation>
+        </message>
+        <message>
+            <source>Total sent</source>
+            <translation>ທັງໝົດທີ່ສົ່ງ</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>ອັບໂຫຼດ</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetWidget</name>
+        <message>
+            <source>Network</source>
+            <translation>ເຄື່ອຂ່າວ</translation>
+        </message>
+    </context>
+    <context>
+        <name>Process.Priority</name>
+        <message>
+            <source>Very high</source>
+            <translation>ສູງຫຼາຍ</translation>
+        </message>
+        <message>
+            <source>High</source>
+            <translation>ສູງ</translation>
+        </message>
+        <message>
+            <source>Normal</source>
+            <translation>ທົ່ວໄປ</translation>
+        </message>
+        <message>
+            <source>Low</source>
+            <translation>ຕ່ຳ</translation>
+        </message>
+        <message>
+            <source>Very low</source>
+            <translation>ຕ່ຳຫຼາຍ</translation>
+        </message>
+        <message>
+            <source>Custom</source>
+            <translation>ປັບແຕ່ງ</translation>
+        </message>
+        <message>
+            <source>Invalid</source>
+            <translation>ບໍ່ຖືກຕ້ອງ</translation>
+        </message>
+    </context>
+    <context>
+        <name>Process.Signal</name>
+        <message>
+            <source>Failed to end process</source>
+            <translation>ບໍ່ສາມາດຢຸດຂະບວນການ</translation>
+        </message>
+        <message>
+            <source>Failed to pause process</source>
+            <translation>ບໍ່ສາມາດຢຸດຂະບວນການ</translation>
+        </message>
+        <message>
+            <source>Failed to resume process</source>
+            <translation>ບໍ່ສາມາດເລີ່ມຂະບວນການຕໍ່</translation>
+        </message>
+        <message>
+            <source>Failed to kill process</source>
+            <translation>ບໍ່ສາມາດຍົກເລີກການຂາດຂອງຂະບວນການ</translation>
+        </message>
+        <message>
+            <source>Unknown error</source>
+            <translation>ຂໍ້ຜິດພາດບໍ່ຮູ້ຈັກ</translation>
+        </message>
+        <message>
+            <source>Failed in sending signal to process</source>
+            <translation>ບໍ່ສາມາດສົ່ງສັນຍານໄປຫາຂະບວນການ</translation>
+        </message>
+    </context>
+    <context>
+        <name>Process.Table</name>
+        <message>
+            <source>No response</source>
+            <translation>ບໍ່ມີການຕອບ</translation>
+        </message>
+        <message>
+            <source>Suspend</source>
+            <translation>ຢຸດ</translation>
+        </message>
+    </context>
+    <context>
+        <name>Process.Table.Header</name>
+        <message>
+            <source>Name</source>
+            <translation>ຊື່</translation>
+        </message>
+        <message>
+            <source>CPU</source>
+            <translation>ໂປແກຼມ</translation>
+        </message>
+        <message>
+            <source>User</source>
+            <translation>ຜູ້ໃຊ້</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>ຂໍ້ມູນ</translation>
+        </message>
+        <message>
+            <source>Shared memory</source>
+            <translation>ຂໍ້ມູນຮ່ວມກັນ</translation>
+        </message>
+        <message>
+            <source>Virtual memory</source>
+            <translation>ຂໍ້ມູນເວີເຊີ</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>ອັບໂຫຼດ</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>ດາວນ໌ໂລດ</translation>
+        </message>
+        <message>
+            <source>Disk read</source>
+            <translation>ອ່ານດິສ</translation>
+        </message>
+        <message>
+            <source>Disk write</source>
+            <translation>ຂຽນດິສ</translation>
+        </message>
+        <message>
+            <source>PID</source>
+            <translation>PID</translation>
+        </message>
+        <message>
+            <source>Nice</source>
+            <translation>ສະແດງລາຍຊື່ການເຂົ້າເຖິງ</translation>
+        </message>
+        <message>
+            <source>Priority</source>
+            <translation>ຄວາມສຳຄັນ</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProcessWidget</name>
+        <message>
+            <source>Name</source>
+            <translation>ຊື່</translation>
+        </message>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>Processes</source>
+            <translation>ຂະບວນການ</translation>
+        </message>
+    </context>
+    <context>
+        <name>QObject</name>
+        <message>
+            <source>Not support</source>
+            <translation>ບໍ່ສະໜັບສະໜູນ</translation>
+        </message>
+    </context>
+</TS>

@@ -19,7 +19,7 @@
     <name>CpuWidget</name>
     <message>
         <source>Utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>استخدام</translation>
     </message>
 </context>
 <context>
@@ -30,11 +30,11 @@
     </message>
     <message>
         <source>Read</source>
-        <translation type="unfinished"></translation>
+        <translation>قراءة</translation>
     </message>
     <message>
         <source>Write</source>
-        <translation type="unfinished"></translation>
+        <translation>كتابة</translation>
     </message>
 </context>
 <context>
@@ -60,11 +60,11 @@
     </message>
     <message>
         <source>Total received</source>
-        <translation type="unfinished"></translation>
+        <translation>المجموع المستلم</translation>
     </message>
     <message>
         <source>Total sent</source>
-        <translation type="unfinished"></translation>
+        <translation>المجموع المرسل</translation>
     </message>
     <message>
         <source>Upload</source>
@@ -167,11 +167,11 @@
     </message>
     <message>
         <source>Shared memory</source>
-        <translation type="unfinished"></translation>
+        <translation>ذاكرة gemeinsam</translation>
     </message>
     <message>
         <source>Virtual memory</source>
-        <translation type="unfinished"></translation>
+        <translation>ذاكرة الظاهرية</translation>
     </message>
     <message>
         <source>Upload</source>
@@ -221,7 +221,7 @@
     <name>QObject</name>
     <message>
         <source>Not support</source>
-        <translation type="unfinished"></translation>
+        <translation>غير مدعوم</translation>
     </message>
 </context>
 </TS>
