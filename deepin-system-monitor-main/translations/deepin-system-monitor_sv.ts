@@ -610,7 +610,8 @@
         <location filename="../gui/process_table_view.cpp" line="173"/>
         <source>Ending this process may cause data loss.
 Are you sure you want to continue?</source>
-        <translation>Om du avslutar processen kan data gå förlorade.\nÄr du säker på att du vill fortsätta?</translation>
+        <translation>Om du avslutar processen kan data gå förlorade.
+Är du säker på att du vill fortsätta?</translation>
     </message>
     <message>
         <location filename="../gui/process_page_widget.cpp" line="530"/>
@@ -623,13 +624,15 @@ Are you sure you want to continue?</source>
         <location filename="../gui/process_table_view.cpp" line="380"/>
         <source>Force ending this process may cause data loss.
 Are you sure you want to continue?</source>
-        <translation>Om du tvångsavslutar processen kan data gå förlorade.\nVill du fortsätta?</translation>
+        <translation>Om du tvångsavslutar processen kan data gå förlorade.
+Vill du fortsätta?</translation>
     </message>
     <message>
         <location filename="../gui/process_page_widget.cpp" line="531"/>
         <source>Force ending this application may cause data loss.
 Are you sure you want to continue?</source>
-        <translation>Om du tvångsavslutar programmet kan data gå förlorade.\nVill du fortsätta?</translation>
+        <translation>Om du tvångsavslutar programmet kan data gå förlorade.
+Vill du fortsätta?</translation>
     </message>
     <message>
         <location filename="../gui/process_page_widget.cpp" line="539"/>
