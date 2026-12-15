@@ -153,7 +153,7 @@
     <message>
         <location filename="../process/process_db.cpp" line="177"/>
         <source>Failed to kill process</source>
-        <translation>Det gick inte att döda processen</translation>
+        <translation>Det gick inte att tvångsavsluta processen</translation>
     </message>
     <message>
         <location filename="../process/process_db.cpp" line="180"/>

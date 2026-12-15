@@ -10,7 +10,7 @@
     <message>
         <location filename="../main.cpp" line="91"/>
         <source>System Monitor is a tool to monitor realtime system load, view and control processes and services running on your system.</source>
-        <translation>Systemövervakaren visar systembelastning i realtid samt låter dig visa och styra processer och tjänster som körs på systemet.</translation>
+        <translation>Systemövervakaren visar systembelastningen i realtid och låter dig visa och styra processer och tjänster som körs på systemet.</translation>
     </message>
 </context>
 <context>
@@ -610,8 +610,8 @@
         <location filename="../gui/process_table_view.cpp" line="173"/>
         <source>Ending this process may cause data loss.
 Are you sure you want to continue?</source>
-        <translation>Avslutning av denna process kan orsaka dataförlust.
-Är du säker du vill fortsätta?</translation>
+        <translation>Om du avslutar processen kan data gå förlorade.
+Är du säker på att du vill fortsätta?</translation>
     </message>
     <message>
         <location filename="../gui/process_page_widget.cpp" line="530"/>
@@ -624,13 +624,15 @@ Are you sure you want to continue?</source>
         <location filename="../gui/process_table_view.cpp" line="380"/>
         <source>Force ending this process may cause data loss.
 Are you sure you want to continue?</source>
-        <translation>Att tvångsavsluta processen kan orsaka dataförlust.</translation>
+        <translation>Om du tvångsavslutar processen kan data gå förlorade.
+Vill du fortsätta?</translation>
     </message>
     <message>
         <location filename="../gui/process_page_widget.cpp" line="531"/>
         <source>Force ending this application may cause data loss.
 Are you sure you want to continue?</source>
-        <translation>Att tvångsavsluta programmet kan orsaka dataförlust.</translation>
+        <translation>Om du tvångsavslutar programmet kan data gå förlorade.
+Vill du fortsätta?</translation>
     </message>
     <message>
         <location filename="../gui/process_page_widget.cpp" line="539"/>
@@ -762,12 +764,12 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="348"/>
         <source>RX dropped</source>
-        <translation>RX-tappade</translation>
+        <translation>Borttappade RX-paket</translation>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="353"/>
         <source>RX overruns</source>
-        <translation>RX-överkörningar</translation>
+        <translation>RX-överbelastningar</translation>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="358"/>
@@ -792,7 +794,7 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="383"/>
         <source>TX overruns</source>
-        <translation>TX-överkörningar</translation>
+        <translation>TX-överbelastningar</translation>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="388"/>
@@ -1042,7 +1044,7 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../process/process_db.cpp" line="273"/>
         <source>Failed to kill process</source>
-        <translation>Det gick inte att döda processen</translation>
+        <translation>Det gick inte att tvångsavsluta processen</translation>
     </message>
     <message>
         <location filename="../process/process_db.cpp" line="276"/>
@@ -1111,13 +1113,13 @@ Are you sure you want to continue?</source>
         <location filename="../common/common.cpp" line="78"/>
         <location filename="../gui/process_table_view.cpp" line="620"/>
         <source>Resume process</source>
-        <translation>Återställ process</translation>
+        <translation>Återuppta process</translation>
     </message>
     <message>
         <location filename="../common/common.cpp" line="89"/>
         <location filename="../gui/process_table_view.cpp" line="691"/>
         <source>Kill process</source>
-        <translation>Döda process</translation>
+        <translation>Tvångsavsluta process</translation>
     </message>
     <message>
         <location filename="../gui/process_table_view.cpp" line="627"/>
