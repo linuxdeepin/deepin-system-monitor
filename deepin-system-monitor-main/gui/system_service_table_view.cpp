@@ -1,5 +1,5 @@
-﻿// Copyright (C) 2019 ~ 2021 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+﻿// Copyright (C) 2019 - 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022 - 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -7,8 +7,11 @@
 
 #include "application.h"
 #include "main_window.h"
+#include "dialog/systemprotectionsetting.h"
 #include "dialog/error_dialog.h"
 #include "service_name_sub_input_dialog.h"
+#include <DSettings>
+#include <DSettingsOption>
 #include "common/error_context.h"
 #include "settings.h"
 #include "toolbar.h"
@@ -537,61 +540,80 @@ void SystemServiceTableView::initUI(bool settingsLoaded)
 
     // service table view context menu instance
     m_contextMenu = new DMenu(this);
+    m_contextMenu->setObjectName("ServiceContextMenu");
+    m_contextMenu->setAccessibleName("ServiceContextMenu");
     // start service action
     m_startServiceAction =
         m_contextMenu->addAction(DApplication::translate("Service.Table.Context.Menu", "Start"));
     // ALT + S
+    m_startServiceAction->setObjectName("StartServiceAction");
     m_startServiceAction->setShortcut(QKeySequence(Qt::ALT + Qt::Key_S));
     // stop service action
     m_stopServiceAction =
         m_contextMenu->addAction(DApplication::translate("Service.Table.Context.Menu", "Stop"));
     // ALT + T
+    m_stopServiceAction->setObjectName("StopServiceAction");
     m_stopServiceAction->setShortcut(QKeySequence(Qt::ALT + Qt::Key_T));
     // restart service action
     m_restartServiceAction =
         m_contextMenu->addAction(DApplication::translate("Service.Table.Context.Menu", "Restart"));
     // ALT + R
+    m_restartServiceAction->setObjectName("RestartServiceAction");
     m_restartServiceAction->setShortcut(QKeySequence(Qt::ALT + Qt::Key_R));
     // service startup mode action
     m_setServiceStartupModeMenu =
         m_contextMenu->addMenu(DApplication::translate("Service.Table.Context.Menu", "Startup type"));
     m_setAutoStartAction = m_setServiceStartupModeMenu->addAction(DApplication::translate("Service.Table.Context.Menu", "Auto"));
+    m_setAutoStartAction->setObjectName("SetAutoStartAction");
+    m_setServiceStartupModeMenu->setObjectName("SetServiceStartupModeMenu");
+    m_setServiceStartupModeMenu->setAccessibleName("SetServiceStartupModeMenu");
     m_setManualStartAction = m_setServiceStartupModeMenu->addAction(DApplication::translate("Service.Table.Context.Menu", "Manual"));
+    m_setManualStartAction->setObjectName("SetManualStartAction");
     // refresh context menu item
     m_refreshAction =
         m_contextMenu->addAction(DApplication::translate("Service.Table.Context.Menu", "Refresh"));
     // F5
+    m_refreshAction->setObjectName("RefreshAction");
     m_refreshAction->setShortcut(QKeySequence(QKeySequence::Refresh));
 
     // >>> header context menu instance
     m_headerContextMenu = new DMenu(this);
+    m_headerContextMenu->setObjectName("ServiceHeaderContextMenu");
+    m_headerContextMenu->setAccessibleName("ServiceHeaderContextMenu");
     // load state column action
     m_loadStateHeaderAction = m_headerContextMenu->addAction(
                                     DApplication::translate("Service.Table.Header", kSystemServiceLoadState));
+    m_loadStateHeaderAction->setObjectName("LoadStateHeaderAction");
     m_loadStateHeaderAction->setCheckable(true);
     // active state column action
     m_activeStateHeaderAction = m_headerContextMenu->addAction(
                                     DApplication::translate("Service.Table.Header", kSystemServiceActiveState));
+    m_activeStateHeaderAction->setObjectName("ActiveStateHeaderAction");
     m_activeStateHeaderAction->setCheckable(true);
     // sub state column action
     m_subStateHeaderAction = m_headerContextMenu->addAction(
                                     DApplication::translate("Service.Table.Header", kSystemServiceSubState));
+    m_subStateHeaderAction->setObjectName("SubStateHeaderAction");
     m_subStateHeaderAction->setCheckable(true);
     // state column action
     m_stateHeaderAction = m_headerContextMenu->addAction(
                                     DApplication::translate("Service.Table.Header", kSystemServiceState));
+    m_stateHeaderAction->setObjectName("StateHeaderAction");
     m_stateHeaderAction->setCheckable(true);
     // description column action
     m_descriptionHeaderAction = m_headerContextMenu->addAction(
                                     DApplication::translate("Service.Table.Header", kSystemServiceDescription));
+    m_descriptionHeaderAction->setObjectName("DescriptionHeaderAction");
     m_descriptionHeaderAction->setCheckable(true);
     // pid column
     m_pidHeaderAction = m_headerContextMenu->addAction(
                                     DApplication::translate("Service.Table.Header", kSystemServicePID));
+    m_pidHeaderAction->setObjectName("PidHeaderAction");
     m_pidHeaderAction->setCheckable(true);
     // startup mode column
     m_startupModeHeaderAction = m_headerContextMenu->addAction(
                                     DApplication::translate("Service.Table.Header", kSystemServiceStartupMode));
+    m_startupModeHeaderAction->setObjectName("StartupModeHeaderAction");
     m_startupModeHeaderAction->setCheckable(true);
 
     // set default checkable state when backup settings load without success
@@ -606,12 +628,16 @@ void SystemServiceTableView::initUI(bool settingsLoaded)
 
     // refresh service table shortcut
     m_refreshKP = new QShortcut(QKeySequence(QKeySequence::Refresh), this);
+    m_refreshKP->setObjectName("RefreshKp");
     // start service shortcut
     m_startKP = new QShortcut(QKeySequence(Qt::ALT + Qt::Key_S), this);
+    m_startKP->setObjectName("StartKp");
     // stop service shortcut
     m_stopKP = new QShortcut(QKeySequence(Qt::ALT + Qt::Key_T), this);
+    m_stopKP->setObjectName("StopKp");
     // restart service shortcut
     m_restartKP = new QShortcut(QKeySequence(Qt::ALT + Qt::Key_R), this);
+    m_restartKP->setObjectName("RestartKp");
 
     // spinner instance
     m_spinner = new DSpinner(this);
@@ -676,7 +702,10 @@ void SystemServiceTableView::initConnections()
     connect(hdr, &QHeaderView::customContextMenuRequested, this,
             &SystemServiceTableView::displayHeaderContextMenu);
 
-    connect(gApp->mainWindow()->toolbar(), &Toolbar::search, this, &SystemServiceTableView::search);
+    // connect search slot to toolbar's search signal (guard against null mainWindow in standalone construction)
+    if (auto *mainWindow = gApp->mainWindow()) {
+        connect(mainWindow->toolbar(), &Toolbar::search, this, &SystemServiceTableView::search);
+    }
 
     // call start service handler when start service menu item triggered
     connect(m_startServiceAction, &QAction::triggered, this, &SystemServiceTableView::startService);
@@ -736,36 +765,43 @@ void SystemServiceTableView::initConnections()
     connect(m_loadStateHeaderAction, &QAction::triggered, this, [ = ](bool b) {
         hdr->setSectionHidden(SystemServiceTableModel::kSystemServiceLoadStateColumn, !b);
         saveSettings();
+        Q_EMIT columnVisibilityChanged(SystemServiceTableModel::kSystemServiceLoadStateColumn, b);
     });
     // swap active state header section visible state, then backup setting
     connect(m_activeStateHeaderAction, &QAction::triggered, this, [ = ](bool b) {
         hdr->setSectionHidden(SystemServiceTableModel::kSystemServiceActiveStateColumn, !b);
         saveSettings();
+        Q_EMIT columnVisibilityChanged(SystemServiceTableModel::kSystemServiceActiveStateColumn, b);
     });
     // swap sub state header section visible state, then backup setting
     connect(m_subStateHeaderAction, &QAction::triggered, this, [ = ](bool b) {
         hdr->setSectionHidden(SystemServiceTableModel::kSystemServiceSubStateColumn, !b);
         saveSettings();
+        Q_EMIT columnVisibilityChanged(SystemServiceTableModel::kSystemServiceSubStateColumn, b);
     });
     // swap state header section visible state, then backup setting
     connect(m_stateHeaderAction, &QAction::triggered, this, [ = ](bool b) {
         hdr->setSectionHidden(SystemServiceTableModel::kSystemServiceStateColumn, !b);
         saveSettings();
+        Q_EMIT columnVisibilityChanged(SystemServiceTableModel::kSystemServiceStateColumn, b);
     });
     // swap description header section visible state, then backup setting
     connect(m_descriptionHeaderAction, &QAction::triggered, this, [ = ](bool b) {
         hdr->setSectionHidden(SystemServiceTableModel::kSystemServiceDescriptionColumn, !b);
         saveSettings();
+        Q_EMIT columnVisibilityChanged(SystemServiceTableModel::kSystemServiceDescriptionColumn, b);
     });
     // swap pid header section visible state, then backup setting
     connect(m_pidHeaderAction, &QAction::triggered, this, [ = ](bool b) {
         hdr->setSectionHidden(SystemServiceTableModel::kSystemServicePIDColumn, !b);
         saveSettings();
+        Q_EMIT columnVisibilityChanged(SystemServiceTableModel::kSystemServicePIDColumn, b);
     });
     // swap startup mode header section visible state, then backup setting
     connect(m_startupModeHeaderAction, &QAction::triggered, this, [ = ](bool b) {
         hdr->setSectionHidden(SystemServiceTableModel::kSystemServiceStartupModeColumn, !b);
         saveSettings();
+        Q_EMIT columnVisibilityChanged(SystemServiceTableModel::kSystemServiceStartupModeColumn, b);
     });
 
     // change header context menu item's checkable state based on current section's visible state
@@ -848,6 +884,68 @@ void SystemServiceTableView::initConnections()
     [ = ]() {
         adjustInfoLabelVisibility();
     });
+
+    // Bidirectional sync: DSettings column-display options ↔ header context menu
+    initColumnDisplaySync();
+}
+
+// Initialize bidirectional sync between DSettings column-display options and header visibility
+void SystemServiceTableView::initColumnDisplaySync()
+{
+    DSettings *dsettings = SystemProtectionSetting::instance()->getDSettingPointor();
+    if (!dsettings)
+        return;
+
+    const QString keyPrefix = QStringLiteral("setting.services_columns.svc_col_");
+
+    struct ColMap { int modelColumn; int optIndex; };
+    static const ColMap colMaps[] = {
+        {SystemServiceTableModel::kSystemServiceLoadStateColumn, 0},
+        {SystemServiceTableModel::kSystemServiceActiveStateColumn, 1},
+        {SystemServiceTableModel::kSystemServiceSubStateColumn, 2},
+        {SystemServiceTableModel::kSystemServiceStateColumn, 3},
+        {SystemServiceTableModel::kSystemServiceDescriptionColumn, 4},
+        {SystemServiceTableModel::kSystemServicePIDColumn, 5},
+        {SystemServiceTableModel::kSystemServiceStartupModeColumn, 6},
+    };
+
+    auto *hdr = header();
+    for (const auto &cm : colMaps) {
+        const QString key = keyPrefix + QString::number(cm.optIndex);
+        auto option = dsettings->option(key);
+        if (!option)
+            continue;
+
+        m_columnSettingKeys[cm.modelColumn] = key;
+
+        // Apply persisted value on startup
+        const bool visible = option->value().toBool();
+        hdr->setSectionHidden(cm.modelColumn, !visible);
+
+        // Direction 1: Settings checkbox → table column visibility
+        connect(option, &DTK_CORE_NAMESPACE::DSettingsOption::valueChanged, this,
+                [this, hdr, cm](const QVariant &value) {
+                    const bool vis = value.toBool();
+                    if (hdr->isSectionHidden(cm.modelColumn) == vis) {
+                        hdr->setSectionHidden(cm.modelColumn, !vis);
+                        saveSettings();
+                    }
+                });
+    }
+
+    // Direction 2: Header context menu → DSettings option value
+    connect(this, &SystemServiceTableView::columnVisibilityChanged, this,
+            [this](int column, bool visible) {
+                auto it = m_columnSettingKeys.constFind(column);
+                if (it == m_columnSettingKeys.constEnd())
+                    return;
+                DSettings *ds = SystemProtectionSetting::instance()->getDSettingPointor();
+                if (!ds)
+                    return;
+                auto opt = ds->option(it.value());
+                if (opt && opt->value().toBool() != visible)
+                    opt->setValue(visible);
+            });
 }
 
 void SystemServiceTableView::onLoadServiceDataList()

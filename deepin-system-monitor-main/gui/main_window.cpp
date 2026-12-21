@@ -1,13 +1,19 @@
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "ddlog.h"
 #include "main_window.h"
+
+#ifdef ENABLE_SHOT_HOOK
+#include "tool/shot_hook.h"
+#endif
+
 #include "user_page_widget.h"
 #include "application.h"
 #include "process_page_widget.h"
 #include "system_service_page_widget.h"
 #include "toolbar.h"
+#include "performance_monitor_page.h"
 #include "common/common.h"
 #include "settings.h"
 #include "common/perf.h"
@@ -79,6 +85,27 @@ MainWindow::~MainWindow()
         delete m_pDbusService;
         m_pDbusService = nullptr;
     }
+}
+
+void MainWindow::onBackgroundTaskStateChanged(Application::TaskState state)
+{
+    qCDebug(app) << "Background task state changed:" << state;
+    if (state == Application::kTaskStarted) {
+        qCDebug(app) << "Task started, disabling main window";
+        // save last focused widget inside main window
+        m_focusedWidget = focusWidget();
+        // disable main window (and any children widgets inside) if background process ongoing
+        setEnabled(false);
+    } else if (state == Application::kTaskFinished) {
+        qCDebug(app) << "Task finished, re-enabling main window";
+        // reenable main window after background process finished
+        setEnabled(true);
+        // restore focus to last focused widget if any
+        if (m_focusedWidget && m_focusedWidget->isEnabled()) {
+            m_focusedWidget->setFocus();
+        }
+    }
+    gApp->setCurrentTaskState(state);
 }
 
 void MainWindow::raiseWindow()
@@ -212,17 +239,22 @@ void MainWindow::initUI()
     m_tbShadow->show();
 
     m_procPage = new ProcessPageWidget(m_pages);
+    m_perfMonitorPage = new PerformanceMonitorPage(m_pages);
     m_svcPage = new SystemServicePageWidget(m_pages);
     m_accountProcPage = new UserPageWidget(m_pages);
 
     m_pages->setContentsMargins(0, 0, 0, 0);
     m_pages->addWidget(m_procPage);
+    m_pages->addWidget(m_perfMonitorPage);
     m_pages->addWidget(m_svcPage);
     m_pages->addWidget(m_accountProcPage);
     m_tbShadow->raise();
 
     installEventFilter(this);
     qCDebug(app) << "MainWindow created";
+#ifdef ENABLE_SHOT_HOOK
+    ShotHook::arm(this);   // 未设 DM_SHOT_* 时立即返回
+#endif
 }
 
 // initialize connections
@@ -239,6 +271,18 @@ void MainWindow::initConnections()
         m_tbShadow->show();
         PERF_PRINT_END("POINT-05");
     });
+
+    connect(m_toolbar, &Toolbar::perfMonitorTabButtonClicked, this, [=]() {
+        qCDebug(app) << "Switching to performance monitor page";
+        m_toolbar->clearSearchText();
+        m_pages->setCurrentWidget(m_perfMonitorPage);
+
+        m_tbShadow->raise();
+        m_tbShadow->show();
+    });
+
+    // display mode (Expand/Compact) controls the performance monitor page's view switch
+    connect(this, &MainWindow::displayModeChanged, m_perfMonitorPage, &PerformanceMonitorPage::switchDisplayMode);
 
     connect(m_toolbar, &Toolbar::serviceTabButtonClicked, this, [=]() {
         PERF_PRINT_BEGIN("POINT-05", QString("switch(%1->%2)").arg(DApplication::translate("Title.Bar.Switch", "Processes")).arg(DApplication::translate("Title.Bar.Switch", "Services")));
@@ -260,25 +304,7 @@ void MainWindow::initConnections()
         m_tbShadow->show();
         PERF_PRINT_END("POINT-05");
     });
-    connect(gApp, &Application::backgroundTaskStateChanged, this, [=](Application::TaskState state) {
-        qCDebug(app) << "Background task state changed:" << state;
-        if (state == Application::kTaskStarted) {
-            qCDebug(app) << "Task started, disabling main window";
-            // save last focused widget inside main window
-            m_focusedWidget = gApp->mainWindow()->focusWidget();
-            // disable main window (and any children widgets inside) if background process ongoing
-            setEnabled(false);
-        } else if (state == Application::kTaskFinished) {
-            qCDebug(app) << "Task finished, re-enabling main window";
-            // reenable main window after background process finished
-            setEnabled(true);
-            // restore focus to last focused widget if any
-            if (m_focusedWidget && m_focusedWidget->isEnabled()) {
-                m_focusedWidget->setFocus();
-            }
-        }
-        gApp->setCurrentTaskState(state);
-    });
+    connect(gApp, &Application::backgroundTaskStateChanged, this, &MainWindow::onBackgroundTaskStateChanged);
 
     // 初始化DBUS
     if (QDBusConnection::sessionBus().isConnected()) {
@@ -405,9 +431,14 @@ void MainWindow::onDetailInfoByDbus(QString msgCode)
     }
 }
 
+// 声明设置页翻译函数（定义在 settingsdialog.cpp，供 lupdate 扫描翻译条目）
+extern void GenerateSettingTranslate();
+
 void MainWindow::popupSettingsDialog()
 {
     qCDebug(app) << "popupSettingsDialog";
+    // 确保设置页翻译条目被链接（函数内调用 QCoreApplication::translate 标记字符串）
+    GenerateSettingTranslate();
     DSettingsDialog *dialog = new DSettingsDialog(this);
     // 注册自定义Item ， 为实现UI效果
     dialog->widgetFactory()->registerWidget("settinglinkbutton", SystemProtectionSetting::createSettingLinkButtonHandle);
@@ -415,10 +446,11 @@ void MainWindow::popupSettingsDialog()
     dialog->widgetFactory()->registerWidget("cpualarmcritical", SystemProtectionSetting::createAlarmUsgaeSettingHandle);
     dialog->widgetFactory()->registerWidget("memalarmcritical", SystemProtectionSetting::createAlarmUsgaeSettingHandle);
     dialog->widgetFactory()->registerWidget("intervalalarmcritical", SystemProtectionSetting::createAlarmIntervalSettingHandle);
+    dialog->widgetFactory()->registerWidget("columndisplaycheck", SystemProtectionSetting::createColumnDisplayCheckHandle);
 
     // 连接Setting Dialog 和 Setting json 文件（后台根据json格式创建conf文件）
     SystemProtectionSetting::instance()->onUpdateNewBackend();
-    dialog->updateSettings(SystemProtectionSetting::instance()->getDSettingPointor());
+    dialog->updateSettings(QByteArray("Settings.Dialog"), SystemProtectionSetting::instance()->getDSettingPointor());
 
     // 显示Setting Dialog
     dialog->exec();

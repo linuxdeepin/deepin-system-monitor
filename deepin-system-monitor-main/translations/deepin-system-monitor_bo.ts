@@ -1461,6 +1461,11 @@ Are you sure you want to continue?</source>
         <source>Users</source>
         <translation>རྒྱུན་ཆེད</translation>
     </message>
+        <message>
+        <location filename="../gui/toolbar.cpp" line="50"/>
+        <source>Performance</source>
+        <translation>ལས་ཆོད་ལྟ་ཞིབ།</translation>
+    </message>
 </context>
 <context>
     <name>User.Account.Operation</name>
@@ -1481,6 +1486,154 @@ Are you sure you want to continue?</source>
         <location filename="../gui/accounts_widget.cpp" line="152"/>
         <source>Standard User</source>
         <translation>རྒྱུན་ཆེད་སྤྱི་</translation>
+    </message>
+</context>
+<context>
+    <name>Settings.Dialog</name>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Settings</source>
+        <translation>སྒྲིག་འགོད།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>System Protection</source>
+        <translation>མ་ལག་སྲུང་སྐྱོབ།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Notifications</source>
+        <translation>བརྡ་འཕྲིན་བརྡ་གཏོང་།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>List Display</source>
+        <translation>གྲལ་ཐོ་མངོན་པ།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Processes Columns</source>
+        <translation>གོ་རིམ་འཕྲུལ་སྒོ་གྲལ་ཐོ།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Services Columns</source>
+        <translation>མ་ལག་ཞབས་ཞུ་གྲལ་ཐོ།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Users Columns</source>
+        <translation>སྤྱོད་མཁན་གྲལ་ཐོ།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Show warnings when the usage exceeds the thresholds</source>
+        <translation>ཐང་བརྒལ་བའི་སྐབས་རང་འགུལ་གྱིས་ཉེན་བརྡ་གཏོང་།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>CPU warning threshold (%)</source>
+        <translation>CPUབཟུང་ཚད (%)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Memory warning threshold (%)</source>
+        <translation>ནང་གསོག་བཟུང་ཚད (%)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Warning interval (min)</source>
+        <translation>ཉེན་བརྡ་བར་ཐག (སྐར་མ)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>CPU</source>
+        <translation>ལས་སྣོན་ཆས།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>User</source>
+        <translation>སྤྱོད་མཁན།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Memory</source>
+        <translation>ནང་གསོག</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Share Memory</source>
+        <translation>མཉམ་སྤྱོད་ནང་གསོག</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Virtual Memory</source>
+        <translation>རྫུན་བཟོའི་ནང་གསོག</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Upload</source>
+        <translation>ཡར་སྐྱེལ།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Download</source>
+        <translation>མར་ཕབ།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Disk Read</source>
+        <translation>ཁབ་ལེན་གཟེར་མ་ཀློག་པ།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Disk Write</source>
+        <translation>ཁབ་ལེན་གཟེར་མ་འབྲི་བ།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>PID</source>
+        <translation>འཕྲུལ་སྒོ་ཨང་།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Nice</source>
+        <translation>Nice</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Priority</source>
+        <translation>སྔོན་རིམ།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Load State</source>
+        <translation>ནང་གསོག་མངོན་པ།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Active State</source>
+        <translation>འགོ་ཚུགས་གནས་སྟངས།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Sub State</source>
+        <translation>འཁོར་སྐྱོད་གནས་སྟངས།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>State</source>
+        <translation>སྤྱོད་འགོ་ཚུགས་ཐབས།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Description</source>
+        <translation>འགྲེལ་བཤད།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Startup Mode</source>
+        <translation>འགོ་ཚུགས་ཐབས།</translation>
     </message>
 </context>
 </TS>

@@ -1461,6 +1461,11 @@ Are you sure you want to continue?</source>
         <source>Users</source>
         <translation>用户</translation>
     </message>
+        <message>
+        <location filename="../gui/toolbar.cpp" line="50"/>
+        <source>Performance</source>
+        <translation>性能监控</translation>
+    </message>
 </context>
 <context>
     <name>User.Account.Operation</name>
@@ -1481,6 +1486,154 @@ Are you sure you want to continue?</source>
         <location filename="../gui/accounts_widget.cpp" line="152"/>
         <source>Standard User</source>
         <translation>标准用户</translation>
+    </message>
+</context>
+<context>
+    <name>Settings.Dialog</name>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Settings</source>
+        <translation>设置</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>System Protection</source>
+        <translation>系统防护</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Notifications</source>
+        <translation>消息通知</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>List Display</source>
+        <translation>列表显示</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Processes Columns</source>
+        <translation>程序进程列</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Services Columns</source>
+        <translation>系统服务列</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Users Columns</source>
+        <translation>用户列</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Show warnings when the usage exceeds the thresholds</source>
+        <translation>当数值高于以下阈值时自动报警</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>CPU warning threshold (%)</source>
+        <translation>CPU占用 (%)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Memory warning threshold (%)</source>
+        <translation>内存占用 (%)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Warning interval (min)</source>
+        <translation>预警间隔 (分钟)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>CPU</source>
+        <translation>处理器</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>User</source>
+        <translation>用户</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Memory</source>
+        <translation>内存</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Share Memory</source>
+        <translation>共享内存</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Virtual Memory</source>
+        <translation>虚拟内存</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Upload</source>
+        <translation>上传</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Download</source>
+        <translation>下载</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Disk Read</source>
+        <translation>磁盘读取</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Disk Write</source>
+        <translation>磁盘写入</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>PID</source>
+        <translation>进程号</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Nice</source>
+        <translation>Nice</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Priority</source>
+        <translation>优先级</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Load State</source>
+        <translation>内存加载</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Active State</source>
+        <translation>启动状态</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Sub State</source>
+        <translation>运行状态</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>State</source>
+        <translation>启用策略</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Description</source>
+        <translation>描述</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Startup Mode</source>
+        <translation>启动方式</translation>
     </message>
 </context>
 </TS>

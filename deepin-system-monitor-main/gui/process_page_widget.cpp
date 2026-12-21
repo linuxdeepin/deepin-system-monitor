@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019 - 2026 Uniontech Software Technology Co.,Ltd
+// SPDX-FileCopyrightText: 2022 - 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -9,8 +9,6 @@
 #include "main_window.h"
 #include "kill_process_confirm_dialog.h"
 #include "xwin_kill_preview_widget.h"
-#include "monitor_compact_view.h"
-#include "monitor_expand_view.h"
 #include "process_table_view.h"
 #include "settings.h"
 #include "ui_common.h"
@@ -20,7 +18,6 @@
 #include "process/process_db.h"
 #include "wm/wm_window_list.h"
 #include "detail_view_stacked_widget.h"
-#include "system/cpu_set.h"
 #include "common/eventlogutils.h"
 
 #include <DApplication>
@@ -32,7 +29,6 @@
 #endif
 #include <DFontSizeManager>
 #include <DLabel>
-#include <DStackedWidget>
 
 #include <QDebug>
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
@@ -108,12 +104,6 @@ void ProcessPageWidget::initUI()
     m_processWidget = new QWidget(this);
     m_rightStackView->addProcessWidget(m_processWidget);
 
-    // left =====> stackview
-    m_views = new DStackedWidget(this);
-    m_views->setAutoFillBackground(false);
-    m_views->setContentsMargins(0, 0, 0, 0);
-    m_views->setFixedWidth(common::getStatusBarMaxWidth());
-
     // right ====> tab button + process table
     auto *contentlayout = new QVBoxLayout(m_processWidget);
     contentlayout->setSpacing(margin);
@@ -174,6 +164,7 @@ void ProcessPageWidget::initUI()
     m_appButton->setFocusPolicy(Qt::TabFocus);
     m_appButton->setToolTip(DApplication::translate("Process.Show.Mode", appText));
     m_appButton->setAccessibleName(m_appButton->toolTip());
+    m_appButton->setObjectName("AppProcessButton");
 
     // show my process mode button
     m_myProcButton = new DButtonBoxButton(QIcon(), {}, modeButtonGroup);
@@ -182,6 +173,7 @@ void ProcessPageWidget::initUI()
     m_myProcButton->setFocusPolicy(Qt::TabFocus);
     m_myProcButton->setToolTip(DApplication::translate("Process.Show.Mode", myProcText));
     m_myProcButton->setAccessibleName(m_myProcButton->toolTip());
+    m_myProcButton->setObjectName("MyProcessButton");
 
     // show all process mode button
     m_allProcButton = new DButtonBoxButton(QIcon(), {}, modeButtonGroup);
@@ -190,6 +182,7 @@ void ProcessPageWidget::initUI()
     m_allProcButton->setFocusPolicy(Qt::TabFocus);
     m_allProcButton->setToolTip(DApplication::translate("Process.Show.Mode", allProcText));
     m_allProcButton->setAccessibleName(m_allProcButton->toolTip());
+    m_allProcButton->setObjectName("AllProcessButton");
 
     // install event filters to handle left/right direction key press
     m_appButton->installEventFilter(this);
@@ -232,6 +225,8 @@ void ProcessPageWidget::initUI()
 
     // process table view instance
     m_procTable = new ProcessTableView(m_processWidget);
+    m_procTable->setObjectName("ProcTable");
+    m_procTable->setAccessibleName("ProcTable");
 
     m_loadingAndProcessTB->addWidget(m_procTable);
     m_loadingAndProcessTB->addWidget(m_spinnerWidget);
@@ -240,11 +235,10 @@ void ProcessPageWidget::initUI()
     contentlayout->addWidget(m_loadingAndProcessTB, 1);
     m_processWidget->setLayout(contentlayout);
 
-    // fill left side bar & main content area
+    // fill main content area (full width, no left performance bar)
     QHBoxLayout *layout = new QHBoxLayout(this);
     layout->setContentsMargins(10, 10, 9, 9);
-    layout->setSpacing(16);
-    layout->addWidget(m_views);
+    layout->setSpacing(0);
     layout->addWidget(m_rightStackView);
     setLayout(layout);
 
@@ -292,8 +286,6 @@ void ProcessPageWidget::initUI()
     }
     }   // ::switch(index)
 
-    connect(m_rightStackView, &DetailViewStackedWidget::currentChanged, this, &ProcessPageWidget::onDetailWidgetChanged);
-    QTimer::singleShot(5, this, SLOT(onLoadLeftDataWidgetDelay()));
     // this->layout()->setSizeConstraint(QLayout::SetMinAndMaxSize);
     //   m_loadingAndProcessTB->setCurrentWidget(m_procTable);
 }
@@ -305,10 +297,6 @@ void ProcessPageWidget::initConnections()
     // kill application signal triggered, show application kill preview widget
     // connect(mainWindow, &MainWindow::killProcessPerformed, this,
     //         &ProcessPageWidget::showWindowKiller);
-    // switch display mode signal triggered, switch performance display mode
-    connect(mainWindow, &MainWindow::displayModeChanged, this,
-            &ProcessPageWidget::switchDisplayMode);
-
     // show my application when my application button toggled
     connect(m_appButton, &DButtonBoxButton::clicked, this, &ProcessPageWidget::onAppButtonClicked);
 
@@ -350,34 +338,6 @@ void ProcessPageWidget::initConnections()
             m_procViewModeSummary->setPalette(palette);
         }
     });
-}
-
-void ProcessPageWidget::onLoadLeftDataWidgetDelay()
-{
-    qCDebug(app) << "ProcessPageWidget onLoadLeftDataWidgetDelay";
-    // compact view instance
-    m_compactView = new MonitorCompactView(m_views);
-    connect(m_compactView, &MonitorCompactView::signalDetailInfoClicked, m_rightStackView, &DetailViewStackedWidget::onDetailInfoClicked);
-    connect(m_compactView, &MonitorCompactView::signalDetailInfoByDbus, m_rightStackView, &DetailViewStackedWidget::onDbusSendMsgChangeDetailInfoWidget);
-    // expand view instance
-    m_expandView = new MonitorExpandView(m_views);
-    connect(m_expandView, &MonitorExpandView::signalDetailInfoClicked, m_rightStackView, &DetailViewStackedWidget::onDetailInfoClicked);
-    connect(m_expandView, &MonitorExpandView::signalDetailInfoByDbus, m_rightStackView, &DetailViewStackedWidget::onDbusSendMsgChangeDetailInfoWidget);
-    m_views->insertWidget(kDisplayModeCompact, m_compactView);
-    m_views->insertWidget(kDisplayModeExpand, m_expandView);
-    // restore previous backupped display mode if any
-    const QVariant &mode = Settings::instance()->getOption(kSettingKeyDisplayMode, kDisplayModeCompact);
-    m_views->setCurrentIndex(mode.toInt());
-}
-
-void ProcessPageWidget::onDetailWidgetChanged(int index)
-{
-    qCDebug(app) << "ProcessPageWidget onDetailWidgetChanged, index:" << index;
-    QWidget *curDetailWidget = m_rightStackView->widget(index);
-    if (m_compactView)
-        m_compactView->setDetailButtonVisible(m_processWidget == curDetailWidget);
-    if (m_expandView)
-        m_expandView->setDetailButtonVisible(m_processWidget == curDetailWidget);
 }
 
 // event filter
@@ -560,12 +520,6 @@ void ProcessPageWidget::showWindowKiller()
     qCDebug(app) << "ProcessPageWidget showWindowKiller";
     gApp->mainWindow()->showMinimized();
     createWindowKiller();
-}
-
-void ProcessPageWidget::switchDisplayMode(int mode)
-{
-    qCDebug(app) << "ProcessPageWidget switchDisplayMode, mode:" << mode;
-    m_views->setCurrentIndex(mode);
 }
 
 void ProcessPageWidget::onAllProcButtonClicked()

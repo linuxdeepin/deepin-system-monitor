@@ -1,4 +1,4 @@
-// Copyright (C) 2011 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2011-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -110,11 +110,18 @@ Q_SIGNALS:
      */
     void accountProcTabButtonClicked();
 
+    /**
+     * @brief Performance monitor tab button triggered signal
+     */
+    void perfMonitorTabButtonClicked();
+
 private:
     // Button group
     CustomButtonBox *m_switchFuncTabBtnGrp {nullptr};
     // Process tab button
     DButtonBoxButton *m_procBtn {nullptr};
+    // Performance monitor tab button
+    DButtonBoxButton *m_perfMonitorBtn {nullptr};
     // Service tab button
     DButtonBoxButton *m_svcBtn {nullptr};
     // User Process tab button

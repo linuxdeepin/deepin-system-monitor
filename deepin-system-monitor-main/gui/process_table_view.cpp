@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019 - 2026 Uniontech Software Technology Co.,Ltd
+// SPDX-FileCopyrightText: 2022 - 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "ddlog.h"
@@ -14,10 +14,13 @@
 #include "priority_slider.h"
 #include "process_attribute_dialog.h"
 #include "dialog/error_dialog.h"
+#include "dialog/systemprotectionsetting.h"
 #include "settings.h"
 #include "toolbar.h"
 #include "ui_common.h"
 #include "common/perf.h"
+#include <DSettings>
+#include <DSettingsOption>
 #include "common/common.h"
 #include "common/error_context.h"
 #include "model/process_sort_filter_proxy_model.h"
@@ -53,6 +56,7 @@
 #include <QProcess>
 #include <QTimer>
 #include <QKeyEvent>
+#include <QScrollBar>
 #include <QShortcut>
 #include <QActionGroup>
 
@@ -558,7 +562,11 @@ void ProcessTableView::initUI(bool settingsLoaded)
 
     // context menu & header context menu instance
     m_contextMenu = new DMenu(this);
+    m_contextMenu->setObjectName("ProcessContextMenu");
+    m_contextMenu->setAccessibleName("ProcessContextMenu");
     m_headerContextMenu = new DMenu(this);
+    m_headerContextMenu->setObjectName("ProcessHeaderContextMenu");
+    m_headerContextMenu->setAccessibleName("ProcessHeaderContextMenu");
 
     // if no backup settings loaded, show default style
     if (!settingsLoaded) {
@@ -649,6 +657,14 @@ void ProcessTableView::initConnections(bool settingsLoaded)
     // ALT + C
     resumeProcAction->setShortcut(QKeySequence(Qt::ALT + Qt::Key_C));
     connect(resumeProcAction, &QAction::triggered, this, &ProcessTableView::resumeProcess);
+    DConfig *config = DConfig::create("org.deepin.system-monitor", "org.deepin.system-monitor");
+    if(config) {
+        QVariant varMenu = config->value("displayMenuPauseAndRecovery");
+        if(varMenu.isValid() && varMenu.toInt() == 0) {
+            pauseProcAction->setVisible(false);
+            resumeProcAction->setVisible(false);
+        }
+    }
 
     // change priority dialog
     auto *chgProcPrioMenu = m_contextMenu->addMenu(
@@ -788,6 +804,7 @@ void ProcessTableView::initConnections(bool settingsLoaded)
         header()->setSectionHidden(ProcessTableModel::kProcessCPUColumn, !b);
         saveSettings();
         Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessCPUColumn, b);
     });
     // process user action
     auto *userHeaderAction = m_headerContextMenu->addAction(
@@ -796,6 +813,8 @@ void ProcessTableView::initConnections(bool settingsLoaded)
     connect(userHeaderAction, &QAction::triggered, this, [this](bool b) {
         header()->setSectionHidden(ProcessTableModel::kProcessUserColumn, !b);
         saveSettings();
+        Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessUserColumn, b);
     });
     // memory action
     auto *memHeaderAction = m_headerContextMenu->addAction(
@@ -805,6 +824,7 @@ void ProcessTableView::initConnections(bool settingsLoaded)
         header()->setSectionHidden(ProcessTableModel::kProcessMemoryColumn, !b);
         saveSettings();
         Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessMemoryColumn, b);
     });
     // share memory action
     auto *sharememHeaderAction = m_headerContextMenu->addAction(
@@ -814,6 +834,7 @@ void ProcessTableView::initConnections(bool settingsLoaded)
         header()->setSectionHidden(ProcessTableModel::kProcessShareMemoryColumn, !b);
         saveSettings();
         Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessShareMemoryColumn, b);
     });
     //vtr memory action
     auto *vtrmemHeaderAction = m_headerContextMenu->addAction(
@@ -823,6 +844,7 @@ void ProcessTableView::initConnections(bool settingsLoaded)
         header()->setSectionHidden(ProcessTableModel::kProcessVTRMemoryColumn, !b);
         saveSettings();
         Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessVTRMemoryColumn, b);
     });
     // upload rate action
     auto *uploadHeaderAction = m_headerContextMenu->addAction(
@@ -832,6 +854,7 @@ void ProcessTableView::initConnections(bool settingsLoaded)
         header()->setSectionHidden(ProcessTableModel::kProcessUploadColumn, !b);
         saveSettings();
         Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessUploadColumn, b);
     });
     // download rate action
     auto *downloadHeaderAction = m_headerContextMenu->addAction(
@@ -841,6 +864,7 @@ void ProcessTableView::initConnections(bool settingsLoaded)
         header()->setSectionHidden(ProcessTableModel::kProcessDownloadColumn, !b);
         saveSettings();
         Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessDownloadColumn, b);
     });
     // disk read rate action
     auto *dreadHeaderAction = m_headerContextMenu->addAction(
@@ -850,6 +874,7 @@ void ProcessTableView::initConnections(bool settingsLoaded)
         header()->setSectionHidden(ProcessTableModel::kProcessDiskReadColumn, !b);
         saveSettings();
         Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessDiskReadColumn, b);
     });
     // disk write rate action
     auto *dwriteHeaderAction = m_headerContextMenu->addAction(
@@ -859,6 +884,7 @@ void ProcessTableView::initConnections(bool settingsLoaded)
         header()->setSectionHidden(ProcessTableModel::kProcessDiskWriteColumn, !b);
         saveSettings();
         Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessDiskWriteColumn, b);
     });
     // pid action
     auto *pidHeaderAction = m_headerContextMenu->addAction(
@@ -867,6 +893,8 @@ void ProcessTableView::initConnections(bool settingsLoaded)
     connect(pidHeaderAction, &QAction::triggered, this, [this](bool b) {
         header()->setSectionHidden(ProcessTableModel::kProcessPIDColumn, !b);
         saveSettings();
+        Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessPIDColumn, b);
     });
     // nice value action
     auto *niceHeaderAction = m_headerContextMenu->addAction(
@@ -875,6 +903,8 @@ void ProcessTableView::initConnections(bool settingsLoaded)
     connect(niceHeaderAction, &QAction::triggered, this, [this](bool b) {
         header()->setSectionHidden(ProcessTableModel::kProcessNiceColumn, !b);
         saveSettings();
+        Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessNiceColumn, b);
     });
     // priority value action
     auto *priorityHeaderAction = m_headerContextMenu->addAction(
@@ -883,6 +913,8 @@ void ProcessTableView::initConnections(bool settingsLoaded)
     connect(priorityHeaderAction, &QAction::triggered, this, [this](bool b) {
         header()->setSectionHidden(ProcessTableModel::kProcessPriorityColumn, !b);
         saveSettings();
+        Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessPriorityColumn, b);
     });
 
     // set default header context menu checkable state when settings load without success
@@ -897,8 +929,8 @@ void ProcessTableView::initConnections(bool settingsLoaded)
         dreadHeaderAction->setChecked(false);
         dwriteHeaderAction->setChecked(false);
         pidHeaderAction->setChecked(true);
-        niceHeaderAction->setChecked(true);
-        priorityHeaderAction->setChecked(true);
+        niceHeaderAction->setChecked(false);
+        priorityHeaderAction->setChecked(false);
     }
     // set header context menu checkable state based on current header section's visible state before popup
     connect(m_headerContextMenu, &QMenu::aboutToShow, this, [=]() {
@@ -933,12 +965,14 @@ void ProcessTableView::initConnections(bool settingsLoaded)
     connect(m_model, &ProcessTableModel::modelUpdated, this, [&]() {
         adjustInfoLabelVisibility();
         if (m_selectedPID.isValid()) {
+            int scrollPos = verticalScrollBar()->value();
             for (int i = 0; i < m_proxyModel->rowCount(); i++) {
                 if (m_proxyModel->data(m_proxyModel->index(i, ProcessTableModel::kProcessPIDColumn),
                                        Qt::UserRole)
                     == m_selectedPID)
                     this->setCurrentIndex(m_proxyModel->index(i, 0));
             }
+            verticalScrollBar()->setValue(scrollPos);
         }
         if (!m_useModeName.isNull()) {
             m_cpuUsage = m_model->getTotalCPUUsage();
@@ -955,18 +989,23 @@ void ProcessTableView::initConnections(bool settingsLoaded)
 
     // end process shortcut
     m_endProcKP = new QShortcut(QKeySequence(Qt::ALT + Qt::Key_E), this);
+    m_endProcKP->setObjectName("EndProcKp");
     connect(m_endProcKP, &QShortcut::activated, this, &ProcessTableView::endProcess);
     // pause process shortcut
     m_pauseProcKP = new QShortcut(QKeySequence(Qt::ALT + Qt::Key_P), this);
+    m_pauseProcKP->setObjectName("PauseProcKp");
     connect(m_pauseProcKP, &QShortcut::activated, this, &ProcessTableView::pauseProcess);
     // resume process shortcut
     m_resumeProcKP = new QShortcut(QKeySequence(Qt::ALT + Qt::Key_C), this);
+    m_resumeProcKP->setObjectName("ResumeProcKp");
     connect(m_resumeProcKP, &QShortcut::activated, this, &ProcessTableView::resumeProcess);
     // view process attribute shortcut
     m_viewPropKP = new QShortcut(QKeySequence(Qt::ALT + Qt::Key_Return), this);
+    m_viewPropKP->setObjectName("ViewPropKp");
     connect(m_viewPropKP, &QShortcut::activated, this, &ProcessTableView::showProperties);
     // kill process shortcut
     m_killProcKP = new QShortcut(QKeySequence(Qt::ALT + Qt::Key_K), this);
+    m_killProcKP->setObjectName("KillProcKp");
     connect(m_killProcKP, &QShortcut::activated, this, &ProcessTableView::killProcess);
 
     //show error dialog if change priority failed
@@ -988,6 +1027,76 @@ void ProcessTableView::initConnections(bool settingsLoaded)
                                                ErrorDialog::show(this, ec.getErrorName(), ec.getErrorMessage());
                                            }
                                        });
+
+    // Bidirectional sync: DSettings column-display options ↔ header context menu
+    initColumnDisplaySync();
+}
+
+// Initialize bidirectional sync between DSettings column-display options and header visibility
+void ProcessTableView::initColumnDisplaySync()
+{
+    DSettings *dsettings = SystemProtectionSetting::instance()->getDSettingPointor();
+    if (!dsettings)
+        return;
+
+    // Determine key prefix: user mode uses user_col_*, process mode uses proc_col_*
+    const QString keyPrefix = m_useModeName.isNull()
+                                  ? QStringLiteral("setting.processes_columns.proc_col_")
+                                  : QStringLiteral("setting.users_columns.user_col_");
+
+    // Column index → settings option index mapping (name column is fixed, excluded)
+    struct ColMap { int modelColumn; int optIndex; };
+    static const ColMap colMaps[] = {
+        {ProcessTableModel::kProcessCPUColumn, 0},
+        {ProcessTableModel::kProcessUserColumn, 1},
+        {ProcessTableModel::kProcessMemoryColumn, 2},
+        {ProcessTableModel::kProcessShareMemoryColumn, 3},
+        {ProcessTableModel::kProcessVTRMemoryColumn, 4},
+        {ProcessTableModel::kProcessUploadColumn, 5},
+        {ProcessTableModel::kProcessDownloadColumn, 6},
+        {ProcessTableModel::kProcessDiskReadColumn, 7},
+        {ProcessTableModel::kProcessDiskWriteColumn, 8},
+        {ProcessTableModel::kProcessPIDColumn, 9},
+        {ProcessTableModel::kProcessNiceColumn, 10},
+        {ProcessTableModel::kProcessPriorityColumn, 11},
+    };
+
+    for (const auto &cm : colMaps) {
+        const QString key = keyPrefix + QString::number(cm.optIndex);
+        auto option = dsettings->option(key);
+        if (!option)
+            continue;
+
+        m_columnSettingKeys[cm.modelColumn] = key;
+
+        // Apply persisted value on startup
+        const bool visible = option->value().toBool();
+        header()->setSectionHidden(cm.modelColumn, !visible);
+
+        // Direction 1: Settings checkbox → table column visibility
+        connect(option, &DTK_CORE_NAMESPACE::DSettingsOption::valueChanged, this,
+                [this, cm](const QVariant &value) {
+                    const bool vis = value.toBool();
+                    if (header()->isSectionHidden(cm.modelColumn) == vis) {
+                        header()->setSectionHidden(cm.modelColumn, !vis);
+                        saveSettings();
+                    }
+                });
+    }
+
+    // Direction 2: Header context menu → DSettings option value
+    connect(this, &ProcessTableView::columnVisibilityChanged, this,
+            [this](int column, bool visible) {
+                auto it = m_columnSettingKeys.constFind(column);
+                if (it == m_columnSettingKeys.constEnd())
+                    return;
+                DSettings *ds = SystemProtectionSetting::instance()->getDSettingPointor();
+                if (!ds)
+                    return;
+                auto opt = ds->option(it.value());
+                if (opt && opt->value().toBool() != visible)
+                    opt->setValue(visible);
+            });
 }
 
 // show process table view context menu on specified positon
@@ -1063,7 +1172,7 @@ void ProcessTableView::adjustInfoLabelVisibility()
     setUpdatesEnabled(false);
     // show search not found label only when proxy model is empty & search text input is none empty
     m_notFoundLabel->setVisible(m_proxyModel->rowCount() == 0
-                                && gApp->mainWindow()->toolbar()->isSearchContentEmpty());
+                                && !gApp->mainWindow()->toolbar()->isSearchContentEmpty());
     // move label to center of the process table view
     if (m_notFoundLabel->isVisible())
         m_notFoundLabel->move(rect().center() - m_notFoundLabel->rect().center());
@@ -1138,6 +1247,7 @@ void ProcessTableView::setUserModeName(const QString &userName)
     if (userName != m_useModeName) {
         qCDebug(app) << "Setting user mode name to:" << userName;
         m_useModeName = userName;
+        m_selectedPID.clear();
         m_model->setUserModeName(m_useModeName);
     }
 }

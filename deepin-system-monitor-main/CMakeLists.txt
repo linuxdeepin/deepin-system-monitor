@@ -16,19 +16,16 @@ set(POLICY_FILE com.deepin.pkexec.${PROJECT_NAME}.policy)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wl,--as-need -fPIE")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wl,--as-needed -fPIE")
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wno-error=incompatible-pointer-types -fPIC")
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wl,--as-need -fPIE -Wno-error=incompatible-pointer-types")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wl,--as-needed -fPIE -Wno-error=incompatible-pointer-types")
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -pie")
 
 if (${CMAKE_SYSTEM_PROCESSOR} MATCHES "sw_64")
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -mieee")
 endif ()
 if (CMAKE_BUILD_TYPE STREQUAL "Release")
-  add_definitions("-DQT_NO_DEBUG_OUTPUT")
-endif()
-if (USE_DEEPIN_WAYLAND AND QT_VERSION LESS 6)
-  add_definitions("-DUSE_DEEPIN_WAYLAND")
+    add_definitions("-DQT_NO_DEBUG_OUTPUT")
 endif()
 
 configure_file(${CMAKE_CURRENT_SOURCE_DIR}/environments.h.in ${CMAKE_CURRENT_BINARY_DIR}/environments.h @ONLY)
@@ -39,6 +36,21 @@ include(CheckSymbolExists)
 check_symbol_exists(syscall "unistd.h" HAVE_SYS_CALL)
 check_symbol_exists(SYS_getrandom "sys/syscall.h" HAVE_SYS_GETRANDOM)
 include(FindPkgConfig)
+
+if (USE_DEEPIN_WAYLAND AND QT_VERSION LESS 6)
+    add_definitions("-DUSE_DEEPIN_WAYLAND")
+    find_package(DWayland QUIET)
+    find_package(KF5Wayland QUIET)
+    if (DWayland_FOUND)
+        message(STATUS "Build with Qt5 and DWayland found.")
+        add_definitions(-DDWAYLAND)
+    elseif(KF5Wayland_FOUND)
+        message(STATUS "Build with Qt5 and KF5Wayland found.")
+        add_definitions(-DKF5WAYLAND)
+    elseif(NOT DWayland_FOUND AND NOT KF5Wayland_FOUND)
+        message(WARNING "Neither DWayland nor KF5Wayland found, Wayland support will be disabled")
+    endif()
+endif()
 
 find_package(${QT_NS} COMPONENTS Core Widgets Gui DBus Concurrent LinguistTools REQUIRED)
 find_package(${DTK_NS} COMPONENTS Core Gui Widget REQUIRED)
@@ -59,15 +71,9 @@ include_directories(${LIB_NL3_ROUTE_INCLUDE_DIRS})
 include_directories(${LIB_UDEV_INCLUDE_DIRS})
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/3rdparty)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/include)
-include_directories(${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/libsmartcols/src)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/../)
 #include_directories(${DFrameworkDBus_INCLUDE_DIRS})  # chinalife
 
-#安全测试加固编译参数
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}  -z relro -z now -z noexecstack -pie")
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS}  -z relro -z now -z noexecstack -pie")
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}  -fstack-protector-all")
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS}  -fstack-protector-all")
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -g -Wl,-Map=deepin-system-monitor-main.map")
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -Wl,-Map=deepin-system-monitor-main.map")
 
@@ -90,6 +96,16 @@ set(HPP_GLOBAL
     logger.h
     ddlog.h
 )
+# 静态截图钩子（调试/验证用，DM_SHOT_* 环境变量门控，见 tool/shot_hook.h）
+option(ENABLE_SHOT_HOOK "Enable env-gated static screenshot hook (debug/verification only)" OFF)
+set(SHOT_HOOK_SRC "")
+set(SHOT_HOOK_HDR "")
+if(ENABLE_SHOT_HOOK)
+    add_definitions(-DENABLE_SHOT_HOOK)
+    set(SHOT_HOOK_SRC tool/shot_hook.cpp)
+    set(SHOT_HOOK_HDR tool/shot_hook.h)
+endif()
+
 set(CPP_GLOBAL
     main.cpp
     application.cpp
@@ -209,6 +225,7 @@ set(HPP_GUI
     gui/main_window.h
     gui/process_table_view.h
     gui/process_page_widget.h
+    gui/performance_monitor_page.h
     gui/service_name_sub_input_dialog.h
     gui/system_service_table_view.h
     gui/system_service_page_widget.h
@@ -255,6 +272,7 @@ set(CPP_GUI
     gui/main_window.cpp
     gui/system_service_page_widget.cpp
     gui/process_page_widget.cpp
+    gui/performance_monitor_page.cpp
     gui/service_name_sub_input_dialog.cpp
     gui/process_table_view.cpp
     gui/dialog/error_dialog.cpp
@@ -301,7 +319,9 @@ set(HPP_PROCESS
     process/process_name_cache.h
     process/priority_controller.h
     process/process_controller.h
+    process/linglong_controller.h
     process/desktop_entry_cache.h
+    process/am_icon_manager.h
     process/desktop_entry_cache_updater.h
     process/process_db.h
 )
@@ -314,7 +334,9 @@ set(CPP_PROCESS
     process/process_name_cache.cpp
     process/priority_controller.cpp
     process/process_controller.cpp
+    process/linglong_controller.cpp
     process/desktop_entry_cache.cpp
+    process/am_icon_manager.cpp
     process/desktop_entry_cache_updater.cpp
     process/process_db.cpp
     process/system_service_client.cpp
@@ -357,6 +379,7 @@ set(HPP_SYSTEM
     system/block_device_info_db.h
     system/device_db.h
     system/sys_info.h
+    system/dmi_info.h
     system/udev.h
     system/udev_device.h
     system/netlink.h
@@ -384,6 +407,7 @@ set(CPP_SYSTEM
     system/block_device.cpp
     system/block_device_info_db.cpp
     system/sys_info.cpp
+    system/dmi_info.cpp
     system/udev.cpp
     system/udev_device.cpp
     system/netlink.cpp
@@ -411,20 +435,7 @@ set(CPP_WM
 )
 
 set(LSCPU
-        3rdparty/libsmartcols/src/calculate.c
-        3rdparty/libsmartcols/src/cell.c
-        3rdparty/libsmartcols/src/column.c
-        3rdparty/libsmartcols/src/grouping.c
-        3rdparty/libsmartcols/src/init.c
-        3rdparty/libsmartcols/src/iter.c
-        3rdparty/libsmartcols/src/line.c
-        3rdparty/libsmartcols/src/print-api.c
-        3rdparty/libsmartcols/src/print.c
         3rdparty/lscpu.c
-        3rdparty/libsmartcols/src/symbols.c
-        3rdparty/libsmartcols/src/table.c
-        3rdparty/libsmartcols/src/version.c
-        3rdparty/libsmartcols/src/walk.c
         3rdparty/lscpu-arm.c
         3rdparty/lscpu-cpu.c
         3rdparty/lscpu-cputype.c
@@ -443,8 +454,6 @@ set(LSCPU
         3rdparty/fileutils.c
 )
 set(LSCPU_INCLUDE
-        3rdparty/libsmartcols/src/libsmartcols.h
-        3rdparty/libsmartcols/src/smartcolsP.h
         3rdparty/include/all-io.h
         3rdparty/include/encode.h
         3rdparty/include/minix.h
@@ -519,31 +528,11 @@ set(LSCPU_INCLUDE
         3rdparty/include/xalloc.h
         3rdparty/lscpu.h
         )
-set(DMIDECODE_HEADS
-            3rdparty/dmidecode/dmidecode.h
-            3rdparty/dmidecode/dmioem.h
-            3rdparty/dmidecode/dmiopt.h
-            3rdparty/dmidecode/dmioutput.h
-            3rdparty/dmidecode/types.h
-            3rdparty/dmidecode/util.h
-            3rdparty/dmidecode/version.h
-            3rdparty/dmidecode/vpdopt.h
-       )
-set(DMIDECODE
-            3rdparty/dmidecode/dmidecode.c
-            3rdparty/dmidecode/dmioem.c
-            3rdparty/dmidecode/dmiopt.c
-            3rdparty/dmidecode/dmioutput.c
-            3rdparty/dmidecode/util.c
-       )
-
-set(DMIDECODE_HEADS
-            3rdparty/displayjack/wayland_client.h
-       )
 
 set(APP_HPP
     ${CMAKE_HOME_DIRECTORY}/config.h
     ${HPP_GLOBAL}
+    ${SHOT_HOOK_HDR}
     ${HPP_COMMON}
     ${HPP_DBUS}
     ${HPP_MODEL}
@@ -553,10 +542,10 @@ set(APP_HPP
     ${HPP_SYSTEM}
     ${HPP_WM}
     ${LSCPU_INCLUDE}
-    ${DMIDECODE_HEADS}
 )
 set(APP_CPP
     ${CPP_GLOBAL}
+    ${SHOT_HOOK_SRC}
     ${CPP_COMMON}
     ${CPP_DBUS}
     ${CPP_MODEL}
@@ -566,7 +555,6 @@ set(APP_CPP
     ${CPP_SYSTEM}
     ${CPP_WM}
     ${LSCPU}
-    ${DMIDECODE}
 )
 set(LIBS
     ${QT_NS}::Core
@@ -588,6 +576,14 @@ set(LIBS
     ${LIB_UDEV_LIBRARIES}
 #    ${DFrameworkDBus_LIBRARIES}   # chinalife
 )
+
+if (USE_DEEPIN_WAYLAND)
+    if (DWayland_FOUND)
+        list(APPEND LIBS DWaylandClient DWaylandServer)
+    elseif(KF5Wayland_FOUND)
+        list(APPEND LIBS KF5::WaylandClient KF5::WaylandServer)
+    endif()
+endif()
 
 file(GLOB APP_TS_FILES LIST_DIRECTORIES false translations/*.ts)
 if (QT_VERSION_MAJOR LESS 6)
@@ -628,9 +624,11 @@ install(DIRECTORY ${CMAKE_CURRENT_LIST_DIR}/assets/deepin-system-monitor DESTINA
 
 #hw机型增加DConfig配置
 set(APPID org.deepin.system-monitor)
-message("-- DConfig is supported by DTK ${PROJECT_SOURCE_DIR}")
 set(configFile ${PROJECT_SOURCE_DIR}/assets/org.deepin.system-monitor.main.json)
-if (DEFINED DSG_DATA_DIR)
-    message("-- DConfig is supported by DTK")
+if (COMMAND dtk_add_config_meta_files)
+    message("-- DConfig is supported by DTK (main app)")
     dtk_add_config_meta_files(APPID ${APPID} FILES ${configFile})
+else()
+    message("-- DConfig fallback: installing config file directly (main app)")
+    install(FILES ${configFile} DESTINATION ${CMAKE_INSTALL_PREFIX}/share/dsg/configs/${APPID}/)
 endif()

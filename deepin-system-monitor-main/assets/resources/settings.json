@@ -51,6 +51,210 @@
                             "type": "settinglinkbutton"
                         }
                     ]
+                },
+                {
+                    "key": "processes_columns",
+                    "name": "Processes Columns",
+                    "options": [
+                        {
+                            "key": "proc_col_0",
+                            "name": "CPU",
+                            "type": "columndisplaycheck",
+                            "default": true
+                        },
+                        {
+                            "key": "proc_col_1",
+                            "name": "User",
+                            "type": "columndisplaycheck",
+                            "default": false
+                        },
+                        {
+                            "key": "proc_col_2",
+                            "name": "Memory",
+                            "type": "columndisplaycheck",
+                            "default": true
+                        },
+                        {
+                            "key": "proc_col_3",
+                            "name": "Share Memory",
+                            "type": "columndisplaycheck",
+                            "default": false
+                        },
+                        {
+                            "key": "proc_col_4",
+                            "name": "Virtual Memory",
+                            "type": "columndisplaycheck",
+                            "default": false
+                        },
+                        {
+                            "key": "proc_col_5",
+                            "name": "Upload",
+                            "type": "columndisplaycheck",
+                            "default": true
+                        },
+                        {
+                            "key": "proc_col_6",
+                            "name": "Download",
+                            "type": "columndisplaycheck",
+                            "default": true
+                        },
+                        {
+                            "key": "proc_col_7",
+                            "name": "Disk Read",
+                            "type": "columndisplaycheck",
+                            "default": false
+                        },
+                        {
+                            "key": "proc_col_8",
+                            "name": "Disk Write",
+                            "type": "columndisplaycheck",
+                            "default": false
+                        },
+                        {
+                            "key": "proc_col_9",
+                            "name": "PID",
+                            "type": "columndisplaycheck",
+                            "default": true
+                        },
+                        {
+                            "key": "proc_col_10",
+                            "name": "Nice",
+                            "type": "columndisplaycheck",
+                            "default": false
+                        },
+                        {
+                            "key": "proc_col_11",
+                            "name": "Priority",
+                            "type": "columndisplaycheck",
+                            "default": false
+                        }
+                    ]
+                },
+                {
+                    "key": "services_columns",
+                    "name": "Services Columns",
+                    "options": [
+                        {
+                            "key": "svc_col_0",
+                            "name": "Load State",
+                            "type": "columndisplaycheck",
+                            "default": true
+                        },
+                        {
+                            "key": "svc_col_1",
+                            "name": "Active State",
+                            "type": "columndisplaycheck",
+                            "default": true
+                        },
+                        {
+                            "key": "svc_col_2",
+                            "name": "Sub State",
+                            "type": "columndisplaycheck",
+                            "default": false
+                        },
+                        {
+                            "key": "svc_col_3",
+                            "name": "State",
+                            "type": "columndisplaycheck",
+                            "default": true
+                        },
+                        {
+                            "key": "svc_col_4",
+                            "name": "Description",
+                            "type": "columndisplaycheck",
+                            "default": true
+                        },
+                        {
+                            "key": "svc_col_5",
+                            "name": "PID",
+                            "type": "columndisplaycheck",
+                            "default": true
+                        },
+                        {
+                            "key": "svc_col_6",
+                            "name": "Startup Mode",
+                            "type": "columndisplaycheck",
+                            "default": false
+                        }
+                    ]
+                },
+                {
+                    "key": "users_columns",
+                    "name": "Users Columns",
+                    "options": [
+                        {
+                            "key": "user_col_0",
+                            "name": "CPU",
+                            "type": "columndisplaycheck",
+                            "default": true
+                        },
+                        {
+                            "key": "user_col_1",
+                            "name": "User",
+                            "type": "columndisplaycheck",
+                            "default": false
+                        },
+                        {
+                            "key": "user_col_2",
+                            "name": "Memory",
+                            "type": "columndisplaycheck",
+                            "default": true
+                        },
+                        {
+                            "key": "user_col_3",
+                            "name": "Share Memory",
+                            "type": "columndisplaycheck",
+                            "default": false
+                        },
+                        {
+                            "key": "user_col_4",
+                            "name": "Virtual Memory",
+                            "type": "columndisplaycheck",
+                            "default": false
+                        },
+                        {
+                            "key": "user_col_5",
+                            "name": "Upload",
+                            "type": "columndisplaycheck",
+                            "default": true
+                        },
+                        {
+                            "key": "user_col_6",
+                            "name": "Download",
+                            "type": "columndisplaycheck",
+                            "default": true
+                        },
+                        {
+                            "key": "user_col_7",
+                            "name": "Disk Read",
+                            "type": "columndisplaycheck",
+                            "default": false
+                        },
+                        {
+                            "key": "user_col_8",
+                            "name": "Disk Write",
+                            "type": "columndisplaycheck",
+                            "default": false
+                        },
+                        {
+                            "key": "user_col_9",
+                            "name": "PID",
+                            "type": "columndisplaycheck",
+                            "default": true
+                        },
+                        {
+                            "key": "user_col_10",
+                            "name": "Nice",
+                            "type": "columndisplaycheck",
+                            "default": false
+                        },
+                        {
+                            "key": "user_col_11",
+                            "name": "Priority",
+                            "type": "columndisplaycheck",
+                            "default": false
+                        }
+                    ]
                 }
             ]
         }

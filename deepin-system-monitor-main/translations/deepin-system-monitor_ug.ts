@@ -1461,6 +1461,11 @@ Are you sure you want to continue?</source>
         <source>Users</source>
         <translation>كىشىلەر</translation>
     </message>
+        <message>
+        <location filename="../gui/toolbar.cpp" line="50"/>
+        <source>Performance</source>
+        <translation>ئىقتىدارلىق كۆزىتىش</translation>
+    </message>
 </context>
 <context>
     <name>User.Account.Operation</name>
@@ -1481,6 +1486,154 @@ Are you sure you want to continue?</source>
         <location filename="../gui/accounts_widget.cpp" line="152"/>
         <source>Standard User</source>
         <translation>تىرە قىلغۇچى</translation>
+    </message>
+</context>
+<context>
+    <name>Settings.Dialog</name>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Settings</source>
+        <translation>تەڭشەك</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>System Protection</source>
+        <translation>سىستېما قوغداش</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Notifications</source>
+        <translation>ئۇقتۇرۇش</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>List Display</source>
+        <translation>تىزىملىك كۆرسىتىش</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Processes Columns</source>
+        <translation>ئەگرام جەريان ئىستونى</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Services Columns</source>
+        <translation>سىستېما مۇلازىمىتى ئىستونى</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Users Columns</source>
+        <translation>ئىشلەتكۈچى ئىستونى</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Show warnings when the usage exceeds the thresholds</source>
+        <translation>قىممەت تۆۋەندىكى چەكتىن ئېشىپ كەتكەندە ئاپتوماتىك ئاگاھلاندۇرۇش</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>CPU warning threshold (%)</source>
+        <translation>CPU ئىگىلەش (%)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Memory warning threshold (%)</source>
+        <translation>ئەتكەس ئىگىلەش (%)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Warning interval (min)</source>
+        <translation>ئاگاھلاندۇرۇش ئارىلىقى (مىنۇت)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>CPU</source>
+        <translation>بىر تەرەپ قىلغۇچ</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>User</source>
+        <translation>ئىشلەتكۈچى</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Memory</source>
+        <translation>ئەتكەس</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Share Memory</source>
+        <translation>ئورتاق ئەتكەس</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Virtual Memory</source>
+        <translation>مەۋھۇم ئەتكەس</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Upload</source>
+        <translation>يۈكلەش</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Download</source>
+        <translation>چۈشۈرۈش</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Disk Read</source>
+        <translation>دىسكا ئوقۇش</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Disk Write</source>
+        <translation>دىسكا يېزىش</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>PID</source>
+        <translation>جەريان نومۇرى</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Nice</source>
+        <translation>Nice</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Priority</source>
+        <translation>ئالدىنقى دەرىجە</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Load State</source>
+        <translation>ئەتكەس يۈكلەش</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Active State</source>
+        <translation>قوزغىتىش ھالىتى</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Sub State</source>
+        <translation>ئىجرا ھالىتى</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>State</source>
+        <translation>قوزغىتىش ئىستراتېگىيىسى</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Description</source>
+        <translation>چۈشەندۈرۈش</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="9"/>
+        <source>Startup Mode</source>
+        <translation>قوزغىتىش ئۇسۇلى</translation>
     </message>
 </context>
 </TS>

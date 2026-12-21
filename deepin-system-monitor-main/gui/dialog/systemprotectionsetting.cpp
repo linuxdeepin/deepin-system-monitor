@@ -1,5 +1,5 @@
-// Copyright (C) 2011 ~ 2021 Uniontech Software Technology Co.,Ltd
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2011-2026 ~ 2026 Uniontech Software Technology Co.,Ltd
+// SPDX-FileCopyrightText: 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -26,6 +26,7 @@
 #include <QLabel>
 #include <QIntValidator>
 #include <QFont>
+#include <QCheckBox>
 
 #ifndef AlarmStatusOptionName
 #    define AlarmStatusOptionName "setting.systemprotection.alarm_switch"
@@ -130,6 +131,8 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createSettingLinkButtonHand
     QHBoxLayout *layout = new QHBoxLayout(widget);
     layout->addStretch();
     DCommandLinkButton *button = new DCommandLinkButton(tr("Settings"), widget);
+    button->setObjectName("NotificationSettingLinkButton");
+    button->setAccessibleName("NotificationSettingLinkButton");
     // 设置按钮字体大小，比系统标准字体小1.5号
     changeWidgetFontSizeByDiffWithSystem(button, ToolTipFontSizeDiff);
     layout->addWidget(button);
@@ -145,6 +148,38 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createSettingLinkButtonHand
     });
     if (widget != nullptr)
         widget->deleteLater();
+    return optionWidget;
+}
+
+QPair<QWidget *, QWidget *> SystemProtectionSetting::createColumnDisplayCheckHandle(QObject *obj)
+{
+    qCDebug(app) << "createColumnDisplayCheckHandle";
+    auto option = qobject_cast<DTK_CORE_NAMESPACE::DSettingsOption *>(obj);
+
+    QWidget *widget = new QWidget();
+    QHBoxLayout *layout = new QHBoxLayout(widget);
+    layout->setContentsMargins(0, 0, 0, 0);
+
+    QCheckBox *checkBox = new QCheckBox(option->name(), widget);
+    checkBox->setObjectName("ColumnDisplayCheck_" + option->key());
+    checkBox->setAccessibleName("ColumnDisplayCheck_" + option->key());
+    checkBox->setChecked(option->value().toBool());
+    layout->addWidget(checkBox);
+    layout->addStretch();
+    widget->setLayout(layout);
+
+    QPair<QWidget *, QWidget *> optionWidget = DSettingsWidgetFactory::createStandardItem(QByteArray(), option, widget);
+
+    option->connect(checkBox, &QCheckBox::toggled, option, [option](bool checked) {
+        option->setValue(checked);
+    });
+    option->connect(option, &DTK_CORE_NAMESPACE::DSettingsOption::valueChanged, option, [checkBox, option](const QVariant &value) {
+        bool b = value.toBool();
+        if (checkBox->isChecked() != b) {
+            checkBox->setChecked(b);
+        }
+    });
+
     return optionWidget;
 }
 
@@ -260,6 +295,8 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createAlarmUsgaeSettingHand
     QHBoxLayout *layout = new QHBoxLayout(widget);
     // 构建编辑框
     DLineEdit *edit = new DLineEdit(widget);
+    edit->setObjectName("AlarmUsageThresholdEdit");
+    edit->setAccessibleName("AlarmUsageThresholdEdit");
     edit->setFixedSize(lineEditWidth, lineEditHeight);
     edit->setClearButtonEnabled(false);
     // 为编辑框设置数字输入限制
