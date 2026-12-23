@@ -14,6 +14,7 @@
 #include "priority_slider.h"
 #include "process_attribute_dialog.h"
 #include "dialog/error_dialog.h"
+#include "column_display_sync.h"
 #include "settings.h"
 #include "toolbar.h"
 #include "ui_common.h"
@@ -801,6 +802,7 @@ void ProcessTableView::initConnections(bool settingsLoaded)
         header()->setSectionHidden(ProcessTableModel::kProcessCPUColumn, !b);
         saveSettings();
         Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessCPUColumn, b);
     });
     // process user action
     auto *userHeaderAction = m_headerContextMenu->addAction(
@@ -809,6 +811,8 @@ void ProcessTableView::initConnections(bool settingsLoaded)
     connect(userHeaderAction, &QAction::triggered, this, [this](bool b) {
         header()->setSectionHidden(ProcessTableModel::kProcessUserColumn, !b);
         saveSettings();
+        Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessUserColumn, b);
     });
     // memory action
     auto *memHeaderAction = m_headerContextMenu->addAction(
@@ -818,6 +822,7 @@ void ProcessTableView::initConnections(bool settingsLoaded)
         header()->setSectionHidden(ProcessTableModel::kProcessMemoryColumn, !b);
         saveSettings();
         Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessMemoryColumn, b);
     });
     // share memory action
     auto *sharememHeaderAction = m_headerContextMenu->addAction(
@@ -827,6 +832,7 @@ void ProcessTableView::initConnections(bool settingsLoaded)
         header()->setSectionHidden(ProcessTableModel::kProcessShareMemoryColumn, !b);
         saveSettings();
         Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessShareMemoryColumn, b);
     });
     //vtr memory action
     auto *vtrmemHeaderAction = m_headerContextMenu->addAction(
@@ -836,6 +842,7 @@ void ProcessTableView::initConnections(bool settingsLoaded)
         header()->setSectionHidden(ProcessTableModel::kProcessVTRMemoryColumn, !b);
         saveSettings();
         Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessVTRMemoryColumn, b);
     });
     // upload rate action
     auto *uploadHeaderAction = m_headerContextMenu->addAction(
@@ -845,6 +852,7 @@ void ProcessTableView::initConnections(bool settingsLoaded)
         header()->setSectionHidden(ProcessTableModel::kProcessUploadColumn, !b);
         saveSettings();
         Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessUploadColumn, b);
     });
     // download rate action
     auto *downloadHeaderAction = m_headerContextMenu->addAction(
@@ -854,6 +862,7 @@ void ProcessTableView::initConnections(bool settingsLoaded)
         header()->setSectionHidden(ProcessTableModel::kProcessDownloadColumn, !b);
         saveSettings();
         Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessDownloadColumn, b);
     });
     // disk read rate action
     auto *dreadHeaderAction = m_headerContextMenu->addAction(
@@ -863,6 +872,7 @@ void ProcessTableView::initConnections(bool settingsLoaded)
         header()->setSectionHidden(ProcessTableModel::kProcessDiskReadColumn, !b);
         saveSettings();
         Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessDiskReadColumn, b);
     });
     // disk write rate action
     auto *dwriteHeaderAction = m_headerContextMenu->addAction(
@@ -872,6 +882,7 @@ void ProcessTableView::initConnections(bool settingsLoaded)
         header()->setSectionHidden(ProcessTableModel::kProcessDiskWriteColumn, !b);
         saveSettings();
         Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessDiskWriteColumn, b);
     });
     // pid action
     auto *pidHeaderAction = m_headerContextMenu->addAction(
@@ -880,6 +891,8 @@ void ProcessTableView::initConnections(bool settingsLoaded)
     connect(pidHeaderAction, &QAction::triggered, this, [this](bool b) {
         header()->setSectionHidden(ProcessTableModel::kProcessPIDColumn, !b);
         saveSettings();
+        Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessPIDColumn, b);
     });
     // nice value action
     auto *niceHeaderAction = m_headerContextMenu->addAction(
@@ -888,6 +901,8 @@ void ProcessTableView::initConnections(bool settingsLoaded)
     connect(niceHeaderAction, &QAction::triggered, this, [this](bool b) {
         header()->setSectionHidden(ProcessTableModel::kProcessNiceColumn, !b);
         saveSettings();
+        Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessNiceColumn, b);
     });
     // priority value action
     auto *priorityHeaderAction = m_headerContextMenu->addAction(
@@ -896,6 +911,8 @@ void ProcessTableView::initConnections(bool settingsLoaded)
     connect(priorityHeaderAction, &QAction::triggered, this, [this](bool b) {
         header()->setSectionHidden(ProcessTableModel::kProcessPriorityColumn, !b);
         saveSettings();
+        Q_EMIT signalHeadchanged();
+        Q_EMIT columnVisibilityChanged(ProcessTableModel::kProcessPriorityColumn, b);
     });
 
     // set default header context menu checkable state when settings load without success
@@ -910,8 +927,8 @@ void ProcessTableView::initConnections(bool settingsLoaded)
         dreadHeaderAction->setChecked(false);
         dwriteHeaderAction->setChecked(false);
         pidHeaderAction->setChecked(true);
-        niceHeaderAction->setChecked(true);
-        priorityHeaderAction->setChecked(true);
+        niceHeaderAction->setChecked(false);
+        priorityHeaderAction->setChecked(false);
     }
     // set header context menu checkable state based on current header section's visible state before popup
     connect(m_headerContextMenu, &QMenu::aboutToShow, this, [=]() {
@@ -1008,6 +1025,46 @@ void ProcessTableView::initConnections(bool settingsLoaded)
                                                ErrorDialog::show(this, ec.getErrorName(), ec.getErrorMessage());
                                            }
                                        });
+
+    // Bidirectional sync: DSettings column-display options ↔ header context menu
+    initColumnDisplaySync();
+}
+
+// Initialize bidirectional sync between DSettings column-display options and header visibility
+void ProcessTableView::initColumnDisplaySync()
+{
+    // 用户模式与进程模式各用一组列配置，表头快照也各一份，迁移标记随之区分
+    const bool userMode = !m_useModeName.isNull();
+    const QString keyPrefix = userMode ? QStringLiteral("setting.users_columns.user_col_")
+                                       : QStringLiteral("setting.processes_columns.proc_col_");
+    const QString markerKey = userMode ? QStringLiteral("user_columns_migrated")
+                                       : QStringLiteral("process_columns_migrated");
+
+    // Column index → settings option index mapping (name column is fixed, excluded)
+    const QList<ColumnDisplaySync::Entry> entries = {
+        {ProcessTableModel::kProcessCPUColumn, 0},
+        {ProcessTableModel::kProcessUserColumn, 1},
+        {ProcessTableModel::kProcessMemoryColumn, 2},
+        {ProcessTableModel::kProcessShareMemoryColumn, 3},
+        {ProcessTableModel::kProcessVTRMemoryColumn, 4},
+        {ProcessTableModel::kProcessUploadColumn, 5},
+        {ProcessTableModel::kProcessDownloadColumn, 6},
+        {ProcessTableModel::kProcessDiskReadColumn, 7},
+        {ProcessTableModel::kProcessDiskWriteColumn, 8},
+        {ProcessTableModel::kProcessPIDColumn, 9},
+        {ProcessTableModel::kProcessNiceColumn, 10},
+        {ProcessTableModel::kProcessPriorityColumn, 11},
+    };
+
+    m_columnSync = new ColumnDisplaySync(header(), keyPrefix, markerKey, entries,
+                                        [this]() { saveSettings(); }, this);
+    if (!m_columnSync->isActive()) {
+        qCWarning(app) << "column display sync inactive, settings unavailable";
+    }
+
+    // Direction 2: Header context menu → DSettings option value
+    connect(this, &ProcessTableView::columnVisibilityChanged, m_columnSync,
+            &ColumnDisplaySync::onColumnVisibilityChanged);
 }
 
 // show process table view context menu on specified positon

@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019-2026 Uniontech Software Technology Co.,Ltd
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -14,6 +14,7 @@
 
 DWIDGET_USE_NAMESPACE
 
+class ColumnDisplaySync;
 class SystemServiceSortFilterProxyModel;
 class SystemServiceTableModel;
 class SystemServiceEntry;
@@ -78,6 +79,9 @@ public Q_SLOTS:
      * @brief Refresh service table
      */
     void refresh();
+
+Q_SIGNALS:
+    void columnVisibilityChanged(int column, bool visible);
 
 protected Q_SLOTS:
     /**
@@ -151,6 +155,12 @@ private:
      */
     inline void refreshServiceStatus(const QString sname);
 
+    /*!
+     * @brief Initialize bidirectional sync between DSettings column-display
+     *        options and the header context menu / column visibility.
+     */
+    void initColumnDisplaySync();
+
 private:
     // Service data model
     SystemServiceTableModel *m_model                {};
@@ -209,6 +219,9 @@ private:
 
     // Service loading status flag
     bool m_loading {false};
+
+    // 表头列可见性 ↔ 列表显示配置的双向同步器（生命周期随本视图）
+    ColumnDisplaySync *m_columnSync {};
 };
 
 #endif  // SYSTEM_SERVICE_TABLE_VIEW_H

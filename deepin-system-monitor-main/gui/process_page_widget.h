@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -7,7 +7,6 @@
 #define PROCESS_PAGE_WIDGET_H
 
 #include "ui_common.h"
-#include "model/cpu_info_model.h"
 
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 #include <DApplicationHelper>
@@ -16,14 +15,12 @@
 #endif
 #include <DButtonBox>
 #include <DFrame>
-#include <DStackedWidget>
 #include <DLabel>
 #include <DSpinner>
+#include <DStackedWidget>
 DWIDGET_USE_NAMESPACE
 
 class MainWindow;
-class MonitorCompactView;
-class MonitorExpandView;
 class ProcessTableView;
 class Settings;
 class XWinKillPreviewWidget;
@@ -75,14 +72,6 @@ public:
     //! \brief switchCurrentNoFilterPage 切换到总进程页面
     //!
     void switchCurrentNoFilterPage();
-
-public Q_SLOTS:
-    /**
-     * @brief Switch performance display mode when required
-     * @param mode Display mode
-     */
-    void switchDisplayMode(int mode);
-
 protected:
     /**
      * @brief Paint event handler
@@ -118,17 +107,6 @@ private Q_SLOTS:
      * @brief 列表数据刷新，更新应用和进程统计
      */
     void onAppAndProcCountUpdated(int appCount, int procCount);
-
-    /**
-     * @brief 详情页切换
-     */
-    void onDetailWidgetChanged(int index);
-
-    /**
-     * @brief 延迟加载左侧数据控件
-     */
-    void onLoadLeftDataWidgetDelay();
-
     /**
      * @brief 应用程序视图响应槽函数
      */
@@ -145,14 +123,7 @@ private:
     // global setttings instance
     Settings *m_settings = nullptr;
 
-    // stacked widget to hold expand & compact monitor view
-    DStackedWidget *m_views = nullptr;
-
     DetailViewStackedWidget *m_rightStackView = nullptr;
-    // expand monitor view
-    MonitorExpandView *m_expandView = nullptr;
-    // compact monitor view
-    MonitorCompactView *m_compactView = nullptr;
 
     // process view context text
     DLabel *m_procViewMode = nullptr;
@@ -183,7 +154,7 @@ private:
 
     // kill process by window selection preview widget
     XWinKillPreviewWidget *m_xwkillPreview = nullptr;
-    CPUInfoModel *m_model;
+
 };
 
 #endif  // PROCESS_PAGE_WIDGET_H

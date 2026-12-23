@@ -11,9 +11,7 @@
 
 #include <QPainter>
 #include <DApplication>
-#include <DFontSizeManager>
 #include <QKeyEvent>
-#include <DPushButton>
 
 DWIDGET_USE_NAMESPACE
 using namespace DDLog;
@@ -26,12 +24,6 @@ BaseDetailViewWidget::BaseDetailViewWidget(QWidget *parent) : QWidget(parent)
     m_centralLayout->setSpacing(16);
 
     DetailViewStackedWidget *stackViewWidget = dynamic_cast<DetailViewStackedWidget *>(parent);
-    m_detailButton = new BaseCommandLinkButton(tr("Hide details"), this);
-    m_detailButton->setObjectName("DetailButton");
-    m_detailButton->setAccessibleName("DetailButton");
-    DFontSizeManager::instance()->bind(m_detailButton, DFontSizeManager::T8, QFont::Medium);
-    connect(m_detailButton, &BaseCommandLinkButton::clicked, stackViewWidget, &DetailViewStackedWidget::onSwitchProcessPage);
-
     m_switchButton = new DIconButton(DStyle::SP_ReduceElement, this);
     m_switchButton->setObjectName("SwitchButton");
     m_switchButton->setAccessibleName("SwitchButton");
@@ -166,16 +158,11 @@ void BaseDetailViewWidget::updateWidgetGrometry()
     const QMargins &margin = m_centralLayout->contentsMargins();
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
     m_arrowButton->setGeometry(margin.left() + titleFont.width(m_titleText) + 6, 10 + titleFont.height() / 2 - m_arrowButton->height() / 2, m_arrowButton->width(), m_arrowButton->height());
-    m_detailButton->setFixedSize(m_detailButton->fontMetrics().width(m_detailButton->text()) + 16, m_detailButton->fontMetrics().height() + 4);
-    const QSize &detailtextSize =  m_detailButton->size();
 #else
     m_arrowButton->setGeometry(margin.left() + titleFont.horizontalAdvance(m_titleText) + 6, 10 + titleFont.height() / 2 - m_arrowButton->height() / 2, m_arrowButton->width(), m_arrowButton->height());
-    m_detailButton->setFixedSize(m_detailButton->fontMetrics().horizontalAdvance(m_detailButton->text()) + 16, m_detailButton->fontMetrics().height() + 4);
-    const QSize &detailtextSize =  m_detailButton->size();
-#endif 
+#endif
 
-    m_detailButton->setGeometry(this->width() - detailtextSize.width() - 6, 10 + titleFont.height() / 2 - detailtextSize.height() / 2, detailtextSize.width(), detailtextSize.height());
-    m_switchButton->setGeometry(m_detailButton->x() - 30, 10 + titleFont.height() / 2 - m_switchButton->height() / 2, m_switchButton->width(), m_switchButton->height());
+    m_switchButton->setGeometry(this->width() - m_switchButton->width() - 6, 10 + titleFont.height() / 2 - m_switchButton->height() / 2, m_switchButton->width(), m_switchButton->height());
 }
 
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)

@@ -16,6 +16,7 @@
 #include <QStandardPaths>
 #include <QApplication>
 #include <DSettingsOption>
+#include <DSettingsGroup>
 #include <QDebug>
 #include <QDBusInterface>
 #include <QProcess>
@@ -23,9 +24,11 @@
 #include <QDBusConnection>
 #include <QFile>
 #include <QHBoxLayout>
+#include <QGridLayout>
 #include <QLabel>
 #include <QIntValidator>
 #include <QFont>
+#include <QCheckBox>
 
 #ifndef AlarmStatusOptionName
 #    define AlarmStatusOptionName "setting.systemprotection.alarm_switch"
@@ -148,6 +151,178 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createSettingLinkButtonHand
     if (widget != nullptr)
         widget->deleteLater();
     return optionWidget;
+}
+
+namespace {
+// 列表显示卡片内每组的小节标题。使用 QObject 上下文翻译：设置对话框其他文案
+// （Settings / System Protection / Notifications …）也走该上下文，
+// GenerateSettingTranslate() 内有对应标记条目。
+struct ColumnDisplaySection {
+    const char *titleKey;
+};
+const ColumnDisplaySection kColumnDisplaySections[] = {
+    { "Process columns" },
+    { "Service columns" },
+    { "User columns" },
+};
+constexpr int kColumnDisplaySectionCount =
+        static_cast<int>(sizeof(kColumnDisplaySections) / sizeof(kColumnDisplaySections[0]));
+constexpr int kColumnDisplayColumnCount = 4;   // 每行容纳 4 个复选框
+
+// 取小节标题译文。序号越界时返回空串：settings.json 新增 *_columns 分组时
+// 不会越界读静态数组（越界读将导致 QString 从野指针构造）。
+QString columnSectionTitle(int sectionIndex)
+{
+    if (sectionIndex < 0 || sectionIndex >= kColumnDisplaySectionCount) {
+        qCWarning(app) << "no title configured for column display section" << sectionIndex;
+        return QString();
+    }
+    return QObject::tr(kColumnDisplaySections[sectionIndex].titleKey);
+}
+
+// 创建单个列选项复选框：标题取 QObject 上下文翻译（settings.json 里列选项
+// name 为英文原文）；objectName 供测试与联动查找；双向同步连接的 receiver
+// 上下文必须挂在复选框自身——option 是 DSettings 单例选项（生命周期跨越
+// 设置对话框），若连接挂在 option 上，对话框关闭后旧复选框的连接不会断开，
+// 下次任意源触发 valueChanged（重新勾选、表头右键切换列可见性）都会解引用
+// 已销毁的旧复选框导致 SIGSEGV（coredump 已捕获该路径，见 PMS STORY-42989）。
+// receiver 为复选框时 Qt 在其销毁时自动断开连接。
+QCheckBox *createColumnCheckBox(DTK_CORE_NAMESPACE::DSettingsOption *opt, QWidget *parent)
+{
+    QCheckBox *checkBox = new QCheckBox(QObject::tr(opt->name().toUtf8().constData()), parent);
+    checkBox->setObjectName("ColumnDisplayCheck_" + opt->key());
+    checkBox->setAccessibleName("ColumnDisplayCheck_" + opt->key());
+    checkBox->setChecked(opt->value().toBool());
+
+    QObject::connect(checkBox, &QCheckBox::toggled, opt, [opt](bool checked) {
+        opt->setValue(checked);
+    });
+    QObject::connect(opt, &DTK_CORE_NAMESPACE::DSettingsOption::valueChanged,
+                     checkBox, [checkBox](const QVariant &value) {
+        const bool b = value.toBool();
+        if (checkBox->isChecked() != b) {
+            checkBox->setChecked(b);
+        }
+    });
+    return checkBox;
+}
+
+// 在卡片中追加一个分组：小节标题 + 每行 4 个复选框的网格
+void appendColumnSection(QVBoxLayout *layout,
+                         DTK_CORE_NAMESPACE::DSettingsGroup *group,
+                         int sectionIndex,
+                         QWidget *parent)
+{
+    auto *title = new QLabel(columnSectionTitle(sectionIndex), parent);
+    title->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+    layout->addWidget(title);
+
+    auto *grid = new QGridLayout();
+    grid->setContentsMargins(0, 0, 0, 0);
+    grid->setHorizontalSpacing(20);
+    grid->setVerticalSpacing(10);
+    const QList<QPointer<DTK_CORE_NAMESPACE::DSettingsOption>> &options = group->childOptions();
+    for (int idx = 0; idx < options.size(); ++idx) {
+        auto *check = createColumnCheckBox(options[idx].data(), parent);
+        grid->addWidget(check, idx / kColumnDisplayColumnCount, idx % kColumnDisplayColumnCount);
+    }
+    for (int c = 0; c < kColumnDisplayColumnCount; ++c) {
+        grid->setColumnStretch(c, 1);
+        // DTK 设置内容列（content.cpp）用 setAlignment(Qt::AlignLeft)，子项
+        // 宽度只取 sizeHint 不拉伸：需给每列声明最小宽度，让卡片 sizeHint
+        // 本身达到 4 列宽度（4×110 + 3×20 间距 ≈ 500，与设置内容区等宽），
+        // 否则网格被压缩成两列、行数翻倍、卡片超高。
+        grid->setColumnMinimumWidth(c, 110);
+    }
+    layout->addLayout(grid);
+}
+
+// 创建一张承载复选框网格的卡片（可容纳多个分组）
+QWidget *createColumnDisplayCard()
+{
+    QWidget *widget = new QWidget();
+    // DTK 设置内容列用了 setAlignment(Qt::AlignLeft)，子项不自动拉伸到可用宽度，
+    // 必须显式声明水平 Expanding，否则卡片只有 sizeHint 宽、每行 4 列会被压缩
+    widget->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    auto *layout = new QVBoxLayout(widget);
+    layout->setContentsMargins(6, 8, 6, 8);
+    layout->setSpacing(8);
+    return widget;
+}
+}  // namespace
+
+QPair<QWidget *, QWidget *> SystemProtectionSetting::createColumnDisplayCheckHandle(QObject *obj)
+{
+    qCDebug(app) << "createColumnDisplayCheckHandle";
+    auto option = qobject_cast<DTK_CORE_NAMESPACE::DSettingsOption *>(obj);
+    if (option == nullptr) {
+        return qMakePair(nullptr, nullptr);
+    }
+
+    // 三个列子分组（processes/services/users_columns）共用一张 DTK 设置卡片：
+    // 卡片内按子分组显示小节标题 QLabel + 每行 4 个复选框的网格。为保持
+    // option key（setting.<xx>_columns.<col_N>，配置持久化与表格联动依赖）
+    // 不变，settings.json 的子分组结构不动：services/users 子分组与除首个
+    // 以外的列选项在 json 里标记 "hide": true，DTK 渲染时跳过，复选框全部
+    // 由首个选项（proc_col_0）的 handle 统一构建。
+    auto *settings = instance()->getDSettingPointor();
+    QPointer<DTK_CORE_NAMESPACE::DSettingsGroup> topGroup =
+            settings != nullptr ? settings->group(option->key().section('.', 0, 0))
+                                : QPointer<DTK_CORE_NAMESPACE::DSettingsGroup>();
+    if (topGroup == nullptr) {
+        return qMakePair(nullptr, nullptr);
+    }
+
+    QList<QPointer<DTK_CORE_NAMESPACE::DSettingsGroup>> colGroups;
+    for (auto &group : topGroup->childGroups()) {
+        if (group && group->key().endsWith("_columns")) {
+            colGroups.append(group);
+        }
+    }
+    if (colGroups.isEmpty()) {
+        return qMakePair(nullptr, nullptr);
+    }
+
+    // 定位当前 option 属于哪个 *_columns 分组，并判断是否为该分组的首选项。
+    // 分组数受小节标题数组长度约束，超出部分不参与渲染（防御 settings.json 增组）。
+    const int groupCount = qMin(colGroups.size(), kColumnDisplaySectionCount);
+    int ownerSection = -1;
+    for (int i = 0; i < groupCount; ++i) {
+        if (colGroups.at(i) && colGroups.at(i)->childOptions().value(0) == option) {
+            ownerSection = i;
+            break;
+        }
+    }
+    if (ownerSection < 0) {
+        // 非分组首选项（json 已标 "hide": true，DTK 不会渲染）：不生成行控件
+        return qMakePair(nullptr, nullptr);
+    }
+
+    if (ownerSection > 0) {
+        // 兜底：若某版 DTK 不识别分组级 "hide"，服务/用户分组会各自渲染一行，
+        // 此时让该分组自行渲染本组小节，避免出现 19 个空行
+        qCWarning(app) << "column display group" << colGroups.at(ownerSection)->key()
+                       << "was not skipped by DTK, rendering standalone card";
+        QWidget *standalone = createColumnDisplayCard();
+        auto *standaloneLayout = static_cast<QVBoxLayout *>(standalone->layout());
+        appendColumnSection(standaloneLayout, colGroups.at(ownerSection).data(), ownerSection, standalone);
+        standaloneLayout->addStretch(1);
+        return qMakePair(nullptr, standalone);
+    }
+
+    // 承载选项：构建整张卡片的复选框网格（三组标题 + 每行 4 个复选框）
+    QWidget *widget = createColumnDisplayCard();
+    auto *layout = static_cast<QVBoxLayout *>(widget->layout());
+    for (int i = 0; i < groupCount; ++i) {
+        appendColumnSection(layout, colGroups.at(i).data(), i, widget);
+        if (i + 1 < groupCount) {
+            layout->addSpacing(12);
+        }
+    }
+    layout->addStretch(1);
+
+    // 标题由卡内小节 QLabel 提供，左侧返回空 label 避免出现重复标题
+    return qMakePair(nullptr, widget);
 }
 
 QPair<QWidget *, QWidget *> SystemProtectionSetting::createProtectionSwitchHandle(QObject *obj)
@@ -551,6 +726,14 @@ void SystemProtectionSetting::onMessgaeSetting(QVariant value)
 void SystemProtectionSetting::onSettingItemChanged(const QString &key, const QVariant &value)
 {
     qCDebug(app) << "Setting item changed - key:" << key << "value:" << value;
+
+    // 列表显示（列可见性）选项只影响表格列显示，不需要通知守护进程。
+    // 早期实现落入 else 分支，每次勾选列/表头右键切列都会刷一条
+    // "Unknown setting key" 告警（24 个列选项 × 每次操作），这里静默忽略。
+    if (key.contains(QStringLiteral("_columns."))) {
+        return;
+    }
+
     // 使用QProcess执行dbus操作， 此操作是为了通知daemon进程，监测功能设置数据更改
     // 在执行 DSettingsDialog "恢复默认"按钮操作时，QDBusInterFace QDBusConnection 等操作会发生调用错误
     // 错误提示 org.freedesktop.DBus.Error.UnknownMethod

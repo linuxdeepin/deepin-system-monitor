@@ -1,5 +1,5 @@
-// Copyright (C) 2011 ~ 2021 Uniontech Software Technology Co.,Ltd
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2011-2026 ~ 2026 Uniontech Software Technology Co.,Ltd
+// SPDX-FileCopyrightText: 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -49,6 +49,10 @@ public:
      * 注册自定义样式DSetting Item , 系统通知设置跳转Item
      */
     static QPair<QWidget*, QWidget*> createSettingLinkButtonHandle(QObject *obj);
+    /*!
+     * 注册自定义样式DSetting Item , 列表显示配置 checkbox Item
+     */
+    static QPair<QWidget*, QWidget*> createColumnDisplayCheckHandle(QObject *obj);
     /*!
      * 获取DSetting指针
      */

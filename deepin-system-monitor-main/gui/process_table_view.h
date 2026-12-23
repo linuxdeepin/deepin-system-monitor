@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019-2026 Uniontech Software Technology Co.,Ltd
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -12,9 +12,6 @@
 #include <DLabel>
 #include <DTreeView>
 
-
-
-
 DWIDGET_USE_NAMESPACE
 using namespace core::process;
 
@@ -23,6 +20,7 @@ class ProcessSortFilterProxyModel;
 class ProcessItemDelegate;
 class ProcessTableHeaderView;
 class QShortcut;
+class ColumnDisplaySync;
 
 /**
  * @brief Process table view
@@ -114,6 +112,7 @@ public Q_SLOTS:
 Q_SIGNALS:
     void signalModelUpdated();
     void signalHeadchanged();
+    void columnVisibilityChanged(int column, bool visible);
 
 protected:
     /**
@@ -187,6 +186,12 @@ private:
      */
     bool checkExecFileExists();
 
+    /*!
+     * @brief Initialize bidirectional sync between DSettings column-display
+     *        options and the header context menu / column visibility.
+     */
+    void initColumnDisplaySync();
+
 private:
     // Process model for process table view
     ProcessTableModel *m_model {};
@@ -220,6 +225,8 @@ private:
 
     //User mode User Name
     QString m_useModeName {};
+    // 表头列可见性 ↔ 列表显示配置的双向同步器（生命周期随本视图）
+    ColumnDisplaySync *m_columnSync {};
     qreal m_cpuUsage {};
     qreal m_memUsage {};
     qreal m_download {};
