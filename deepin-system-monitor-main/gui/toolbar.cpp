@@ -41,7 +41,7 @@ Toolbar::Toolbar(QWidget *parent)
     m_switchFuncTabBtnGrp = new CustomButtonBox(this);
     m_switchFuncTabBtnGrp->setObjectName("SwitchFuncTabBtnGrp");
     m_switchFuncTabBtnGrp->setAccessibleName("SwitchFuncTabBtnGrp");
-    m_switchFuncTabBtnGrp->setFixedWidth(240);
+    m_switchFuncTabBtnGrp->setFixedWidth(320);
     // process tab button instance
     m_procBtn = new DButtonBoxButton(
         DApplication::translate("Title.Bar.Switch", "Processes"), m_switchFuncTabBtnGrp);
@@ -52,6 +52,15 @@ Toolbar::Toolbar(QWidget *parent)
     m_procBtn->setFocusPolicy(Qt::TabFocus);
 
     DFontSizeManager::instance()->bind(m_procBtn, DFontSizeManager::T7, QFont::Medium);
+    // performance monitor tab button instance
+    m_perfMonitorBtn = new DButtonBoxButton(
+        DApplication::translate("Title.Bar.Switch", "Performance"), m_switchFuncTabBtnGrp);
+    m_perfMonitorBtn->setObjectName("PerfMonitorBtn");
+    m_perfMonitorBtn->setAccessibleName("PerfMonitorBtn");
+    m_perfMonitorBtn->setCheckable(true);
+    m_perfMonitorBtn->setFocusPolicy(Qt::TabFocus);
+
+    DFontSizeManager::instance()->bind(m_perfMonitorBtn, DFontSizeManager::T7, QFont::Medium);
     // service tab button instance
     m_svcBtn = new DButtonBoxButton(
         DApplication::translate("Title.Bar.Switch", "Services"), m_switchFuncTabBtnGrp);
@@ -71,7 +80,7 @@ Toolbar::Toolbar(QWidget *parent)
 
     DFontSizeManager::instance()->bind(m_accountProcBtn, DFontSizeManager::T7, QFont::Medium);
     QList<DButtonBoxButton *> list;
-    list << m_procBtn << m_svcBtn << m_accountProcBtn;
+    list << m_procBtn << m_perfMonitorBtn << m_svcBtn << m_accountProcBtn;
     m_switchFuncTabBtnGrp->setButtonList(list, true);
 
     // move focus to process tab button when toolbar got focus
@@ -79,6 +88,7 @@ Toolbar::Toolbar(QWidget *parent)
 
     // install event filer for both tab button to handle key press event
     m_procBtn->installEventFilter(this);
+    m_perfMonitorBtn->installEventFilter(this);
     m_svcBtn->installEventFilter(this);
     m_accountProcBtn->installEventFilter(this);
 
@@ -86,6 +96,10 @@ Toolbar::Toolbar(QWidget *parent)
     connect(m_procBtn, &DButtonBoxButton::toggled, this, [ = ](bool checked) {
         qCDebug(app) << "process tab button toggled:" << checked;
         Q_EMIT procTabButtonClicked();
+    });
+    connect(m_perfMonitorBtn, &DButtonBoxButton::toggled, this, [ = ](bool checked) {
+        qCDebug(app) << "performance monitor tab button toggled:" << checked;
+        Q_EMIT perfMonitorTabButtonClicked();
     });
     connect(m_svcBtn, &DButtonBoxButton::toggled, this, [ = ](bool checked) {
         qCDebug(app) << "service tab button toggled:" << checked;
@@ -124,11 +138,13 @@ Toolbar::Toolbar(QWidget *parent)
         qCDebug(app) << "loading status changed:" << loading;
         if (loading) {
             m_procBtn->setEnabled(false);
+            m_perfMonitorBtn->setEnabled(false);
             m_svcBtn->setEnabled(false);
             m_accountProcBtn->setEnabled(false);
             searchEdit->setEnabled(false);
         } else {
             m_procBtn->setEnabled(true);
+            m_perfMonitorBtn->setEnabled(true);
             m_svcBtn->setEnabled(true);
             m_accountProcBtn->setEnabled(true);
             searchEdit->setEnabled(true);
@@ -165,10 +181,22 @@ bool Toolbar::eventFilter(QObject *obj, QEvent *event)
                 pressTab();
             }
         } else if (obj == m_procBtn) {
-            // set focus to service tab button when right key pressed
+           // set focus to service tab button when right key pressed
             auto *kev = dynamic_cast<QKeyEvent *>(event);
             if (kev->key() == Qt::Key_Right) {
                 qCDebug(app) << "Right key pressed on process button";
+                m_perfMonitorBtn->setFocus();
+                return true;
+            }
+        } else if (obj == m_perfMonitorBtn) {
+            // set focus to process or service tab button when left/right key pressed
+            auto *kev = dynamic_cast<QKeyEvent *>(event);
+            if (kev->key() == Qt::Key_Left) {
+                qCDebug(app) << "Left key pressed on performance monitor button";
+                m_procBtn->setFocus();
+                return true;
+            } else if (kev->key() == Qt::Key_Right) {
+                qCDebug(app) << "Right key pressed on performance monitor button";
                 m_svcBtn->setFocus();
                 return true;
             }
@@ -177,7 +205,7 @@ bool Toolbar::eventFilter(QObject *obj, QEvent *event)
             auto *kev = dynamic_cast<QKeyEvent *>(event);
             if (kev->key() == Qt::Key_Left) {
                 qCDebug(app) << "Left key pressed on service button";
-                m_procBtn->setFocus();
+                m_perfMonitorBtn->setFocus();
                 return true;
             }
         } else if (obj == m_accountProcBtn) {
@@ -254,5 +282,17 @@ void Toolbar::setProcessButtonChecked(bool checked)
     } else {
         qCDebug(app) << "Setting process button unchecked";
         m_procBtn->setChecked(false);
+    }
+}
+
+void Toolbar::setPerfMonitorButtonChecked(bool checked)
+{
+    qCDebug(app) << "Setting perf monitor button checked:" << checked;
+    if (checked) {
+        qCDebug(app) << "Setting perf monitor button checked";
+        m_perfMonitorBtn->setChecked(true);
+    } else {
+        qCDebug(app) << "Setting perf monitor button unchecked";
+        m_perfMonitorBtn->setChecked(false);
     }
 }

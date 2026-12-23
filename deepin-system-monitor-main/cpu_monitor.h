@@ -23,7 +23,6 @@ DGUI_USE_NAMESPACE
 class Settings;
 class QPropertyAnimation;
 class CPUInfoModel;
-class BaseCommandLinkButton;
 
 class CpuMonitor : public QWidget
 {
@@ -35,10 +34,7 @@ public:
     ~CpuMonitor();
 
 public:
-    void setDetailButtonVisible(bool visible);
-
 signals:
-    void signalDetailInfoClicked();
     void clicked(QString msgCode);
 
 public slots:
@@ -48,11 +44,8 @@ public slots:
     void changeTheme(DGuiApplicationHelper::ColorType themeType);
 #endif
     void updateStatus();
-    void onDetailInfoClicked();
 
 private:
-    void resizeItemWidgetRect();
-
 private:
     void changeFont(const QFont &font);
 
@@ -103,13 +96,10 @@ private:
 
     QFont m_cpuUsageFont;
     QFont m_cpuDisplayFont;
-    QFont m_detailFont;
 
     qreal m_progress {};
     QPropertyAnimation *m_animation {};
     CPUInfoModel *m_cpuInfomodel;
-
-    BaseCommandLinkButton *m_detailButton;
 };
 
 #endif

@@ -7,7 +7,6 @@
 #define BASEDETAILVIEWWIDGET_H
 
 #include <QWidget>
-#include <DCommandLinkButton>
 #include <DIconButton>
 #include <QVBoxLayout>
 #include <QPushButton>
@@ -21,7 +20,6 @@ DWIDGET_USE_NAMESPACE
 DGUI_USE_NAMESPACE
 #endif
 
-class BaseCommandLinkButton;
 class BaseDetailViewWidget : public QWidget
 {
     Q_OBJECT
@@ -34,8 +32,6 @@ public:
     virtual ~BaseDetailViewWidget();
 
 signals:
-    void signalHideDetailClicked();
-
     void sigClickSwitchMutliCoreButton(bool isMutilCoreMode);
 
 public:
@@ -74,7 +70,6 @@ protected:
     QString m_titleText;
     QString m_detailText;
 
-    BaseCommandLinkButton *m_detailButton;
     Dtk::Widget::DIconButton *m_arrowButton;
 
     // 切换多核显示或单CPU显示  按钮

@@ -11,7 +11,6 @@
 #include "common/common.h"
 #include "model/cpu_info_model.h"
 #include "model/cpu_stat_model.h"
-#include "gui/base/base_commandlink_button.h"
 
 #include <DApplication>
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
@@ -69,12 +68,6 @@ CpuMonitor::CpuMonitor(QWidget *parent)
         update();
     });
 
-    m_detailButton = new BaseCommandLinkButton(tr("Details"), this);
-    m_detailButton->setObjectName("CpuDetailButton");
-    m_detailButton->setAccessibleName("CpuDetailButton");
-    DFontSizeManager::instance()->bind(m_detailButton, DFontSizeManager::T8, QFont::Medium);
-    connect(m_detailButton, &BaseCommandLinkButton::clicked, this, &CpuMonitor::onDetailInfoClicked);
-
     changeFont(DApplication::font());
     connect(dynamic_cast<QGuiApplication *>(DApplication::instance()), &DApplication::fontChanged,
             this, &CpuMonitor::changeFont);
@@ -84,19 +77,6 @@ CpuMonitor::~CpuMonitor()
 {
     // qCDebug(app) << "CpuMonitor destructor";
     delete cpuPercents;
-}
-
-void CpuMonitor::onDetailInfoClicked()
-{
-    qCDebug(app) << "onDetailInfoClicked";
-    setDetailButtonVisible(false);
-    emit signalDetailInfoClicked();
-}
-
-void CpuMonitor::setDetailButtonVisible(bool visible)
-{
-    qCDebug(app) << "setDetailButtonVisible:" << visible;
-    m_detailButton->setVisible(visible);
 }
 
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
@@ -195,31 +175,12 @@ void CpuMonitor::changeFont(const QFont &font)
 
     m_cpuDisplayFont = font;
     m_cpuDisplayFont.setPointSizeF(m_cpuDisplayFont.pointSizeF() + 12);
-
-    m_detailFont = font;
-    m_detailFont.setWeight(QFont::Medium);
-    m_detailFont.setPointSizeF(m_detailFont.pointSizeF() - 1);
-
-    resizeItemWidgetRect();
 }
 
 void CpuMonitor::resizeEvent(QResizeEvent *event)
 {
     // qCDebug(app) << "resizeEvent";
     QWidget::resizeEvent(event);
-    resizeItemWidgetRect();
-}
-
-void CpuMonitor::resizeItemWidgetRect()
-{
-    // qCDebug(app) << "resizeItemWidgetRect";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    m_detailButton->setFixedSize(m_detailButton->fontMetrics().width(m_detailButton->text()) + 16, m_detailButton->fontMetrics().height() + 4);
-#else
-    m_detailButton->setFixedSize(m_detailButton->fontMetrics().horizontalAdvance(m_detailButton->text()) + 16, m_detailButton->fontMetrics().height() + 4);
-#endif
-    const QSize &detailtextSize =  m_detailButton->size();
-    m_detailButton->setGeometry(this->width() / 2 - detailtextSize.width() / 2 - 4, this->height() - detailtextSize.height() + 3, detailtextSize.width(), detailtextSize.height());
 }
 
 void CpuMonitor::paintEvent(QPaintEvent *)
@@ -276,7 +237,7 @@ void CpuMonitor::paintEvent(QPaintEvent *)
     painter.setPen(QPen(QColor("#0081FF"), 1.5));
     painter.drawPath(cpuPath);
 
-    setFixedHeight(cpuDisplayRect.y() + cpuDisplayRect.height() + 1 + m_detailButton->fontMetrics().height());
+    setFixedHeight(cpuDisplayRect.y() + cpuDisplayRect.height() + 1);
 }
 
 void CpuMonitor::mouseReleaseEvent(QMouseEvent *ev)
