@@ -28,7 +28,11 @@
 // 6. 每条 if/switch/throw/early-return 有触发用例: [x]
 // 7. 异常路径 EXPECT_THROW 精确匹配: [x]（无异常路径）
 // 8. 负面场景有专门用例: [x]（getrandom 短读、open 失败、urandom 短读）
-// 9. 负面用例验证强异常安全: [x]（abort 被拦截后状态不变断言）
+// 9. Negative scenarios have dedicated cases: [x] (getrandom short read, open failure,
+//    urandom short read)
+// 10. Negative cases verify strong exception safety: [x] (abort path verified via
+//     death test: real SIGABRT termination; there is no "continue past abort" path,
+//     the seed is never polluted)
 // 10. stub_ext vs gMock 选择正确: [x]（沿用本仓库 tests/stub.h，libc 桩 RAII 恢复）
 
 #include <gtest/gtest.h>
@@ -95,12 +99,6 @@ static int stub_close_ok(int)
 static int stub_open_fail(const char *, int)
 {
     return -1;
-}
-
-static void stub_abort_noop()
-{
-    // 拦截 abort()：Debug 构建下 abort() 返回后顺序执行后续语句，
-    // 使 "资源失败 → abort" 分支可被确定性验证。
 }
 /***************************************STUB end***********************************************/
 
@@ -588,52 +586,78 @@ TEST_F(HashTest, InitSeed_UrandomFallback_WritesSeedValue)
 
 TEST_F(HashTest, InitSeed_OpenFails_AbortsAndKeepsSeed)
 {
-    // ASAN 环境跳过：::abort 在 ASAN 下是拦截器函数，stub 野写补丁会破坏其
-    // 指令布局，跳板失控后反复落回“日志+abort”路径形成死循环（本机复现：
-    // 单测刷出十万级 qCCritical 日志并挂死，600s 超时连带丢失整片用例结果
-    // 与 .gcda 覆盖率数据）。非 ASAN 构建下仍完整验证本用例。
+    // abort is no longer stubbed; a gtest death test lets abort take real effect in
+    // the forked child process. Background: the previous implementation stubbed abort
+    // as a no-op and kept executing the statements after it returned; the logging
+    // backend (qCCritical path) and the global ::open failure stub re-entered each
+    // other in a dead loop, flooding hundreds of millions of "init seed from
+    // /dev/urandom failed" log lines until the log file blew up (24G reproduced
+    // locally on a Release build; ASAN builds add an interceptor-trampoline issue).
+    //
+    // The stub must be activated inside the death test statement block (the forked
+    // child), not earlier in the test function body: this repo's stub.h is a
+    // machine-code patch (it rewrites the entry instructions of open in libc.so).
+    // If the parent process had already activated the ::open stub, the mkstemp gtest
+    // uses to capture stderr (which also goes through libc open) would be hijacked
+    // by the stub and return -1, triggering gtest's "Failed to create tmp file"
+    // FATAL and SIGABRT of the whole test process (reproduced locally).
+    // Under the death test the child terminates with SIGABRT right after the first
+    // qCCritical; there is no "continue past abort" path, and with abort taking
+    // real effect the seed is naturally never polluted.
 #if defined(__SANITIZE_ADDRESS__)
-    GTEST_SKIP() << "abort stub unstable under ASAN (interceptor prologue corrupted by wild-write patch)";
+    // Under ASAN, ::open is a sanitizer interceptor and the libc stub's wild-write
+    // patch still risks breaking the trampoline; ASAN behavior is unverified in this
+    // environment, so skip conservatively.
+    GTEST_SKIP() << "libc stub wild-write still risky under ASAN interceptors; death test unverified there";
 #endif
-    // Arrange：urandom 打开失败桩（abort 预期）
-    Stub stub;
-    stub.set(&::open, stub_open_fail);
-    stub.set(&::abort, stub_abort_noop);
-    stub.set(&::read, stub_read_fill);
-    stub.set(&::close, stub_close_ok);
+
+    // Act + Assert: all getrandom calls fail + urandom open fails -> qCCritical
+    // (message matched against stderr) -> SIGABRT termination. If a product
+    // regression removes the first abort: with the open stub failing, the real
+    // read(fd=-1) returning -1 falls into the short-read abort branch, still
+    // terminating; if both aborts are removed, init_seed returns normally and the
+    // death assertion fails.
+    EXPECT_DEATH(
+        [] {
+            Stub stub;
+            stub.set(&::open, stub_open_fail);
 #if defined(HAVE_SYS_RANDOM_H)
-    stub.set(&::getrandom, stub_getrandom_fail);
+            stub.set(&::getrandom, stub_getrandom_fail);
 #endif
-    global_seed = 0x13572468u;
+            global_seed = 0x13572468u;
 
-    // Act：urandom 打开失败 → qCCritical + abort（被桩拦截）
-    init_seed();
-
-    // Assert：强异常安全——abort 拦截后 read 桩正常写入，seed 落到桩固定值
-    EXPECT_EQ(global_seed, 0xCAFEBABEu);
-    EXPECT_NE(global_seed, 0u);
+            init_seed();
+        }(),
+        "init seed from /dev/urandom failed");
 }
 
 TEST_F(HashTest, InitSeed_UrandomShortRead_AbortsAndKeepsSeed)
 {
-    // 同 InitSeed_OpenFails：abort 桩在 ASAN 下失控挂死，跳过（非 ASAN 构建仍验证）
+    // Same as InitSeed_OpenFails: abort is not stubbed; a death test really
+    // terminates the child process, eliminating the log-reentry flooding caused by
+    // "continuing past abort" (this case is affected too).
+    // The stub must be activated inside the death test statement block (the forked
+    // child); see the previous test's comment for the rationale.
 #if defined(__SANITIZE_ADDRESS__)
-    GTEST_SKIP() << "abort stub unstable under ASAN (interceptor prologue corrupted by wild-write patch)";
+    GTEST_SKIP() << "libc stub wild-write still risky under ASAN interceptors; death test unverified there";
 #endif
-    // Arrange：urandom 短读桩（abort 预期）
-    Stub stub;
-    stub.set(&::read, stub_read_zero);
-    stub.set(&::abort, stub_abort_noop);
-    stub.set(&::close, stub_close_ok);
+
+    // Act + Assert: all getrandom calls fail + urandom short read (read returns 0)
+    // -> qCCritical (message matched against stderr) -> SIGABRT termination. open
+    // hits the real /dev/urandom (read-only, no side effects, present on every
+    // Linux environment). "Keeps seed" is guaranteed by abort taking real effect:
+    // abort happens before any seed write, and if the product regresses to
+    // continuing execution (removing abort), the failed death assertion exposes it.
+    EXPECT_DEATH(
+        [] {
+            Stub stub;
+            stub.set(&::read, stub_read_zero);
 #if defined(HAVE_SYS_RANDOM_H)
-    stub.set(&::getrandom, stub_getrandom_fail);
+            stub.set(&::getrandom, stub_getrandom_fail);
 #endif
-    global_seed = 0x13572468u;
+            global_seed = 0x13572468u;
 
-    // Act：urandom 短读（read 返回 0）→ qCCritical + abort（被桩拦截）
-    init_seed();
-
-    // Assert：abort 分支触发且 seed 未被污染
-    EXPECT_EQ(global_seed, 0x13572468u);
-    EXPECT_NE(global_seed, 0xCAFEBABEu);
+            init_seed();
+        }(),
+        "init seed from /dev/urandom failed");
 }

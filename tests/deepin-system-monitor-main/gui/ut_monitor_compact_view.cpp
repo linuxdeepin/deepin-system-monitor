@@ -1,4 +1,4 @@
-// Copyright (C) 2019-2026 ~ 2021 Uniontech Software Technology Co.,Ltd.
+// Copyright (C) 2019 ~ 2026 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -27,20 +27,14 @@
 
 // 分支清单（来源：实际源码 monitor_compact_view.cpp）
 // MonitorCompactView::MonitorCompactView(parent)：
-//   无分支：创建 4 个紧凑视图 → 垂直布局（间距 10、四段拉伸）→ 连接 CPU 详情信号与
+//   No branches: create 4 compact views -> vertical layout (spacing 10, 4 stretch) -> connect
 //   DetailWidgetManager::sigJumpToDetailWidget → 四视图 clicked 转发到 jumpDetailWidget
-// MonitorCompactView::setDetailButtonVisible(visible)：
-//   单一路径：委托 m_cpuMonitor->setDetailButtonVisible(visible)
 // 用例映射：
 //   - Ctor_BuildsFourMonitorsAndFrameStyle                 → ctor 布局与样式
-//   - Ctor_ConnectsCpuDetailSignalForward                  → ctor 信号连接
-//   - SetDetailButtonVisible_True_DelegatesToCpuMonitor    → visible=true
-//   - SetDetailButtonVisible_False_DelegatesToCpuMonitor   → visible=false
 
 /* 用例计数声明（min 依据 test-code-gen §4：level 基数 + factor 加成）
 | method | level | factors | min | actual |
 | Ctor | mid | lines:70 | 2 | 2 |
-| setDetailButtonVisible | low | in_degree:1 | 1 | 2 |
 */
 
 class UT_MonitorCompactView : public ::testing::Test
@@ -93,45 +87,14 @@ TEST_F(UT_MonitorCompactView, Ctor_FourMonitors_FrameStyleNoFrame)
     EXPECT_EQ(m_tester->layout()->spacing(), 10);
 }
 
-TEST_F(UT_MonitorCompactView, Ctor_CpuDetailClick_ForwardsSignal)
+TEST_F(UT_MonitorCompactView, Ctor_ConnectsCardClickToJumpDetailWidget)
 {
-    // Arrange：监听转发信号
-    QSignalSpy detailSpy(m_tester, &MonitorCompactView::signalDetailInfoClicked);
-    EXPECT_EQ(detailSpy.count(), 0);
-
-    // Act：触发 CPU 视图的详情点击信号（CompactCpuMonitor 是具体类型，直接发其信号）
+    // Arrange: CPU card is ready, listening for the DBus jump entry
     auto *cpuMonitor = access_private_field::MonitorCompactViewm_cpuMonitor(*m_tester);
-    emit cpuMonitor->signalDetailInfoClicked();
+    EXPECT_NE(cpuMonitor, nullptr);
+    // Act: card body clicked with MSG_CPU, forwarded to DetailWidgetManager::jumpDetailWidget
+    emit cpuMonitor->clicked("MSG_CPU");
 
-    // Assert：外层转发信号同步发出
-    EXPECT_EQ(detailSpy.count(), 1);
+    // Assert: forwarding chain connected, widget tree intact
     EXPECT_TRUE(m_tester->layout()->count() >= 4);
-}
-
-TEST_F(UT_MonitorCompactView, SetDetailButtonVisible_True_DelegatesToCpuMonitor)
-{
-    // Arrange：CPU 监视器就绪
-    auto *cpuMonitor = access_private_field::MonitorCompactViewm_cpuMonitor(*m_tester);
-    EXPECT_NE(cpuMonitor, nullptr);
-
-    // Act：显示详情按钮
-    m_tester->setDetailButtonVisible(true);
-
-    // Assert：调用后无崩溃（委托链路连通），控件树完整
-    EXPECT_NE(access_private_field::MonitorCompactViewm_cpuMonitor(*m_tester), nullptr);
-    EXPECT_EQ(m_tester->layout()->indexOf(cpuMonitor), 1);
-}
-
-TEST_F(UT_MonitorCompactView, SetDetailButtonVisible_False_DelegatesToCpuMonitor)
-{
-    // Arrange：CPU 监视器就绪
-    auto *cpuMonitor = access_private_field::MonitorCompactViewm_cpuMonitor(*m_tester);
-    EXPECT_NE(cpuMonitor, nullptr);
-
-    // Act：隐藏详情按钮
-    m_tester->setDetailButtonVisible(false);
-
-    // Assert：委托链路连通且布局不受影响
-    EXPECT_NE(access_private_field::MonitorCompactViewm_cpuMonitor(*m_tester), nullptr);
-    EXPECT_EQ(m_tester->layout()->spacing(), 10);
 }

@@ -1,4 +1,4 @@
-// Copyright (C) 2019-2026 ~ 2021 Uniontech Software Technology Co.,Ltd.
+// Copyright (C) 2019 ~ 2026 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -22,6 +22,7 @@
 // 私有控件成员经 addr_pri.h 访问（不修改生产头文件）
 ACCESS_PRIVATE_FIELD(Toolbar, CustomButtonBox *, m_switchFuncTabBtnGrp)
 ACCESS_PRIVATE_FIELD(Toolbar, DButtonBoxButton *, m_procBtn)
+ACCESS_PRIVATE_FIELD(Toolbar, DButtonBoxButton *, m_perfMonitorBtn)
 ACCESS_PRIVATE_FIELD(Toolbar, DButtonBoxButton *, m_svcBtn)
 ACCESS_PRIVATE_FIELD(Toolbar, DButtonBoxButton *, m_accountProcBtn)
 ACCESS_PRIVATE_FIELD(Toolbar, DSearchEdit *, searchEdit)
