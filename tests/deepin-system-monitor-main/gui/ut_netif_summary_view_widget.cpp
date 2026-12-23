@@ -498,6 +498,7 @@ TEST_F(UT_NetInfoDetailItemDelegate, test_sizeHint_03_normalRowHeight)
 
 // 分支说明(paint): 列1且IPV类型->按 IP/掩码/广播 三行绘制 / 列0且IPV类型->标题绘制 /
 //                 其余->单行居中文本；奇偶行底色交替
+
 TEST_F(UT_NetInfoDetailItemDelegate, test_paint_01_ipColumnTallRow)
 {
     // Arrange：第 1 列 IPV4 行（IP address/Netmask/Broadcast 三行文本）
@@ -533,22 +534,25 @@ TEST_F(UT_NetInfoDetailItemDelegate, test_paint_01_ipColumnTallRow)
 
 TEST_F(UT_NetInfoDetailItemDelegate, test_paint_02_normalRow)
 {
-    // Arrange：Normal 类型行（单行文本）
+    // Arrange：Normal 类型行（单行文本）。
+    // 选择有内容的 Normal 行：stub 的 connectionType/linkAddress 未设置，
+    // Connection type/MAC 行的 DisplayRole 为空字符串，画空文本不落像素。
     injectInfoDB(stub_infoDB_one());
 
     NetInfoModel model;
     model.refreshNetifInfo("aa");
     ASSERT_GT(model.rowCount(QModelIndex()), 0);
 
-    int macRow = -1;
+    int normalRow = -1;
     for (int row = 0; row < model.rowCount(QModelIndex()); ++row) {
         ShowInfo info = model.data(model.index(row, 0), Qt::UserRole).value<ShowInfo>();
-        if (info.eType == ShowInfo::Normal) {
-            macRow = row;
+        if (info.eType == ShowInfo::Normal
+                && !model.data(model.index(row, 1), Qt::DisplayRole).toString().isEmpty()) {
+            normalRow = row;
             break;
         }
     }
-    ASSERT_GE(macRow, 0);
+    ASSERT_GE(normalRow, 0);
 
     static QWidget optionWidget;
     QImage image(300, 36, QImage::Format_ARGB32);
@@ -560,7 +564,7 @@ TEST_F(UT_NetInfoDetailItemDelegate, test_paint_02_normalRow)
     option.font = QFont();
 
     // Act：合法索引绘制一次；非法索引绘制一次作为对照
-    m_tester->paint(&painter, option, model.index(macRow, 1));
+    m_tester->paint(&painter, option, model.index(normalRow, 1));
     painter.end();
 
     QImage blank(300, 36, QImage::Format_ARGB32);

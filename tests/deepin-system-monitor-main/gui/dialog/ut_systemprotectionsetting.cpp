@@ -629,19 +629,36 @@ TEST_F(UT_SystemProtectionSetting, OnSettingItemChanged_CpuMemIntervalLastTime_N
     EXPECT_NE(m_tester->getDSettingPointor(), nullptr);
 }
 
-TEST_F(UT_SystemProtectionSetting, OnSettingItemChanged_UnknownKey_EarlyReturn)
+TEST_F(UT_SystemProtectionSetting, OnSettingItemChanged_UnknownKey_WarnsAndReturnsEarly)
 {
-    // Arrange: 清空捕获缓存并安装消息处理器（工程全局定义 QT_NO_WARNING_OUTPUT,
-    // qCWarning 被编译裁剪, 告警断言降级为表征检查: 无输出且提前返回不崩溃）
+    // Arrange: 确保类别 warning 可输出（测试环境默认规则可能关闭）, 清空捕获缓存并安装消息处理器
+    QLoggingCategory::setFilterRules("org.deepin.system-monitor.warning=true\n");
     g_lastWarning.clear();
     QtMessageHandler oldHandler = qInstallMessageHandler(warnCaptureHandler);
 
-    // Act: 通知未知键, 走 else 分支提前返回
+    // Act: 通知未知键, 走 else 分支（告警后提前返回, 不触发 gdbus）
     m_tester->onSettingItemChanged("setting.systemprotection.unknown_key", QVariant(1));
     qInstallMessageHandler(oldHandler);
 
-    // Assert: 无任何输出（告警已裁剪）, 配置对象未受影响, 用例存活
-    EXPECT_TRUE(g_lastWarning.isEmpty());
+    // Assert: 未知键必须告警（原断言依赖 QT_NO_WARNING_OUTPUT 的编译期裁剪,
+    // 本构建下告警实际输出, 恒假；改为断言真实行为）, 且配置对象未受影响
+    EXPECT_TRUE(g_lastWarning.contains("Unknown setting key"));
+    EXPECT_NE(m_tester->getDSettingPointor(), nullptr);
+}
+
+TEST_F(UT_SystemProtectionSetting, OnSettingItemChanged_ColumnDisplayKey_SilentlyIgnored)
+{
+    // Arrange
+    QLoggingCategory::setFilterRules("org.deepin.system-monitor.warning=true\n");
+    g_lastWarning.clear();
+    QtMessageHandler oldHandler = qInstallMessageHandler(warnCaptureHandler);
+
+    // Act: 列表显示（列可见性）选项不涉及守护进程
+    m_tester->onSettingItemChanged("setting.processes_columns.proc_col_0", QVariant(true));
+    qInstallMessageHandler(oldHandler);
+
+    // Assert: 不得刷 "Unknown setting key"（否则每次勾选列/表头切列都刷一条告警）
+    EXPECT_FALSE(g_lastWarning.contains("Unknown setting key"));
     EXPECT_NE(m_tester->getDSettingPointor(), nullptr);
 }
 
