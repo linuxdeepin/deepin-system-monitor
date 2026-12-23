@@ -184,22 +184,6 @@
     </message>
 </context>
 <context>
-    <name>CompactCpuMonitor</name>
-    <message>
-        <location filename="../compact_cpu_monitor.cpp" line="87"/>
-        <source>Details</source>
-        <translation>التفاصيل</translation>
-    </message>
-</context>
-<context>
-    <name>CpuMonitor</name>
-    <message>
-        <location filename="../cpu_monitor.cpp" line="70"/>
-        <source>Details</source>
-        <translation>التفاصيل</translation>
-    </message>
-</context>
-<context>
     <name>DBus.Unit.Active.State</name>
     <message>
         <location filename="../dbus/dbus_common.h" line="165"/>
