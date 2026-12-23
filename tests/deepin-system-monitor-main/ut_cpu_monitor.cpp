@@ -4,9 +4,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // UT_CpuMonitor：CpuMonitor 单元测试（qt-autotest-generator 重写）
-// 覆盖：构造初始化、progress 属性、明细按钮显隐、onDetailInfoClicked 信号、
-//       changeTheme 主题配色、updateStatus 数据更新与 NaN 防护、changeFont 字体调整、
-//       resizeEvent 重排、paintEvent 绘制、鼠标事件与信号发射
+// Covers: ctor init, progress property, changeTheme colors, updateStatus refresh with
+//         NaN guard, changeFont, paintEvent, mouse events and signal emission
 // 依赖注入：通过 Stub 替换 CPUInfoModel::cpuAllPercent，隔离真实 CPU 数据源
 //
 // 用例计数声明：
@@ -17,10 +16,6 @@
 // | changeTheme           | mid  | complexity:6,in_degree:3             | 2   | 3      |
 // | changeFont            | mid  | in_degree:2                          | 1   | 1      |
 // | paintEvent            | mid  | lines:56                             | 1   | 1      |
-// | resizeEvent           | low  | -                                    | 1   | 1      |
-// | resizeItemWidgetRect  | mid  | in_degree:2                          | 1   | 2      |
-// | setDetailButtonVisible| low  | -                                    | 1   | 1      |
-// | onDetailInfoClicked   | low  | -                                    | 1   | 1      |
 // | mouseReleaseEvent     | low  | -                                    | 1   | 2      |
 // | mouseMoveEvent        | low  | -                                    | 1   | 1      |
 // | progress/setProgress  | low  | -                                    | 1   | 1      |
@@ -29,7 +24,6 @@
 //self
 #include "cpu_monitor.h"
 #include "model/cpu_info_model.h"
-#include "gui/base/base_commandlink_button.h"
 #include "common/common.h"
 
 //gtest
@@ -61,9 +55,7 @@ ACCESS_PRIVATE_FIELD(CpuMonitor, int, pointsNumber)
 ACCESS_PRIVATE_FIELD(CpuMonitor, QIcon, m_icon)
 ACCESS_PRIVATE_FIELD(CpuMonitor, QFont, m_cpuUsageFont)
 ACCESS_PRIVATE_FIELD(CpuMonitor, QFont, m_cpuDisplayFont)
-ACCESS_PRIVATE_FIELD(CpuMonitor, QFont, m_detailFont)
 ACCESS_PRIVATE_FUN(CpuMonitor, void(const QFont &), changeFont)
-ACCESS_PRIVATE_FUN(CpuMonitor, void(QResizeEvent *), resizeEvent)
 ACCESS_PRIVATE_FUN(CpuMonitor, void(QMouseEvent *), mouseReleaseEvent)
 ACCESS_PRIVATE_FUN(CpuMonitor, void(QMouseEvent *), mouseMoveEvent)
 
@@ -106,11 +98,6 @@ public:
         }
     }
 
-    BaseCommandLinkButton *detailButton() const
-    {
-        return m_tester->findChild<BaseCommandLinkButton *>("CpuDetailButton");
-    }
-
 protected:
     CpuMonitor *m_tester;
 };
@@ -122,12 +109,11 @@ TEST_F(UT_CpuMonitor, CpuMonitor_Ctor_DefaultSetup_FixedSizeAndInitCurve)
     const int expectedHeight = 240;
     // Act: fixture 已构造 CpuMonitor，读取控件当前状态
     const int actualWidth = m_tester->width();
-    // Assert: 固定尺寸为状态栏宽度 x 240，初始曲线已填充 pointsNumber 个 0，明细按钮已创建
+    // Assert: fixed size is status bar width x 240, initial curve filled with pointsNumber zeros
     EXPECT_EQ(actualWidth, expectedWidth);
     EXPECT_EQ(m_tester->height(), expectedHeight);
     EXPECT_EQ(access_private_field::CpuMonitorcpuPercents(*m_tester)->size(), access_private_field::CpuMonitorpointsNumber(*m_tester));
     EXPECT_DOUBLE_EQ(m_tester->progress(), 0.0);
-    EXPECT_NE(detailButton(), nullptr);
 }
 
 TEST_F(UT_CpuMonitor, CpuMonitor_SetProgress_AnyValue_PropertyRoundTrip)
@@ -139,32 +125,6 @@ TEST_F(UT_CpuMonitor, CpuMonitor_SetProgress_AnyValue_PropertyRoundTrip)
     // Assert: 属性读写回路一致
     EXPECT_DOUBLE_EQ(m_tester->progress(), expected);
     EXPECT_DOUBLE_EQ(m_tester->property("progress").toDouble(), expected);
-}
-
-TEST_F(UT_CpuMonitor, CpuMonitor_SetDetailButtonVisible_ToggleVisible_ButtonHiddenStateFollows)
-{
-    // Arrange
-    BaseCommandLinkButton *btn = detailButton();
-    ASSERT_NE(btn, nullptr);
-    // Act: 依次隐藏、恢复显示
-    m_tester->setDetailButtonVisible(false);
-    EXPECT_EQ(btn->isHidden(), true);
-    m_tester->setDetailButtonVisible(true);
-    // Assert: 显隐状态跟随设置
-    EXPECT_EQ(btn->isHidden(), false);
-    EXPECT_EQ(btn->text().isEmpty(), false);
-}
-
-TEST_F(UT_CpuMonitor, CpuMonitor_OnDetailInfoClicked_ButtonClicked_EmitsSignalAndHidesButton)
-{
-    // Arrange: 监听明细信号
-    QSignalSpy spy(m_tester, &CpuMonitor::signalDetailInfoClicked);
-    ASSERT_TRUE(spy.isValid());
-    // Act: 触发明细点击
-    m_tester->onDetailInfoClicked();
-    // Assert: 信号发射一次，明细按钮同时隐藏
-    EXPECT_EQ(spy.count(), 1);
-    EXPECT_TRUE(detailButton()->isHidden());
 }
 
 TEST_F(UT_CpuMonitor, CpuMonitor_ChangeTheme_LightType_RingBackgroundTurnsBlack)
@@ -277,25 +237,10 @@ TEST_F(UT_CpuMonitor, CpuMonitor_ChangeFont_MediumFont_FontsAdjusted)
     font.setPointSizeF(10.0);
     // Act
     call_private_fun::CpuMonitorchangeFont(*m_tester, font);
-    // Assert: 使用字体加粗放大 3pt，展示字体放大 12pt，明细字体 Medium 且缩小 1pt
+    // Assert: usage font is bold and enlarged by 3pt, display font enlarged by 12pt
     EXPECT_TRUE(access_private_field::CpuMonitorm_cpuUsageFont(*m_tester).bold());
     EXPECT_NEAR(access_private_field::CpuMonitorm_cpuUsageFont(*m_tester).pointSizeF(), 13.0, 0.01);
     EXPECT_NEAR(access_private_field::CpuMonitorm_cpuDisplayFont(*m_tester).pointSizeF(), 22.0, 0.01);
-    EXPECT_EQ(access_private_field::CpuMonitorm_detailFont(*m_tester).weight(), QFont::Medium);
-    EXPECT_NEAR(access_private_field::CpuMonitorm_detailFont(*m_tester).pointSizeF(), 9.0, 0.01);
-}
-
-TEST_F(UT_CpuMonitor, CpuMonitor_ResizeEvent_WidgetResized_DetailButtonRecentered)
-{
-    // Arrange
-    BaseCommandLinkButton *btn = detailButton();
-    ASSERT_NE(btn, nullptr);
-    QResizeEvent event(QSize(400, 300), QSize(100, 100));
-    // Act
-    call_private_fun::CpuMonitorresizeEvent(*m_tester, &event);
-    // Assert: 明细按钮保持水平居中（中心点位于 width/2 - 4）
-    EXPECT_EQ(btn->geometry().center().x(), m_tester->width() / 2 - 4);
-    EXPECT_GT(btn->width(), 0);
 }
 
 TEST_F(UT_CpuMonitor, CpuMonitor_PaintEvent_GrabRendering_RendersNonEmptyPixmap)

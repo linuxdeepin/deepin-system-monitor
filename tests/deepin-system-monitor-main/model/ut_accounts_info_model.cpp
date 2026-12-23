@@ -43,9 +43,17 @@ bool stub_file_exists_true(const QString &)
     return true;
 }
 
-// 打桩 QProcess 启动接口：吞掉进程拉起动作（首参为隐式 this）
-void stub_proc_start_nop(QProcess *, const QString &, const QStringList &, QIODevice::OpenMode)
+// Stub the QProcess start API: record only, never really launch (first arg is the
+// implicit this). Records program/args so cases can assert the real call parameters.
+static int s_procStartCalls = 0;
+static QString s_procStartProgram;
+static QStringList s_procStartArgs;
+void stub_proc_start_record(QProcess *, const QString &program, const QStringList &args,
+                            QIODevice::OpenMode)
 {
+    ++s_procStartCalls;
+    s_procStartProgram = program;
+    s_procStartArgs = args;
 }
 
 // 打桩 QProcess::waitForFinished：立即返回成功
@@ -417,7 +425,7 @@ TEST_F(UT_AccountsInfoModel, LogoutByUserName_PkillMissing_ReturnsFalse)
     Stub stub;
     stub.set((bool (*)(const QString &))ADDR(QFile, exists), stub_file_exists_pkexec_only);
     stub.set((void (QProcess::*)(const QString &, const QStringList &, QIODevice::OpenMode))
-             ADDR(QProcess, start), stub_proc_start_nop);
+             ADDR(QProcess, start), stub_proc_start_record);
     // Act: 登出 other
     bool done = m_tester->LogoutByUserName("other");
     // Assert: pkill 缺失分支返回 false
@@ -433,12 +441,36 @@ TEST_F(UT_AccountsInfoModel, LogoutByUserName_ToolsReady_LaunchesStubbedProcess)
     Stub stub;
     stub.set((bool (*)(const QString &))ADDR(QFile, exists), stub_file_exists_true);
     stub.set((void (QProcess::*)(const QString &, const QStringList &, QIODevice::OpenMode))
-             ADDR(QProcess, start), stub_proc_start_nop);
+             ADDR(QProcess, start), stub_proc_start_record);
     stub.set(ADDR(QProcess, waitForFinished), stub_proc_waitForFinished_true);
+
+    // Guard clause (mandatory): stub.h is a machine-code patch, and under Qt6 some
+    // member function overloads cannot be intercepted. If QProcess::start were not
+    // intercepted, this test would really run
+    //   pkexec /usr/bin/pkill -u other
+    // -> popping a polkit auth dialog and, once authenticated, killing all processes
+    // of the target user as root (running the full UT suite in a developer desktop
+    // session would take out the terminal; recorded in PMS). Use the harmless
+    // /bin/true as a probe: if the stub works the probe is swallowed (count only,
+    // no process started); if not, /bin/true really runs (harmless) and the test is
+    // skipped rather than continued.
+    s_procStartCalls = 0;
+    {
+        QProcess probe;
+        probe.start(QStringLiteral("/bin/true"), {});
+    }
+    if (s_procStartCalls == 0) {
+        GTEST_SKIP() << "QProcess::start 打桩在本平台失效，跳过以免真实拉起 pkexec/pkill";
+    }
+
     // Act: 登出 other
     bool done = m_tester->LogoutByUserName("other");
-    // Assert: 完整登出路径成功
+
+    // Assert: the full logout path succeeds, and what is launched is pkexec + pkill -u <user>
     EXPECT_TRUE(done);
+    EXPECT_EQ(s_procStartProgram, QStringLiteral("/usr/bin/pkexec"));
+    EXPECT_TRUE(s_procStartArgs.contains(QStringLiteral("-u")));
+    EXPECT_TRUE(s_procStartArgs.contains(QStringLiteral("other")));
     EXPECT_EQ(access_private_field::AccountsInfoModelm_sessionList(*m_tester).size(), 1);
 }
 

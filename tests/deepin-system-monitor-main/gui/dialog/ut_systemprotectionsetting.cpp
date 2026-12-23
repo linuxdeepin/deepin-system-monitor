@@ -629,19 +629,39 @@ TEST_F(UT_SystemProtectionSetting, OnSettingItemChanged_CpuMemIntervalLastTime_N
     EXPECT_NE(m_tester->getDSettingPointor(), nullptr);
 }
 
-TEST_F(UT_SystemProtectionSetting, OnSettingItemChanged_UnknownKey_EarlyReturn)
+TEST_F(UT_SystemProtectionSetting, OnSettingItemChanged_UnknownKey_WarnsAndReturnsEarly)
 {
-    // Arrange: 清空捕获缓存并安装消息处理器（工程全局定义 QT_NO_WARNING_OUTPUT,
-    // qCWarning 被编译裁剪, 告警断言降级为表征检查: 无输出且提前返回不崩溃）
+    // Arrange: make sure the warning category can output (default filter rules may disable
+    // it), clear the capture cache and install the message handler
+    QLoggingCategory::setFilterRules("org.deepin.system-monitor.warning=true\n");
     g_lastWarning.clear();
     QtMessageHandler oldHandler = qInstallMessageHandler(warnCaptureHandler);
 
-    // Act: 通知未知键, 走 else 分支提前返回
+    // Act: notify an unknown key, taking the else branch (warn then return early, no gdbus)
     m_tester->onSettingItemChanged("setting.systemprotection.unknown_key", QVariant(1));
     qInstallMessageHandler(oldHandler);
 
-    // Assert: 无任何输出（告警已裁剪）, 配置对象未受影响, 用例存活
-    EXPECT_TRUE(g_lastWarning.isEmpty());
+    // Assert: an unknown key must warn (the old assertion relied on the compile-time
+    // QT_NO_WARNING_OUTPUT trimming, but warnings do output in this build, so it was
+    // always false; now assert the real behavior), and the config object is unaffected
+    EXPECT_TRUE(g_lastWarning.contains("Unknown setting key"));
+    EXPECT_NE(m_tester->getDSettingPointor(), nullptr);
+}
+
+TEST_F(UT_SystemProtectionSetting, OnSettingItemChanged_ColumnDisplayKey_SilentlyIgnored)
+{
+    // Arrange
+    QLoggingCategory::setFilterRules("org.deepin.system-monitor.warning=true\n");
+    g_lastWarning.clear();
+    QtMessageHandler oldHandler = qInstallMessageHandler(warnCaptureHandler);
+
+    // Act: list display (column visibility) options do not involve the daemon
+    m_tester->onSettingItemChanged("setting.processes_columns.proc_col_0", QVariant(true));
+    qInstallMessageHandler(oldHandler);
+
+    // Assert: must not spam "Unknown setting key" (otherwise every column checkbox or
+    // header toggle would log a warning)
+    EXPECT_FALSE(g_lastWarning.contains("Unknown setting key"));
     EXPECT_NE(m_tester->getDSettingPointor(), nullptr);
 }
 

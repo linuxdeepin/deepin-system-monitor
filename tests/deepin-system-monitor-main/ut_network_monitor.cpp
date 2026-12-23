@@ -349,15 +349,20 @@ TEST_F(NetworkMonitorTest, ChangeTheme_LightType_SetsLightIconAndFrameColor)
 
 TEST_F(NetworkMonitorTest, ChangeTheme_DarkType_SetsDarkIconAndFrameColor)
 {
-    // Arrange: 记录构造时默认主题初始化后的图标状态
+    // Arrange: explicitly switch to light before recording the icon -- the system theme
+    // may be dark (ctor then inits a dark icon, and before/after would be identical)
+    call_private_fun::NetworkMonitorchangeTheme(*m_tester, ThemeHelper::LightType);
     const QImage iconBefore = access_private_field::NetworkMonitorm_icon(*m_tester).pixmap(24, 24).toImage();
+    ASSERT_FALSE(iconBefore.isNull());
 
     // Act
     call_private_fun::NetworkMonitorchangeTheme(*m_tester, ThemeHelper::DarkType);
 
-    // Assert: 记录构造时默认主题（light）初始化后的图标，切暗色后应不同
+    // Assert: dark icon set after switching to dark, differing from the light one
     EXPECT_FALSE(access_private_field::NetworkMonitorm_icon(*m_tester).isNull());
-    EXPECT_NE(access_private_field::NetworkMonitorm_icon(*m_tester).pixmap(24, 24).toImage(), iconBefore);
+    const QImage iconAfter = access_private_field::NetworkMonitorm_icon(*m_tester).pixmap(24, 24).toImage();
+    ASSERT_FALSE(iconAfter.isNull());
+    EXPECT_NE(iconAfter, iconBefore);
     EXPECT_NEAR(access_private_field::NetworkMonitorm_frameColor(*m_tester).alphaF(), 0.3, 1e-3);
 }
 

@@ -46,7 +46,6 @@
 //Self
 #include "gui/base/base_detail_view_widget.h"
 #include "gui/detail_view_stacked_widget.h"
-#include "gui/base/base_commandlink_button.h"
 
 //gtest
 #include "stub.h"
@@ -106,7 +105,7 @@ TEST_F(BaseDetailViewWidgetTest, BaseDetailViewWidget_Construct_AppliesChildDefa
 
     // Act：构造函数已随 fixture 执行完毕
 
-    // Assert：对象名、布局与初始态全部按约定生效（隐藏详情按钮已移除）
+    // Assert: object names, layout and initial state match the spec (detail button removed)
     EXPECT_EQ(m_tester->m_switchButton->objectName(), QString("SwitchButton"));
     EXPECT_EQ(m_tester->m_arrowButton->objectName(), QString("ArrowButton"));
     EXPECT_EQ(m_tester->m_centralLayout->contentsMargins(), QMargins(16, 10, 16, 16));
@@ -213,7 +212,7 @@ TEST_F(BaseDetailViewWidgetTest, UpdateWidgetGrometry_AfterResize_PositionsButto
     m_tester->resize(900, 600);
     m_tester->updateWidgetGrometry();
 
-    // Assert：箭头 x = 左边距 + 标题宽 + 6；切换钮右对齐留 6px
+    // Assert: arrow x = left margin + title width + 6; switch button right-aligned, 6px gap
     EXPECT_EQ(m_tester->m_arrowButton->x(), 16 + titleFont.horizontalAdvance("CPU") + 6);
     EXPECT_EQ(m_tester->m_arrowButton->y(), 10 + titleFont.height() / 2 - arrowH / 2);
     EXPECT_EQ(m_tester->m_switchButton->x(), 900 - m_tester->m_switchButton->width() - 6);

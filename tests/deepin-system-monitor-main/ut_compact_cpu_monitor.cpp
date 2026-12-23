@@ -5,8 +5,7 @@
 
 // UT_CompactCpuMonitor：CompactCpuMonitor 单元测试（qt-autotest-generator 重写）
 // 覆盖：构造初始化（曲线行数/核心数）、updateStatus 正常与 NaN 防护、CPU 核心增减分支、
-//       changeFont 字体调整与明细按钮重排、明细按钮显隐、onDetailInfoClicked 信号、
-//       resizeEvent、paintEvent 绘制、鼠标事件与信号发射
+//       changeFont, resizeEvent, paintEvent, mouse events and signal emission
 // 依赖注入：通过 Stub 替换 CPUInfoModel::cpuAllPercent / cpuPercentList，隔离真实 CPU 数据源
 //
 // 用例计数声明：
@@ -17,9 +16,6 @@
 // | changeFont               | mid  | in_degree:2                                     | 1   | 1      |
 // | paintEvent               | mid  | lines:163                                       | 1   | 1      |
 // | resizeEvent              | low  | -                                               | 1   | 1      |
-// | resizeItemRect           | mid  | in_degree:2                                     | 1   | 2      |
-// | setDetailButtonVisible   | low  | -                                               | 1   | 1      |
-// | onDetailInfoClicked      | low  | -                                               | 1   | 1      |
 // | mouseReleaseEvent        | low  | -                                               | 1   | 2      |
 // | mouseMoveEvent           | low  | -                                               | 1   | 1      |
 // | ~CompactCpuMonitor       | low  | destructor                                      | 1   | 15     |
@@ -27,7 +23,6 @@
 //self
 #include "compact_cpu_monitor.h"
 #include "model/cpu_info_model.h"
-#include "gui/base/base_commandlink_button.h"
 #include "common/common.h"
 
 //gtest
@@ -60,7 +55,6 @@ ACCESS_PRIVATE_FIELD(CompactCpuMonitor, int, numCPU)
 ACCESS_PRIVATE_FIELD(CompactCpuMonitor, QFont, m_cpuFont)
 ACCESS_PRIVATE_FIELD(CompactCpuMonitor, QFont, m_statFont)
 ACCESS_PRIVATE_FUN(CompactCpuMonitor, void(const QFont &), changeFont)
-ACCESS_PRIVATE_FUN(CompactCpuMonitor, void(void), onDetailInfoClicked)
 ACCESS_PRIVATE_FUN(CompactCpuMonitor, void(QResizeEvent *), resizeEvent)
 ACCESS_PRIVATE_FUN(CompactCpuMonitor, void(QMouseEvent *), mouseReleaseEvent)
 ACCESS_PRIVATE_FUN(CompactCpuMonitor, void(QMouseEvent *), mouseMoveEvent)
@@ -131,28 +125,22 @@ public:
         }
     }
 
-    BaseCommandLinkButton *detailButton() const
-    {
-        return m_tester->findChild<BaseCommandLinkButton *>("CompactCpuDetailButton");
-    }
-
 protected:
     CompactCpuMonitor *m_tester;
 };
 
-TEST_F(UT_CompactCpuMonitor, CompactCpuMonitor_Ctor_DefaultSetup_InitCurveRowsAndDetailButton)
+TEST_F(UT_CompactCpuMonitor, CompactCpuMonitor_Ctor_DefaultSetup_InitCurveRows)
 {
     // Arrange: 预期尺寸为状态栏宽度 x 160，曲线点数为宽度/10
     const int expectedWidth = common::getStatusBarMaxWidth();
     const int expectedHeight = 160;
     // Act: fixture 已构造 CompactCpuMonitor，读取控件当前状态
     const int actualWidth = m_tester->width();
-    // Assert: 固定尺寸正确，曲线行数为 numCPU+1（最后一行存总占用率），明细按钮已创建
+    // Assert: fixed size is correct, curve rows = numCPU+1 (last row stores total usage)
     EXPECT_EQ(actualWidth, expectedWidth);
     EXPECT_EQ(m_tester->height(), expectedHeight);
     EXPECT_EQ(access_private_field::CompactCpuMonitorpointsNumber(*m_tester), int(common::getStatusBarMaxWidth() / 10));
     EXPECT_EQ(access_private_field::CompactCpuMonitorcpuPercents(*m_tester).size(), access_private_field::CompactCpuMonitornumCPU(*m_tester) + 1);
-    EXPECT_NE(detailButton(), nullptr);
 }
 
 TEST_F(UT_CompactCpuMonitor, CompactCpuMonitor_Ctor_InitCurve_AllCurveRowsFilledWithZero)
@@ -242,47 +230,17 @@ TEST_F(UT_CompactCpuMonitor, CompactCpuMonitor_UpdateStatus_CoreAdded_NewCoreRow
     EXPECT_NEAR(access_private_field::CompactCpuMonitorcpuPercents(*m_tester)[access_private_field::CompactCpuMonitornumCPU(*m_tester)].last(), 0.42, 1e-6);
 }
 
-TEST_F(UT_CompactCpuMonitor, CompactCpuMonitor_ChangeFont_NormalFont_FontsAdjustedAndButtonRelaid)
+TEST_F(UT_CompactCpuMonitor, CompactCpuMonitor_ChangeFont_NormalFont_FontsAdjusted)
 {
     // Arrange
     QFont font;
     font.setPointSizeF(10.0);
-    BaseCommandLinkButton *btn = detailButton();
-    ASSERT_NE(btn, nullptr);
     // Act
     call_private_fun::CompactCpuMonitorchangeFont(*m_tester, font);
-    // Assert: CPU/统计字体均缩小 1pt 且 CPU 字体 Medium，明细按钮重排至右上角
+    // Assert: CPU/stat fonts both shrink by 1pt, CPU font weight Medium
     EXPECT_EQ(access_private_field::CompactCpuMonitorm_cpuFont(*m_tester).weight(), QFont::Medium);
     EXPECT_NEAR(access_private_field::CompactCpuMonitorm_cpuFont(*m_tester).pointSizeF(), 9.0, 0.01);
     EXPECT_NEAR(access_private_field::CompactCpuMonitorm_statFont(*m_tester).pointSizeF(), 9.0, 0.01);
-    EXPECT_EQ(btn->x(), m_tester->width() - btn->width() + 3);
-    EXPECT_EQ(btn->y(), 3);
-}
-
-TEST_F(UT_CompactCpuMonitor, CompactCpuMonitor_SetDetailButtonVisible_ToggleVisible_ButtonHiddenStateFollows)
-{
-    // Arrange
-    BaseCommandLinkButton *btn = detailButton();
-    ASSERT_NE(btn, nullptr);
-    // Act: 依次隐藏、恢复显示
-    m_tester->setDetailButtonVisible(false);
-    EXPECT_EQ(btn->isHidden(), true);
-    m_tester->setDetailButtonVisible(true);
-    // Assert: 显隐状态跟随设置
-    EXPECT_EQ(btn->isHidden(), false);
-    EXPECT_EQ(btn->text().isEmpty(), false);
-}
-
-TEST_F(UT_CompactCpuMonitor, CompactCpuMonitor_OnDetailInfoClicked_ButtonClicked_EmitsSignalAndHidesButton)
-{
-    // Arrange: 监听明细信号
-    QSignalSpy spy(m_tester, &CompactCpuMonitor::signalDetailInfoClicked);
-    ASSERT_TRUE(spy.isValid());
-    // Act: 触发明细点击
-    call_private_fun::CompactCpuMonitoronDetailInfoClicked(*m_tester);
-    // Assert: 信号发射一次，明细按钮同时隐藏
-    EXPECT_EQ(spy.count(), 1);
-    EXPECT_TRUE(detailButton()->isHidden());
 }
 
 TEST_F(UT_CompactCpuMonitor, CompactCpuMonitor_ResizeEvent_WidgetResized_LayoutStillRenders)
