@@ -218,7 +218,6 @@ TEST_F(UT_ProcessPageWidget, initTest)
 {
     ASSERT_NE(m_tester, nullptr);
     EXPECT_EQ(m_tester->m_settings, Settings::instance());
-    EXPECT_NE(m_tester->m_views, nullptr);
     EXPECT_NE(m_tester->m_rightStackView, nullptr);
     EXPECT_NE(m_tester->m_procViewMode, nullptr);
     EXPECT_NE(m_tester->m_procViewModeSummary, nullptr);
@@ -368,31 +367,6 @@ TEST_F(UT_ProcessPageWidget, test_eventFilter_07)
     EXPECT_EQ(g_ppw_setFocusCount, 0);
 }
 
-TEST_F(UT_ProcessPageWidget, test_onLoadLeftDataWidgetDelay_01)
-{
-    m_tester->onLoadLeftDataWidgetDelay();
-
-    EXPECT_NE(m_tester->m_compactView, nullptr);
-    EXPECT_NE(m_tester->m_expandView, nullptr);
-    EXPECT_EQ(m_tester->m_views->count(), 2);
-}
-
-TEST_F(UT_ProcessPageWidget, test_switchDisplayMode_01)
-{
-    m_tester->onLoadLeftDataWidgetDelay();
-
-    m_tester->switchDisplayMode(kDisplayModeExpand);
-    EXPECT_EQ(m_tester->m_views->currentIndex(), kDisplayModeExpand);
-}
-
-TEST_F(UT_ProcessPageWidget, test_switchDisplayMode_02)
-{
-    m_tester->onLoadLeftDataWidgetDelay();
-
-    m_tester->switchDisplayMode(kDisplayModeCompact);
-    EXPECT_EQ(m_tester->m_views->currentIndex(), kDisplayModeCompact);
-}
-
 TEST_F(UT_ProcessPageWidget, test_switchProcessPage_01)
 {
     // 右侧详情栈切回进程页（DStackedWidget 动画由离屏环境吞掉，校验目标 widget 归属）
@@ -467,28 +441,6 @@ TEST_F(UT_ProcessPageWidget, test_onAppAndProcCountUpdated_01)
     const QString &text = m_tester->m_procViewModeSummary->text();
     EXPECT_TRUE(text.contains("3"));
     EXPECT_TRUE(text.contains("5"));
-}
-
-TEST_F(UT_ProcessPageWidget, test_onDetailWidgetChanged_01)
-{
-    // index 0 = 进程页 → 详情按钮可见（compact/expand 均真实创建）
-    m_tester->onLoadLeftDataWidgetDelay();
-
-    EXPECT_EQ(m_tester->m_rightStackView->widget(0), m_tester->m_processWidget);
-    m_tester->onDetailWidgetChanged(0);
-
-    SUCCEED();
-}
-
-TEST_F(UT_ProcessPageWidget, test_onDetailWidgetChanged_02)
-{
-    // 越界索引 → widget 为空指针，setDetailButtonVisible(false) 安全
-    m_tester->onLoadLeftDataWidgetDelay();
-
-    EXPECT_EQ(m_tester->m_rightStackView->widget(5), nullptr);
-    m_tester->onDetailWidgetChanged(5);
-
-    SUCCEED();
 }
 
 TEST_F(UT_ProcessPageWidget, test_changeIconTheme_01)

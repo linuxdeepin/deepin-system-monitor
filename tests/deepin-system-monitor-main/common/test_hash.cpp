@@ -28,7 +28,9 @@
 // 6. 每条 if/switch/throw/early-return 有触发用例: [x]
 // 7. 异常路径 EXPECT_THROW 精确匹配: [x]（无异常路径）
 // 8. 负面场景有专门用例: [x]（getrandom 短读、open 失败、urandom 短读）
-// 9. 负面用例验证强异常安全: [x]（abort 被拦截后状态不变断言）
+// 9. 负面场景有专门用例: [x]（getrandom 短读、open 失败、urandom 短读）
+// 10. 负面用例验证强异常安全: [x]（abort 路径经 death test 验证：SIGABRT 真实终止，
+//     不存在“越过 abort 继续执行”的路径，seed 不会被污染）
 // 10. stub_ext vs gMock 选择正确: [x]（沿用本仓库 tests/stub.h，libc 桩 RAII 恢复）
 
 #include <gtest/gtest.h>
@@ -95,12 +97,6 @@ static int stub_close_ok(int)
 static int stub_open_fail(const char *, int)
 {
     return -1;
-}
-
-static void stub_abort_noop()
-{
-    // 拦截 abort()：Debug 构建下 abort() 返回后顺序执行后续语句，
-    // 使 "资源失败 → abort" 分支可被确定性验证。
 }
 /***************************************STUB end***********************************************/
 
@@ -588,52 +584,67 @@ TEST_F(HashTest, InitSeed_UrandomFallback_WritesSeedValue)
 
 TEST_F(HashTest, InitSeed_OpenFails_AbortsAndKeepsSeed)
 {
-    // ASAN 环境跳过：::abort 在 ASAN 下是拦截器函数，stub 野写补丁会破坏其
-    // 指令布局，跳板失控后反复落回“日志+abort”路径形成死循环（本机复现：
-    // 单测刷出十万级 qCCritical 日志并挂死，600s 超时连带丢失整片用例结果
-    // 与 .gcda 覆盖率数据）。非 ASAN 构建下仍完整验证本用例。
+    // abort 不打桩，改用 gtest death test：在 fork 出的子进程中让 abort 真实生效。
+    // 背景：原实现将 abort 桩为空操作并在 abort 返回后继续执行后续语句，
+    // 日志后端（qCCritical 路径）与全局 ::open 失败桩相互重入形成死循环，
+    // 刷出亿级 "init seed from /dev/urandom failed" 日志撑爆日志文件
+    // （Release 构建本机复现 24G；ASAN 构建下另叠加拦截器跳板失控问题）。
+    //
+    // 桩必须在 death test 语句块（fork 子进程）内激活，不能在用例函数体里先打桩：
+    // 本仓库 stub.h 是机器码级补丁（直接改写 libc.so 中 open 的入口指令），
+    // 父进程若已激活 ::open 桩，gtest 捕获 stderr 所用的 mkstemp（内部同样走
+    // libc open）会被桩劫持返回 -1，触发 gtest "Failed to create tmp file"
+    // FATAL，整个测试进程 SIGABRT（本机已复现）。
+    // death test 下子进程在第一条 qCCritical 后即 SIGABRT 终止，
+    // 不存在“越过 abort 继续执行”的路径；abort 真实生效后 seed 天然不被污染。
 #if defined(__SANITIZE_ADDRESS__)
-    GTEST_SKIP() << "abort stub unstable under ASAN (interceptor prologue corrupted by wild-write patch)";
+    // ASAN 下 ::open 是 sanitizer 拦截器，libc 桩野写补丁仍有跳板风险，
+    // 本环境未验证 ASAN 行为，保守跳过。
+    GTEST_SKIP() << "libc stub wild-write still risky under ASAN interceptors; death test unverified there";
 #endif
-    // Arrange：urandom 打开失败桩（abort 预期）
-    Stub stub;
-    stub.set(&::open, stub_open_fail);
-    stub.set(&::abort, stub_abort_noop);
-    stub.set(&::read, stub_read_fill);
-    stub.set(&::close, stub_close_ok);
+
+    // Act + Assert：getrandom 全败 + urandom 打开失败 → qCCritical（消息匹配
+    // stderr）→ SIGABRT 终止。若产品回归删除 abort：open 桩失败后真实
+    // read(fd=-1) 返回 -1 会落入短读 abort 分支仍终止；两个 abort 均删除则
+    // init_seed 正常返回，death 断言失败。
+    EXPECT_DEATH(
+        [] {
+            Stub stub;
+            stub.set(&::open, stub_open_fail);
 #if defined(HAVE_SYS_RANDOM_H)
-    stub.set(&::getrandom, stub_getrandom_fail);
+            stub.set(&::getrandom, stub_getrandom_fail);
 #endif
-    global_seed = 0x13572468u;
+            global_seed = 0x13572468u;
 
-    // Act：urandom 打开失败 → qCCritical + abort（被桩拦截）
-    init_seed();
-
-    // Assert：强异常安全——abort 拦截后 read 桩正常写入，seed 落到桩固定值
-    EXPECT_EQ(global_seed, 0xCAFEBABEu);
-    EXPECT_NE(global_seed, 0u);
+            init_seed();
+        }(),
+        "init seed from /dev/urandom failed");
 }
 
 TEST_F(HashTest, InitSeed_UrandomShortRead_AbortsAndKeepsSeed)
 {
-    // 同 InitSeed_OpenFails：abort 桩在 ASAN 下失控挂死，跳过（非 ASAN 构建仍验证）
+    // 同 InitSeed_OpenFails：abort 不打桩，改用 death test 真实终止子进程，
+    // 根除“越过 abort 继续执行”引发日志重入刷屏的问题（该用例同样受影响）。
+    // 桩必须在 death test 语句块（fork 子进程）内激活，理由详见上一用例注释。
 #if defined(__SANITIZE_ADDRESS__)
-    GTEST_SKIP() << "abort stub unstable under ASAN (interceptor prologue corrupted by wild-write patch)";
+    GTEST_SKIP() << "libc stub wild-write still risky under ASAN interceptors; death test unverified there";
 #endif
-    // Arrange：urandom 短读桩（abort 预期）
-    Stub stub;
-    stub.set(&::read, stub_read_zero);
-    stub.set(&::abort, stub_abort_noop);
-    stub.set(&::close, stub_close_ok);
+
+    // Act + Assert：getrandom 全败 + urandom 短读（read 返回 0）→ qCCritical
+    // （消息匹配 stderr）→ SIGABRT 终止。open 走真实 /dev/urandom（只读、
+    // 无副作用、所有 Linux 环境在）。“keeps seed”由 abort 真实生效保证：
+    // abort 先于任何 seed 写入，若产品回退为继续执行（删除 abort），
+    // death 断言失败即暴露回归。
+    EXPECT_DEATH(
+        [] {
+            Stub stub;
+            stub.set(&::read, stub_read_zero);
 #if defined(HAVE_SYS_RANDOM_H)
-    stub.set(&::getrandom, stub_getrandom_fail);
+            stub.set(&::getrandom, stub_getrandom_fail);
 #endif
-    global_seed = 0x13572468u;
+            global_seed = 0x13572468u;
 
-    // Act：urandom 短读（read 返回 0）→ qCCritical + abort（被桩拦截）
-    init_seed();
-
-    // Assert：abort 分支触发且 seed 未被污染
-    EXPECT_EQ(global_seed, 0x13572468u);
-    EXPECT_NE(global_seed, 0xCAFEBABEu);
+            init_seed();
+        }(),
+        "init seed from /dev/urandom failed");
 }

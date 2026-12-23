@@ -349,15 +349,20 @@ TEST_F(NetworkMonitorTest, ChangeTheme_LightType_SetsLightIconAndFrameColor)
 
 TEST_F(NetworkMonitorTest, ChangeTheme_DarkType_SetsDarkIconAndFrameColor)
 {
-    // Arrange: 记录构造时默认主题初始化后的图标状态
+    // Arrange: 显式先切浅色再记录图标——不依赖系统当前主题（桌面可能处于
+    // 深色模式，构造时初始化的就是暗色图标，直接记录会导致前后相同）
+    call_private_fun::NetworkMonitorchangeTheme(*m_tester, ThemeHelper::LightType);
     const QImage iconBefore = access_private_field::NetworkMonitorm_icon(*m_tester).pixmap(24, 24).toImage();
+    ASSERT_FALSE(iconBefore.isNull());
 
     // Act
     call_private_fun::NetworkMonitorchangeTheme(*m_tester, ThemeHelper::DarkType);
 
-    // Assert: 记录构造时默认主题（light）初始化后的图标，切暗色后应不同
+    // Assert: 切暗色后应设置暗色图标且与浅色不同
     EXPECT_FALSE(access_private_field::NetworkMonitorm_icon(*m_tester).isNull());
-    EXPECT_NE(access_private_field::NetworkMonitorm_icon(*m_tester).pixmap(24, 24).toImage(), iconBefore);
+    const QImage iconAfter = access_private_field::NetworkMonitorm_icon(*m_tester).pixmap(24, 24).toImage();
+    ASSERT_FALSE(iconAfter.isNull());
+    EXPECT_NE(iconAfter, iconBefore);
     EXPECT_NEAR(access_private_field::NetworkMonitorm_frameColor(*m_tester).alphaF(), 0.3, 1e-3);
 }
 

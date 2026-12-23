@@ -34,8 +34,6 @@ public:
     virtual ~BaseDetailViewWidget();
 
 signals:
-    void signalHideDetailClicked();
-
     void sigClickSwitchMutliCoreButton(bool isMutilCoreMode);
 
 public:
@@ -74,7 +72,6 @@ protected:
     QString m_titleText;
     QString m_detailText;
 
-    BaseCommandLinkButton *m_detailButton;
     Dtk::Widget::DIconButton *m_arrowButton;
 
     // 切换多核显示或单CPU显示  按钮

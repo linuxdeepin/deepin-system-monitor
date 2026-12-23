@@ -3,11 +3,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "ddlog.h"
 #include "main_window.h"
+
+#ifdef ENABLE_SHOT_HOOK
+#include "tool/shot_hook.h"
+#endif
+
 #include "user_page_widget.h"
 #include "application.h"
 #include "process_page_widget.h"
 #include "system_service_page_widget.h"
 #include "toolbar.h"
+#include "performance_monitor_page.h"
 #include "common/common.h"
 #include "settings.h"
 #include "common/perf.h"
@@ -233,17 +239,22 @@ void MainWindow::initUI()
     m_tbShadow->show();
 
     m_procPage = new ProcessPageWidget(m_pages);
+    m_perfMonitorPage = new PerformanceMonitorPage(m_pages);
     m_svcPage = new SystemServicePageWidget(m_pages);
     m_accountProcPage = new UserPageWidget(m_pages);
 
     m_pages->setContentsMargins(0, 0, 0, 0);
     m_pages->addWidget(m_procPage);
+    m_pages->addWidget(m_perfMonitorPage);
     m_pages->addWidget(m_svcPage);
     m_pages->addWidget(m_accountProcPage);
     m_tbShadow->raise();
 
     installEventFilter(this);
     qCDebug(app) << "MainWindow created";
+#ifdef ENABLE_SHOT_HOOK
+    ShotHook::arm(this);   // 未设 DM_SHOT_* 时立即返回
+#endif
 }
 
 // initialize connections
@@ -260,6 +271,18 @@ void MainWindow::initConnections()
         m_tbShadow->show();
         PERF_PRINT_END("POINT-05");
     });
+
+    connect(m_toolbar, &Toolbar::perfMonitorTabButtonClicked, this, [=]() {
+        qCDebug(app) << "Switching to performance monitor page";
+        m_toolbar->clearSearchText();
+        m_pages->setCurrentWidget(m_perfMonitorPage);
+
+        m_tbShadow->raise();
+        m_tbShadow->show();
+    });
+
+    // display mode (Expand/Compact) controls the performance monitor page's view switch
+    connect(this, &MainWindow::displayModeChanged, m_perfMonitorPage, &PerformanceMonitorPage::switchDisplayMode);
 
     connect(m_toolbar, &Toolbar::serviceTabButtonClicked, this, [=]() {
         PERF_PRINT_BEGIN("POINT-05", QString("switch(%1->%2)").arg(DApplication::translate("Title.Bar.Switch", "Processes")).arg(DApplication::translate("Title.Bar.Switch", "Services")));
@@ -399,10 +422,12 @@ void MainWindow::onDetailInfoByDbus(QString msgCode)
             m_settings->setOption(kSettingKeyProcessTabIndex, kFilterApps);
         }
     } else {
-        qCDebug(app) << "Switching to process page";
+        qCDebug(app) << "Switching to performance monitor page";
+        // 详情类跳转（CPU/内存/网络/磁盘监控详情）：监控视图已迁移到性能监控页，
+        // 这里必须切到性能监控页而不是进程页，否则点击左侧监控块会"跳回"进程 tab
         m_toolbar->clearSearchText();
-        m_toolbar->setProcessButtonChecked(true);
-        m_pages->setCurrentWidget(m_procPage);
+        m_toolbar->setPerfMonitorButtonChecked(true);
+        m_pages->setCurrentWidget(m_perfMonitorPage);
         m_tbShadow->raise();
         m_tbShadow->show();
     }
@@ -418,9 +443,12 @@ void MainWindow::popupSettingsDialog()
     dialog->widgetFactory()->registerWidget("cpualarmcritical", SystemProtectionSetting::createAlarmUsgaeSettingHandle);
     dialog->widgetFactory()->registerWidget("memalarmcritical", SystemProtectionSetting::createAlarmUsgaeSettingHandle);
     dialog->widgetFactory()->registerWidget("intervalalarmcritical", SystemProtectionSetting::createAlarmIntervalSettingHandle);
+    dialog->widgetFactory()->registerWidget("columndisplaycheck", SystemProtectionSetting::createColumnDisplayCheckHandle);
 
     // 连接Setting Dialog 和 Setting json 文件（后台根据json格式创建conf文件）
     SystemProtectionSetting::instance()->onUpdateNewBackend();
+    // 使用默认翻译上下文（QObject）：设置对话框既有文案（系统防护/消息通知等）
+    // 的翻译条目都在该上下文下，改为自定义上下文会让已有翻译全部失效
     dialog->updateSettings(SystemProtectionSetting::instance()->getDSettingPointor());
 
     // 显示Setting Dialog

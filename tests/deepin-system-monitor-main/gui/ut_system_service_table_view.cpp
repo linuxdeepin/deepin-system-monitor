@@ -121,6 +121,10 @@
 #include "addr_pri.h"
 
 //Qt
+// QDialog::exec 真实符号（DDialog::exec 尾调用落点，vtable 分发最终函数体）。
+// Qt6 下按 (int(DDialog::*)(void)) 成员指针转换取到的是 thunk，打桩不生效，
+// 实例名对话框用例会因 exec 未被拦截而断言恒假，故直接打补丁于 QDialog::exec。
+extern "C" int _ZN7QDialog4execEv(void *object);
 #include <QSignalSpy>
 #include <QKeyEvent>
 #include <QStandardItemModel>
@@ -196,12 +200,16 @@ static int ut_svc_stub_dialog_exec_ok(void *self)
 
 // ServiceNameSubInputDialog 重写了 result()/setResult()（自有 m_result 字段），
 // QDialog::setResult 对它无效；通过 invokeMethod 触发真实 onButtonClicked(0,...)
-// → 走重写后的 setResult(QMessageBox::Ok)
+// → 走重写后的 setResult(QMessageBox::Ok)。
+// 另外 getServiceSubName()/setServiceSubName() 都是头文件内联成员，无法用 ADDR
+// 打桩，真实取值来自 m_name（onButtonClicked 会把它置成输入框内容，此处为空），
+// 故在确认路径里用真实 setter 注入子名，等价于用户在输入框里填了 root。
 static int ut_svc_stub_subdialog_exec_ok(void *self)
 {
     ++s_dialogExecCalls;
-    QMetaObject::invokeMethod(static_cast<QObject *>(self), "onButtonClicked",
-                              Q_ARG(int, 0), Q_ARG(QString, QString()));
+    auto *dlg = static_cast<ServiceNameSubInputDialog *>(self);
+    QMetaObject::invokeMethod(dlg, "onButtonClicked", Q_ARG(int, 0), Q_ARG(QString, QString()));
+    dlg->setServiceSubName(QStringLiteral("root"));
     return static_cast<int>(QMessageBox::Ok);
 }
 
@@ -211,22 +219,13 @@ static void ut_svc_stub_error_dialog_show(void *, const QString &, const QString
     ++s_errorDialogShowCalls;
 }
 
+// 同上去重写后的 result()：走真实 onButtonClicked(1,...) → setResult(Cancel)
 static int ut_svc_stub_dialog_exec_cancel(void *self)
 {
     ++s_dialogExecCalls;
-    auto *dlg = static_cast<DDialog *>(self);
-    dlg->setResult(static_cast<int>(QMessageBox::Cancel));
+    auto *dlg = static_cast<ServiceNameSubInputDialog *>(self);
+    QMetaObject::invokeMethod(dlg, "onButtonClicked", Q_ARG(int, 1), Q_ARG(QString, QString()));
     return static_cast<int>(QMessageBox::Cancel);
-}
-
-static QString ut_svc_stub_sub_name_root()
-{
-    return QString("root");
-}
-
-static QString ut_svc_stub_sub_name_empty()
-{
-    return QString();
 }
 
 // ---------- 焦点与选中 ----------
@@ -565,10 +564,9 @@ TEST_F(UT_SystemServiceTableView, RestartService_AtName_Confirmed_AppendsSubName
 {
     // Arrange
     typedef int (*fptr_exec)(DDialog *);
-    fptr_exec exec = (fptr_exec)((int(DDialog::*)(void)) & DDialog::exec);
+    fptr_exec exec = (fptr_exec)&_ZN7QDialog4execEv;
     Stub stub;
     stub.set(exec, ut_svc_stub_subdialog_exec_ok);
-    stub.set(ADDR(ServiceNameSubInputDialog, getServiceSubName), ut_svc_stub_sub_name_root);
     stub.set(ADDR(ServiceManager, restartService), ut_svc_stub_restartService);
     stub.set(ADDR(ServiceManager, updateServiceEntry), ut_svc_stub_updateServiceEntry);
     stub.set(ADDR(ServiceManager, normalizeServiceId), ut_svc_stub_normalizeServiceId);
@@ -578,6 +576,7 @@ TEST_F(UT_SystemServiceTableView, RestartService_AtName_Confirmed_AppendsSubName
     m_tester->restartService();
     QTest::qWait(300);
     // Assert（B12）：sshd@ + root
+    EXPECT_EQ(s_dialogExecCalls, 1) << "实例名对话框 exec 未被拦截，用例前提不成立";
     EXPECT_EQ(s_mgrRestartCalls, 1);
     EXPECT_EQ(s_mgrRestartId, QString("sshd@root"));
 }
@@ -587,7 +586,7 @@ TEST_F(UT_SystemServiceTableView, RestartService_AtName_Cancelled_DoesNothing)
 {
     // Arrange
     typedef int (*fptr_exec)(DDialog *);
-    fptr_exec exec = (fptr_exec)((int(DDialog::*)(void)) & DDialog::exec);
+    fptr_exec exec = (fptr_exec)&_ZN7QDialog4execEv;
     Stub stub;
     stub.set(exec, ut_svc_stub_dialog_exec_cancel);
     stub.set(ADDR(ServiceManager, restartService), ut_svc_stub_restartService);
@@ -605,10 +604,11 @@ TEST_F(UT_SystemServiceTableView, RestartService_AtName_EmptySubName_DoesNothing
 {
     // Arrange
     typedef int (*fptr_exec)(DDialog *);
-    fptr_exec exec = (fptr_exec)((int(DDialog::*)(void)) & DDialog::exec);
+    fptr_exec exec = (fptr_exec)&_ZN7QDialog4execEv;
     Stub stub;
     stub.set(exec, ut_svc_stub_dialog_exec_ok);
-    stub.set(ADDR(ServiceNameSubInputDialog, getServiceSubName), ut_svc_stub_sub_name_empty);
+    // 注：getServiceSubName() 为内联成员无法打桩，此处子名为空即真实默认值
+    // （exec 桩只置 result=Ok，未注入子名）
     stub.set(ADDR(ServiceManager, restartService), ut_svc_stub_restartService);
     m_tester->m_selectedSName = QVariant(QString("sshd@"));
     // Act
@@ -624,7 +624,7 @@ TEST_F(UT_SystemServiceTableView, StartService_AtName_Cancelled_DoesNothing)
 {
     // Arrange
     typedef int (*fptr_exec)(DDialog *);
-    fptr_exec exec = (fptr_exec)((int(DDialog::*)(void)) & DDialog::exec);
+    fptr_exec exec = (fptr_exec)&_ZN7QDialog4execEv;
     Stub stub;
     stub.set(exec, ut_svc_stub_dialog_exec_cancel);
     stub.set(ADDR(ServiceManager, startService), ut_svc_stub_startService);
