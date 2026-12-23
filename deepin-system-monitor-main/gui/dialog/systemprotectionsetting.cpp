@@ -16,6 +16,7 @@
 #include <QStandardPaths>
 #include <QApplication>
 #include <DSettingsOption>
+#include <DSettingsGroup>
 #include <QDebug>
 #include <QDBusInterface>
 #include <QProcess>
@@ -23,9 +24,11 @@
 #include <QDBusConnection>
 #include <QFile>
 #include <QHBoxLayout>
+#include <QGridLayout>
 #include <QLabel>
 #include <QIntValidator>
 #include <QFont>
+#include <QCheckBox>
 
 #ifndef AlarmStatusOptionName
 #    define AlarmStatusOptionName "setting.systemprotection.alarm_switch"
@@ -148,6 +151,191 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createSettingLinkButtonHand
     if (widget != nullptr)
         widget->deleteLater();
     return optionWidget;
+}
+
+namespace {
+// Section titles for each group inside the List Display card. Translated via the QObject
+// context: the other settings dialog texts (Settings / System Protection / Notifications ...)
+// use the same context, and GenerateSettingTranslate() holds the corresponding marker entries.
+struct ColumnDisplaySection {
+    const char *titleKey;
+};
+const ColumnDisplaySection kColumnDisplaySections[] = {
+    { "Process columns" },
+    { "Service columns" },
+    { "User columns" },
+};
+constexpr int kColumnDisplaySectionCount =
+        static_cast<int>(sizeof(kColumnDisplaySections) / sizeof(kColumnDisplaySections[0]));
+constexpr int kColumnDisplayColumnCount = 4;   // 4 checkboxes per row
+
+// Returns the translated section title. Out-of-range indexes yield an empty string so
+// that new *_columns groups in settings.json never read past the static array (an
+// out-of-range read would construct a QString from a wild pointer).
+QString columnSectionTitle(int sectionIndex)
+{
+    if (sectionIndex < 0 || sectionIndex >= kColumnDisplaySectionCount) {
+        qCWarning(app) << "no title configured for column display section" << sectionIndex;
+        return QString();
+    }
+    return QObject::tr(kColumnDisplaySections[sectionIndex].titleKey);
+}
+
+// Creates a single column-option checkbox: the title uses the QObject-context
+// translation (the option name in settings.json is the English source text); objectName
+// is for tests and sync lookups. The receiver context of the two-way sync connection
+// must be the checkbox itself — the option is a DSettings singleton option whose
+// lifetime spans settings dialogs; if the connection were made on the option, the
+// connection to the old checkbox would survive after the dialog closed, and the next
+// valueChanged from any source (re-checking, toggling column visibility via the header
+// context menu) would dereference the destroyed old checkbox and SIGSEGV (a coredump
+// captured this path, see PMS STORY-42989).
+// With the checkbox as receiver, Qt disconnects automatically when it is destroyed.
+QCheckBox *createColumnCheckBox(DTK_CORE_NAMESPACE::DSettingsOption *opt, QWidget *parent)
+{
+    QCheckBox *checkBox = new QCheckBox(QObject::tr(opt->name().toUtf8().constData()), parent);
+    checkBox->setObjectName("ColumnDisplayCheck_" + opt->key());
+    checkBox->setAccessibleName("ColumnDisplayCheck_" + opt->key());
+    checkBox->setChecked(opt->value().toBool());
+
+    QObject::connect(checkBox, &QCheckBox::toggled, opt, [opt](bool checked) {
+        opt->setValue(checked);
+    });
+    QObject::connect(opt, &DTK_CORE_NAMESPACE::DSettingsOption::valueChanged,
+                     checkBox, [checkBox](const QVariant &value) {
+        const bool b = value.toBool();
+        if (checkBox->isChecked() != b) {
+            checkBox->setChecked(b);
+        }
+    });
+    return checkBox;
+}
+
+// Appends one group to the card: a section title plus a grid of 4 checkboxes per row
+void appendColumnSection(QVBoxLayout *layout,
+                         DTK_CORE_NAMESPACE::DSettingsGroup *group,
+                         int sectionIndex,
+                         QWidget *parent)
+{
+    auto *title = new QLabel(columnSectionTitle(sectionIndex), parent);
+    title->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+    layout->addWidget(title);
+
+    auto *grid = new QGridLayout();
+    grid->setContentsMargins(0, 0, 0, 0);
+    grid->setHorizontalSpacing(20);
+    grid->setVerticalSpacing(10);
+    const QList<QPointer<DTK_CORE_NAMESPACE::DSettingsOption>> &options = group->childOptions();
+    for (int idx = 0; idx < options.size(); ++idx) {
+        auto *check = createColumnCheckBox(options[idx].data(), parent);
+        grid->addWidget(check, idx / kColumnDisplayColumnCount, idx % kColumnDisplayColumnCount);
+    }
+    for (int c = 0; c < kColumnDisplayColumnCount; ++c) {
+        grid->setColumnStretch(c, 1);
+        // The DTK settings content column (content.cpp) uses setAlignment(Qt::AlignLeft) and
+        // children only take their sizeHint without stretching: declare a minimum width per
+        // column so the card sizeHint itself spans 4 columns (4x110 + 3x20 spacing = 500,
+        // as wide as the settings content area), otherwise the grid gets squeezed into two
+        // columns, the row count doubles, and the card grows too tall.
+        grid->setColumnMinimumWidth(c, 110);
+    }
+    layout->addLayout(grid);
+}
+
+// Creates the card that hosts the checkbox grid (holding multiple groups)
+QWidget *createColumnDisplayCard()
+{
+    QWidget *widget = new QWidget();
+    // The DTK settings content column uses setAlignment(Qt::AlignLeft) and children do not
+    // stretch to the available width; horizontal Expanding must be declared explicitly,
+    // otherwise the card stays sizeHint-wide and the 4 columns per row get squeezed
+    widget->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    auto *layout = new QVBoxLayout(widget);
+    layout->setContentsMargins(6, 8, 6, 8);
+    layout->setSpacing(8);
+    return widget;
+}
+}  // namespace
+
+QPair<QWidget *, QWidget *> SystemProtectionSetting::createColumnDisplayCheckHandle(QObject *obj)
+{
+    qCDebug(app) << "createColumnDisplayCheckHandle";
+    auto option = qobject_cast<DTK_CORE_NAMESPACE::DSettingsOption *>(obj);
+    if (option == nullptr) {
+        return qMakePair(nullptr, nullptr);
+    }
+
+    // The three column sub-groups (processes/services/users_columns) share a single DTK
+    // settings card: each sub-group renders its section title QLabel plus a grid of 4
+    // checkboxes per row. To keep the option keys (setting.<xx>_columns.<col_N>, which
+    // config persistence and table syncing depend on) unchanged, the settings.json
+    // sub-group layout stays as is: the services/users sub-groups and all but the first
+    // column option are marked "hide": true in json, DTK skips them while rendering, and
+    // all checkboxes are built by the handle of the first option (proc_col_0).
+    auto *settings = instance()->getDSettingPointor();
+    QPointer<DTK_CORE_NAMESPACE::DSettingsGroup> topGroup =
+            settings != nullptr ? settings->group(option->key().section('.', 0, 0))
+                                : QPointer<DTK_CORE_NAMESPACE::DSettingsGroup>();
+    if (topGroup == nullptr) {
+        return qMakePair(nullptr, nullptr);
+    }
+
+    QList<QPointer<DTK_CORE_NAMESPACE::DSettingsGroup>> colGroups;
+    for (auto &group : topGroup->childGroups()) {
+        if (group && group->key().endsWith("_columns")) {
+            colGroups.append(group);
+        }
+    }
+    if (colGroups.isEmpty()) {
+        return qMakePair(nullptr, nullptr);
+    }
+
+    // Locate which *_columns group the current option belongs to, and whether it is that
+    // group's first option.
+    // The group count is bounded by the section title array length; anything beyond does not
+    // render (guards against adding groups in settings.json).
+    const int groupCount = qMin(colGroups.size(), kColumnDisplaySectionCount);
+    int ownerSection = -1;
+    for (int i = 0; i < groupCount; ++i) {
+        if (colGroups.at(i) && colGroups.at(i)->childOptions().value(0) == option) {
+            ownerSection = i;
+            break;
+        }
+    }
+    if (ownerSection < 0) {
+        // Not a group's first option (already marked "hide": true in json, DTK does not
+        // render it): no row widget is created
+        return qMakePair(nullptr, nullptr);
+    }
+
+    if (ownerSection > 0) {
+        // Fallback: if a DTK version does not honor the group-level "hide", the services/users
+        // groups would each render one row; let that group render its own section instead, to
+        // avoid 19 empty rows
+        qCWarning(app) << "column display group" << colGroups.at(ownerSection)->key()
+                       << "was not skipped by DTK, rendering standalone card";
+        QWidget *standalone = createColumnDisplayCard();
+        auto *standaloneLayout = static_cast<QVBoxLayout *>(standalone->layout());
+        appendColumnSection(standaloneLayout, colGroups.at(ownerSection).data(), ownerSection, standalone);
+        standaloneLayout->addStretch(1);
+        return qMakePair(nullptr, standalone);
+    }
+
+    // Carrier option: builds the whole card's checkbox grid (three section titles + 4
+    // checkboxes per row)
+    QWidget *widget = createColumnDisplayCard();
+    auto *layout = static_cast<QVBoxLayout *>(widget->layout());
+    for (int i = 0; i < groupCount; ++i) {
+        appendColumnSection(layout, colGroups.at(i).data(), i, widget);
+        if (i + 1 < groupCount) {
+            layout->addSpacing(12);
+        }
+    }
+    layout->addStretch(1);
+
+    // The title comes from the section QLabel inside the card; return an empty label on the
+    // left to avoid a duplicate title
+    return qMakePair(nullptr, widget);
 }
 
 QPair<QWidget *, QWidget *> SystemProtectionSetting::createProtectionSwitchHandle(QObject *obj)
@@ -551,6 +739,15 @@ void SystemProtectionSetting::onMessgaeSetting(QVariant value)
 void SystemProtectionSetting::onSettingItemChanged(const QString &key, const QVariant &value)
 {
     qCDebug(app) << "Setting item changed - key:" << key << "value:" << value;
+
+    // List display (column visibility) options only affect table column display and do not
+    // need to notify the daemon.
+    // An earlier implementation fell into the else branch and flushed one "Unknown setting
+    // key" warning per action (24 column options × every action); ignore them silently here.
+    if (key.contains(QStringLiteral("_columns."))) {
+        return;
+    }
+
     // 使用QProcess执行dbus操作， 此操作是为了通知daemon进程，监测功能设置数据更改
     // 在执行 DSettingsDialog "恢复默认"按钮操作时，QDBusInterFace QDBusConnection 等操作会发生调用错误
     // 错误提示 org.freedesktop.DBus.Error.UnknownMethod

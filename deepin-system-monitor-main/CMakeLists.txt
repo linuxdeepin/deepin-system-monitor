@@ -96,6 +96,24 @@ set(HPP_GLOBAL
     logger.h
     ddlog.h
 )
+# 静态截图钩子（调试/验证用，DM_SHOT_* 环境变量门控，见 tool/shot_hook.h）
+option(ENABLE_SHOT_HOOK "Enable env-gated static screenshot hook (debug/verification only)" OFF)
+# Release/MinSizeRel 构建（包括 debian/rules 的 -DCMAKE_BUILD_TYPE=Release）
+# 一律不编入调试钩子，避免绕过单实例/环境变量跳转等调试入口进入发行包
+if(ENABLE_SHOT_HOOK AND CMAKE_BUILD_TYPE MATCHES "^(Release|MinSizeRel|RelWithDebInfo)$")
+    message(WARNING "ENABLE_SHOT_HOOK is ignored for CMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}; "
+                    "use a Debug build for screenshot hooks")
+    set(ENABLE_SHOT_HOOK OFF)
+endif()
+set(SHOT_HOOK_SRC "")
+set(SHOT_HOOK_HDR "")
+if(ENABLE_SHOT_HOOK)
+    message(STATUS "Static screenshot hook enabled (debug build only)")
+    add_definitions(-DENABLE_SHOT_HOOK)
+    set(SHOT_HOOK_SRC tool/shot_hook.cpp)
+    set(SHOT_HOOK_HDR tool/shot_hook.h)
+endif()
+
 set(CPP_GLOBAL
     main.cpp
     application.cpp
@@ -209,12 +227,14 @@ set(HPP_GUI
     gui/base/base_item_delegate.h
     gui/base/base_header_view.h
     gui/base/base_detail_view_widget.h
-    gui/base/base_commandlink_button.h
     gui/ui_common.h
     gui/toolbar.h
     gui/main_window.h
     gui/process_table_view.h
     gui/process_page_widget.h
+    gui/performance_monitor_page.h
+    gui/column_display_sync.h
+    gui/system_monitor_settings.h
     gui/service_name_sub_input_dialog.h
     gui/system_service_table_view.h
     gui/system_service_page_widget.h
@@ -255,12 +275,14 @@ set(CPP_GUI
     gui/base/base_item_delegate.cpp
     gui/base/base_header_view.cpp
     gui/base/base_detail_view_widget.cpp
-    gui/base/base_commandlink_button.cpp
     gui/toolbar.cpp
     gui/system_service_table_view.cpp
     gui/main_window.cpp
     gui/system_service_page_widget.cpp
     gui/process_page_widget.cpp
+    gui/performance_monitor_page.cpp
+    gui/column_display_sync.cpp
+    gui/system_monitor_settings.cpp
     gui/service_name_sub_input_dialog.cpp
     gui/process_table_view.cpp
     gui/dialog/error_dialog.cpp
@@ -520,6 +542,7 @@ set(LSCPU_INCLUDE
 set(APP_HPP
     ${CMAKE_HOME_DIRECTORY}/config.h
     ${HPP_GLOBAL}
+    ${SHOT_HOOK_HDR}
     ${HPP_COMMON}
     ${HPP_DBUS}
     ${HPP_MODEL}
@@ -532,6 +555,7 @@ set(APP_HPP
 )
 set(APP_CPP
     ${CPP_GLOBAL}
+    ${SHOT_HOOK_SRC}
     ${CPP_COMMON}
     ${CPP_DBUS}
     ${CPP_MODEL}

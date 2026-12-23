@@ -8,6 +8,7 @@
 #include "application.h"
 #include "main_window.h"
 #include "dialog/error_dialog.h"
+#include "column_display_sync.h"
 #include "service_name_sub_input_dialog.h"
 #include "common/error_context.h"
 #include "settings.h"
@@ -762,36 +763,43 @@ void SystemServiceTableView::initConnections()
     connect(m_loadStateHeaderAction, &QAction::triggered, this, [ = ](bool b) {
         hdr->setSectionHidden(SystemServiceTableModel::kSystemServiceLoadStateColumn, !b);
         saveSettings();
+        Q_EMIT columnVisibilityChanged(SystemServiceTableModel::kSystemServiceLoadStateColumn, b);
     });
     // swap active state header section visible state, then backup setting
     connect(m_activeStateHeaderAction, &QAction::triggered, this, [ = ](bool b) {
         hdr->setSectionHidden(SystemServiceTableModel::kSystemServiceActiveStateColumn, !b);
         saveSettings();
+        Q_EMIT columnVisibilityChanged(SystemServiceTableModel::kSystemServiceActiveStateColumn, b);
     });
     // swap sub state header section visible state, then backup setting
     connect(m_subStateHeaderAction, &QAction::triggered, this, [ = ](bool b) {
         hdr->setSectionHidden(SystemServiceTableModel::kSystemServiceSubStateColumn, !b);
         saveSettings();
+        Q_EMIT columnVisibilityChanged(SystemServiceTableModel::kSystemServiceSubStateColumn, b);
     });
     // swap state header section visible state, then backup setting
     connect(m_stateHeaderAction, &QAction::triggered, this, [ = ](bool b) {
         hdr->setSectionHidden(SystemServiceTableModel::kSystemServiceStateColumn, !b);
         saveSettings();
+        Q_EMIT columnVisibilityChanged(SystemServiceTableModel::kSystemServiceStateColumn, b);
     });
     // swap description header section visible state, then backup setting
     connect(m_descriptionHeaderAction, &QAction::triggered, this, [ = ](bool b) {
         hdr->setSectionHidden(SystemServiceTableModel::kSystemServiceDescriptionColumn, !b);
         saveSettings();
+        Q_EMIT columnVisibilityChanged(SystemServiceTableModel::kSystemServiceDescriptionColumn, b);
     });
     // swap pid header section visible state, then backup setting
     connect(m_pidHeaderAction, &QAction::triggered, this, [ = ](bool b) {
         hdr->setSectionHidden(SystemServiceTableModel::kSystemServicePIDColumn, !b);
         saveSettings();
+        Q_EMIT columnVisibilityChanged(SystemServiceTableModel::kSystemServicePIDColumn, b);
     });
     // swap startup mode header section visible state, then backup setting
     connect(m_startupModeHeaderAction, &QAction::triggered, this, [ = ](bool b) {
         hdr->setSectionHidden(SystemServiceTableModel::kSystemServiceStartupModeColumn, !b);
         saveSettings();
+        Q_EMIT columnVisibilityChanged(SystemServiceTableModel::kSystemServiceStartupModeColumn, b);
     });
 
     // change header context menu item's checkable state based on current section's visible state
@@ -874,6 +882,37 @@ void SystemServiceTableView::initConnections()
     [ = ]() {
         adjustInfoLabelVisibility();
     });
+
+    // Bidirectional sync: DSettings column-display options ↔ header context menu
+    initColumnDisplaySync();
+}
+
+// Initialize bidirectional sync between DSettings column-display options and header visibility
+void SystemServiceTableView::initColumnDisplaySync()
+{
+    // Column index → settings option index mapping (name column is fixed, excluded)
+    const QList<ColumnDisplaySync::Entry> entries = {
+        {SystemServiceTableModel::kSystemServiceLoadStateColumn, 0},
+        {SystemServiceTableModel::kSystemServiceActiveStateColumn, 1},
+        {SystemServiceTableModel::kSystemServiceSubStateColumn, 2},
+        {SystemServiceTableModel::kSystemServiceStateColumn, 3},
+        {SystemServiceTableModel::kSystemServiceDescriptionColumn, 4},
+        {SystemServiceTableModel::kSystemServicePIDColumn, 5},
+        {SystemServiceTableModel::kSystemServiceStartupModeColumn, 6},
+    };
+
+    m_columnSync = new ColumnDisplaySync(header(),
+                                        QStringLiteral("setting.services_columns.svc_col_"),
+                                        QStringLiteral("service_columns_migrated"),
+                                        entries,
+                                        [this]() { saveSettings(); }, this);
+    if (!m_columnSync->isActive()) {
+        qCWarning(app) << "column display sync inactive, settings unavailable";
+    }
+
+    // Direction 2: Header context menu → DSettings option value
+    connect(this, &SystemServiceTableView::columnVisibilityChanged, m_columnSync,
+            &ColumnDisplaySync::onColumnVisibilityChanged);
 }
 
 void SystemServiceTableView::onLoadServiceDataList()

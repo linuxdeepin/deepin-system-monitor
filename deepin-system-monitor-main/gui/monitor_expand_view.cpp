@@ -55,7 +55,6 @@ MonitorExpandView::MonitorExpandView(QWidget *parent)
     // set monitor view layout
     setLayout(layout);
 
-    connect(m_cpuMonitor, &CpuMonitor::signalDetailInfoClicked, this, &MonitorExpandView::signalDetailInfoClicked);
     // 连接dbus发来的信号
     connect(&DetailWidgetManager::getInstance(), &DetailWidgetManager::sigJumpToDetailWidget, this, [=](QString msgCode) {
         qCDebug(app) << "Received signal from DBus to show detail info:" << msgCode;
@@ -66,10 +65,4 @@ MonitorExpandView::MonitorExpandView(QWidget *parent)
     connect(m_cpuMonitor, &CpuMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
     connect(m_memoryMonitor, &MemoryMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
     connect(m_networkMonitor, &NetworkMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
-}
-
-void MonitorExpandView::setDetailButtonVisible(bool visible)
-{
-    qCDebug(app) << "Setting detail button visibility to:" << visible;
-    m_cpuMonitor->setDetailButtonVisible(visible);
 }
