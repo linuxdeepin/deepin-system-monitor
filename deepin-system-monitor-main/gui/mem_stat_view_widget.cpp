@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2021 Uniontech Software Technology Co.,Ltd.
+// Copyright (C) 2019-2026 ~ 2021 Uniontech Software Technology Co.,Ltd.
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -42,6 +42,27 @@ void MemStatViewWidget::fontChanged(const QFont &font)
 {
     qCDebug(app) << "MemStatViewWidget fontChanged";
     m_font = font;
+}
+
+void MemStatViewWidget::setThresholdVisible(bool visible)
+{
+    qCDebug(app) << "MemStatViewWidget setThresholdVisible" << visible;
+    m_memChartWidget->setThresholdVisible(visible);
+    m_swapChartWidget->setThresholdVisible(visible);
+}
+
+void MemStatViewWidget::setMaxDataCount(int count)
+{
+    qCDebug(app) << "MemStatViewWidget setMaxDataCount" << count;
+    m_memChartWidget->setMaxDataCount(count);
+    m_swapChartWidget->setMaxDataCount(count);
+}
+
+void MemStatViewWidget::setThresholdValue(int value)
+{
+    qCDebug(app) << "MemStatViewWidget setThresholdValue" << value;
+    m_memChartWidget->setThresholdValue(value);
+    m_swapChartWidget->setThresholdValue(value);
 }
 
 void MemStatViewWidget::onModelUpdate()

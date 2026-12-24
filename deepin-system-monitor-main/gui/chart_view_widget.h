@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2021 Uniontech Software Technology Co.,Ltd.
+// Copyright (C) 2019-2026 ~ 2021 Uniontech Software Technology Co.,Ltd.
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -31,6 +31,10 @@ public:
     void addData2(const QVariant &data);
 
     void setSpeedAxis(bool speed);
+
+    void setMaxDataCount(int count);
+    void setThresholdValue(int value);
+    void setThresholdVisible(bool visible);
 
 protected:
     void paintEvent(QPaintEvent *);
@@ -70,6 +74,10 @@ private:
 
     QList<QVariant> m_listData1;
     QList<QVariant> m_listData2;
+
+    int m_maxDataCount = 30;
+    int m_thresholdValue = 90;
+    bool m_thresholdVisible = false;
 
     ChartViewTypes m_viewType = ChartViewTypes::MEM_CHART;  // 图表界面类型
 };

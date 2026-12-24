@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -44,6 +44,8 @@ public:
 
     void startMonitorJob();
 
+    void setSampleInterval(int seconds);
+
 protected:
     void timerEvent(QTimerEvent *event);
 
@@ -57,6 +59,7 @@ private:
     ProcessDB    *m_processDB;
 
     QBasicTimer m_basictimer;
+    int m_sampleInterval = 1;
 };
 
 } // namespace system

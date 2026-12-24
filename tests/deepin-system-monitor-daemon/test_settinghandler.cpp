@@ -263,6 +263,63 @@ TEST_F(UT_SettingHandler, IsVaildValue_IntervalRange_BoundariesDetected)
     EXPECT_EQ(hiBad, false);
 }
 
+// isVaildValue: GPU 阈值范围 [0, 100]
+TEST_F(UT_SettingHandler, IsVaildValue_GpuRange_BoundariesDetected)
+{
+    // Arrange
+    SettingHandler handler;
+
+    // Act: boundary values 0/100 valid, -1/101 invalid
+    bool loOk = handler.isVaildValue(AlarmGpuUsageOptionName, 0);
+    bool hiOk = handler.isVaildValue(AlarmGpuUsageOptionName, 100);
+    bool loBad = handler.isVaildValue(AlarmGpuUsageOptionName, -1);
+    bool hiBad = handler.isVaildValue(AlarmGpuUsageOptionName, 101);
+
+    // Assert
+    EXPECT_EQ(loOk, true);
+    EXPECT_EQ(hiOk, true);
+    EXPECT_EQ(loBad, false);
+    EXPECT_EQ(hiBad, false);
+}
+
+// isVaildValue: NPU 阈值范围 [0, 100]
+TEST_F(UT_SettingHandler, IsVaildValue_NpuRange_BoundariesDetected)
+{
+    // Arrange
+    SettingHandler handler;
+
+    // Act: boundary values 0/100 valid, -1/101 invalid
+    bool loOk = handler.isVaildValue(AlarmNpuUsageOptionName, 0);
+    bool hiOk = handler.isVaildValue(AlarmNpuUsageOptionName, 100);
+    bool loBad = handler.isVaildValue(AlarmNpuUsageOptionName, -1);
+    bool hiBad = handler.isVaildValue(AlarmNpuUsageOptionName, 101);
+
+    // Assert
+    EXPECT_EQ(loOk, true);
+    EXPECT_EQ(hiOk, true);
+    EXPECT_EQ(loBad, false);
+    EXPECT_EQ(hiBad, false);
+}
+
+// isVaildValue: 温度阈值范围 [0, 150]
+TEST_F(UT_SettingHandler, IsVaildValue_TemperatureRange_BoundariesDetected)
+{
+    // Arrange
+    SettingHandler handler;
+
+    // Act: boundary values 0/150 valid, -1/151 invalid
+    bool loOk = handler.isVaildValue(AlarmTemperatureOptionName, 0);
+    bool hiOk = handler.isVaildValue(AlarmTemperatureOptionName, 150);
+    bool loBad = handler.isVaildValue(AlarmTemperatureOptionName, -1);
+    bool hiBad = handler.isVaildValue(AlarmTemperatureOptionName, 151);
+
+    // Assert
+    EXPECT_EQ(loOk, true);
+    EXPECT_EQ(hiOk, true);
+    EXPECT_EQ(loBad, false);
+    EXPECT_EQ(hiBad, false);
+}
+
 // isVaildValue B2: 未知键不在范围表 → 不校验返回 true
 TEST_F(UT_SettingHandler, IsVaildValue_UnknownKey_ReturnsTrue)
 {
