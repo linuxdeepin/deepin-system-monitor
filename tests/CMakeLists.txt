@@ -41,6 +41,13 @@ if (CMAKE_BUILD_TYPE STREQUAL "Release")
   add_definitions("-DQT_NO_DEBUG_OUTPUT")
 endif()
 
+# 顶层 CMakeLists 在 Debug 下全局加了 -DQT_NO_WARNING_OUTPUT（2022 年遗留），
+# Qt6 中该宏使 QLoggingCategoryMacroHolder<QtWarningMsg>::IsOutputEnabled == false，
+# 所有 qCWarning 被编译成空操作——UT 二进制继承后，断言告警输出的用例
+# （如 OnSettingItemChanged_UnknownKey_WarnsAndReturnsEarly）在产品逻辑正确时
+# 也必然失败。仅测试子树移除该宏，保留告警输出；生产构建不受影响。
+remove_definitions(-DQT_NO_WARNING_OUTPUT)
+
 configure_file(${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/environments.h.in ${CMAKE_CURRENT_BINARY_DIR}/environments.h @ONLY)
 
 include(CheckIncludeFiles)
