@@ -1455,6 +1455,11 @@ Are you sure you want to continue?</source>
         <source>5 seconds</source>
         <translation>སྐར་ཆ་5</translation>
     </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>Remember last monitoring layout, indicator selection and preference settings</source>
+        <translation>མཐའ་མའི་ལྟ་ཞིབ་ཚད་ལེན་གྱི་ཁ་བཀོད་དང་། དམིགས་ཚད་འདེམས་རྟགས། དགའ་མོས་སྒྲིག་འགོད་བཅས་དྲན་གསོ།</translation>
+    </message>
 </context>
 <context>
     <name>Service.Action.Set.Startup.Mode</name>

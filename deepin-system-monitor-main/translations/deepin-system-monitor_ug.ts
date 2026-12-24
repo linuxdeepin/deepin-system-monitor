@@ -1455,6 +1455,11 @@ Are you sure you want to continue?</source>
         <source>5 seconds</source>
         <translation>5 سېكۇنت</translation>
     </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>Remember last monitoring layout, indicator selection and preference settings</source>
+        <translation>ئالدىنقى قېتىملىق نازارەت قىلىش ئورۇنلاشتۇرۇشى، كۆرسەتكۈچ تاللىنىشى ۋە مايىللىق تەڭشەكلىرىنى ئەستە ساقلاش</translation>
+    </message>
 </context>
 <context>
     <name>Service.Action.Set.Startup.Mode</name>

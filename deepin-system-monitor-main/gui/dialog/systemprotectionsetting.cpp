@@ -49,6 +49,9 @@
 
 // 与系统字体大小的偏移值，-1.5为小于系统字体大小1.5字号
 static const double ToolTipFontSizeDiff = -1.5;
+// 监控时长/采样频率下拉框统一固定宽度（px）：容纳最长译项（如 "60 minutes"）
+// 加下拉箭头，且两行宽度一致
+static const int kMonitorComboFixedWidth = 160;
 int SystemProtectionSetting::m_lastValidCPUValue = 0;
 int SystemProtectionSetting::m_lastValidMemoryValue = 0;
 int SystemProtectionSetting::m_lastValidInternalValue = 0;
@@ -736,6 +739,10 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createMonitorDurationComboH
     QComboBox *combo = new QComboBox(widget);
     combo->setObjectName("MonitorDurationCombo");
     combo->setAccessibleName("MonitorDurationCombo");
+    // 与采样频率下拉框统一宽度：QComboBox 默认按当前项内容收缩，译文长短
+    // 不一时两行下拉框宽窄不一，且译文较长时（如未翻译的 "1 second"）
+    // 会被截断。固定宽度取最长译项（"60 minutes" + 下拉箭头）的富余值。
+    combo->setFixedWidth(kMonitorComboFixedWidth);
 
     // 值为秒数: 1分钟=60, 5分钟=300, 15分钟=900, 30分钟=1800, 60分钟=3600
     struct DurationEntry { const char *label; int value; };
@@ -796,6 +803,8 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createSampleIntervalComboHa
     QComboBox *combo = new QComboBox(widget);
     combo->setObjectName("SampleIntervalCombo");
     combo->setAccessibleName("SampleIntervalCombo");
+    // 与监控时长下拉框统一宽度，避免译文较长时内容被截断（见上方注释）
+    combo->setFixedWidth(kMonitorComboFixedWidth);
 
     // 值为秒数: 1秒, 2秒, 5秒
     struct IntervalEntry { const char *label; int value; };
