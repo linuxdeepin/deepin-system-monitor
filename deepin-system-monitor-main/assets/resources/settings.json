@@ -38,6 +38,48 @@
                             "type": "alarmlasttime",
                             "default": 0,
                             "hide": true
+                        },
+                        {
+                            "key": "alarm_gpu_usage",
+                            "name": "GPU warning threshold (%)",
+                            "type": "gpualarmcritical",
+                            "default": 90
+                        },
+                        {
+                            "key": "alarm_npu_usage",
+                            "name": "NPU warning threshold (%)",
+                            "type": "npualarmcritical",
+                            "default": 90
+                        },
+                        {
+                            "key": "alarm_temperature",
+                            "name": "Temperature warning threshold (°C)",
+                            "type": "tempalarmcritical",
+                            "default": 80
+                        }
+                    ]
+                },
+                {
+                    "key": "monitor_settings",
+                    "name": "Monitor Settings",
+                    "options": [
+                        {
+                            "key": "monitor_duration",
+                            "name": "Monitor Duration",
+                            "type": "monitordurationcombo",
+                            "default": 60
+                        },
+                        {
+                            "key": "sample_interval",
+                            "name": "Sample Interval",
+                            "type": "sampleintervalcombo",
+                            "default": 1
+                        },
+                        {
+                            "key": "remember_layout",
+                            "name": "Remember last monitoring layout, indicator selection and preference settings",
+                            "type": "rememberlayoutswitch",
+                            "default": true
                         }
                     ]
                 },

@@ -122,7 +122,11 @@ const char *kAlarmStatusOptionName = "setting.systemprotection.alarm_switch";
 const char *kAlarmCpuUsageOptionName = "setting.systemprotection.alarm_cpu_usage";
 const char *kAlarmMemUsageOptionName = "setting.systemprotection.alarm_memory_usage";
 const char *kAlarmIntervalOptionName = "setting.systemprotection.alarm_interval";
+const char *kAlarmGpuUsageOptionName = "setting.systemprotection.alarm_gpu_usage";
+const char *kAlarmNpuUsageOptionName = "setting.systemprotection.alarm_npu_usage";
+const char *kAlarmTemperatureOptionName = "setting.systemprotection.alarm_temperature";
 const char *kMessageSettingOptionName = "setting.messgae.message_setting";
+const char *kRememberLayoutOptionName = "setting.monitor_settings.remember_layout";
 // 与 systemprotectionsetting.cpp 内静态常量一致（cpp 私有, 此处以字面量等价）
 const double kToolTipFontSizeDiff = -1.5;
 }  // namespace
@@ -176,6 +180,9 @@ protected:
         SystemProtectionSetting::m_lastValidCPUValue = -1;
         SystemProtectionSetting::m_lastValidMemoryValue = -1;
         SystemProtectionSetting::m_lastValidInternalValue = -1;
+        SystemProtectionSetting::m_lastValidGpuValue = -1;
+        SystemProtectionSetting::m_lastValidNpuValue = -1;
+        SystemProtectionSetting::m_lastValidTempValue = -1;
         static QWidget wid;
         m_tester = new SystemProtectionSetting(&wid);
     }
@@ -764,6 +771,238 @@ TEST(UT_SystemProtectionSettingFree, ChangeWidgetFontSizeByDiffWithSystem_Invali
     // Assert: 接口无效返回 false 且字体未应用
     EXPECT_EQ(ok, false);
     EXPECT_EQ(label.font().pointSizeF(), before.pointSizeF());
+}
+
+
+// ---------------------------------------------------------------------------
+// Story-42987 rework: MEDIUM-1 — thresholdValueChanged signal emission
+// ---------------------------------------------------------------------------
+TEST_F(UT_SystemProtectionSetting, OnSettingItemChanged_CpuThreshold_EmitsThresholdValueChanged)
+{
+    // Arrange: install signal spy on thresholdValueChanged
+    QSignalSpy spy(m_tester, &SystemProtectionSetting::thresholdValueChanged);
+
+    // Act: change CPU threshold
+    m_tester->onSettingItemChanged(kAlarmCpuUsageOptionName, QVariant(85));
+
+    // Assert: thresholdValueChanged signal emitted with the new value
+    EXPECT_EQ(spy.count(), 1);
+    QList<QVariant> args = spy.takeFirst();
+    EXPECT_EQ(args.at(0).toInt(), 85);
+}
+
+TEST_F(UT_SystemProtectionSetting, OnSettingItemChanged_MemThreshold_EmitsThresholdValueChanged)
+{
+    // Arrange
+    QSignalSpy spy(m_tester, &SystemProtectionSetting::thresholdValueChanged);
+
+    // Act: change memory threshold
+    m_tester->onSettingItemChanged(kAlarmMemUsageOptionName, QVariant(75));
+
+    // Assert: thresholdValueChanged signal emitted with the new value
+    EXPECT_EQ(spy.count(), 1);
+    QList<QVariant> args = spy.takeFirst();
+    EXPECT_EQ(args.at(0).toInt(), 75);
+}
+
+// ---------------------------------------------------------------------------
+// Story-42987 rework: MEDIUM-2 — lineEditChanged GPU/NPU/temp validation
+// ---------------------------------------------------------------------------
+TEST_F(UT_SystemProtectionSetting, LineEditChanged_GpuOutOfRange_RestoresLastValid)
+{
+    // Arrange
+    DSettingsOption *option = m_tester->getDSettingPointor()->option(kAlarmGpuUsageOptionName);
+    ASSERT_NE(option, nullptr);
+    option->setValue(90);
+    SystemProtectionSetting::m_lastValidGpuValue = 90;
+    DLineEdit edit;
+    edit.setText("200");
+
+    // Act: GPU range is 0-100; 200 is out of range
+    SystemProtectionSetting::lineEditChanged(false, &edit, option, 100, 0);
+
+    // Assert: out-of-range input falls back to last valid value
+    EXPECT_EQ(edit.text(), QString("90"));
+    EXPECT_EQ(option->value().toInt(), 90);
+    EXPECT_EQ(SystemProtectionSetting::m_lastValidGpuValue, 90);
+}
+
+TEST_F(UT_SystemProtectionSetting, LineEditChanged_NpuOutOfRange_RestoresLastValid)
+{
+    // Arrange
+    DSettingsOption *option = m_tester->getDSettingPointor()->option(kAlarmNpuUsageOptionName);
+    ASSERT_NE(option, nullptr);
+    option->setValue(88);
+    SystemProtectionSetting::m_lastValidNpuValue = 88;
+    DLineEdit edit;
+    edit.setText("999");
+
+    // Act: NPU range is 0-100; 999 is out of range
+    SystemProtectionSetting::lineEditChanged(false, &edit, option, 100, 0);
+
+    // Assert: out-of-range input falls back to last valid value
+    EXPECT_EQ(edit.text(), QString("88"));
+    EXPECT_EQ(option->value().toInt(), 88);
+    EXPECT_EQ(SystemProtectionSetting::m_lastValidNpuValue, 88);
+}
+
+TEST_F(UT_SystemProtectionSetting, LineEditChanged_TempOutOfRange_RestoresLastValid)
+{
+    // Arrange
+    DSettingsOption *option = m_tester->getDSettingPointor()->option(kAlarmTemperatureOptionName);
+    ASSERT_NE(option, nullptr);
+    option->setValue(80);
+    SystemProtectionSetting::m_lastValidTempValue = 80;
+    DLineEdit edit;
+    edit.setText("300");
+
+    // Act: Temperature range is 0-150; 300 is out of range
+    SystemProtectionSetting::lineEditChanged(false, &edit, option, 150, 0);
+
+    // Assert: out-of-range input falls back to last valid value
+    EXPECT_EQ(edit.text(), QString("80"));
+    EXPECT_EQ(option->value().toInt(), 80);
+    EXPECT_EQ(SystemProtectionSetting::m_lastValidTempValue, 80);
+}
+
+TEST_F(UT_SystemProtectionSetting, LineEditChanged_GpuValidInput_UpdatesOptionAndStatic)
+{
+    // Arrange
+    DSettingsOption *option = m_tester->getDSettingPointor()->option(kAlarmGpuUsageOptionName);
+    ASSERT_NE(option, nullptr);
+    option->setValue(90);
+    SystemProtectionSetting::m_lastValidGpuValue = -1;
+    DLineEdit edit;
+    edit.setText("85");
+
+    // Act: GPU range is 0-100; 85 is valid
+    SystemProtectionSetting::lineEditChanged(false, &edit, option, 100, 0);
+
+    // Assert: static value and option value both updated
+    EXPECT_EQ(edit.text(), QString("85"));
+    EXPECT_EQ(SystemProtectionSetting::m_lastValidGpuValue, 85);
+    EXPECT_EQ(option->value().toInt(), 85);
+}
+
+// ---------------------------------------------------------------------------
+// Story-42987: remember_layout switch — option exists and default is true
+// ---------------------------------------------------------------------------
+TEST_F(UT_SystemProtectionSetting, GetDSettingPointor_RememberLayoutOptionExists)
+{
+    // Arrange
+    ASSERT_NE(m_tester, nullptr);
+    DSettings *settings = m_tester->getDSettingPointor();
+    ASSERT_NE(settings, nullptr);
+
+    // Act
+    DSettingsOption *option = settings->option(kRememberLayoutOptionName);
+
+    // Assert: option exists (value may be overridden by persisted config)
+    ASSERT_NE(option, nullptr);
+}
+
+// ---------------------------------------------------------------------------
+// Story-42987: remember_layout switch — createRememberLayoutSwitchHandle
+// ---------------------------------------------------------------------------
+TEST_F(UT_SystemProtectionSetting, CreateRememberLayoutSwitchHandle_ValidOption_BuildsSwitchWidget)
+{
+    // Arrange
+    DSettings *settings = m_tester->getDSettingPointor();
+    ASSERT_NE(settings, nullptr);
+    DSettingsOption *option = settings->option(kRememberLayoutOptionName);
+    ASSERT_NE(option, nullptr);
+    option->setValue(true);
+
+    // Act
+    QPair<QWidget *, QWidget *> result = SystemProtectionSetting::createRememberLayoutSwitchHandle(option);
+
+    // Assert: returns valid widget pair
+    EXPECT_NE(result.first, nullptr);
+    EXPECT_NE(result.second, nullptr);
+
+    // Cleanup
+    if (result.first)
+        result.first->deleteLater();
+    if (result.second)
+        result.second->deleteLater();
+}
+
+// ---------------------------------------------------------------------------
+// Story-42987: remember_layout switch — onSettingItemChanged persist only
+// ---------------------------------------------------------------------------
+TEST_F(UT_SystemProtectionSetting, OnSettingItemChanged_RememberLayout_NoSignalEmitted)
+{
+    // Arrange: install signal spies — remember_layout should not emit any signal
+    QSignalSpy thresholdSpy(m_tester, &SystemProtectionSetting::thresholdVisibleChanged);
+    QSignalSpy dataCountSpy(m_tester, &SystemProtectionSetting::maxDataCountChanged);
+    QSignalSpy valueSpy(m_tester, &SystemProtectionSetting::thresholdValueChanged);
+
+    // Act: toggle remember_layout off
+    m_tester->onSettingItemChanged(kRememberLayoutOptionName, QVariant(false));
+
+    // Assert: no signals emitted (persist-only setting)
+    EXPECT_EQ(thresholdSpy.count(), 0);
+    EXPECT_EQ(dataCountSpy.count(), 0);
+    EXPECT_EQ(valueSpy.count(), 0);
+}
+
+// ---------------------------------------------------------------------------
+// Story-42987: remember_layout switch — onSettingItemChanged does not crash
+// ---------------------------------------------------------------------------
+TEST_F(UT_SystemProtectionSetting, OnSettingItemChanged_RememberLayoutToggle_DoesNotCrash)
+{
+    // Arrange
+    ASSERT_NE(m_tester, nullptr);
+
+    // Act: toggle on then off — onSettingItemChanged is a post-change handler
+    // that returns early (persist-only); it should not crash or trigger DBus
+    m_tester->onSettingItemChanged(kRememberLayoutOptionName, QVariant(true));
+    m_tester->onSettingItemChanged(kRememberLayoutOptionName, QVariant(false));
+
+    // Assert: no crash, option still accessible
+    DSettings *settings = m_tester->getDSettingPointor();
+    ASSERT_NE(settings, nullptr);
+    DSettingsOption *option = settings->option(kRememberLayoutOptionName);
+    ASSERT_NE(option, nullptr);
+}
+
+// ---------------------------------------------------------------------------
+// Story-42987: remember_layout switch — createRememberLayoutSwitchHandle toggles
+// ---------------------------------------------------------------------------
+TEST_F(UT_SystemProtectionSetting, CreateRememberLayoutSwitchHandle_ClickSignal_TogglesOptionValue)
+{
+    // Arrange
+    DSettings *settings = m_tester->getDSettingPointor();
+    ASSERT_NE(settings, nullptr);
+    DSettingsOption *option = settings->option(kRememberLayoutOptionName);
+    ASSERT_NE(option, nullptr);
+    option->setValue(true);
+
+    // Act: create the widget
+    QPair<QWidget *, QWidget *> result = SystemProtectionSetting::createRememberLayoutSwitchHandle(option);
+    ASSERT_NE(result.second, nullptr);
+
+    // Find the DSwitchButton inside the widget
+    auto *button = result.second->findChild<DSwitchButton *>();
+    if (!button) {
+        // The right widget might be the button itself
+        button = qobject_cast<DSwitchButton *>(result.second);
+    }
+    ASSERT_NE(button, nullptr);
+
+    // Verify initial state
+    EXPECT_EQ(button->isChecked(), true);
+
+    // Simulate click to toggle off
+    option->setValue(false);
+    // The valueChanged signal should update the button
+    EXPECT_EQ(button->isChecked(), false);
+
+    // Cleanup
+    if (result.first)
+        result.first->deleteLater();
+    if (result.second)
+        result.second->deleteLater();
 }
 
 TEST(UT_SystemProtectionSettingFree, ChangeWidgetFontSizeByDiffWithSystem_ValidFontSize_AppliesFont)

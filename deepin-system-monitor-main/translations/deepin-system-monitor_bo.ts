@@ -1385,6 +1385,76 @@ Are you sure you want to continue?</source>
         <source>Users Columns</source>
         <translation>སྤྱོད་མཁན་གྲལ་ཐོ།</translation>
     </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>Monitor Settings</source>
+        <translation>ལྟ་ཞིབ་ཚད་ལེན་སྒྲིག་འགོད།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>Monitor Duration</source>
+        <translation>ལྟ་ཞིབ་ཚད་ལེན་དུས་ཡུན།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>Sample Interval</source>
+        <translation>མ་དཔེ་འཚོལ་ཚད།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>GPU warning threshold (%)</source>
+        <translation>GPUབེད་སྤྱོད་(%)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>NPU warning threshold (%)</source>
+        <translation>NPUབེད་སྤྱོད་(%)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>Temperature warning threshold (°C)</source>
+        <translation>དྲོད་ཚད་ཉེན་བརྡའི་ཚད་གཞི (°C)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>1 minute</source>
+        <translation>སྐར་མ་1</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>5 minutes</source>
+        <translation>སྐར་མ་5</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>15 minutes</source>
+        <translation>སྐར་མ་15</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>30 minutes</source>
+        <translation>སྐར་མ་30</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>60 minutes</source>
+        <translation>སྐར་མ་60</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>1 second</source>
+        <translation>སྐར་ཆ་1</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>2 seconds</source>
+        <translation>སྐར་ཆ་2</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>5 seconds</source>
+        <translation>སྐར་ཆ་5</translation>
+    </message>
 </context>
 <context>
     <name>Service.Action.Set.Startup.Mode</name>

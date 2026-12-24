@@ -1,4 +1,4 @@
-// Copyright (C) 2011 ~ 2026 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2011-2026 ~ 2026 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -6,6 +6,8 @@
 #include "systemprotectionsetting.h"
 #include "helper.hpp"
 #include "ddlog.h"
+#include "common/thread_manager.h"
+#include "system/system_monitor_thread.h"
 #include <DSettingsWidgetFactory>
 #include <DCommandLinkButton>
 #include <DSwitchButton>
@@ -29,6 +31,7 @@
 #include <QIntValidator>
 #include <QFont>
 #include <QCheckBox>
+#include <QComboBox>
 
 #ifndef AlarmStatusOptionName
 #    define AlarmStatusOptionName "setting.systemprotection.alarm_switch"
@@ -36,6 +39,12 @@
 #    define AlarmMemUsageOptionName "setting.systemprotection.alarm_memory_usage"
 #    define AlarmIntervalOptionName "setting.systemprotection.alarm_interval"
 #    define AlarmLastTimeOptionName "setting.systemprotection.alarm_last_time"
+#    define AlarmGpuUsageOptionName "setting.systemprotection.alarm_gpu_usage"
+#    define AlarmNpuUsageOptionName "setting.systemprotection.alarm_npu_usage"
+#    define AlarmTemperatureOptionName "setting.systemprotection.alarm_temperature"
+#    define MonitorDurationOptionName "setting.monitor_settings.monitor_duration"
+#    define SampleIntervalOptionName "setting.monitor_settings.sample_interval"
+#    define RememberLayoutOptionName "setting.monitor_settings.remember_layout"
 #endif
 
 // 与系统字体大小的偏移值，-1.5为小于系统字体大小1.5字号
@@ -43,6 +52,9 @@ static const double ToolTipFontSizeDiff = -1.5;
 int SystemProtectionSetting::m_lastValidCPUValue = 0;
 int SystemProtectionSetting::m_lastValidMemoryValue = 0;
 int SystemProtectionSetting::m_lastValidInternalValue = 0;
+int SystemProtectionSetting::m_lastValidGpuValue = 0;
+int SystemProtectionSetting::m_lastValidNpuValue = 0;
+int SystemProtectionSetting::m_lastValidTempValue = 0;
 
 Q_GLOBAL_STATIC(SystemProtectionSetting, theInstance)
 using namespace DDLog;
@@ -372,6 +384,35 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createProtectionSwitchHandl
     return optionWidget;
 }
 
+QPair<QWidget *, QWidget *> SystemProtectionSetting::createRememberLayoutSwitchHandle(QObject *obj)
+{
+    qCDebug(app) << "createRememberLayoutSwitchHandle";
+    auto option = qobject_cast<DTK_CORE_NAMESPACE::DSettingsOption *>(obj);
+
+    DSwitchButton *button = new DSwitchButton();
+    button->setChecked(option->value().toBool());
+
+    QPair<QWidget *, QWidget *> optionWidget = DSettingsWidgetFactory::createStandardItem(QByteArray(), option, button);
+
+    // Item操作修改Setting值
+    option->connect(button, &DSwitchButton::clicked, option, [=](bool checked) {
+        qCDebug(app) << "Remember layout switch changed to:" << checked;
+        if (checked != option->value().toBool()) {
+            option->setValue(checked);
+        }
+    });
+
+    // 用于恢复默认时，Item的数据更新
+    button->connect(option, &DSettingsOption::valueChanged, button, [=]() {
+        qCDebug(app) << "Remember layout switch value changed, updating button state";
+        if (option->value().toBool() != button->isChecked()) {
+            button->setChecked(option->value().toBool());
+        }
+    });
+
+    return optionWidget;
+}
+
 void SystemProtectionSetting::setLastValidAlarm(DLineEdit *lineEdit, DTK_CORE_NAMESPACE::DSettingsOption *option, int maxValue, int minValue, int num)
 {
     qCDebug(app) << "setLastValidAlarm";
@@ -388,6 +429,12 @@ void SystemProtectionSetting::setLastValidAlarm(DLineEdit *lineEdit, DTK_CORE_NA
             lineEdit->setText(QString::number(m_lastValidMemoryValue));
         else if (option->key() == AlarmIntervalOptionName)
             lineEdit->setText(QString::number(m_lastValidInternalValue));
+        else if (option->key() == AlarmGpuUsageOptionName)
+            lineEdit->setText(QString::number(m_lastValidGpuValue));
+        else if (option->key() == AlarmNpuUsageOptionName)
+            lineEdit->setText(QString::number(m_lastValidNpuValue));
+        else if (option->key() == AlarmTemperatureOptionName)
+            lineEdit->setText(QString::number(m_lastValidTempValue));
     }
 }
 
@@ -402,11 +449,16 @@ void SystemProtectionSetting::lineEditChanged(bool focus, DLineEdit *edit, DSett
             //如果上次设置值合法，当前输入值不合法，显示上次输入的合法值
             if (key == AlarmCpuUsageOptionName)
                 setLastValidAlarm(edit, option, maxValue, minValue, m_lastValidCPUValue);
-            else if (key == AlarmMemUsageOptionName) {
+            else if (key == AlarmMemUsageOptionName)
                 setLastValidAlarm(edit, option, maxValue, minValue, m_lastValidMemoryValue);
-            } else if (key == AlarmIntervalOptionName) {
+            else if (key == AlarmIntervalOptionName)
                 setLastValidAlarm(edit, option, maxValue, minValue, m_lastValidInternalValue);
-            }
+            else if (key == AlarmGpuUsageOptionName)
+                setLastValidAlarm(edit, option, maxValue, minValue, m_lastValidGpuValue);
+            else if (key == AlarmNpuUsageOptionName)
+                setLastValidAlarm(edit, option, maxValue, minValue, m_lastValidNpuValue);
+            else if (key == AlarmTemperatureOptionName)
+                setLastValidAlarm(edit, option, maxValue, minValue, m_lastValidTempValue);
         }
         //当前输入合法
         if (key == AlarmCpuUsageOptionName) {
@@ -418,6 +470,15 @@ void SystemProtectionSetting::lineEditChanged(bool focus, DLineEdit *edit, DSett
         } else if (key == AlarmIntervalOptionName) {
             m_lastValidInternalValue = edit->text().toInt();
             option->setValue(m_lastValidInternalValue);
+        } else if (key == AlarmGpuUsageOptionName) {
+            m_lastValidGpuValue = edit->text().toInt();
+            option->setValue(m_lastValidGpuValue);
+        } else if (key == AlarmNpuUsageOptionName) {
+            m_lastValidNpuValue = edit->text().toInt();
+            option->setValue(m_lastValidNpuValue);
+        } else if (key == AlarmTemperatureOptionName) {
+            m_lastValidTempValue = edit->text().toInt();
+            option->setValue(m_lastValidTempValue);
         }
     }
 }
@@ -426,6 +487,22 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createAlarmUsgaeSettingHand
 {
     qCDebug(app) << "createAlarmUsgaeSettingHandle";
     auto option = qobject_cast<DTK_CORE_NAMESPACE::DSettingsOption *>(obj);
+
+    // 根据 option key 动态确定范围
+    // CPU/Memory: 30-100, GPU/NPU: 0-100, Temperature: 0-150
+    int minValue = 0;
+    int maxValue = 100;
+    QString key = option->key();
+    if (key == AlarmCpuUsageOptionName || key == AlarmMemUsageOptionName) {
+        minValue = 30;
+        maxValue = 100;
+    } else if (key == AlarmGpuUsageOptionName || key == AlarmNpuUsageOptionName) {
+        minValue = 0;
+        maxValue = 100;
+    } else if (key == AlarmTemperatureOptionName) {
+        minValue = 0;
+        maxValue = 150;
+    }
 
     // 构建自定义Item
     const int lineEditWidth = 60;
@@ -443,7 +520,7 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createAlarmUsgaeSettingHand
     edit->setClearButtonEnabled(false);
     // 为编辑框设置数字输入限制
     QIntValidator *validator = new QIntValidator(edit);
-    validator->setRange(1, 100);
+    validator->setRange(minValue, maxValue);
     edit->lineEdit()->setValidator(validator);
 
     // 构建提示语
@@ -454,7 +531,7 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createAlarmUsgaeSettingHand
     label->setForegroundRole(DPalette::ColorType::TextTips);
 
     // 设置提示语文本
-    label->setText(QString(tr("Range: %1-%2")).arg(30).arg(100));
+    label->setText(QString(tr("Range: %1-%2")).arg(minValue).arg(maxValue));
     label->setFixedWidth(labelWidth);
 
     // 构建布局
@@ -467,14 +544,20 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createAlarmUsgaeSettingHand
     // 获取初始值
     edit->setText(option->value().toString());
     // 获取初始值时同步更新静态变量
-    if (option->key() == AlarmCpuUsageOptionName)
+    if (key == AlarmCpuUsageOptionName)
         m_lastValidCPUValue = option->value().toInt();
-    else if (option->key() == AlarmMemUsageOptionName)
+    else if (key == AlarmMemUsageOptionName)
         m_lastValidMemoryValue = option->value().toInt();
+    else if (key == AlarmGpuUsageOptionName)
+        m_lastValidGpuValue = option->value().toInt();
+    else if (key == AlarmNpuUsageOptionName)
+        m_lastValidNpuValue = option->value().toInt();
+    else if (key == AlarmTemperatureOptionName)
+        m_lastValidTempValue = option->value().toInt();
 
     // 修改Item同步修改Setting数据
     option->connect(edit, &DLineEdit::focusChanged, option, [=](bool onFocus) {
-        lineEditChanged(onFocus, edit, option, 100, 30);
+        lineEditChanged(onFocus, edit, option, maxValue, minValue);
     });
 
     option->connect(edit, &DLineEdit::textChanged, option, [=]() {
@@ -484,7 +567,7 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createAlarmUsgaeSettingHand
     });
 
     option->connect(edit, &DLineEdit::returnPressed, option, [=]() {
-        lineEditChanged(false, edit, option, 100, 30);
+        lineEditChanged(false, edit, option, maxValue, minValue);
     });
 
     // 用于恢复默认时，Item的数据更新
@@ -492,10 +575,16 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createAlarmUsgaeSettingHand
         if (option->value().toInt() != edit->text().toInt()) {
             edit->setText(option->value().toString());
             // 恢复默认时，需要更新默认设置值
-            if (option->key() == AlarmCpuUsageOptionName)
+            if (key == AlarmCpuUsageOptionName)
                 m_lastValidCPUValue = option->value().toInt();
-            if (option->key() == AlarmMemUsageOptionName)
+            else if (key == AlarmMemUsageOptionName)
                 m_lastValidMemoryValue = option->value().toInt();
+            else if (key == AlarmGpuUsageOptionName)
+                m_lastValidGpuValue = option->value().toInt();
+            else if (key == AlarmNpuUsageOptionName)
+                m_lastValidNpuValue = option->value().toInt();
+            else if (key == AlarmTemperatureOptionName)
+                m_lastValidTempValue = option->value().toInt();
         }
     });
 
@@ -636,6 +725,124 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createAlarmIntervalSettingH
     return optionWidget;
 }
 
+QPair<QWidget *, QWidget *> SystemProtectionSetting::createMonitorDurationComboHandle(QObject *obj)
+{
+    qCDebug(app) << "createMonitorDurationComboHandle";
+    auto option = qobject_cast<DTK_CORE_NAMESPACE::DSettingsOption *>(obj);
+
+    QWidget *widget = new QWidget;
+    QHBoxLayout *layout = new QHBoxLayout(widget);
+
+    QComboBox *combo = new QComboBox(widget);
+    combo->setObjectName("MonitorDurationCombo");
+    combo->setAccessibleName("MonitorDurationCombo");
+
+    // 值为秒数: 1分钟=60, 5分钟=300, 15分钟=900, 30分钟=1800, 60分钟=3600
+    struct DurationEntry { const char *label; int value; };
+    static const DurationEntry entries[] = {
+        { QT_TRANSLATE_NOOP("QObject", "1 minute"), 60 },
+        { QT_TRANSLATE_NOOP("QObject", "5 minutes"), 300 },
+        { QT_TRANSLATE_NOOP("QObject", "15 minutes"), 900 },
+        { QT_TRANSLATE_NOOP("QObject", "30 minutes"), 1800 },
+        { QT_TRANSLATE_NOOP("QObject", "60 minutes"), 3600 },
+    };
+    for (const auto &e : entries) {
+        combo->addItem(QObject::tr(e.label), e.value);
+    }
+
+    // 设置初始值
+    int defaultValue = option->value().toInt();
+    int idx = combo->findData(defaultValue);
+    if (idx >= 0) {
+        combo->setCurrentIndex(idx);
+    }
+
+    layout->addWidget(combo);
+    layout->addStretch();
+    widget->setLayout(layout);
+
+    QPair<QWidget *, QWidget *> optionWidget = DSettingsWidgetFactory::createStandardItem(QByteArray(), option, widget);
+
+    // combo 变化时更新 option 值
+    option->connect(combo, QOverload<int>::of(&QComboBox::currentIndexChanged), option, [combo, option](int index) {
+        int val = combo->itemData(index).toInt();
+        if (val != option->value().toInt()) {
+            option->setValue(val);
+        }
+    });
+
+    // 恢复默认时更新 combo
+    combo->connect(option, &DSettingsOption::valueChanged, combo, [combo, option]() {
+        int val = option->value().toInt();
+        int idx = combo->findData(val);
+        if (idx >= 0 && idx != combo->currentIndex()) {
+            combo->setCurrentIndex(idx);
+        }
+    });
+
+    if (widget != nullptr)
+        widget->deleteLater();
+    return optionWidget;
+}
+
+QPair<QWidget *, QWidget *> SystemProtectionSetting::createSampleIntervalComboHandle(QObject *obj)
+{
+    qCDebug(app) << "createSampleIntervalComboHandle";
+    auto option = qobject_cast<DTK_CORE_NAMESPACE::DSettingsOption *>(obj);
+
+    QWidget *widget = new QWidget;
+    QHBoxLayout *layout = new QHBoxLayout(widget);
+
+    QComboBox *combo = new QComboBox(widget);
+    combo->setObjectName("SampleIntervalCombo");
+    combo->setAccessibleName("SampleIntervalCombo");
+
+    // 值为秒数: 1秒, 2秒, 5秒
+    struct IntervalEntry { const char *label; int value; };
+    static const IntervalEntry entries[] = {
+        { QT_TRANSLATE_NOOP("QObject", "1 second"), 1 },
+        { QT_TRANSLATE_NOOP("QObject", "2 seconds"), 2 },
+        { QT_TRANSLATE_NOOP("QObject", "5 seconds"), 5 },
+    };
+    for (const auto &e : entries) {
+        combo->addItem(QObject::tr(e.label), e.value);
+    }
+
+    // 设置初始值
+    int defaultValue = option->value().toInt();
+    int idx = combo->findData(defaultValue);
+    if (idx >= 0) {
+        combo->setCurrentIndex(idx);
+    }
+
+    layout->addWidget(combo);
+    layout->addStretch();
+    widget->setLayout(layout);
+
+    QPair<QWidget *, QWidget *> optionWidget = DSettingsWidgetFactory::createStandardItem(QByteArray(), option, widget);
+
+    // combo 变化时更新 option 值
+    option->connect(combo, QOverload<int>::of(&QComboBox::currentIndexChanged), option, [combo, option](int index) {
+        int val = combo->itemData(index).toInt();
+        if (val != option->value().toInt()) {
+            option->setValue(val);
+        }
+    });
+
+    // 恢复默认时更新 combo
+    combo->connect(option, &DSettingsOption::valueChanged, combo, [combo, option]() {
+        int val = option->value().toInt();
+        int idx = combo->findData(val);
+        if (idx >= 0 && idx != combo->currentIndex()) {
+            combo->setCurrentIndex(idx);
+        }
+    });
+
+    if (widget != nullptr)
+        widget->deleteLater();
+    return optionWidget;
+}
+
 void SystemProtectionSetting::onMessgaeSetting(QVariant value)
 {
     qCDebug(app) << "onMessgaeSetting";
@@ -734,6 +941,49 @@ void SystemProtectionSetting::onSettingItemChanged(const QString &key, const QVa
         return;
     }
 
+    // 监控设置和 GPU/NPU/温度阈值设置项仅持久化，不通知守护进程
+    // （数据采集与告警联动本期不实施）
+    if (key == MonitorDurationOptionName) {
+        // 计算最大数据点数 = 监控时长(秒) / 采样频率(秒)
+        int duration = value.toInt();
+        QVariant intervalVar = mDsettings->getOption(SampleIntervalOptionName);
+        int interval = intervalVar.isValid() ? intervalVar.toInt() : 1;
+        if (interval < 1) interval = 1;
+        int maxDataCount = duration / interval;
+        qCDebug(app) << "Monitor duration changed, maxDataCount =" << maxDataCount;
+        emit maxDataCountChanged(maxDataCount);
+        return;
+    }
+    if (key == SampleIntervalOptionName) {
+        // 采样频率变更：通知 SystemMonitor 更新定时器间隔
+        int interval = value.toInt();
+        qCDebug(app) << "Sample interval changed to" << interval << "seconds";
+        // 通过 QueuedConnection 在 SystemMonitor 所在线程执行
+        // 测试环境可能未创建 SystemMonitorThread，需 null 检查
+        auto *tm = common::core::ThreadManager::instance();
+        auto *smThread = tm->thread<core::system::SystemMonitorThread>(common::core::BaseThread::kSystemMonitorThread);
+        if (smThread && smThread->systemMonitorInstance()) {
+            QMetaObject::invokeMethod(smThread->systemMonitorInstance(), "setSampleInterval",
+                                      Qt::QueuedConnection, Q_ARG(int, interval));
+        }
+        // 同时更新最大数据点数
+        QVariant durationVar = mDsettings->getOption(MonitorDurationOptionName);
+        int duration = durationVar.isValid() ? durationVar.toInt() : 60;
+        int maxDataCount = duration / interval;
+        emit maxDataCountChanged(maxDataCount);
+        return;
+    }
+    if (key == RememberLayoutOptionName) {
+        // 记忆布局开关仅持久化，不触发信号或 DBus 调用
+        qCDebug(app) << "Remember layout switch changed (persist only):" << value.toBool();
+        return;
+    }
+    if (key == AlarmGpuUsageOptionName || key == AlarmNpuUsageOptionName || key == AlarmTemperatureOptionName) {
+        // GPU/NPU/温度阈值设置项仅持久化，不通知守护进程（数据采集本期不实施）
+        qCDebug(app) << "Threshold setting changed (persist only):" << key << value;
+        return;
+    }
+
     // 使用QProcess执行dbus操作， 此操作是为了通知daemon进程，监测功能设置数据更改
     // 在执行 DSettingsDialog "恢复默认"按钮操作时，QDBusInterFace QDBusConnection 等操作会发生调用错误
     // 错误提示 org.freedesktop.DBus.Error.UnknownMethod
@@ -751,12 +1001,16 @@ void SystemProtectionSetting::onSettingItemChanged(const QString &key, const QVa
     if (key == AlarmStatusOptionName) {
         arguments.last().append("setSystemProtectionStatus");
         arguments << value.toString();
+        // 报警总开关变化时联动详情页阈值参考线显示/隐藏
+        emit thresholdVisibleChanged(value.toBool());
     } else if (key == AlarmCpuUsageOptionName) {
         arguments.last().append("setAlarmUsageOfCpu"); 
         arguments << value.toString();
+        emit thresholdValueChanged(value.toInt());
     } else if (key == AlarmMemUsageOptionName) {
         arguments.last().append("setAlarmUsageOfMemory");
         arguments << value.toString();
+        emit thresholdValueChanged(value.toInt());
     } else if (key == AlarmIntervalOptionName) {
         arguments.last().append("setAlarmMsgInterval");
         arguments << value.toString();

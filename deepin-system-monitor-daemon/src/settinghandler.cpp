@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2011 ~ 2023 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2011-2026 ~ 2023 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -22,6 +22,12 @@ const static int MinAlarmMemUsage = 30;
 const static int MaxAlarmMemUsage = 100;
 const static int MinAlarmInterval = 5;
 const static int MaxAlarmInterval = 60;
+const static int MinAlarmGpuUsage = 0;
+const static int MaxAlarmGpuUsage = 100;
+const static int MinAlarmNpuUsage = 0;
+const static int MaxAlarmNpuUsage = 100;
+const static int MinAlarmTemperature = 0;
+const static int MaxAlarmTemperature = 150;
 
 SettingHandler::SettingHandler(QObject *parent)
     : QObject(parent), mSettings(nullptr), mBackend(nullptr)
@@ -48,6 +54,9 @@ SettingHandler::SettingHandler(QObject *parent)
     mValueRange[AlarmCpuUsageOptionName] = QPair<double, double>(MinAlarmCpuUsage, MaxAlarmCpuUsage);
     mValueRange[AlarmMemUsageOptionName] = QPair<double, double>(MinAlarmMemUsage, MaxAlarmMemUsage);
     mValueRange[AlarmIntervalOptionName] = QPair<double, double>(MinAlarmInterval, MaxAlarmInterval);
+    mValueRange[AlarmGpuUsageOptionName] = QPair<double, double>(MinAlarmGpuUsage, MaxAlarmGpuUsage);
+    mValueRange[AlarmNpuUsageOptionName] = QPair<double, double>(MinAlarmNpuUsage, MaxAlarmNpuUsage);
+    mValueRange[AlarmTemperatureOptionName] = QPair<double, double>(MinAlarmTemperature, MaxAlarmTemperature);
 
     auto keys = mValueRange.keys();
 

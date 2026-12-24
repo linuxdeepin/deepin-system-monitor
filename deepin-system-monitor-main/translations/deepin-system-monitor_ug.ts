@@ -1385,6 +1385,76 @@ Are you sure you want to continue?</source>
         <source>Users Columns</source>
         <translation>ئىشلەتكۈچى ئىستونى</translation>
     </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>Monitor Settings</source>
+        <translation>نازارەت قىلىش تەڭشىكى</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>Monitor Duration</source>
+        <translation>نازارەت قىلىش ۋاقتى</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>Sample Interval</source>
+        <translation>نەمۇنە ئېلىش چاستوتىسى</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>GPU warning threshold (%)</source>
+        <translation>GPU ئىشلىتىش (%)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>NPU warning threshold (%)</source>
+        <translation>NPU ئىشلىتىش (%)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>Temperature warning threshold (°C)</source>
+        <translation>تېمپېراتۇرا ئاگاھلاندۇرۇش چەك قىممىتى (°C)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>1 minute</source>
+        <translation>1 مىنۇت</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>5 minutes</source>
+        <translation>5 مىنۇت</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>15 minutes</source>
+        <translation>15 مىنۇت</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>30 minutes</source>
+        <translation>30 مىنۇت</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>60 minutes</source>
+        <translation>60 مىنۇت</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>1 second</source>
+        <translation>1 سېكۇنت</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>2 seconds</source>
+        <translation>2 سېكۇنت</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <source>5 seconds</source>
+        <translation>5 سېكۇنت</translation>
+    </message>
 </context>
 <context>
     <name>Service.Action.Set.Startup.Mode</name>
