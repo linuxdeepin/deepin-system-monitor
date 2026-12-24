@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -19,6 +19,7 @@ class SystemServicePageWidget;
 class ProcessPageWidget;
 class Settings;
 class UserPageWidget;
+class PerformanceMonitorPage;
 class MainWindow : public DMainWindow
 {
     Q_OBJECT
@@ -134,6 +135,7 @@ private:
     Toolbar *m_toolbar = nullptr;
     DStackedWidget *m_pages = nullptr;
     ProcessPageWidget *m_procPage = nullptr;
+    PerformanceMonitorPage *m_perfMonitorPage = nullptr;
     SystemServicePageWidget *m_svcPage = nullptr;
     UserPageWidget *m_accountProcPage = nullptr;
     bool m_initLoad = false;
@@ -141,6 +143,12 @@ private:
     QWidget *m_focusedWidget = nullptr;
 
     DBusForSystemoMonitorPluginServce *m_pDbusService;
+
+    /*!
+     * @brief rememberLayoutEnabled 检查"记忆上次监控布局"开关是否启用
+     * @return 开关启用返回 true，禁用或未就绪时返回 true（默认启用）
+     */
+    bool rememberLayoutEnabled() const;
 };
 
 #endif  // MAIN_WINDOW_H

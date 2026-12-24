@@ -41,6 +41,13 @@ if (CMAKE_BUILD_TYPE STREQUAL "Release")
   add_definitions("-DQT_NO_DEBUG_OUTPUT")
 endif()
 
+# 顶层 CMakeLists 在 Debug 下全局加了 -DQT_NO_WARNING_OUTPUT（2022 年遗留），
+# Qt6 中该宏使 QLoggingCategoryMacroHolder<QtWarningMsg>::IsOutputEnabled == false，
+# 所有 qCWarning 被编译成空操作——UT 二进制继承后，断言告警输出的用例
+# （如 OnSettingItemChanged_UnknownKey_WarnsAndReturnsEarly）在产品逻辑正确时
+# 也必然失败。仅测试子树移除该宏，保留告警输出；生产构建不受影响。
+remove_definitions(-DQT_NO_WARNING_OUTPUT)
+
 configure_file(${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/environments.h.in ${CMAKE_CURRENT_BINARY_DIR}/environments.h @ONLY)
 
 include(CheckIncludeFiles)
@@ -225,6 +232,9 @@ set(HPP_GUI
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/main_window.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/process_table_view.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/process_page_widget.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/performance_monitor_page.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/column_display_sync.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/system_monitor_settings.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/service_name_sub_input_dialog.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/system_service_table_view.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/system_service_page_widget.h
@@ -270,6 +280,9 @@ set(CPP_GUI
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/main_window.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/system_service_page_widget.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/process_page_widget.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/performance_monitor_page.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/column_display_sync.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/system_monitor_settings.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/service_name_sub_input_dialog.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/process_table_view.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/dialog/error_dialog.cpp
@@ -641,8 +654,26 @@ list(APPEND UT_CPP
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_network_monitor.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_smooth_curve_generator.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_chart_view_widget.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_toolbar.cpp)
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_toolbar.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_column_display_config.cpp)
 # --- end APPENDED block ------------------------------------------------------
+
+# --- APPENDED (性能监控页/列表显示 相关 gui UT 重纳入, no existing lines changed) ---
+# 以下 5 个 TU 此前被 V-6431 的 UT_LEGACY_EXCLUDE 整目录排除，长期未参与编译与
+# 运行（等于死代码），其中 4 个恰好覆盖性能监控页迁移直接涉及的类。本次逐类核实
+# Qt6 编译 + 运行全绿后重纳入：
+# - ut_main_window：页面栈改为 4 页（新增性能监控页）、详情跳转改落性能页、
+#   以及 Qt6 下 QTimer::singleShot 打桩失效导致恒假的 showEvent 用例已改写
+# - ut_process_page_widget：进程页移除左侧监控栏后的用例（编译即全绿）
+# - ut_system_service_table_view：实例名对话框用例改用 QDialog::exec 真实符号打桩
+# - ut_detail_view_stacked_widget：详情栈占位页/切换语义（编译即全绿）
+# - ut_systemprotectionsetting：设置卡片构建与配置变更分发（列选项静默忽略）
+list(APPEND UT_CPP
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_main_window.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_process_page_widget.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_system_service_table_view.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_detail_view_stacked_widget.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/dialog/ut_systemprotectionsetting.cpp)
 
 # --- APPENDED (V-T43 gui autotest re-include task, no existing lines changed) ----
 # 重纳入此前被 UT_LEGACY_EXCLUDE 排除的 gui 类测试 TU（逐类补齐后随本任务分支
@@ -797,6 +828,7 @@ list(APPEND UT_CPP
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_netif_item_view_widget.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_mem_stat_view_widget.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_cpu_summary_view_widget.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_cpu_detail_widget.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_user_list_view.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_service_name_sub_input_dialog.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/base/ut_base_header_view.cpp
@@ -807,6 +839,14 @@ list(APPEND UT_CPP
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_onlineicon.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_system_service_page_widget.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_block_dev_detail_view_widget.cpp)
+# --- end APPENDED block ------------------------------------------------------
+
+# --- APPENDED (Story-42987 monitor settings UT, no existing lines changed) ----
+# 新增监控设置/阈值参考线/采样频率相关 UT，此前被 UT_LEGACY_EXCLUDE 整目录排除，
+# 逐文件重纳入主测试目标。
+list(APPEND UT_CPP
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_monitor_settings.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/ut_system_monitor_sample_interval.cpp)
 # --- end APPENDED block ------------------------------------------------------
 
 add_executable(${PROJECT_NAME_TEST}

@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2021 Uniontech Software Technology Co.,Ltd.
+// Copyright (C) 2019-2026 ~ 2021 Uniontech Software Technology Co.,Ltd.
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -20,7 +20,6 @@ using namespace common::format;
 using namespace DDLog;
 
 DWIDGET_USE_NAMESPACE
-const int allDatacount = 30;
 ChartViewWidget::ChartViewWidget(ChartViewTypes types, QWidget *parent) : QWidget(parent), m_viewType(types)
 {
     qCDebug(app) << "ChartViewWidget constructor, type:" << m_viewType;
@@ -52,6 +51,36 @@ void ChartViewWidget::setSpeedAxis(bool speed)
         setAxisTitle(formatUnit_net(qMax(m_maxData1.toLongLong(), m_maxData2.toLongLong()), B, 1, true));
 }
 
+void ChartViewWidget::setMaxDataCount(int count)
+{
+    qCDebug(app) << "ChartViewWidget::setMaxDataCount:" << count;
+    if (count < 1) {
+        count = 1;
+    }
+    m_maxDataCount = count;
+    while (m_listData1.size() > m_maxDataCount + 1) {
+        m_listData1.pop_front();
+    }
+    while (m_listData2.size() > m_maxDataCount + 1) {
+        m_listData2.pop_front();
+    }
+    update();
+}
+
+void ChartViewWidget::setThresholdValue(int value)
+{
+    qCDebug(app) << "ChartViewWidget::setThresholdValue:" << value;
+    m_thresholdValue = value;
+    update();
+}
+
+void ChartViewWidget::setThresholdVisible(bool visible)
+{
+    qCDebug(app) << "ChartViewWidget::setThresholdVisible:" << visible;
+    m_thresholdVisible = visible;
+    update();
+}
+
 void ChartViewWidget::setData1Color(const QColor &color)
 {
     qCDebug(app) << "ChartViewWidget::setData1Color";
@@ -62,7 +91,7 @@ void ChartViewWidget::addData1(const QVariant &data)
 {
     // qCDebug(app) << "ChartViewWidget::addData1";
     m_listData1 << data;
-    if (m_listData1.size() > allDatacount + 1) {
+    if (m_listData1.size() > m_maxDataCount + 1) {
         qCDebug(app) << "Data1 list is full, pop one";
         m_listData1.pop_front();
     }
@@ -106,7 +135,7 @@ void ChartViewWidget::setData2Color(const QColor &color)
 void ChartViewWidget::addData2(const QVariant &data)
 {
     m_listData2 << data;
-    if (m_listData2.size() > allDatacount + 1) {
+    if (m_listData2.size() > m_maxDataCount + 1) {
         qCDebug(app) << "Data2 list is full, pop one";
         m_listData2.pop_front();
     }
@@ -165,9 +194,9 @@ void ChartViewWidget::getPainterPathByData(const QList<QVariant> &listData, QPai
 {
     // qCDebug(app) << "ChartViewWidget::getPainterPathByData";
     qreal offsetX = 0;
-    qreal distance = m_chartRect.width() * 1.0 / allDatacount;
+    qreal distance = m_chartRect.width() * 1.0 / m_maxDataCount;
     int dataCount = listData.size();
-    int startIndex = qMax(0, dataCount - allDatacount - 1);
+    int startIndex = qMax(0, dataCount - m_maxDataCount - 1);
 
     qlonglong maxL = maxYvalue.toLongLong();
     const QVariant &lastData = listData.last();
@@ -333,4 +362,14 @@ void ChartViewWidget::paintEvent(QPaintEvent *event)
     drawData1(&painter);
     drawData2(&painter);
     drawAxisText(&painter);
+
+    if (m_thresholdVisible && m_chartRect.isValid()) {
+        painter.save();
+        QPen thresholdPen(m_data1Color, 1, Qt::DashLine, Qt::RoundCap, Qt::RoundJoin);
+        thresholdPen.setColor(QColor(255, 0, 0));
+        painter.setPen(thresholdPen);
+        int y = m_chartRect.bottom() - static_cast<int>(m_chartRect.height() * m_thresholdValue / 100.0);
+        painter.drawLine(m_chartRect.left(), y, m_chartRect.right(), y);
+        painter.restore();
+    }
 }

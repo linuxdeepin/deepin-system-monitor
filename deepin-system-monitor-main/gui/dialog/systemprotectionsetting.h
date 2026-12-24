@@ -1,5 +1,5 @@
-// Copyright (C) 2011 ~ 2021 Uniontech Software Technology Co.,Ltd
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2011-2026 ~ 2026 Uniontech Software Technology Co.,Ltd
+// SPDX-FileCopyrightText: 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -50,6 +50,22 @@ public:
      */
     static QPair<QWidget*, QWidget*> createSettingLinkButtonHandle(QObject *obj);
     /*!
+     * 注册自定义样式DSetting Item , 列表显示配置 checkbox Item
+     */
+    static QPair<QWidget*, QWidget*> createColumnDisplayCheckHandle(QObject *obj);
+    /*!
+     * 注册自定义样式DSetting Item , 监控时长下拉选择Item
+     */
+    static QPair<QWidget*, QWidget*> createMonitorDurationComboHandle(QObject *obj);
+    /*!
+     * 注册自定义样式DSetting Item , 采样频率下拉选择Item
+     */
+    static QPair<QWidget*, QWidget*> createSampleIntervalComboHandle(QObject *obj);
+    /*!
+     * 注册自定义样式DSetting Item , 记忆上次监控布局开关Item
+     */
+    static QPair<QWidget*, QWidget*> createRememberLayoutSwitchHandle(QObject *obj);
+    /*!
      * 获取DSetting指针
      */
     DSettings *getDSettingPointor();
@@ -78,6 +94,9 @@ private:
     void regularNumber(DLineEdit *lineEdit);
 
 signals:
+    void thresholdVisibleChanged(bool visible);
+    void maxDataCountChanged(int maxDataCount);
+    void thresholdValueChanged(int value);
 
 public slots:
     /*!
@@ -101,6 +120,9 @@ private:
     static int m_lastValidCPUValue ;
     static int m_lastValidMemoryValue ;
     static int m_lastValidInternalValue ;
+    static int m_lastValidGpuValue ;
+    static int m_lastValidNpuValue ;
+    static int m_lastValidTempValue ;
 };
 
 #endif // SYSTEMPROTECTIONSETTING_H
