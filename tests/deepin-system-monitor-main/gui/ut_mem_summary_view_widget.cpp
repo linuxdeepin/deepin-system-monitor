@@ -98,7 +98,7 @@ protected:
 };
 
 // 构造：模型挂接、固定 7 行 2 列、高度固定 260
-TEST_F(UT_MemSummaryViewWidget, Ctor_DefaultState_7Rows2ColsHeight260)
+TEST_F(UT_MemSummaryViewWidget, Ctor_DefaultState_8Rows2ColsHeight260)
 {
     // Arrange：SetUp 已完成构造与模型数据打桩
     ASSERT_NE(m_tester, nullptr);
@@ -108,7 +108,7 @@ TEST_F(UT_MemSummaryViewWidget, Ctor_DefaultState_7Rows2ColsHeight260)
 
     // Assert
     ASSERT_NE(model, nullptr);
-    EXPECT_EQ(model->rowCount(), 7);
+    EXPECT_EQ(model->rowCount(), 8);
     EXPECT_EQ(model->columnCount(), 2);
     EXPECT_EQ(m_tester->height(), 260);
 }
@@ -187,7 +187,7 @@ TEST_F(UT_MemSummaryViewWidget, test_data_displayRole_matrix)
         {3, 0, "Active", true},        {3, 1, "Inactive", true},
         {4, 0, "Dirty", true},         {4, 1, "Mapped", true},
         {5, 0, "Total swap", true},    {5, 1, "Free swap", true},
-        {6, 0, "Slab", true},          {6, 1, "", false},
+        {6, 0, "Slab", true},          {6, 1, "Temperature", true},
     };
 
     // Act：在循环中逐格读取 DisplayRole 数据
@@ -209,7 +209,7 @@ TEST_F(UT_MemSummaryViewWidget, test_data_displayRole_matrix)
 TEST_F(UT_MemSummaryViewWidget, test_data_displayRole_outOfRange)
 {
     // Arrange：行 7 超出模型的 7 行范围
-    const int overRow = 7;
+    const int overRow = 8;
 
     // Act
     QVariant value = m_tester->model()->data(m_tester->model()->index(overRow, 0), Qt::DisplayRole);
@@ -241,7 +241,7 @@ TEST_F(UT_MemSummaryViewWidget, test_data_userRole_usedAvailable)
 TEST_F(UT_MemSummaryViewWidget, test_data_userRole_otherCells)
 {
     // Arrange：先确认矩阵规格，再逐格构造索引
-    EXPECT_EQ(m_tester->model()->rowCount(), 7);
+    EXPECT_EQ(m_tester->model()->rowCount(), 8);
 
     // Act：在循环中逐格读取 UserRole 数据
     struct Cell { int row; int col; quint64 value; };
@@ -263,19 +263,19 @@ TEST_F(UT_MemSummaryViewWidget, test_data_userRole_otherCells)
     }
 }
 
-// UserRole：row6 col1 无单元格（default 分支返回无效 QVariant）
+// UserRole：row6 col1 温度字段（无传感器时返回 Not available）
 TEST_F(UT_MemSummaryViewWidget, test_data_userRole_row6col1)
 {
-    // Arrange：行 6 列 1 在源码 switch 中无对应 case
-    const int noCellRow = 6;
-    const int noCellCol = 1;
+    // Arrange：行 6 列 1 为温度字段
+    const int tempRow = 6;
+    const int tempCol = 1;
 
     // Act
-    QVariant value = m_tester->model()->data(m_tester->model()->index(noCellRow, noCellCol), Qt::UserRole);
+    QVariant value = m_tester->model()->data(m_tester->model()->index(tempRow, tempCol), Qt::UserRole);
 
-    // Assert：返回无效 QVariant 且类型为 UnknownType
-    EXPECT_FALSE(value.isValid());
-    EXPECT_EQ(value.typeId(), int(QMetaType::UnknownType));
+    // Assert：返回温度值或 Not available（无传感器时）
+    EXPECT_TRUE(value.isValid());
+    EXPECT_TRUE(value.canConvert<QString>());
 }
 
 // 前景色分支返回调色板文本色
@@ -347,14 +347,14 @@ TEST_F(UT_MemSummaryViewWidget, test_data_outOfRangeIndex)
     }
 
     // Act：用外部模型索引逐格读取（column==2 命中各 case 的 break 分支）
-    for (int row = 0; row < 7; ++row) {
+    for (int row = 0; row < 8; ++row) {
         QModelIndex idx = fakeModel.index(row, 2);
         EXPECT_FALSE(m_tester->model()->data(idx, Qt::DisplayRole).isValid()) << row;
         EXPECT_FALSE(m_tester->model()->data(idx, Qt::UserRole).isValid()) << row;
     }
 
     // Act：row==7 命中 default 分支
-    QModelIndex overRow = fakeModel.index(7, 0);
+    QModelIndex overRow = fakeModel.index(8, 0);
 
     // Assert：行列越界均返回无效 QVariant
     EXPECT_FALSE(m_tester->model()->data(overRow, Qt::DisplayRole).isValid());

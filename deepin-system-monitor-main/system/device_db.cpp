@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -12,6 +12,14 @@
 #include "netif_info_db.h"
 #include "diskio_info.h"
 #include "net_info.h"
+#include "gpu_info.h"
+#include "npu_info.h"
+#include "hwmon_reader.h"
+#include "provider/data_provider_registry.h"
+#include "provider/sysfs_gpu_provider.h"
+#include "provider/sysfs_npu_provider.h"
+#include "provider/nvml_gpu_provider.h"
+#include "provider/pci_enumerate_provider.h"
 #include "common/thread_manager.h"
 #include "system/system_monitor.h"
 #include "system/system_monitor_thread.h"
@@ -34,6 +42,10 @@ DeviceDB::DeviceDB()
     m_blkDevInfoDB = new BlockDeviceInfoDB();
     m_diskIoInfo = new DiskIOInfo();
     m_netInfo = new NetInfo();
+    m_gpuInfo = new GPUInfo();
+    m_npuInfo = new NPUInfo();
+    m_hwmonReader = new HwmonReader();
+    registerProviders();
     qCDebug(app) << "DeviceDB construction finished.";
 }
 
@@ -70,6 +82,18 @@ DeviceDB::~DeviceDB()
         delete m_netInfo;
         m_netInfo  = nullptr;
     }
+    if (m_gpuInfo) {
+        delete m_gpuInfo;
+        m_gpuInfo = nullptr;
+    }
+    if (m_npuInfo) {
+        delete m_npuInfo;
+        m_npuInfo = nullptr;
+    }
+    if (m_hwmonReader) {
+        delete m_hwmonReader;
+        m_hwmonReader = nullptr;
+    }
     // qCDebug(app) << "DeviceDB destruction finished.";
 }
 
@@ -82,6 +106,8 @@ void DeviceDB::update()
     m_blkDevInfoDB->update();
     m_diskIoInfo->update();
     m_netInfo->resdNetInfo();
+    m_gpuInfo->update();
+    m_npuInfo->update();
     qCDebug(app) << "DeviceDB update finished.";
 }
 
@@ -126,6 +152,31 @@ NetInfo *DeviceDB::netInfo()
 {
     // qCDebug(app) << "DeviceDB: Getting NetInfo.";
     return m_netInfo;
+}
+
+GPUInfo *DeviceDB::gpuInfo()
+{
+    return m_gpuInfo;
+}
+
+NPUInfo *DeviceDB::npuInfo()
+{
+    return m_npuInfo;
+}
+
+HwmonReader *DeviceDB::hwmonReader()
+{
+    return m_hwmonReader;
+}
+
+void DeviceDB::registerProviders()
+{
+    auto *registry = DataProviderRegistry::instance();
+    registry->registerProvider(new SysfsNpuProvider(), 50);
+    registry->registerProvider(new SysfsGpuProvider(), 50);
+    registry->registerProvider(new NvmlGpuProvider(), 100);
+    registry->registerProvider(new PciEnumerateProvider(GPU), 10);
+    registry->registerProvider(new PciEnumerateProvider(NPU), 10);
 }
 
 } // namespace system

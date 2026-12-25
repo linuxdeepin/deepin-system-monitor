@@ -264,11 +264,7 @@ TEST_P(DisplayRole_LabelGrid_Test, DisplayRole_LabelGrid_YieldsExpectedText)
     QVariant v = m_tester->data(m_tester->index(param.row, param.column), Qt::DisplayRole);
     // Assert
     EXPECT_EQ(v.toString(), QString(param.expected));
-    // 末行第二列无数据 -> 空 QVariant；其余单元格均为有效字符串
-    if (param.row == 9 && param.column == 1)
-        EXPECT_FALSE(v.isValid());
-    else
-        EXPECT_TRUE(v.canConvert<QString>());
+    EXPECT_TRUE(v.canConvert<QString>());
 }
 
 INSTANTIATE_TEST_SUITE_P(CPUSummaryTableModel,
@@ -293,7 +289,7 @@ INSTANTIATE_TEST_SUITE_P(CPUSummaryTableModel,
                              CellParam { 8, 0, "Host name" },
                              CellParam { 8, 1, "OS type" },
                              CellParam { 9, 0, "Version" },
-                             CellParam { 9, 1, "" }));
+                             CellParam { 9, 1, "Temperature" }));
 
 // UserRole 数值网格：桩定值下的全部取值
 class UserRole_ValueGrid_Test
@@ -311,11 +307,7 @@ TEST_P(UserRole_ValueGrid_Test, UserRole_ValueGrid_YieldsStubbedValue)
     QVariant v = m_tester->data(m_tester->index(param.row, param.column), Qt::UserRole);
     // Assert
     EXPECT_EQ(v.toString(), QString(param.expected));
-    // 末行第二列无数据 -> 空 QVariant；其余单元格均为有效字符串
-    if (param.row == 9 && param.column == 1)
-        EXPECT_FALSE(v.isValid());
-    else
-        EXPECT_TRUE(v.canConvert<QString>());
+    EXPECT_TRUE(v.canConvert<QString>());
 }
 
 INSTANTIATE_TEST_SUITE_P(CPUSummaryTableModel,
@@ -340,7 +332,7 @@ INSTANTIATE_TEST_SUITE_P(CPUSummaryTableModel,
                              CellParam { 8, 0, "ut-host" },
                              CellParam { 8, 1, "Linux" },
                              CellParam { 9, 0, "25" },
-                             CellParam { 9, 1, "" }));
+                             CellParam { 9, 1, "Temperature" }));
 
 // 无效索引返回空 QVariant
 TEST_F(UT_CPUSummaryTableModel, Data_InvalidIndex_ReturnsEmptyVariant)
@@ -366,7 +358,7 @@ TEST_F(UT_CPUSummaryTableModel, Data_UnknownRole_ReturnsEmptyVariant)
     EXPECT_EQ(v.toString(), QString(""));
 }
 
-// 末行第二列（9,1）无数据，返回空 QVariant
+// 末行第二列（9,1）温度字段，无传感器时返回 Not available
 TEST_F(UT_CPUSummaryTableModel, Data_UserRoleLastRowColumnOne_ReturnsEmptyVariant)
 {
     // Arrange
@@ -375,8 +367,8 @@ TEST_F(UT_CPUSummaryTableModel, Data_UserRoleLastRowColumnOne_ReturnsEmptyVarian
     // Act
     QVariant v = m_tester->data(idx, Qt::UserRole);
     // Assert
-    EXPECT_FALSE(v.isValid());
-    EXPECT_EQ(v.toString(), QString(""));
+    EXPECT_TRUE(v.isValid());
+    EXPECT_EQ(v.toString(), QString("Not available"));
 }
 
 // 频率数据不可用（"-"）时显示 "-"
@@ -427,7 +419,7 @@ TEST_F(UT_CPUSummaryTableModel, Data_ForegroundRole_ReturnsPaletteTextColor)
 TEST_F(UT_CPUSummaryTableModel, GridModel_FixedDimensions_TenRowsTwoColumns)
 {
     // Arrange
-    const int kExpectedRows = 10;
+    const int kExpectedRows = 11;
     const int kExpectedCols = 2;
     // Act
     int rows = m_tester->rowCount(QModelIndex());
@@ -459,7 +451,7 @@ TEST_F(UT_CPUSummaryTableModel, OnModelUpdated_GridTransition_EmitsFullDataChang
     // Assert
     EXPECT_EQ(spy.count(), 1);
     EXPECT_EQ(spy.first().at(0).toModelIndex().row(), 0);
-    EXPECT_EQ(spy.first().at(1).toModelIndex().row(), 9);
+    EXPECT_EQ(spy.first().at(1).toModelIndex().row(), 10);
 }
 
 // CPUInfoModel 的 modelUpdated 信号通过构造时的 connect 联动 dataChanged
@@ -483,7 +475,7 @@ TEST_F(UT_CPUSummaryTableModel, Constructor_WithModel_DataImmediatelyReadable)
     int rows = m_tester->rowCount(QModelIndex());
     QVariant firstCell = m_tester->data(m_tester->index(0, 0), Qt::DisplayRole);
     // Assert
-    EXPECT_EQ(rows, 10);
+    EXPECT_EQ(rows, 11);
     EXPECT_EQ(firstCell.toString(), kFirstLabel);
     EXPECT_TRUE(firstCell.isValid());
 }
@@ -496,7 +488,7 @@ TEST_F(UT_CPUSummaryTableModel, Constructor_DoesNotOwnExternalModel_PointerPrese
     // Act: 再次构造一个实例，传入同一模型
     CPUSummaryTableModel another(passed, nullptr);
     // Assert
-    EXPECT_EQ(another.rowCount(QModelIndex()), 10);
+    EXPECT_EQ(another.rowCount(QModelIndex()), 11);
     EXPECT_NE(&another, m_tester);
     EXPECT_EQ(another.index(0, 0).row(), 0);
 }

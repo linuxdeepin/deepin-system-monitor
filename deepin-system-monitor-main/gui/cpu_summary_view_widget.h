@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -68,7 +68,7 @@ private:
 protected:
     int rowCount(const QModelIndex &) const
     {
-        return 10;
+        return 11;
     }
 
     int columnCount(const QModelIndex &) const
@@ -144,6 +144,10 @@ protected:
             case 9:
                 if (column == 0)
                     return QApplication::translate("CPUSummaryTableModel", "Version"); //版本号
+                else if (column == 1)
+                    return QApplication::translate("CPUSummaryTableModel", "Temperature");
+                break;
+            case 10:
                 break;
             default:
                 break;
@@ -215,6 +219,11 @@ protected:
             case 9:
                 if (column == 0)
                     return m_model->osVersion();
+                else if (column == 1) {
+                    double temp = m_model->cpuTemperature();
+                    return std::isnan(temp) ? QApplication::translate("ChartViewWidget", "Not available")
+                        : QString::number(temp, 'f', 1) + " °C";
+                }
                 break;
             default:
                 break;

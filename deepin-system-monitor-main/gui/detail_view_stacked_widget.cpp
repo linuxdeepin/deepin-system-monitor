@@ -8,6 +8,8 @@
 #include "mem_detail_view_widget.h"
 #include "netif_detail_view_widget.h"
 #include "block_dev_detail_view_widget.h"
+#include "gpu_detail_widget.h"
+#include "npu_detail_widget.h"
 #include "ddlog.h"
 
 #include <DMenu>
@@ -52,6 +54,14 @@ DetailViewStackedWidget::~DetailViewStackedWidget()
         delete m_blockDevDetailWidget;
         m_blockDevDetailWidget = nullptr;
     }
+    if (m_gpuDetailWidget) {
+        delete m_gpuDetailWidget;
+        m_gpuDetailWidget = nullptr;
+    }
+    if (m_npuDetailWidget) {
+        delete m_npuDetailWidget;
+        m_npuDetailWidget = nullptr;
+    }
 }
 
 void DetailViewStackedWidget::addProcessWidget(QWidget *processWidget)
@@ -76,6 +86,28 @@ void DetailViewStackedWidget::onSwitchPageFinished()
 void DetailViewStackedWidget::onDbusSendMsgChangeDetailInfoWidget(QString msgCode)
 {
     qCDebug(app) << "onDbusSendMsgChangeDetailInfoWidget with message code:" << msgCode;
+    if (msgCode.compare(QString("MSG_GPU"), Qt::CaseInsensitive) == 0) {
+        qCDebug(app) << "Switching to GPU page";
+        if (m_gpuDetailWidget == nullptr) {
+            m_gpuDetailWidget = new GPUDetailWidget(this);
+            m_gpuDetailWidget->setObjectName("GPUDetailWidget");
+            this->insertWidget(5, m_gpuDetailWidget);
+        }
+        this->setCurrent(m_gpuDetailWidget);
+        return;
+    }
+
+    if (msgCode.compare(QString("MSG_NPU"), Qt::CaseInsensitive) == 0) {
+        qCDebug(app) << "Switching to NPU page";
+        if (m_npuDetailWidget == nullptr) {
+            m_npuDetailWidget = new NPUDetailWidget(this);
+            m_npuDetailWidget->setObjectName("NPUDetailWidget");
+            this->insertWidget(6, m_npuDetailWidget);
+        }
+        this->setCurrent(m_npuDetailWidget);
+        return;
+    }
+
     if (msgCode.compare(QString("MSG_CPU"), Qt::CaseInsensitive) == 0) {
         qCDebug(app) << "Switching to CPU page";
         if (m_cpudetailWidget == nullptr) {
@@ -189,17 +221,25 @@ void DetailViewStackedWidget::onShowPerformMenu(QPoint pos)
         netifAct->setObjectName("NetifAct");
         blockDevAct = m_menu->addAction(DApplication::translate("Process.Graph.View", "Disks"));
         blockDevAct->setObjectName("BlockDevAct");
+        gpuAct = m_menu->addAction(DApplication::translate("Process.Graph.View", "GPU"));
+        gpuAct->setObjectName("GpuAct");
+        npuAct = m_menu->addAction(DApplication::translate("Process.Graph.View", "NPU"));
+        npuAct->setObjectName("NpuAct");
 
         QActionGroup *actionGroup = new QActionGroup(m_menu);
         actionGroup->addAction(cpuAct);
         actionGroup->addAction(memAct);
         actionGroup->addAction(netifAct);
         actionGroup->addAction(blockDevAct);
+        actionGroup->addAction(gpuAct);
+        actionGroup->addAction(npuAct);
 
         cpuAct->setCheckable(true);
         memAct->setCheckable(true);
         netifAct->setCheckable(true);
         blockDevAct->setCheckable(true);
+        gpuAct->setCheckable(true);
+        npuAct->setCheckable(true);
     }
 
 
@@ -216,6 +256,10 @@ void DetailViewStackedWidget::onShowPerformMenu(QPoint pos)
     } else if (this->currentWidget() == m_blockDevDetailWidget) {
         qCDebug(app) << "Current widget is Disk, checking Disk action";
         blockDevAct->setChecked(true);
+    } else if (this->currentWidget() == m_gpuDetailWidget) {
+        gpuAct->setChecked(true);
+    } else if (this->currentWidget() == m_npuDetailWidget) {
+        npuAct->setChecked(true);
     }
 
     QAction *resAct = m_menu->exec(pos);
@@ -251,6 +295,20 @@ void DetailViewStackedWidget::onShowPerformMenu(QPoint pos)
             this->insertWidget(4, m_blockDevDetailWidget);
         }
         this->setCurrent(m_blockDevDetailWidget);
+    } else if (resAct == gpuAct) {
+        if (m_gpuDetailWidget == nullptr) {
+            m_gpuDetailWidget = new GPUDetailWidget(this);
+            m_gpuDetailWidget->setObjectName("GPUDetailWidget");
+            this->insertWidget(5, m_gpuDetailWidget);
+        }
+        this->setCurrent(m_gpuDetailWidget);
+    } else if (resAct == npuAct) {
+        if (m_npuDetailWidget == nullptr) {
+            m_npuDetailWidget = new NPUDetailWidget(this);
+            m_npuDetailWidget->setObjectName("NPUDetailWidget");
+            this->insertWidget(6, m_npuDetailWidget);
+        }
+        this->setCurrent(m_npuDetailWidget);
     }
 }
 
@@ -261,4 +319,6 @@ void DetailViewStackedWidget::deleteDetailPage()
     DELETE_PAGE(m_memDetailWidget);
     DELETE_PAGE(m_netifDetailWidget);
     DELETE_PAGE(m_blockDevDetailWidget);
+    DELETE_PAGE(m_gpuDetailWidget);
+    DELETE_PAGE(m_npuDetailWidget);
 }

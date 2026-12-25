@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -15,6 +15,8 @@
 class MemDetailViewWidget;
 class NetifDetailViewWidget;
 class BlockDevDetailViewWidget;
+class GPUDetailWidget;
+class NPUDetailWidget;
 
 DWIDGET_USE_NAMESPACE
 class DetailViewStackedWidget : public AnimationStackedWidget
@@ -44,11 +46,15 @@ private:
     QWidget *m_memDetailWidget = nullptr;
     QWidget *m_netifDetailWidget = nullptr;
     QWidget *m_blockDevDetailWidget = nullptr;
+    QWidget *m_gpuDetailWidget = nullptr;
+    QWidget *m_npuDetailWidget = nullptr;
 
     QAction *cpuAct;
     QAction *memAct;
     QAction *netifAct;
     QAction *blockDevAct;
+    QAction *gpuAct;
+    QAction *npuAct;
 
     DMenu *m_menu = nullptr;
 };
