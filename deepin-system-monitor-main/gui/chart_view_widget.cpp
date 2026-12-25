@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2021 Uniontech Software Technology Co.,Ltd.
+// Copyright (C) 2019-2026 ~ 2021 Uniontech Software Technology Co.,Ltd.
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -15,12 +15,13 @@
 #endif
 #include <DApplication>
 #include <DFontSizeManager>
+#include <QMouseEvent>
+#include <QApplication>
 
 using namespace common::format;
 using namespace DDLog;
 
 DWIDGET_USE_NAMESPACE
-const int allDatacount = 30;
 ChartViewWidget::ChartViewWidget(ChartViewTypes types, QWidget *parent) : QWidget(parent), m_viewType(types)
 {
     qCDebug(app) << "ChartViewWidget constructor, type:" << m_viewType;
@@ -52,6 +53,36 @@ void ChartViewWidget::setSpeedAxis(bool speed)
         setAxisTitle(formatUnit_net(qMax(m_maxData1.toLongLong(), m_maxData2.toLongLong()), B, 1, true));
 }
 
+void ChartViewWidget::setMaxDataCount(int count)
+{
+    qCDebug(app) << "ChartViewWidget::setMaxDataCount:" << count;
+    if (count < 1) {
+        count = 1;
+    }
+    m_maxDataCount = count;
+    while (m_listData1.size() > m_maxDataCount + 1) {
+        m_listData1.pop_front();
+    }
+    while (m_listData2.size() > m_maxDataCount + 1) {
+        m_listData2.pop_front();
+    }
+    update();
+}
+
+void ChartViewWidget::setThresholdValue(int value)
+{
+    qCDebug(app) << "ChartViewWidget::setThresholdValue:" << value;
+    m_thresholdValue = value;
+    update();
+}
+
+void ChartViewWidget::setThresholdVisible(bool visible)
+{
+    qCDebug(app) << "ChartViewWidget::setThresholdVisible:" << visible;
+    m_thresholdVisible = visible;
+    update();
+}
+
 void ChartViewWidget::setData1Color(const QColor &color)
 {
     qCDebug(app) << "ChartViewWidget::setData1Color";
@@ -61,8 +92,11 @@ void ChartViewWidget::setData1Color(const QColor &color)
 void ChartViewWidget::addData1(const QVariant &data)
 {
     // qCDebug(app) << "ChartViewWidget::addData1";
+    if (m_paused)
+        return;
+    m_data1Invalid = false;
     m_listData1 << data;
-    if (m_listData1.size() > allDatacount + 1) {
+    if (m_listData1.size() > m_maxDataCount + 1) {
         qCDebug(app) << "Data1 list is full, pop one";
         m_listData1.pop_front();
     }
@@ -105,8 +139,11 @@ void ChartViewWidget::setData2Color(const QColor &color)
 
 void ChartViewWidget::addData2(const QVariant &data)
 {
+    if (m_paused)
+        return;
+    m_data2Invalid = false;
     m_listData2 << data;
-    if (m_listData2.size() > allDatacount + 1) {
+    if (m_listData2.size() > m_maxDataCount + 1) {
         qCDebug(app) << "Data2 list is full, pop one";
         m_listData2.pop_front();
     }
@@ -165,9 +202,9 @@ void ChartViewWidget::getPainterPathByData(const QList<QVariant> &listData, QPai
 {
     // qCDebug(app) << "ChartViewWidget::getPainterPathByData";
     qreal offsetX = 0;
-    qreal distance = m_chartRect.width() * 1.0 / allDatacount;
+    qreal distance = m_chartRect.width() * 1.0 / m_maxDataCount;
     int dataCount = listData.size();
-    int startIndex = qMax(0, dataCount - allDatacount - 1);
+    int startIndex = qMax(0, dataCount - m_maxDataCount - 1);
 
     qlonglong maxL = maxYvalue.toLongLong();
     const QVariant &lastData = listData.last();
@@ -333,4 +370,156 @@ void ChartViewWidget::paintEvent(QPaintEvent *event)
     drawData1(&painter);
     drawData2(&painter);
     drawAxisText(&painter);
+
+    if (m_thresholdVisible && m_chartRect.isValid()) {
+        painter.save();
+        QPen thresholdPen(m_data1Color, 1, Qt::DashLine, Qt::RoundCap, Qt::RoundJoin);
+        thresholdPen.setColor(QColor(255, 0, 0));
+        painter.setPen(thresholdPen);
+        int y = m_chartRect.bottom() - static_cast<int>(m_chartRect.height() * m_thresholdValue / 100.0);
+        painter.drawLine(m_chartRect.left(), y, m_chartRect.right(), y);
+        painter.restore();
+    }
+
+    if (m_crosshairEnabled && m_crosshairX >= 0 && m_chartRect.contains(m_crosshairX, m_crosshairY)) {
+        painter.save();
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+        const auto &palette = DApplicationHelper::instance()->applicationPalette();
+#else
+        const auto &palette = DGuiApplicationHelper::instance()->applicationPalette();
+#endif
+        QPen crosshairPen(palette.color(DPalette::TextTips), 1, Qt::DashLine);
+        painter.setPen(crosshairPen);
+        painter.drawLine(m_chartRect.left(), m_crosshairY, m_chartRect.right(), m_crosshairY);
+        painter.drawLine(m_crosshairX, m_chartRect.top(), m_crosshairX, m_chartRect.bottom());
+        painter.restore();
+    }
+
+    if (m_zoomEnabled && m_dragging && m_zoomStart != m_zoomEnd) {
+        painter.save();
+        QRect zoomRect(QPoint(qMin(m_zoomStart, m_zoomEnd), m_chartRect.top()),
+                       QPoint(qMax(m_zoomStart, m_zoomEnd), m_chartRect.bottom()));
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+        const auto &palette2 = DApplicationHelper::instance()->applicationPalette();
+#else
+        const auto &palette2 = DGuiApplicationHelper::instance()->applicationPalette();
+#endif
+        QColor fillColor = palette2.color(DPalette::Highlight);
+        fillColor.setAlphaF(0.2);
+        painter.fillRect(zoomRect, fillColor);
+        painter.restore();
+    }
+}
+
+void ChartViewWidget::setCrosshairEnabled(bool enabled)
+{
+    m_crosshairEnabled = enabled;
+    setMouseTracking(enabled);
+    update();
+}
+
+void ChartViewWidget::setPaused(bool paused)
+{
+    m_paused = paused;
+}
+
+void ChartViewWidget::setZoomEnabled(bool enabled)
+{
+    m_zoomEnabled = enabled;
+    setMouseTracking(enabled);
+}
+
+void ChartViewWidget::setDataInvalid(int dataIndex)
+{
+    if (dataIndex == 0)
+        m_data1Invalid = true;
+    else if (dataIndex == 1)
+        m_data2Invalid = true;
+    update();
+}
+
+QByteArray ChartViewWidget::exportCsv() const
+{
+    QByteArray csv;
+    csv.append("index,data1,data2\n");
+    int count = qMax(m_listData1.size(), m_listData2.size());
+    for (int i = 0; i < count; ++i) {
+        QString data1Str;
+        QString data2Str;
+        if (i < m_listData1.size()) {
+            if (m_data1Invalid)
+                data1Str = DApplication::translate("ChartViewWidget", "Not available");
+            else
+                data1Str = m_listData1[i].toString();
+        }
+        if (i < m_listData2.size()) {
+            if (m_data2Invalid)
+                data2Str = DApplication::translate("ChartViewWidget", "Not available");
+            else
+                data2Str = m_listData2[i].toString();
+        }
+        // CSV escaping: wrap in quotes if contains comma
+        if (data1Str.contains(','))
+            data1Str = "\"" + data1Str.replace("\"", "\"\"") + "\"";
+        if (data2Str.contains(','))
+            data2Str = "\"" + data2Str.replace("\"", "\"\"") + "\"";
+        csv.append(QString("%1,%2,%3\n").arg(i).arg(data1Str).arg(data2Str).toUtf8());
+    }
+    return csv;
+}
+
+QPixmap ChartViewWidget::exportPng() const
+{
+    QPixmap pixmap(size());
+    pixmap.fill(Qt::transparent);
+    const_cast<ChartViewWidget*>(this)->render(&pixmap);
+    return pixmap;
+}
+
+void ChartViewWidget::mouseMoveEvent(QMouseEvent *event)
+{
+    if (m_crosshairEnabled) {
+        m_crosshairX = event->pos().x();
+        m_crosshairY = event->pos().y();
+        update();
+    }
+    if (m_zoomEnabled && m_dragging) {
+        m_zoomEnd = event->pos().x();
+        update();
+    }
+    QWidget::mouseMoveEvent(event);
+}
+
+void ChartViewWidget::mousePressEvent(QMouseEvent *event)
+{
+    if (m_zoomEnabled && event->button() == Qt::LeftButton) {
+        m_dragging = true;
+        m_dragStartX = event->pos().x();
+        m_zoomStart = m_dragStartX;
+        m_zoomEnd = m_dragStartX;
+    }
+    QWidget::mousePressEvent(event);
+}
+
+void ChartViewWidget::mouseReleaseEvent(QMouseEvent *event)
+{
+    if (m_zoomEnabled && m_dragging) {
+        m_dragging = false;
+        m_zoomEnd = event->pos().x();
+        if (qAbs(m_zoomEnd - m_zoomStart) > 10) {
+            m_zoomFactor = static_cast<double>(m_chartRect.width()) / qAbs(m_zoomEnd - m_zoomStart);
+            m_zoomFactor = qBound(1.0, m_zoomFactor, 10.0);
+        }
+        update();
+    }
+    QWidget::mouseReleaseEvent(event);
+}
+
+
+void ChartViewWidget::leaveEvent(QEvent *event)
+{
+    m_crosshairX = -1;
+    m_crosshairY = -1;
+    update();
+    QWidget::leaveEvent(event);
 }

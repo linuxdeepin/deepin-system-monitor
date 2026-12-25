@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -16,6 +16,9 @@ class CPUSet;
 class SystemMonitor;
 class DiskIOInfo;
 class NetInfo;
+class GPUInfo;
+class NPUInfo;
+class HwmonReader;
 
 /**
  * @brief The DeviceDB class
@@ -34,16 +37,23 @@ public:
     BlockDeviceInfoDB *blockDeviceInfoDB();
     DiskIOInfo *diskIoInfo();
     NetInfo *netInfo();
+    GPUInfo *gpuInfo();
+    NPUInfo *npuInfo();
+    HwmonReader *hwmonReader();
 
     void update();
 
 private:
+    void registerProviders();
     CPUSet *m_cpuSet;
     MemInfo *m_memInfo;
     NetifInfoDB *m_netifInfoDB;
     BlockDeviceInfoDB *m_blkDevInfoDB;
     DiskIOInfo *m_diskIoInfo;
     NetInfo *m_netInfo;
+    GPUInfo *m_gpuInfo;
+    NPUInfo *m_npuInfo;
+    HwmonReader *m_hwmonReader;
 };
 
 } // namespace system

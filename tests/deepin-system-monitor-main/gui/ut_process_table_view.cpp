@@ -1266,9 +1266,9 @@ TEST_F(UT_ProcessTableView, InitConnections_HeaderTrigger_HooksVisibility)
     EXPECT_EQ(headSpy.count(), 1);
     // Act: 触发 user 动作（无 signalHeadchanged）
     emit view->m_headerContextMenu->actions()[1]->triggered(false);
-    // Assert: user 列被隐藏且不发出 headchanged（B38）
+    // Assert: user 列被隐藏且发出 headchanged（B38，signalHeadchanged 已统一）
     EXPECT_TRUE(view->isColumnHidden(ProcessTableModel::kProcessUserColumn));
-    EXPECT_EQ(headSpy.count(), 1);
+    EXPECT_EQ(headSpy.count(), 2);
     delete view;
 }
 

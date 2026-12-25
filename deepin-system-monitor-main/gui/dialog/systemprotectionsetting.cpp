@@ -1,4 +1,4 @@
-// Copyright (C) 2011 ~ 2026 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2011-2026 ~ 2026 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -6,6 +6,8 @@
 #include "systemprotectionsetting.h"
 #include "helper.hpp"
 #include "ddlog.h"
+#include "common/thread_manager.h"
+#include "system/system_monitor_thread.h"
 #include <DSettingsWidgetFactory>
 #include <DCommandLinkButton>
 #include <DSwitchButton>
@@ -16,6 +18,7 @@
 #include <QStandardPaths>
 #include <QApplication>
 #include <DSettingsOption>
+#include <DSettingsGroup>
 #include <QDebug>
 #include <QDBusInterface>
 #include <QProcess>
@@ -23,9 +26,12 @@
 #include <QDBusConnection>
 #include <QFile>
 #include <QHBoxLayout>
+#include <QGridLayout>
 #include <QLabel>
 #include <QIntValidator>
 #include <QFont>
+#include <QCheckBox>
+#include <QComboBox>
 
 #ifndef AlarmStatusOptionName
 #    define AlarmStatusOptionName "setting.systemprotection.alarm_switch"
@@ -33,13 +39,25 @@
 #    define AlarmMemUsageOptionName "setting.systemprotection.alarm_memory_usage"
 #    define AlarmIntervalOptionName "setting.systemprotection.alarm_interval"
 #    define AlarmLastTimeOptionName "setting.systemprotection.alarm_last_time"
+#    define AlarmGpuUsageOptionName "setting.systemprotection.alarm_gpu_usage"
+#    define AlarmNpuUsageOptionName "setting.systemprotection.alarm_npu_usage"
+#    define AlarmTemperatureOptionName "setting.systemprotection.alarm_temperature"
+#    define MonitorDurationOptionName "setting.monitor_settings.monitor_duration"
+#    define SampleIntervalOptionName "setting.monitor_settings.sample_interval"
+#    define RememberLayoutOptionName "setting.monitor_settings.remember_layout"
 #endif
 
 // 与系统字体大小的偏移值，-1.5为小于系统字体大小1.5字号
 static const double ToolTipFontSizeDiff = -1.5;
+// 监控时长/采样频率下拉框统一固定宽度（px）：容纳最长译项（如 "60 minutes"）
+// 加下拉箭头，且两行宽度一致
+static const int kMonitorComboFixedWidth = 160;
 int SystemProtectionSetting::m_lastValidCPUValue = 0;
 int SystemProtectionSetting::m_lastValidMemoryValue = 0;
 int SystemProtectionSetting::m_lastValidInternalValue = 0;
+int SystemProtectionSetting::m_lastValidGpuValue = 0;
+int SystemProtectionSetting::m_lastValidNpuValue = 0;
+int SystemProtectionSetting::m_lastValidTempValue = 0;
 
 Q_GLOBAL_STATIC(SystemProtectionSetting, theInstance)
 using namespace DDLog;
@@ -150,6 +168,178 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createSettingLinkButtonHand
     return optionWidget;
 }
 
+namespace {
+// 列表显示卡片内每组的小节标题。使用 QObject 上下文翻译：设置对话框其他文案
+// （Settings / System Protection / Notifications …）也走该上下文，
+// GenerateSettingTranslate() 内有对应标记条目。
+struct ColumnDisplaySection {
+    const char *titleKey;
+};
+const ColumnDisplaySection kColumnDisplaySections[] = {
+    { "Process columns" },
+    { "Service columns" },
+    { "User columns" },
+};
+constexpr int kColumnDisplaySectionCount =
+        static_cast<int>(sizeof(kColumnDisplaySections) / sizeof(kColumnDisplaySections[0]));
+constexpr int kColumnDisplayColumnCount = 4;   // 每行容纳 4 个复选框
+
+// 取小节标题译文。序号越界时返回空串：settings.json 新增 *_columns 分组时
+// 不会越界读静态数组（越界读将导致 QString 从野指针构造）。
+QString columnSectionTitle(int sectionIndex)
+{
+    if (sectionIndex < 0 || sectionIndex >= kColumnDisplaySectionCount) {
+        qCWarning(app) << "no title configured for column display section" << sectionIndex;
+        return QString();
+    }
+    return QObject::tr(kColumnDisplaySections[sectionIndex].titleKey);
+}
+
+// 创建单个列选项复选框：标题取 QObject 上下文翻译（settings.json 里列选项
+// name 为英文原文）；objectName 供测试与联动查找；双向同步连接的 receiver
+// 上下文必须挂在复选框自身——option 是 DSettings 单例选项（生命周期跨越
+// 设置对话框），若连接挂在 option 上，对话框关闭后旧复选框的连接不会断开，
+// 下次任意源触发 valueChanged（重新勾选、表头右键切换列可见性）都会解引用
+// 已销毁的旧复选框导致 SIGSEGV（coredump 已捕获该路径，见 PMS STORY-42989）。
+// receiver 为复选框时 Qt 在其销毁时自动断开连接。
+QCheckBox *createColumnCheckBox(DTK_CORE_NAMESPACE::DSettingsOption *opt, QWidget *parent)
+{
+    QCheckBox *checkBox = new QCheckBox(QObject::tr(opt->name().toUtf8().constData()), parent);
+    checkBox->setObjectName("ColumnDisplayCheck_" + opt->key());
+    checkBox->setAccessibleName("ColumnDisplayCheck_" + opt->key());
+    checkBox->setChecked(opt->value().toBool());
+
+    QObject::connect(checkBox, &QCheckBox::toggled, opt, [opt](bool checked) {
+        opt->setValue(checked);
+    });
+    QObject::connect(opt, &DTK_CORE_NAMESPACE::DSettingsOption::valueChanged,
+                     checkBox, [checkBox](const QVariant &value) {
+        const bool b = value.toBool();
+        if (checkBox->isChecked() != b) {
+            checkBox->setChecked(b);
+        }
+    });
+    return checkBox;
+}
+
+// 在卡片中追加一个分组：小节标题 + 每行 4 个复选框的网格
+void appendColumnSection(QVBoxLayout *layout,
+                         DTK_CORE_NAMESPACE::DSettingsGroup *group,
+                         int sectionIndex,
+                         QWidget *parent)
+{
+    auto *title = new QLabel(columnSectionTitle(sectionIndex), parent);
+    title->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+    layout->addWidget(title);
+
+    auto *grid = new QGridLayout();
+    grid->setContentsMargins(0, 0, 0, 0);
+    grid->setHorizontalSpacing(20);
+    grid->setVerticalSpacing(10);
+    const QList<QPointer<DTK_CORE_NAMESPACE::DSettingsOption>> &options = group->childOptions();
+    for (int idx = 0; idx < options.size(); ++idx) {
+        auto *check = createColumnCheckBox(options[idx].data(), parent);
+        grid->addWidget(check, idx / kColumnDisplayColumnCount, idx % kColumnDisplayColumnCount);
+    }
+    for (int c = 0; c < kColumnDisplayColumnCount; ++c) {
+        grid->setColumnStretch(c, 1);
+        // DTK 设置内容列（content.cpp）用 setAlignment(Qt::AlignLeft)，子项
+        // 宽度只取 sizeHint 不拉伸：需给每列声明最小宽度，让卡片 sizeHint
+        // 本身达到 4 列宽度（4×110 + 3×20 间距 ≈ 500，与设置内容区等宽），
+        // 否则网格被压缩成两列、行数翻倍、卡片超高。
+        grid->setColumnMinimumWidth(c, 110);
+    }
+    layout->addLayout(grid);
+}
+
+// 创建一张承载复选框网格的卡片（可容纳多个分组）
+QWidget *createColumnDisplayCard()
+{
+    QWidget *widget = new QWidget();
+    // DTK 设置内容列用了 setAlignment(Qt::AlignLeft)，子项不自动拉伸到可用宽度，
+    // 必须显式声明水平 Expanding，否则卡片只有 sizeHint 宽、每行 4 列会被压缩
+    widget->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    auto *layout = new QVBoxLayout(widget);
+    layout->setContentsMargins(6, 8, 6, 8);
+    layout->setSpacing(8);
+    return widget;
+}
+}  // namespace
+
+QPair<QWidget *, QWidget *> SystemProtectionSetting::createColumnDisplayCheckHandle(QObject *obj)
+{
+    qCDebug(app) << "createColumnDisplayCheckHandle";
+    auto option = qobject_cast<DTK_CORE_NAMESPACE::DSettingsOption *>(obj);
+    if (option == nullptr) {
+        return qMakePair(nullptr, nullptr);
+    }
+
+    // 三个列子分组（processes/services/users_columns）共用一张 DTK 设置卡片：
+    // 卡片内按子分组显示小节标题 QLabel + 每行 4 个复选框的网格。为保持
+    // option key（setting.<xx>_columns.<col_N>，配置持久化与表格联动依赖）
+    // 不变，settings.json 的子分组结构不动：services/users 子分组与除首个
+    // 以外的列选项在 json 里标记 "hide": true，DTK 渲染时跳过，复选框全部
+    // 由首个选项（proc_col_0）的 handle 统一构建。
+    auto *settings = instance()->getDSettingPointor();
+    QPointer<DTK_CORE_NAMESPACE::DSettingsGroup> topGroup =
+            settings != nullptr ? settings->group(option->key().section('.', 0, 0))
+                                : QPointer<DTK_CORE_NAMESPACE::DSettingsGroup>();
+    if (topGroup == nullptr) {
+        return qMakePair(nullptr, nullptr);
+    }
+
+    QList<QPointer<DTK_CORE_NAMESPACE::DSettingsGroup>> colGroups;
+    for (auto &group : topGroup->childGroups()) {
+        if (group && group->key().endsWith("_columns")) {
+            colGroups.append(group);
+        }
+    }
+    if (colGroups.isEmpty()) {
+        return qMakePair(nullptr, nullptr);
+    }
+
+    // 定位当前 option 属于哪个 *_columns 分组，并判断是否为该分组的首选项。
+    // 分组数受小节标题数组长度约束，超出部分不参与渲染（防御 settings.json 增组）。
+    const int groupCount = qMin(colGroups.size(), kColumnDisplaySectionCount);
+    int ownerSection = -1;
+    for (int i = 0; i < groupCount; ++i) {
+        if (colGroups.at(i) && colGroups.at(i)->childOptions().value(0) == option) {
+            ownerSection = i;
+            break;
+        }
+    }
+    if (ownerSection < 0) {
+        // 非分组首选项（json 已标 "hide": true，DTK 不会渲染）：不生成行控件
+        return qMakePair(nullptr, nullptr);
+    }
+
+    if (ownerSection > 0) {
+        // 兜底：若某版 DTK 不识别分组级 "hide"，服务/用户分组会各自渲染一行，
+        // 此时让该分组自行渲染本组小节，避免出现 19 个空行
+        qCWarning(app) << "column display group" << colGroups.at(ownerSection)->key()
+                       << "was not skipped by DTK, rendering standalone card";
+        QWidget *standalone = createColumnDisplayCard();
+        auto *standaloneLayout = static_cast<QVBoxLayout *>(standalone->layout());
+        appendColumnSection(standaloneLayout, colGroups.at(ownerSection).data(), ownerSection, standalone);
+        standaloneLayout->addStretch(1);
+        return qMakePair(nullptr, standalone);
+    }
+
+    // 承载选项：构建整张卡片的复选框网格（三组标题 + 每行 4 个复选框）
+    QWidget *widget = createColumnDisplayCard();
+    auto *layout = static_cast<QVBoxLayout *>(widget->layout());
+    for (int i = 0; i < groupCount; ++i) {
+        appendColumnSection(layout, colGroups.at(i).data(), i, widget);
+        if (i + 1 < groupCount) {
+            layout->addSpacing(12);
+        }
+    }
+    layout->addStretch(1);
+
+    // 标题由卡内小节 QLabel 提供，左侧返回空 label 避免出现重复标题
+    return qMakePair(nullptr, widget);
+}
+
 QPair<QWidget *, QWidget *> SystemProtectionSetting::createProtectionSwitchHandle(QObject *obj)
 {
     qCDebug(app) << "createProtectionSwitchHandle";
@@ -197,6 +387,35 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createProtectionSwitchHandl
     return optionWidget;
 }
 
+QPair<QWidget *, QWidget *> SystemProtectionSetting::createRememberLayoutSwitchHandle(QObject *obj)
+{
+    qCDebug(app) << "createRememberLayoutSwitchHandle";
+    auto option = qobject_cast<DTK_CORE_NAMESPACE::DSettingsOption *>(obj);
+
+    DSwitchButton *button = new DSwitchButton();
+    button->setChecked(option->value().toBool());
+
+    QPair<QWidget *, QWidget *> optionWidget = DSettingsWidgetFactory::createStandardItem(QByteArray(), option, button);
+
+    // Item操作修改Setting值
+    option->connect(button, &DSwitchButton::clicked, option, [=](bool checked) {
+        qCDebug(app) << "Remember layout switch changed to:" << checked;
+        if (checked != option->value().toBool()) {
+            option->setValue(checked);
+        }
+    });
+
+    // 用于恢复默认时，Item的数据更新
+    button->connect(option, &DSettingsOption::valueChanged, button, [=]() {
+        qCDebug(app) << "Remember layout switch value changed, updating button state";
+        if (option->value().toBool() != button->isChecked()) {
+            button->setChecked(option->value().toBool());
+        }
+    });
+
+    return optionWidget;
+}
+
 void SystemProtectionSetting::setLastValidAlarm(DLineEdit *lineEdit, DTK_CORE_NAMESPACE::DSettingsOption *option, int maxValue, int minValue, int num)
 {
     qCDebug(app) << "setLastValidAlarm";
@@ -213,6 +432,12 @@ void SystemProtectionSetting::setLastValidAlarm(DLineEdit *lineEdit, DTK_CORE_NA
             lineEdit->setText(QString::number(m_lastValidMemoryValue));
         else if (option->key() == AlarmIntervalOptionName)
             lineEdit->setText(QString::number(m_lastValidInternalValue));
+        else if (option->key() == AlarmGpuUsageOptionName)
+            lineEdit->setText(QString::number(m_lastValidGpuValue));
+        else if (option->key() == AlarmNpuUsageOptionName)
+            lineEdit->setText(QString::number(m_lastValidNpuValue));
+        else if (option->key() == AlarmTemperatureOptionName)
+            lineEdit->setText(QString::number(m_lastValidTempValue));
     }
 }
 
@@ -227,11 +452,16 @@ void SystemProtectionSetting::lineEditChanged(bool focus, DLineEdit *edit, DSett
             //如果上次设置值合法，当前输入值不合法，显示上次输入的合法值
             if (key == AlarmCpuUsageOptionName)
                 setLastValidAlarm(edit, option, maxValue, minValue, m_lastValidCPUValue);
-            else if (key == AlarmMemUsageOptionName) {
+            else if (key == AlarmMemUsageOptionName)
                 setLastValidAlarm(edit, option, maxValue, minValue, m_lastValidMemoryValue);
-            } else if (key == AlarmIntervalOptionName) {
+            else if (key == AlarmIntervalOptionName)
                 setLastValidAlarm(edit, option, maxValue, minValue, m_lastValidInternalValue);
-            }
+            else if (key == AlarmGpuUsageOptionName)
+                setLastValidAlarm(edit, option, maxValue, minValue, m_lastValidGpuValue);
+            else if (key == AlarmNpuUsageOptionName)
+                setLastValidAlarm(edit, option, maxValue, minValue, m_lastValidNpuValue);
+            else if (key == AlarmTemperatureOptionName)
+                setLastValidAlarm(edit, option, maxValue, minValue, m_lastValidTempValue);
         }
         //当前输入合法
         if (key == AlarmCpuUsageOptionName) {
@@ -243,6 +473,15 @@ void SystemProtectionSetting::lineEditChanged(bool focus, DLineEdit *edit, DSett
         } else if (key == AlarmIntervalOptionName) {
             m_lastValidInternalValue = edit->text().toInt();
             option->setValue(m_lastValidInternalValue);
+        } else if (key == AlarmGpuUsageOptionName) {
+            m_lastValidGpuValue = edit->text().toInt();
+            option->setValue(m_lastValidGpuValue);
+        } else if (key == AlarmNpuUsageOptionName) {
+            m_lastValidNpuValue = edit->text().toInt();
+            option->setValue(m_lastValidNpuValue);
+        } else if (key == AlarmTemperatureOptionName) {
+            m_lastValidTempValue = edit->text().toInt();
+            option->setValue(m_lastValidTempValue);
         }
     }
 }
@@ -251,6 +490,22 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createAlarmUsgaeSettingHand
 {
     qCDebug(app) << "createAlarmUsgaeSettingHandle";
     auto option = qobject_cast<DTK_CORE_NAMESPACE::DSettingsOption *>(obj);
+
+    // 根据 option key 动态确定范围
+    // CPU/Memory: 30-100, GPU/NPU: 0-100, Temperature: 0-150
+    int minValue = 0;
+    int maxValue = 100;
+    QString key = option->key();
+    if (key == AlarmCpuUsageOptionName || key == AlarmMemUsageOptionName) {
+        minValue = 30;
+        maxValue = 100;
+    } else if (key == AlarmGpuUsageOptionName || key == AlarmNpuUsageOptionName) {
+        minValue = 0;
+        maxValue = 100;
+    } else if (key == AlarmTemperatureOptionName) {
+        minValue = 0;
+        maxValue = 150;
+    }
 
     // 构建自定义Item
     const int lineEditWidth = 60;
@@ -268,7 +523,7 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createAlarmUsgaeSettingHand
     edit->setClearButtonEnabled(false);
     // 为编辑框设置数字输入限制
     QIntValidator *validator = new QIntValidator(edit);
-    validator->setRange(1, 100);
+    validator->setRange(minValue, maxValue);
     edit->lineEdit()->setValidator(validator);
 
     // 构建提示语
@@ -279,7 +534,7 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createAlarmUsgaeSettingHand
     label->setForegroundRole(DPalette::ColorType::TextTips);
 
     // 设置提示语文本
-    label->setText(QString(tr("Range: %1-%2")).arg(30).arg(100));
+    label->setText(QString(tr("Range: %1-%2")).arg(minValue).arg(maxValue));
     label->setFixedWidth(labelWidth);
 
     // 构建布局
@@ -292,14 +547,20 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createAlarmUsgaeSettingHand
     // 获取初始值
     edit->setText(option->value().toString());
     // 获取初始值时同步更新静态变量
-    if (option->key() == AlarmCpuUsageOptionName)
+    if (key == AlarmCpuUsageOptionName)
         m_lastValidCPUValue = option->value().toInt();
-    else if (option->key() == AlarmMemUsageOptionName)
+    else if (key == AlarmMemUsageOptionName)
         m_lastValidMemoryValue = option->value().toInt();
+    else if (key == AlarmGpuUsageOptionName)
+        m_lastValidGpuValue = option->value().toInt();
+    else if (key == AlarmNpuUsageOptionName)
+        m_lastValidNpuValue = option->value().toInt();
+    else if (key == AlarmTemperatureOptionName)
+        m_lastValidTempValue = option->value().toInt();
 
     // 修改Item同步修改Setting数据
     option->connect(edit, &DLineEdit::focusChanged, option, [=](bool onFocus) {
-        lineEditChanged(onFocus, edit, option, 100, 30);
+        lineEditChanged(onFocus, edit, option, maxValue, minValue);
     });
 
     option->connect(edit, &DLineEdit::textChanged, option, [=]() {
@@ -309,7 +570,7 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createAlarmUsgaeSettingHand
     });
 
     option->connect(edit, &DLineEdit::returnPressed, option, [=]() {
-        lineEditChanged(false, edit, option, 100, 30);
+        lineEditChanged(false, edit, option, maxValue, minValue);
     });
 
     // 用于恢复默认时，Item的数据更新
@@ -317,10 +578,16 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createAlarmUsgaeSettingHand
         if (option->value().toInt() != edit->text().toInt()) {
             edit->setText(option->value().toString());
             // 恢复默认时，需要更新默认设置值
-            if (option->key() == AlarmCpuUsageOptionName)
+            if (key == AlarmCpuUsageOptionName)
                 m_lastValidCPUValue = option->value().toInt();
-            if (option->key() == AlarmMemUsageOptionName)
+            else if (key == AlarmMemUsageOptionName)
                 m_lastValidMemoryValue = option->value().toInt();
+            else if (key == AlarmGpuUsageOptionName)
+                m_lastValidGpuValue = option->value().toInt();
+            else if (key == AlarmNpuUsageOptionName)
+                m_lastValidNpuValue = option->value().toInt();
+            else if (key == AlarmTemperatureOptionName)
+                m_lastValidTempValue = option->value().toInt();
         }
     });
 
@@ -461,6 +728,130 @@ QPair<QWidget *, QWidget *> SystemProtectionSetting::createAlarmIntervalSettingH
     return optionWidget;
 }
 
+QPair<QWidget *, QWidget *> SystemProtectionSetting::createMonitorDurationComboHandle(QObject *obj)
+{
+    qCDebug(app) << "createMonitorDurationComboHandle";
+    auto option = qobject_cast<DTK_CORE_NAMESPACE::DSettingsOption *>(obj);
+
+    QWidget *widget = new QWidget;
+    QHBoxLayout *layout = new QHBoxLayout(widget);
+
+    QComboBox *combo = new QComboBox(widget);
+    combo->setObjectName("MonitorDurationCombo");
+    combo->setAccessibleName("MonitorDurationCombo");
+    // 与采样频率下拉框统一宽度：QComboBox 默认按当前项内容收缩，译文长短
+    // 不一时两行下拉框宽窄不一，且译文较长时（如未翻译的 "1 second"）
+    // 会被截断。固定宽度取最长译项（"60 minutes" + 下拉箭头）的富余值。
+    combo->setFixedWidth(kMonitorComboFixedWidth);
+
+    // 值为秒数: 1分钟=60, 5分钟=300, 15分钟=900, 30分钟=1800, 60分钟=3600
+    struct DurationEntry { const char *label; int value; };
+    static const DurationEntry entries[] = {
+        { QT_TRANSLATE_NOOP("QObject", "1 minute"), 60 },
+        { QT_TRANSLATE_NOOP("QObject", "5 minutes"), 300 },
+        { QT_TRANSLATE_NOOP("QObject", "15 minutes"), 900 },
+        { QT_TRANSLATE_NOOP("QObject", "30 minutes"), 1800 },
+        { QT_TRANSLATE_NOOP("QObject", "60 minutes"), 3600 },
+    };
+    for (const auto &e : entries) {
+        combo->addItem(QObject::tr(e.label), e.value);
+    }
+
+    // 设置初始值
+    int defaultValue = option->value().toInt();
+    int idx = combo->findData(defaultValue);
+    if (idx >= 0) {
+        combo->setCurrentIndex(idx);
+    }
+
+    layout->addWidget(combo);
+    layout->addStretch();
+    widget->setLayout(layout);
+
+    QPair<QWidget *, QWidget *> optionWidget = DSettingsWidgetFactory::createStandardItem(QByteArray(), option, widget);
+
+    // combo 变化时更新 option 值
+    option->connect(combo, QOverload<int>::of(&QComboBox::currentIndexChanged), option, [combo, option](int index) {
+        int val = combo->itemData(index).toInt();
+        if (val != option->value().toInt()) {
+            option->setValue(val);
+        }
+    });
+
+    // 恢复默认时更新 combo
+    combo->connect(option, &DSettingsOption::valueChanged, combo, [combo, option]() {
+        int val = option->value().toInt();
+        int idx = combo->findData(val);
+        if (idx >= 0 && idx != combo->currentIndex()) {
+            combo->setCurrentIndex(idx);
+        }
+    });
+
+    if (widget != nullptr)
+        widget->deleteLater();
+    return optionWidget;
+}
+
+QPair<QWidget *, QWidget *> SystemProtectionSetting::createSampleIntervalComboHandle(QObject *obj)
+{
+    qCDebug(app) << "createSampleIntervalComboHandle";
+    auto option = qobject_cast<DTK_CORE_NAMESPACE::DSettingsOption *>(obj);
+
+    QWidget *widget = new QWidget;
+    QHBoxLayout *layout = new QHBoxLayout(widget);
+
+    QComboBox *combo = new QComboBox(widget);
+    combo->setObjectName("SampleIntervalCombo");
+    combo->setAccessibleName("SampleIntervalCombo");
+    // 与监控时长下拉框统一宽度，避免译文较长时内容被截断（见上方注释）
+    combo->setFixedWidth(kMonitorComboFixedWidth);
+
+    // 值为秒数: 1秒, 2秒, 5秒
+    struct IntervalEntry { const char *label; int value; };
+    static const IntervalEntry entries[] = {
+        { QT_TRANSLATE_NOOP("QObject", "1 second"), 1 },
+        { QT_TRANSLATE_NOOP("QObject", "2 seconds"), 2 },
+        { QT_TRANSLATE_NOOP("QObject", "5 seconds"), 5 },
+    };
+    for (const auto &e : entries) {
+        combo->addItem(QObject::tr(e.label), e.value);
+    }
+
+    // 设置初始值
+    int defaultValue = option->value().toInt();
+    int idx = combo->findData(defaultValue);
+    if (idx >= 0) {
+        combo->setCurrentIndex(idx);
+    }
+
+    layout->addWidget(combo);
+    layout->addStretch();
+    widget->setLayout(layout);
+
+    QPair<QWidget *, QWidget *> optionWidget = DSettingsWidgetFactory::createStandardItem(QByteArray(), option, widget);
+
+    // combo 变化时更新 option 值
+    option->connect(combo, QOverload<int>::of(&QComboBox::currentIndexChanged), option, [combo, option](int index) {
+        int val = combo->itemData(index).toInt();
+        if (val != option->value().toInt()) {
+            option->setValue(val);
+        }
+    });
+
+    // 恢复默认时更新 combo
+    combo->connect(option, &DSettingsOption::valueChanged, combo, [combo, option]() {
+        int val = option->value().toInt();
+        int idx = combo->findData(val);
+        if (idx >= 0 && idx != combo->currentIndex()) {
+            combo->setCurrentIndex(idx);
+        }
+    });
+
+    if (widget != nullptr)
+        widget->deleteLater();
+    return optionWidget;
+}
+
 void SystemProtectionSetting::onMessgaeSetting(QVariant value)
 {
     qCDebug(app) << "onMessgaeSetting";
@@ -551,6 +942,57 @@ void SystemProtectionSetting::onMessgaeSetting(QVariant value)
 void SystemProtectionSetting::onSettingItemChanged(const QString &key, const QVariant &value)
 {
     qCDebug(app) << "Setting item changed - key:" << key << "value:" << value;
+
+    // 列表显示（列可见性）选项只影响表格列显示，不需要通知守护进程。
+    // 早期实现落入 else 分支，每次勾选列/表头右键切列都会刷一条
+    // "Unknown setting key" 告警（24 个列选项 × 每次操作），这里静默忽略。
+    if (key.contains(QStringLiteral("_columns."))) {
+        return;
+    }
+
+    // 监控设置和 GPU/NPU/温度阈值设置项仅持久化，不通知守护进程
+    // （数据采集与告警联动本期不实施）
+    if (key == MonitorDurationOptionName) {
+        // 计算最大数据点数 = 监控时长(秒) / 采样频率(秒)
+        int duration = value.toInt();
+        QVariant intervalVar = mDsettings->getOption(SampleIntervalOptionName);
+        int interval = intervalVar.isValid() ? intervalVar.toInt() : 1;
+        if (interval < 1) interval = 1;
+        int maxDataCount = duration / interval;
+        qCDebug(app) << "Monitor duration changed, maxDataCount =" << maxDataCount;
+        emit maxDataCountChanged(maxDataCount);
+        return;
+    }
+    if (key == SampleIntervalOptionName) {
+        // 采样频率变更：通知 SystemMonitor 更新定时器间隔
+        int interval = value.toInt();
+        qCDebug(app) << "Sample interval changed to" << interval << "seconds";
+        // 通过 QueuedConnection 在 SystemMonitor 所在线程执行
+        // 测试环境可能未创建 SystemMonitorThread，需 null 检查
+        auto *tm = common::core::ThreadManager::instance();
+        auto *smThread = tm->thread<core::system::SystemMonitorThread>(common::core::BaseThread::kSystemMonitorThread);
+        if (smThread && smThread->systemMonitorInstance()) {
+            QMetaObject::invokeMethod(smThread->systemMonitorInstance(), "setSampleInterval",
+                                      Qt::QueuedConnection, Q_ARG(int, interval));
+        }
+        // 同时更新最大数据点数
+        QVariant durationVar = mDsettings->getOption(MonitorDurationOptionName);
+        int duration = durationVar.isValid() ? durationVar.toInt() : 60;
+        int maxDataCount = duration / interval;
+        emit maxDataCountChanged(maxDataCount);
+        return;
+    }
+    if (key == RememberLayoutOptionName) {
+        // 记忆布局开关仅持久化，不触发信号或 DBus 调用
+        qCDebug(app) << "Remember layout switch changed (persist only):" << value.toBool();
+        return;
+    }
+    if (key == AlarmGpuUsageOptionName || key == AlarmNpuUsageOptionName || key == AlarmTemperatureOptionName) {
+        // GPU/NPU/温度阈值设置项仅持久化，不通知守护进程（数据采集本期不实施）
+        qCDebug(app) << "Threshold setting changed (persist only):" << key << value;
+        return;
+    }
+
     // 使用QProcess执行dbus操作， 此操作是为了通知daemon进程，监测功能设置数据更改
     // 在执行 DSettingsDialog "恢复默认"按钮操作时，QDBusInterFace QDBusConnection 等操作会发生调用错误
     // 错误提示 org.freedesktop.DBus.Error.UnknownMethod
@@ -568,12 +1010,16 @@ void SystemProtectionSetting::onSettingItemChanged(const QString &key, const QVa
     if (key == AlarmStatusOptionName) {
         arguments.last().append("setSystemProtectionStatus");
         arguments << value.toString();
+        // 报警总开关变化时联动详情页阈值参考线显示/隐藏
+        emit thresholdVisibleChanged(value.toBool());
     } else if (key == AlarmCpuUsageOptionName) {
         arguments.last().append("setAlarmUsageOfCpu"); 
         arguments << value.toString();
+        emit thresholdValueChanged(value.toInt());
     } else if (key == AlarmMemUsageOptionName) {
         arguments.last().append("setAlarmUsageOfMemory");
         arguments << value.toString();
+        emit thresholdValueChanged(value.toInt());
     } else if (key == AlarmIntervalOptionName) {
         arguments.last().append("setAlarmMsgInterval");
         arguments << value.toString();

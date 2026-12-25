@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -6,6 +6,7 @@
 #include "ddlog.h"
 
 #include <QPainter>
+#include <QTimer>
 
 using namespace DDLog;
 
@@ -102,6 +103,11 @@ void AnimationStackedWidget::setCurrentWidget(int &index, int beginWidth)
     m_Animation->setEndValue(0);
     m_Animation->setDuration(m_Duration);
     m_Animation->start();
+    QTimer::singleShot(m_Duration + 50, this, [this]() {
+        if (m_IsAnimation) {
+            animationFinished();
+        }
+    });
     qCDebug(app) << "setCurrentWidget finished";
 }
 

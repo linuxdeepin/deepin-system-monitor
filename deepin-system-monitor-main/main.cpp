@@ -32,6 +32,10 @@
 #include <signal.h>
 #include <unistd.h>
 #include "logger.h"
+
+#ifdef ENABLE_SHOT_HOOK
+#include "tool/shot_hook.h"
+#endif
 DWIDGET_USE_NAMESPACE
 DCORE_USE_NAMESPACE
 
@@ -121,7 +125,12 @@ int main(int argc, char *argv[])
     }
 
     //=======通知已经打开的进程
-    if (!DBusObject::getInstance().registerOrNotify()) {
+#ifdef ENABLE_SHOT_HOOK
+    const bool shotMode = ShotHook::armed();   // 截图模式：跳过单实例，允许与桌面实例并存
+#else
+    const bool shotMode = false;
+#endif
+    if (!shotMode && !DBusObject::getInstance().registerOrNotify()) {
         qCDebug(DDLog::app) << "Another instance is already running, exiting.";
         return 0;
     }
@@ -134,10 +143,14 @@ int main(int argc, char *argv[])
     app.setAutoActivateWindows(true);
     //设置单例
     DGuiApplicationHelper::setSingleInstanceInterval(-1);
-    if (DGuiApplicationHelper::setSingleInstance(QString("deepin-system-monitor"),
-                                                 DGuiApplicationHelper::UserScope)) {
+    if (shotMode || DGuiApplicationHelper::setSingleInstance(QString("deepin-system-monitor"),
+                                                             DGuiApplicationHelper::UserScope)) {
         qCDebug(DDLog::app) << "Successfully set single instance, starting main application";
         app.loadTranslator();
+#ifdef ENABLE_SHOT_HOOK
+        ShotHook::installDebugTranslator();   // DM_SHOT_QM / DM_SHOT_LANG / DM_SHOT_QM_DIR
+        ShotHook::applyDebugTheme();          // DM_SHOT_THEME（建窗口前强制调色板）
+#endif
 
         const QString descriptionText = DApplication::translate(
                 "App.About",

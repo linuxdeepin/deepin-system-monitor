@@ -41,6 +41,13 @@ if (CMAKE_BUILD_TYPE STREQUAL "Release")
   add_definitions("-DQT_NO_DEBUG_OUTPUT")
 endif()
 
+# 顶层 CMakeLists 在 Debug 下全局加了 -DQT_NO_WARNING_OUTPUT（2022 年遗留），
+# Qt6 中该宏使 QLoggingCategoryMacroHolder<QtWarningMsg>::IsOutputEnabled == false，
+# 所有 qCWarning 被编译成空操作——UT 二进制继承后，断言告警输出的用例
+# （如 OnSettingItemChanged_UnknownKey_WarnsAndReturnsEarly）在产品逻辑正确时
+# 也必然失败。仅测试子树移除该宏，保留告警输出；生产构建不受影响。
+remove_definitions(-DQT_NO_WARNING_OUTPUT)
+
 configure_file(${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/environments.h.in ${CMAKE_CURRENT_BINARY_DIR}/environments.h @ONLY)
 
 include(CheckIncludeFiles)
@@ -97,6 +104,8 @@ set(HPP_GLOBAL
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_memory_monitor.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_network_monitor.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_disk_monitor.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_gpu_monitor.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_npu_monitor.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/smooth_curve_generator.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/settings.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/detailwidgetmanager.h
@@ -113,6 +122,8 @@ set(CPP_GLOBAL
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_memory_monitor.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_network_monitor.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_disk_monitor.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_gpu_monitor.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_npu_monitor.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/smooth_curve_generator.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/settings.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/detailwidgetmanager.cpp
@@ -191,6 +202,8 @@ set(HPP_MODEL
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/model_manager.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/accounts_info_model.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/user.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/gpu_info_model.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/npu_info_model.h
 )
 set(CPP_MODEL
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/system_service_table_model.cpp
@@ -211,6 +224,8 @@ set(CPP_MODEL
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/model_manager.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/accounts_info_model.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/user.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/gpu_info_model.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/npu_info_model.cpp
 )
 
 set(HPP_GUI
@@ -225,6 +240,9 @@ set(HPP_GUI
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/main_window.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/process_table_view.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/process_page_widget.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/performance_monitor_page.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/column_display_sync.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/system_monitor_settings.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/service_name_sub_input_dialog.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/system_service_table_view.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/system_service_page_widget.h
@@ -257,6 +275,12 @@ set(HPP_GUI
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/accounts_widget.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/onlineicon.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/user_list_view.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/gpu_detail_widget.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/npu_detail_widget.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/gpu_stat_view_widget.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/npu_stat_view_widget.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/gpu_summary_table.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/npu_summary_table.h
 )
 set(CPP_GUI
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/base/base_detail_item_delegate.cpp
@@ -270,6 +294,9 @@ set(CPP_GUI
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/main_window.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/system_service_page_widget.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/process_page_widget.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/performance_monitor_page.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/column_display_sync.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/system_monitor_settings.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/service_name_sub_input_dialog.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/process_table_view.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/dialog/error_dialog.cpp
@@ -302,6 +329,12 @@ set(CPP_GUI
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/accounts_widget.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/onlineicon.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/user_list_view.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/gpu_detail_widget.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/npu_detail_widget.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/gpu_stat_view_widget.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/npu_stat_view_widget.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/gpu_summary_table.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/npu_summary_table.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/dialog/settingsdialog.cpp
 )
 
@@ -396,6 +429,17 @@ set(HPP_SYSTEM
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/wireless.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/diskio_info.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/net_info.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/gpu_info.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/npu_info.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/hwmon_reader.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/i_device_data_provider.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/device_stat.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/data_provider_registry.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/sysfs_gpu_provider.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/sysfs_npu_provider.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/nvml_gpu_provider.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/pci_enumerate_provider.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/device_stat_merger.h
 )
 
 set(CPP_SYSTEM
@@ -425,6 +469,15 @@ set(CPP_SYSTEM
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/wireless.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/diskio_info.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/net_info.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/gpu_info.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/npu_info.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/hwmon_reader.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/data_provider_registry.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/sysfs_gpu_provider.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/sysfs_npu_provider.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/nvml_gpu_provider.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/pci_enumerate_provider.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/device_stat_merger.cpp
 )
 
 set(HPP_WM
@@ -638,11 +691,33 @@ list(APPEND UT_CPP
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_compact_memory_monitor.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_compact_network_monitor.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_compact_disk_monitor.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_compact_gpu_monitor.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_compact_npu_monitor.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_gpu_monitor.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_npu_monitor.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_network_monitor.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_smooth_curve_generator.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_chart_view_widget.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_toolbar.cpp)
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_toolbar.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_column_display_config.cpp)
 # --- end APPENDED block ------------------------------------------------------
+
+# --- APPENDED (性能监控页/列表显示 相关 gui UT 重纳入, no existing lines changed) ---
+# 以下 5 个 TU 此前被 V-6431 的 UT_LEGACY_EXCLUDE 整目录排除，长期未参与编译与
+# 运行（等于死代码），其中 4 个恰好覆盖性能监控页迁移直接涉及的类。本次逐类核实
+# Qt6 编译 + 运行全绿后重纳入：
+# - ut_main_window：页面栈改为 4 页（新增性能监控页）、详情跳转改落性能页、
+#   以及 Qt6 下 QTimer::singleShot 打桩失效导致恒假的 showEvent 用例已改写
+# - ut_process_page_widget：进程页移除左侧监控栏后的用例（编译即全绿）
+# - ut_system_service_table_view：实例名对话框用例改用 QDialog::exec 真实符号打桩
+# - ut_detail_view_stacked_widget：详情栈占位页/切换语义（编译即全绿）
+# - ut_systemprotectionsetting：设置卡片构建与配置变更分发（列选项静默忽略）
+list(APPEND UT_CPP
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_main_window.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_process_page_widget.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_system_service_table_view.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_detail_view_stacked_widget.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/dialog/ut_systemprotectionsetting.cpp)
 
 # --- APPENDED (V-T43 gui autotest re-include task, no existing lines changed) ----
 # 重纳入此前被 UT_LEGACY_EXCLUDE 排除的 gui 类测试 TU（逐类补齐后随本任务分支
@@ -797,6 +872,7 @@ list(APPEND UT_CPP
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_netif_item_view_widget.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_mem_stat_view_widget.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_cpu_summary_view_widget.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_cpu_detail_widget.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_user_list_view.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_service_name_sub_input_dialog.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/base/ut_base_header_view.cpp
@@ -807,6 +883,25 @@ list(APPEND UT_CPP
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_onlineicon.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_system_service_page_widget.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_block_dev_detail_view_widget.cpp)
+# --- end APPENDED block ------------------------------------------------------
+
+# --- APPENDED (Story-42987 monitor settings UT, no existing lines changed) ----
+# 新增监控设置/阈值参考线/采样频率相关 UT，此前被 UT_LEGACY_EXCLUDE 整目录排除，
+# 逐文件重纳入主测试目标。
+list(APPEND UT_CPP
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_monitor_settings.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/ut_system_monitor_sample_interval.cpp)
+# --- end APPENDED block ------------------------------------------------------
+
+# --- APPENDED (V-11463 GPU/NPU monitoring UT, no existing lines changed) ----
+# 新增 GPU/NPU 监控相关 UT：DataProvider 框架、Provider 实现、HwmonReader。
+# 所有新增 UT 文件针对 Qt6 编写，使用 #ifdef QT_DEBUG 路径的打桩 sysfs 数据。
+list(APPEND UT_CPP
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/provider/ut_device_stat_merger.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/provider/ut_data_provider_registry.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/provider/ut_sysfs_npu_provider.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/provider/ut_pci_enumerate_provider.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/ut_hwmon_reader.cpp)
 # --- end APPENDED block ------------------------------------------------------
 
 add_executable(${PROJECT_NAME_TEST}

@@ -106,8 +106,7 @@ TEST_F(BaseDetailViewWidgetTest, BaseDetailViewWidget_Construct_AppliesChildDefa
 
     // Act：构造函数已随 fixture 执行完毕
 
-    // Assert：对象名、布局与初始态全部按约定生效
-    EXPECT_EQ(m_tester->m_detailButton->objectName(), QString("DetailButton"));
+    // Assert：对象名、布局与初始态全部按约定生效（隐藏详情按钮已移除）
     EXPECT_EQ(m_tester->m_switchButton->objectName(), QString("SwitchButton"));
     EXPECT_EQ(m_tester->m_arrowButton->objectName(), QString("ArrowButton"));
     EXPECT_EQ(m_tester->m_centralLayout->contentsMargins(), QMargins(16, 10, 16, 16));
@@ -208,23 +207,17 @@ TEST_F(BaseDetailViewWidgetTest, UpdateWidgetGrometry_AfterResize_PositionsButto
     QFontMetrics titleFont(m_tester->m_titleFont);
     int arrowW = m_tester->m_arrowButton->width();
     int arrowH = m_tester->m_arrowButton->height();
-    int detailW = m_tester->m_detailButton->fontMetrics().horizontalAdvance(
-                      m_tester->m_detailButton->text())
-                  + 16;
-    int detailH = m_tester->m_detailButton->fontMetrics().height() + 4;
 
     // Act：resize 至新尺寸并显式触发布局（updateWidgetGrometry 由 detailFontChanged/
     // resizeEvent/showEvent 调用，对未显示子控件 resizeEvent 不保证派发）
     m_tester->resize(900, 600);
     m_tester->updateWidgetGrometry();
 
-    // Assert：箭头 x = 左边距 + 标题宽 + 6；详情按钮右对齐留 6px；切换钮在详情钮左侧 30px
+    // Assert：箭头 x = 左边距 + 标题宽 + 6；切换钮右对齐留 6px
     EXPECT_EQ(m_tester->m_arrowButton->x(), 16 + titleFont.horizontalAdvance("CPU") + 6);
     EXPECT_EQ(m_tester->m_arrowButton->y(), 10 + titleFont.height() / 2 - arrowH / 2);
-    EXPECT_EQ(m_tester->m_detailButton->width(), detailW);
-    EXPECT_EQ(m_tester->m_detailButton->x(), 900 - detailW - 6);
-    EXPECT_EQ(m_tester->m_detailButton->height(), detailH);
-    EXPECT_EQ(m_tester->m_switchButton->x(), m_tester->m_detailButton->x() - 30);
+    EXPECT_EQ(m_tester->m_switchButton->x(), 900 - m_tester->m_switchButton->width() - 6);
+    EXPECT_EQ(m_tester->m_switchButton->y(), 10 + titleFont.height() / 2 - m_tester->m_switchButton->height() / 2);
 }
 
 // ─────────────────────── paintEvent ───────────────────────

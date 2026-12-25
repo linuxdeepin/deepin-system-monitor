@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2021 Uniontech Software Technology Co.,Ltd.
+// Copyright (C) 2019-2026 ~ 2021 Uniontech Software Technology Co.,Ltd.
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -30,6 +30,9 @@ protected:
 public slots:
     void fontChanged(const QFont &font);
     void onModelUpdate();
+    void setThresholdVisible(bool visible);
+    void setMaxDataCount(int count);
+    void setThresholdValue(int value);
 
 private:
     void updateWidgetGeometry();

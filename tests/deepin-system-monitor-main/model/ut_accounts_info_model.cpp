@@ -43,9 +43,17 @@ bool stub_file_exists_true(const QString &)
     return true;
 }
 
-// 打桩 QProcess 启动接口：吞掉进程拉起动作（首参为隐式 this）
-void stub_proc_start_nop(QProcess *, const QString &, const QStringList &, QIODevice::OpenMode)
+// 打桩 QProcess 启动接口：只记录、绝不真正拉起（首参为隐式 this）。
+// 记录 program/args 供用例断言真实调用参数。
+static int s_procStartCalls = 0;
+static QString s_procStartProgram;
+static QStringList s_procStartArgs;
+void stub_proc_start_record(QProcess *, const QString &program, const QStringList &args,
+                            QIODevice::OpenMode)
 {
+    ++s_procStartCalls;
+    s_procStartProgram = program;
+    s_procStartArgs = args;
 }
 
 // 打桩 QProcess::waitForFinished：立即返回成功
@@ -417,7 +425,7 @@ TEST_F(UT_AccountsInfoModel, LogoutByUserName_PkillMissing_ReturnsFalse)
     Stub stub;
     stub.set((bool (*)(const QString &))ADDR(QFile, exists), stub_file_exists_pkexec_only);
     stub.set((void (QProcess::*)(const QString &, const QStringList &, QIODevice::OpenMode))
-             ADDR(QProcess, start), stub_proc_start_nop);
+             ADDR(QProcess, start), stub_proc_start_record);
     // Act: 登出 other
     bool done = m_tester->LogoutByUserName("other");
     // Assert: pkill 缺失分支返回 false
@@ -433,12 +441,33 @@ TEST_F(UT_AccountsInfoModel, LogoutByUserName_ToolsReady_LaunchesStubbedProcess)
     Stub stub;
     stub.set((bool (*)(const QString &))ADDR(QFile, exists), stub_file_exists_true);
     stub.set((void (QProcess::*)(const QString &, const QStringList &, QIODevice::OpenMode))
-             ADDR(QProcess, start), stub_proc_start_nop);
+             ADDR(QProcess, start), stub_proc_start_record);
     stub.set(ADDR(QProcess, waitForFinished), stub_proc_waitForFinished_true);
+
+    // 前置守卫（必须）：stub.h 是机器码级补丁，Qt6 下部分成员函数重载无法拦截。
+    // 若 QProcess::start 未被拦截，本用例会真的执行
+    //   pkexec /usr/bin/pkill -u other
+    // → 拉起 polkit 认证弹窗，认证通过后按 root 杀掉目标用户全部进程
+    // （在开发者桌面会话里跑全量 UT 会直接打掉终端，已在 PMS 记录）。
+    // 用无害的 /bin/true 做探针：桩生效则探针被吞掉（只记计数，不启动进程），
+    // 桩失效则真的执行 /bin/true（无害），此时跳过用例而不是继续。
+    s_procStartCalls = 0;
+    {
+        QProcess probe;
+        probe.start(QStringLiteral("/bin/true"), {});
+    }
+    if (s_procStartCalls == 0) {
+        GTEST_SKIP() << "QProcess::start 打桩在本平台失效，跳过以免真实拉起 pkexec/pkill";
+    }
+
     // Act: 登出 other
     bool done = m_tester->LogoutByUserName("other");
-    // Assert: 完整登出路径成功
+
+    // Assert: 完整登出路径成功，且拉起的是 pkexec + pkill -u <user>
     EXPECT_TRUE(done);
+    EXPECT_EQ(s_procStartProgram, QStringLiteral("/usr/bin/pkexec"));
+    EXPECT_TRUE(s_procStartArgs.contains(QStringLiteral("-u")));
+    EXPECT_TRUE(s_procStartArgs.contains(QStringLiteral("other")));
     EXPECT_EQ(access_private_field::AccountsInfoModelm_sessionList(*m_tester).size(), 1);
 }
 

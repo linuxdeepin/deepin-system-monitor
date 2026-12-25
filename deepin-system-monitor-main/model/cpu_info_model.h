@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -71,6 +71,7 @@ public:
     QString osType() const;
     QString osVersion() const;
     QString uptime() const;
+    double cpuTemperature() const;
 
     SysInfo *sysInfo();
     CPUSet *cpuSet();

@@ -90,12 +90,32 @@ set(HPP_GLOBAL
     compact_memory_monitor.h
     compact_network_monitor.h
     compact_disk_monitor.h
+    compact_gpu_monitor.h
+    compact_npu_monitor.h
     smooth_curve_generator.h
     settings.h
     detailwidgetmanager.h
     logger.h
     ddlog.h
 )
+# 静态截图钩子（调试/验证用，DM_SHOT_* 环境变量门控，见 tool/shot_hook.h）
+option(ENABLE_SHOT_HOOK "Enable env-gated static screenshot hook (debug/verification only)" OFF)
+# Release/MinSizeRel 构建（包括 debian/rules 的 -DCMAKE_BUILD_TYPE=Release）
+# 一律不编入调试钩子，避免绕过单实例/环境变量跳转等调试入口进入发行包
+if(ENABLE_SHOT_HOOK AND CMAKE_BUILD_TYPE MATCHES "^(Release|MinSizeRel|RelWithDebInfo)$")
+    message(WARNING "ENABLE_SHOT_HOOK is ignored for CMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}; "
+                    "use a Debug build for screenshot hooks")
+    set(ENABLE_SHOT_HOOK OFF)
+endif()
+set(SHOT_HOOK_SRC "")
+set(SHOT_HOOK_HDR "")
+if(ENABLE_SHOT_HOOK)
+    message(STATUS "Static screenshot hook enabled (debug build only)")
+    add_definitions(-DENABLE_SHOT_HOOK)
+    set(SHOT_HOOK_SRC tool/shot_hook.cpp)
+    set(SHOT_HOOK_HDR tool/shot_hook.h)
+endif()
+
 set(CPP_GLOBAL
     main.cpp
     application.cpp
@@ -106,6 +126,8 @@ set(CPP_GLOBAL
     compact_memory_monitor.cpp
     compact_network_monitor.cpp
     compact_disk_monitor.cpp
+    compact_gpu_monitor.cpp
+    compact_npu_monitor.cpp
     smooth_curve_generator.cpp
     settings.cpp
     detailwidgetmanager.cpp
@@ -180,7 +202,8 @@ set(HPP_MODEL
     model/model_manager.h
     model/accounts_info_model.h
     model/user.h
-
+    model/gpu_info_model.h
+    model/npu_info_model.h
 )
 set(CPP_MODEL
     model/system_service_table_model.cpp
@@ -201,6 +224,8 @@ set(CPP_MODEL
     model/model_manager.cpp
     model/accounts_info_model.cpp
     model/user.cpp
+    model/gpu_info_model.cpp
+    model/npu_info_model.cpp
 )
 
 set(HPP_GUI
@@ -215,6 +240,9 @@ set(HPP_GUI
     gui/main_window.h
     gui/process_table_view.h
     gui/process_page_widget.h
+    gui/performance_monitor_page.h
+    gui/column_display_sync.h
+    gui/system_monitor_settings.h
     gui/service_name_sub_input_dialog.h
     gui/system_service_table_view.h
     gui/system_service_page_widget.h
@@ -248,6 +276,12 @@ set(HPP_GUI
     gui/accounts_widget.h
     gui/onlineicon.h
     gui/user_list_view.h
+    gui/gpu_detail_widget.h
+    gui/npu_detail_widget.h
+    gui/gpu_stat_view_widget.h
+    gui/npu_stat_view_widget.h
+    gui/gpu_summary_table.h
+    gui/npu_summary_table.h
 )
 set(CPP_GUI
     gui/base/base_detail_item_delegate.cpp
@@ -261,6 +295,9 @@ set(CPP_GUI
     gui/main_window.cpp
     gui/system_service_page_widget.cpp
     gui/process_page_widget.cpp
+    gui/performance_monitor_page.cpp
+    gui/column_display_sync.cpp
+    gui/system_monitor_settings.cpp
     gui/service_name_sub_input_dialog.cpp
     gui/process_table_view.cpp
     gui/dialog/error_dialog.cpp
@@ -295,6 +332,12 @@ set(CPP_GUI
     gui/accounts_widget.cpp
     gui/onlineicon.cpp
     gui/user_list_view.cpp
+    gui/gpu_detail_widget.cpp
+    gui/npu_detail_widget.cpp
+    gui/gpu_stat_view_widget.cpp
+    gui/npu_stat_view_widget.cpp
+    gui/gpu_summary_table.cpp
+    gui/npu_summary_table.cpp
 )
 
 set(HPP_PROCESS
@@ -377,6 +420,17 @@ set(HPP_SYSTEM
     system/wireless.h
     system/diskio_info.h
     system/net_info.h
+    system/gpu_info.h
+    system/npu_info.h
+    system/hwmon_reader.h
+    system/provider/i_device_data_provider.h
+    system/provider/device_stat.h
+    system/provider/data_provider_registry.h
+    system/provider/sysfs_gpu_provider.h
+    system/provider/sysfs_npu_provider.h
+    system/provider/nvml_gpu_provider.h
+    system/provider/pci_enumerate_provider.h
+    system/provider/device_stat_merger.h
 )
 set(CPP_SYSTEM
     system/system_monitor.cpp
@@ -405,6 +459,15 @@ set(CPP_SYSTEM
     system/wireless.cpp
     system/diskio_info.cpp
     system/net_info.cpp
+    system/gpu_info.cpp
+    system/npu_info.cpp
+    system/hwmon_reader.cpp
+    system/provider/data_provider_registry.cpp
+    system/provider/sysfs_gpu_provider.cpp
+    system/provider/sysfs_npu_provider.cpp
+    system/provider/nvml_gpu_provider.cpp
+    system/provider/pci_enumerate_provider.cpp
+    system/provider/device_stat_merger.cpp
 )
 
 set(HPP_WM
@@ -520,6 +583,7 @@ set(LSCPU_INCLUDE
 set(APP_HPP
     ${CMAKE_HOME_DIRECTORY}/config.h
     ${HPP_GLOBAL}
+    ${SHOT_HOOK_HDR}
     ${HPP_COMMON}
     ${HPP_DBUS}
     ${HPP_MODEL}
@@ -532,6 +596,7 @@ set(APP_HPP
 )
 set(APP_CPP
     ${CPP_GLOBAL}
+    ${SHOT_HOOK_SRC}
     ${CPP_COMMON}
     ${CPP_DBUS}
     ${CPP_MODEL}
