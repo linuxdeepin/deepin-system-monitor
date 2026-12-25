@@ -104,6 +104,8 @@ set(HPP_GLOBAL
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_memory_monitor.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_network_monitor.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_disk_monitor.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_gpu_monitor.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_npu_monitor.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/smooth_curve_generator.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/settings.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/detailwidgetmanager.h
@@ -120,6 +122,8 @@ set(CPP_GLOBAL
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_memory_monitor.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_network_monitor.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_disk_monitor.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_gpu_monitor.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_npu_monitor.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/smooth_curve_generator.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/settings.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/detailwidgetmanager.cpp
@@ -198,6 +202,8 @@ set(HPP_MODEL
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/model_manager.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/accounts_info_model.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/user.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/gpu_info_model.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/npu_info_model.h
 )
 set(CPP_MODEL
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/system_service_table_model.cpp
@@ -218,6 +224,8 @@ set(CPP_MODEL
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/model_manager.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/accounts_info_model.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/user.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/gpu_info_model.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/model/npu_info_model.cpp
 )
 
 set(HPP_GUI
@@ -267,6 +275,12 @@ set(HPP_GUI
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/accounts_widget.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/onlineicon.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/user_list_view.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/gpu_detail_widget.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/npu_detail_widget.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/gpu_stat_view_widget.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/npu_stat_view_widget.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/gpu_summary_table.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/npu_summary_table.h
 )
 set(CPP_GUI
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/base/base_detail_item_delegate.cpp
@@ -315,6 +329,12 @@ set(CPP_GUI
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/accounts_widget.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/onlineicon.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/user_list_view.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/gpu_detail_widget.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/npu_detail_widget.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/gpu_stat_view_widget.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/npu_stat_view_widget.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/gpu_summary_table.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/npu_summary_table.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/dialog/settingsdialog.cpp
 )
 
@@ -409,6 +429,17 @@ set(HPP_SYSTEM
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/wireless.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/diskio_info.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/net_info.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/gpu_info.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/npu_info.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/hwmon_reader.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/i_device_data_provider.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/device_stat.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/data_provider_registry.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/sysfs_gpu_provider.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/sysfs_npu_provider.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/nvml_gpu_provider.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/pci_enumerate_provider.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/device_stat_merger.h
 )
 
 set(CPP_SYSTEM
@@ -438,6 +469,15 @@ set(CPP_SYSTEM
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/wireless.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/diskio_info.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/net_info.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/gpu_info.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/npu_info.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/hwmon_reader.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/data_provider_registry.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/sysfs_gpu_provider.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/sysfs_npu_provider.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/nvml_gpu_provider.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/pci_enumerate_provider.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/device_stat_merger.cpp
 )
 
 set(HPP_WM
@@ -651,6 +691,10 @@ list(APPEND UT_CPP
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_compact_memory_monitor.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_compact_network_monitor.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_compact_disk_monitor.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_compact_gpu_monitor.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_compact_npu_monitor.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_gpu_monitor.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_npu_monitor.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_network_monitor.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_smooth_curve_generator.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_chart_view_widget.cpp
@@ -847,6 +891,17 @@ list(APPEND UT_CPP
 list(APPEND UT_CPP
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_monitor_settings.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/ut_system_monitor_sample_interval.cpp)
+# --- end APPENDED block ------------------------------------------------------
+
+# --- APPENDED (V-11463 GPU/NPU monitoring UT, no existing lines changed) ----
+# 新增 GPU/NPU 监控相关 UT：DataProvider 框架、Provider 实现、HwmonReader。
+# 所有新增 UT 文件针对 Qt6 编写，使用 #ifdef QT_DEBUG 路径的打桩 sysfs 数据。
+list(APPEND UT_CPP
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/provider/ut_device_stat_merger.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/provider/ut_data_provider_registry.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/provider/ut_sysfs_npu_provider.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/provider/ut_pci_enumerate_provider.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/ut_hwmon_reader.cpp)
 # --- end APPENDED block ------------------------------------------------------
 
 add_executable(${PROJECT_NAME_TEST}

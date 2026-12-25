@@ -9,6 +9,8 @@
 #include <QWidget>
 #include <QVariant>
 #include <QPainterPath>
+#include <QPixmap>
+#include <QByteArray>
 
 class ChartViewWidget : public QWidget
 {
@@ -36,9 +38,20 @@ public:
     void setThresholdValue(int value);
     void setThresholdVisible(bool visible);
 
+    void setCrosshairEnabled(bool enabled);
+    void setPaused(bool paused);
+    void setZoomEnabled(bool enabled);
+    QByteArray exportCsv() const;
+    QPixmap exportPng() const;
+    void setDataInvalid(int dataIndex);
+
 protected:
     void paintEvent(QPaintEvent *);
     void resizeEvent(QResizeEvent *event);
+    void mouseMoveEvent(QMouseEvent *event) Q_DECL_OVERRIDE;
+    void mousePressEvent(QMouseEvent *event) Q_DECL_OVERRIDE;
+    void mouseReleaseEvent(QMouseEvent *event) Q_DECL_OVERRIDE;
+    void leaveEvent(QEvent *event) Q_DECL_OVERRIDE;
 
 private slots:
     void changeFont(const QFont &font);
@@ -80,6 +93,19 @@ private:
     bool m_thresholdVisible = false;
 
     ChartViewTypes m_viewType = ChartViewTypes::MEM_CHART;  // 图表界面类型
+
+    bool m_crosshairEnabled = false;
+    bool m_paused = false;
+    bool m_zoomEnabled = false;
+    int m_crosshairX = -1;
+    int m_crosshairY = -1;
+    bool m_data1Invalid = false;
+    bool m_data2Invalid = false;
+    double m_zoomFactor = 1.0;
+    int m_zoomStart = 0;
+    int m_zoomEnd = 0;
+    bool m_dragging = false;
+    int m_dragStartX = 0;
 };
 
 #endif // CHART_VIEW_WIDGET_H

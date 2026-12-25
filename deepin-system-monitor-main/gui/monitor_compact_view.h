@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -14,6 +14,8 @@ class CompactCpuMonitor;
 class CompactMemoryMonitor;
 class CompactNetworkMonitor;
 class CompactDiskMonitor;
+class CompactGpuMonitor;
+class CompactNpuMonitor;
 
 /**
  * @brief Compact view frame
@@ -53,6 +55,8 @@ private:
     CompactNetworkMonitor *m_networkMonitor {};
     // Compact disk view instance
     CompactDiskMonitor *m_diskMonitor {};
+    CompactGpuMonitor *m_gpuMonitor {};
+    CompactNpuMonitor *m_npuMonitor {};
 };
 
 #endif  // MONITOR_COMPACT_VIEW_H

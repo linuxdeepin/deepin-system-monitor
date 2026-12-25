@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -24,7 +24,7 @@ CPUSummaryTableModel::~CPUSummaryTableModel()
 void CPUSummaryTableModel::onModelUpdated()
 {
     qCDebug(app) << "CPUSummaryTableModel::onModelUpdated";
-    QAbstractTableModel::dataChanged(index(0, 0), index(9, 1));
+    QAbstractTableModel::dataChanged(index(0, 0), index(rowCount(QModelIndex()) - 1, columnCount(QModelIndex()) - 1));
 }
 
 CPUDetailSummaryTable::CPUDetailSummaryTable(CPUInfoModel *dataModel, QWidget *parent)
