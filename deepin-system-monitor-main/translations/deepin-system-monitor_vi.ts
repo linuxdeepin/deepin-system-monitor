@@ -1,6 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
-<TS version="2.1" language="vi">
+<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="vi">
 <context>
     <name>App.About</name>
     <message>
@@ -17,12 +15,7 @@
 </context>
 <context>
     <name>BaseDetailViewWidget</name>
-    <message>
-        <location filename="../gui/base/base_detail_view_widget.cpp" line="29"/>
-        <source>Hide details</source>
-        <translation>Ẩn chi tiết</translation>
-    </message>
-    <message>
+<message>
         <location filename="../gui/base/base_detail_view_widget.cpp" line="40"/>
         <location filename="../gui/base/base_detail_view_widget.cpp" line="52"/>
         <source>Overall utilization</source>
@@ -75,17 +68,17 @@
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="93"/>
         <source>Frequency</source>
-        <translation></translation>
+        <translation>Tần số</translation>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="98"/>
         <source>Max frequency</source>
-        <translation>Frequency</translation>
+        <translation>Tần số</translation>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="100"/>
         <source>Average frequency</source>
-        <translation></translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="104"/>
@@ -168,7 +161,7 @@
     <message>
         <location filename="../gui/accounts_widget.cpp" line="310"/>
         <source>Cancel</source>
-        <translation>Hủy bỏ</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -186,22 +179,6 @@
         <location filename="../gui/system_service_table_view.cpp" line="476"/>
         <source>No search results</source>
         <translation>Không tìm thấy kết quả</translation>
-    </message>
-</context>
-<context>
-    <name>CompactCpuMonitor</name>
-    <message>
-        <location filename="../compact_cpu_monitor.cpp" line="89"/>
-        <source>Details</source>
-        <translation>Chi tiết</translation>
-    </message>
-</context>
-<context>
-    <name>CpuMonitor</name>
-    <message>
-        <location filename="../cpu_monitor.cpp" line="72"/>
-        <source>Details</source>
-        <translation>Chi tiết</translation>
     </message>
 </context>
 <context>
@@ -668,7 +645,7 @@ Bạn có chắc chắn muốn tiếp tục không?
     <message>
         <location filename="../gui/accounts_widget.cpp" line="311"/>
         <source>Logout</source>
-        <translation>Đăng xuất</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1238,37 +1215,37 @@ Bạn có chắc chắn muốn tiếp tục không?
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="10"/>
         <source>Settings</source>
-        <translation type="unfinished">Cài đặt</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="11"/>
         <source>System Protection</source>
-        <translation>Bảo vệ hệ thống</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="12"/>
         <source>Show warnings when the usage exceeds the thresholds</source>
-        <translation>Hiển thị cảnh báo khi sử dụng vượt ngưỡng</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="13"/>
         <source>CPU warning threshold (%)</source>
-        <translation>Ngưỡng cảnh báo CPU (%)</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="14"/>
         <source>Memory warning threshold (%)</source>
-        <translation>Ngưỡng cảnh báo bộ nhớ (%)</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="15"/>
         <source>Warning interval (min)</source>
-        <translation>Khoảng thời gian cảnh báo (phút)</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="16"/>
         <source>Notifications</source>
-        <translation>Thông báo</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1276,12 +1253,12 @@ Bạn có chắc chắn muốn tiếp tục không?
     <message>
         <location filename="../service/service_manager.cpp" line="342"/>
         <source>Failed to set service startup type</source>
-        <translation>Không thể thiết lập loại khởi động dịch vụ</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../service/service_manager.cpp" line="408"/>
         <source>Error: Failed to set service startup type due to the crashed sub process.</source>
-        <translation>Lỗi: Không thể thiết lập loại khởi động dịch vụ do quá trình con bị hỏng.</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1291,17 +1268,17 @@ Bạn có chắc chắn muốn tiếp tục không?
         <location filename="../gui/system_service_table_view.cpp" line="224"/>
         <location filename="../gui/system_service_table_view.cpp" line="292"/>
         <source>Service instance name</source>
-        <translation>Tên thực thể dịch vụ</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/service_name_sub_input_dialog.cpp" line="38"/>
         <source>OK</source>
-        <translation type="unfinished">OK</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/service_name_sub_input_dialog.cpp" line="39"/>
         <source>Cancel</source>
-        <translation>Hủy bỏ</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1333,17 +1310,17 @@ Bạn có chắc chắn muốn tiếp tục không?
     <message>
         <location filename="../gui/system_service_table_view.cpp" line="558"/>
         <source>Auto</source>
-        <translation type="unfinished">Tự động</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/system_service_table_view.cpp" line="559"/>
         <source>Manual</source>
-        <translation type="unfinished">Tay</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/system_service_table_view.cpp" line="557"/>
         <source>Startup type</source>
-        <translation>Loại khởi động</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
