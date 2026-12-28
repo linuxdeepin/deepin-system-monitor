@@ -1,6 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
-<TS version="2.1" language="sq">
+<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="sq">
 <context>
     <name>App.About</name>
     <message>
@@ -17,12 +15,7 @@
 </context>
 <context>
     <name>BaseDetailViewWidget</name>
-    <message>
-        <location filename="../gui/base/base_detail_view_widget.cpp" line="29"/>
-        <source>Hide details</source>
-        <translation>Fshihi hollësitë</translation>
-    </message>
-    <message>
+<message>
         <location filename="../gui/base/base_detail_view_widget.cpp" line="40"/>
         <location filename="../gui/base/base_detail_view_widget.cpp" line="52"/>
         <source>Overall utilization</source>
@@ -75,17 +68,17 @@
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="93"/>
         <source>Frequency</source>
-        <translation></translation>
+        <translation>Frekuencë</translation>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="98"/>
         <source>Max frequency</source>
-        <translation>Frequency</translation>
+        <translation>Frekuencë</translation>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="100"/>
         <source>Average frequency</source>
-        <translation></translation>
+        <translation>Frekuencë mesatare</translation>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="104"/>
@@ -168,7 +161,7 @@
     <message>
         <location filename="../gui/accounts_widget.cpp" line="310"/>
         <source>Cancel</source>
-        <translation type="unfinished">Anuloje</translation>
+        <translation>Anuloje</translation>
     </message>
 </context>
 <context>
@@ -186,22 +179,6 @@
         <location filename="../gui/system_service_table_view.cpp" line="476"/>
         <source>No search results</source>
         <translation>S’ka përfundime kërkimi</translation>
-    </message>
-</context>
-<context>
-    <name>CompactCpuMonitor</name>
-    <message>
-        <location filename="../compact_cpu_monitor.cpp" line="89"/>
-        <source>Details</source>
-        <translation>Hollësi</translation>
-    </message>
-</context>
-<context>
-    <name>CpuMonitor</name>
-    <message>
-        <location filename="../cpu_monitor.cpp" line="72"/>
-        <source>Details</source>
-        <translation>Hollësi</translation>
     </message>
 </context>
 <context>
@@ -262,7 +239,7 @@
     <message>
         <location filename="../dbus/dbus_common.h" line="153"/>
         <source>merged</source>
-        <translation>përdorur</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="154"/>
@@ -323,7 +300,7 @@
     <message>
         <location filename="../dbus/dbus_common.h" line="280"/>
         <source>enabled-runtime</source>
-        <translation>aktualizuar-dyndimë</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="281"/>
@@ -346,7 +323,7 @@
     <message>
         <location filename="../dbus/dbus_common.h" line="219"/>
         <source>start-pre</source>
-        <translation>përpara-lëshjes</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="221"/>
@@ -356,7 +333,7 @@
     <message>
         <location filename="../dbus/dbus_common.h" line="223"/>
         <source>start-post</source>
-        <translation>përfundimtare-lëshjes</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="225"/>
@@ -366,7 +343,7 @@
     <message>
         <location filename="../dbus/dbus_common.h" line="227"/>
         <source>exited</source>
-        <translation>i iku</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="229"/>
@@ -381,32 +358,32 @@
     <message>
         <location filename="../dbus/dbus_common.h" line="233"/>
         <source>stop-watchdog</source>
-        <translation>stop-watchdog</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="235"/>
         <source>stop-sigterm</source>
-        <translation>stop-sigterm</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="237"/>
         <source>stop-sigkill</source>
-        <translation>stop-sigkill</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="239"/>
         <source>stop-post</source>
-        <translation>përfundimtare-stop</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="241"/>
         <source>final-sigterm</source>
-        <translation>final-sigterm</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="243"/>
         <source>final-sigkill</source>
-        <translation>final-sigkill</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="245"/>
@@ -458,22 +435,22 @@
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="73"/>
         <source>Shared</source>
-        <translation>Jukshtuar</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="75"/>
         <source>Cached</source>
-        <translation>Shpenzuar</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="79"/>
         <source>Buffers</source>
-        <translation>Buffëra</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="81"/>
         <source>Cached swap</source>
-        <translation>Shpenzim shpenzuar</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="85"/>
@@ -488,12 +465,12 @@
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="91"/>
         <source>Dirty</source>
-        <translation>Zëra</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="93"/>
         <source>Mapped</source>
-        <translation>Mapuar</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="97"/>
@@ -508,7 +485,7 @@
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="103"/>
         <source>Slab</source>
-        <translation>Slab</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -551,7 +528,7 @@
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="90"/>
         <source>Reads merged/s</source>
-        <translation>Lidhjejë e kuptuar/s</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="94"/>
@@ -561,12 +538,12 @@
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="96"/>
         <source>Writes completed </source>
-        <translation>Shkruar i përfunduar</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="100"/>
         <source>Writes merged</source>
-        <translation>Shkrimet lidhura</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="102"/>
@@ -581,7 +558,7 @@
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="108"/>
         <source>Writes merged/s</source>
-        <translation>Shkrimet lidhura/s</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -663,7 +640,7 @@ Jeni i sigurt se doni të vazhdohet?</translation>
     <message>
         <location filename="../gui/accounts_widget.cpp" line="311"/>
         <source>Logout</source>
-        <translation type="unfinished"></translation>
+        <translation>Dalje</translation>
     </message>
 </context>
 <context>
@@ -698,17 +675,17 @@ Jeni i sigurt se doni të vazhdohet?</translation>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="157"/>
         <source>Broadcast:</source>
-        <translation>Transmisioni i publikë:</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="159"/>
         <source>Prefixlen:</source>
-        <translation>Prefixlen:</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="159"/>
         <source>Scope:</source>
-        <translation>Krahësia:</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -746,7 +723,7 @@ Jeni i sigurt se doni të vazhdohet?</translation>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="328"/>
         <source>Bandwidth</source>
-        <translation>Kohësia</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="333"/>
@@ -771,12 +748,12 @@ Jeni i sigurt se doni të vazhdohet?</translation>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="353"/>
         <source>RX overruns</source>
-        <translation>RX overruns</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="358"/>
         <source>RX frame</source>
-        <translation>RAM frame</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="363"/>
@@ -796,7 +773,7 @@ Jeni i sigurt se doni të vazhdohet?</translation>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="383"/>
         <source>TX overruns</source>
-        <translation>TX overruns</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="388"/>
@@ -818,7 +795,7 @@ Jeni i sigurt se doni të vazhdohet?</translation>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="378"/>
         <source>TX dropped</source>
-        <translation>TX dropped</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1205,7 +1182,7 @@ Jeni i sigurt se doni të vazhdohet?</translation>
     <message>
         <location filename="../model/process_table_model.h" line="36"/>
         <source>Nice</source>
-        <translation>Nice</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../model/process_table_model.h" line="38"/>
@@ -1376,12 +1353,12 @@ Jeni i sigurt se doni të vazhdohet?</translation>
     <message>
         <location filename="../model/system_service_table_model.h" line="21"/>
         <source>Start State</source>
-        <translation>Përlancëzimi i pozicionit</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../model/system_service_table_model.h" line="25"/>
         <source>Start Tactic</source>
-        <translation>Metoda e përlancëzimit</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
