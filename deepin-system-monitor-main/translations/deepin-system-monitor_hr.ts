@@ -1,6 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
-<TS version="2.1" language="hr">
+<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="hr">
 <context>
     <name>App.About</name>
     <message>
@@ -17,22 +15,17 @@
 </context>
 <context>
     <name>BaseDetailViewWidget</name>
-    <message>
-        <location filename="../gui/base/base_detail_view_widget.cpp" line="29"/>
-        <source>Hide details</source>
-        <translation>Sakrij pojedinosti</translation>
-    </message>
-    <message>
+<message>
         <location filename="../gui/base/base_detail_view_widget.cpp" line="40"/>
         <location filename="../gui/base/base_detail_view_widget.cpp" line="52"/>
         <source>Overall utilization</source>
-        <translation> Ukupna iskorištenost</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/base/base_detail_view_widget.cpp" line="43"/>
         <location filename="../gui/base/base_detail_view_widget.cpp" line="54"/>
         <source>Individual utilization</source>
-        <translation> Individualna iskorištenost</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -70,37 +63,37 @@
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="91"/>
         <source>Utilization</source>
-        <translation> Iskorištenost</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="93"/>
         <source>Frequency</source>
-        <translation></translation>
+        <translation>Frekvencija</translation>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="98"/>
         <source>Max frequency</source>
-        <translation>Frequency</translation>
+        <translation>Frekvencija</translation>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="100"/>
         <source>Average frequency</source>
-        <translation></translation>
+        <translation>Prosječna frekvencija</translation>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="104"/>
         <source>Up time</source>
-        <translation> Vrijeme pokretanja</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="106"/>
         <source>Sockets</source>
-        <translation> Socketi</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="110"/>
         <source>Logical processors</source>
-        <translation> Logički procesori</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="112"/>
@@ -110,32 +103,32 @@
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="116"/>
         <source>L1i cache</source>
-        <translation> L1i cache</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="118"/>
         <source>L1d cache</source>
-        <translation> L1d cache</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="122"/>
         <source>L2 cache</source>
-        <translation> L2 cache</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="124"/>
         <source>L3 cache</source>
-        <translation> L3 cache</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="128"/>
         <source>Load average</source>
-        <translation> Prosečna opterećenost</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="130"/>
         <source>File descriptors</source>
-        <translation> Datotečni opisnici</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="134"/>
@@ -145,12 +138,12 @@
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="136"/>
         <source>Threads</source>
-        <translation> Niti</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="140"/>
         <source>Host name</source>
-        <translation> Ime hosta</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="142"/>
@@ -168,7 +161,7 @@
     <message>
         <location filename="../gui/accounts_widget.cpp" line="310"/>
         <source>Cancel</source>
-        <translation type="unfinished">Otkaži</translation>
+        <translation>Otkaži</translation>
     </message>
 </context>
 <context>
@@ -186,22 +179,6 @@
         <location filename="../gui/system_service_table_view.cpp" line="476"/>
         <source>No search results</source>
         <translation>Nema rezultata pretrage</translation>
-    </message>
-</context>
-<context>
-    <name>CompactCpuMonitor</name>
-    <message>
-        <location filename="../compact_cpu_monitor.cpp" line="89"/>
-        <source>Details</source>
-        <translation>Pojedinosti</translation>
-    </message>
-</context>
-<context>
-    <name>CpuMonitor</name>
-    <message>
-        <location filename="../cpu_monitor.cpp" line="72"/>
-        <source>Details</source>
-        <translation>Pojedinosti</translation>
     </message>
 </context>
 <context>
@@ -242,7 +219,7 @@
     <message>
         <location filename="../dbus/dbus_common.h" line="146"/>
         <source>stub</source>
-        <translation> stub</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="149"/>
@@ -262,12 +239,12 @@
     <message>
         <location filename="../dbus/dbus_common.h" line="153"/>
         <source>merged</source>
-        <translation> merged</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="154"/>
         <source>masked</source>
-        <translation> masked</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="147"/>
@@ -308,12 +285,12 @@
     <message>
         <location filename="../dbus/dbus_common.h" line="276"/>
         <source>static</source>
-        <translation> statički</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="277"/>
         <source>transient</source>
-        <translation> privremeni</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="278"/>
@@ -323,17 +300,17 @@
     <message>
         <location filename="../dbus/dbus_common.h" line="280"/>
         <source>enabled-runtime</source>
-        <translation> omogućen u vremenskom trenutku</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="281"/>
         <source>masked</source>
-        <translation> masked</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="283"/>
         <source>generated</source>
-        <translation> generirano</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -341,12 +318,12 @@
     <message>
         <location filename="../dbus/dbus_common.h" line="217"/>
         <source>dead</source>
-        <translation> mrtav</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="219"/>
         <source>start-pre</source>
-        <translation> početak pre</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="221"/>
@@ -356,17 +333,17 @@
     <message>
         <location filename="../dbus/dbus_common.h" line="223"/>
         <source>start-post</source>
-        <translation> početak poslije</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="225"/>
         <source>running</source>
-        <translation> pokretni</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="227"/>
         <source>exited</source>
-        <translation> izlazni</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="229"/>
@@ -381,32 +358,32 @@
     <message>
         <location filename="../dbus/dbus_common.h" line="233"/>
         <source>stop-watchdog</source>
-        <translation> zaustavi watchdog</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="235"/>
         <source>stop-sigterm</source>
-        <translation> zaustavi sigterm</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="237"/>
         <source>stop-sigkill</source>
-        <translation> zaustavi sigkill</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="239"/>
         <source>stop-post</source>
-        <translation>zausti</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="241"/>
         <source>final-sigterm</source>
-        <translation>završeno sa sigterm</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="243"/>
         <source>final-sigkill</source>
-        <translation>završeno sa sigkill</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="245"/>
@@ -416,7 +393,7 @@
     <message>
         <location filename="../dbus/dbus_common.h" line="247"/>
         <source>auto-restart</source>
-        <translation>automatski ponovni pokret</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -430,17 +407,17 @@
     <message>
         <location filename="../dbus/dbusalarmnotify.cpp" line="39"/>
         <source>Your CPU usage is higher than %1%!</source>
-        <translation>Vaša upotreba procesora je viša od %1%!</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbusalarmnotify.cpp" line="51"/>
         <source>Your memory usage is higher than %1%!</source>
-        <translation>Vaša upotreba memorije je viša od %1%!</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbusalarmnotify.cpp" line="71"/>
         <source>View</source>
-        <translation type="unfinished">Pogled</translation>
+        <translation>Pogled</translation>
     </message>
 </context>
 <context>
@@ -448,7 +425,7 @@
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="67"/>
         <source>Used</source>
-        <translation>Korišteno</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="69"/>
@@ -458,22 +435,22 @@
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="73"/>
         <source>Shared</source>
-        <translation>Dijeljeno</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="75"/>
         <source>Cached</source>
-        <translation>U cache</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="79"/>
         <source>Buffers</source>
-        <translation>Bufferi</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="81"/>
         <source>Cached swap</source>
-        <translation>U cache swap</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="85"/>
@@ -483,17 +460,17 @@
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="87"/>
         <source>Inactive</source>
-        <translation>Neaktivno</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="91"/>
         <source>Dirty</source>
-        <translation>Začinjeno</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="93"/>
         <source>Mapped</source>
-        <translation>Mapirano</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="97"/>
@@ -508,7 +485,7 @@
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="103"/>
         <source>Slab</source>
-        <translation>Slab</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -536,52 +513,52 @@
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="82"/>
         <source>Sectors read</source>
-        <translation>Sektori pročitani</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="84"/>
         <source>Reads/s</source>
-        <translation>Pročitano/s</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="88"/>
         <source>Sectors read/s</source>
-        <translation>Pročitani sektor/s</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="90"/>
         <source>Reads merged/s</source>
-        <translation>Spajanje pročitanih/s</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="94"/>
         <source>Sectors written</source>
-        <translation>Sektori napisani</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="96"/>
         <source>Writes completed </source>
-        <translation>Napisano</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="100"/>
         <source>Writes merged</source>
-        <translation>Spajanje napisanih</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="102"/>
         <source>Writes/s</source>
-        <translation>Napisano/s</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="106"/>
         <source>Sectors written/s</source>
-        <translation>Napisani sektor/s</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="108"/>
         <source>Writes merged/s</source>
-        <translation>Spajanje napisanih/s</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -649,7 +626,7 @@ Jeste li sigurni da želite nastaviti?</translation>
         <location filename="../gui/process_table_view.cpp" line="388"/>
         <source>Force End</source>
         <comment>button</comment>
-        <translation>Prisilno završavanje</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/process_table_view.cpp" line="180"/>
@@ -663,7 +640,7 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../gui/accounts_widget.cpp" line="311"/>
         <source>Logout</source>
-        <translation>Odjava</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -693,22 +670,22 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="157"/>
         <source>Netmask:</source>
-        <translation>Maska mreže:</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="157"/>
         <source>Broadcast:</source>
-        <translation>Rasprostranjenje:</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="159"/>
         <source>Prefixlen:</source>
-        <translation>Дужина префикса:</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="159"/>
         <source>Scope:</source>
-        <translation>Обим:</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -736,7 +713,7 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="317"/>
         <source>Noise level</source>
-        <translation>Ниво шума</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="323"/>
@@ -746,62 +723,62 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="328"/>
         <source>Bandwidth</source>
-        <translation>Пропустна способност</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="333"/>
         <source>RX packets</source>
-        <translation>Пакети RX</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="338"/>
         <source>RX bytes</source>
-        <translation>Бајтеви RX</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="343"/>
         <source>RX errors</source>
-        <translation>Грешке RX</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="348"/>
         <source>RX dropped</source>
-        <translation>RX изгубљено</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="353"/>
         <source>RX overruns</source>
-        <translation>RX превише учитани</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="358"/>
         <source>RX frame</source>
-        <translation>RX фрејм</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="363"/>
         <source>TX packets</source>
-        <translation>Пакети TX</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="368"/>
         <source>TX bytes</source>
-        <translation>Бајтеви TX</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="373"/>
         <source>TX errors</source>
-        <translation>Грешке TX</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="383"/>
         <source>TX overruns</source>
-        <translation>TX превише учитани</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="388"/>
         <source>TX carrier</source>
-        <translation>TX носач</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="267"/>
@@ -818,7 +795,7 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="378"/>
         <source>TX dropped</source>
-        <translation>TX изгубљено</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -844,7 +821,7 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../gui/xwin_kill_preview_background_widget.cpp" line="152"/>
         <source>Click the application you want to end</source>
-        <translation>Кликните на прикључену прилику коју желите да зауставите</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -861,7 +838,7 @@ Jeste li sigurni da želite nastaviti?</translation>
         <location filename="../gui/netif_item_view_widget.cpp" line="95"/>
         <location filename="../gui/netif_item_view_widget.cpp" line="121"/>
         <source>Receive</source>
-        <translation>Прими</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -878,12 +855,12 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../compact_disk_monitor.cpp" line="153"/>
         <source>Disk read</source>
-        <translation>Читање диска</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../compact_disk_monitor.cpp" line="154"/>
         <source>Disk write</source>
-        <translation>Писање диска</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../compact_memory_monitor.cpp" line="191"/>
@@ -941,7 +918,7 @@ Jeste li sigurni da želite nastaviti?</translation>
         <location filename="../gui/netif_item_view_widget.cpp" line="104"/>
         <location filename="../gui/netif_item_view_widget.cpp" line="130"/>
         <source>Send</source>
-        <translation>Пошаљи</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_detail_view_widget.cpp" line="21"/>
@@ -955,7 +932,7 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../gui/process_page_widget.cpp" line="67"/>
         <source>Loading</source>
-        <translation>Учитавање</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1010,7 +987,7 @@ Jeste li sigurni da želite nastaviti?</translation>
         <location filename="../process/process_db.cpp" line="156"/>
         <location filename="../process/process_db.cpp" line="196"/>
         <source>Failed to change process priority</source>
-        <translation>Неуспешно промољење приоритета процеса</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1041,12 +1018,12 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../process/process_db.cpp" line="270"/>
         <source>Failed to resume process</source>
-        <translation>Неуспешно поновно покретање процеса</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../process/process_db.cpp" line="273"/>
         <source>Failed to kill process</source>
-        <translation>Неуспешно заустављање процеса</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../process/process_db.cpp" line="276"/>
@@ -1056,7 +1033,7 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../process/process_db.cpp" line="337"/>
         <source>Failed in sending signal to process</source>
-        <translation>Неуспешно пошаљиње сигнала процесу</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../process/process_db.cpp" line="264"/>
@@ -1069,7 +1046,7 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../gui/process_page_widget.cpp" line="58"/>
         <source>(%1 applications and %2 processes are running)</source>
-        <translation>(%1 прилика и %2 процеса се покреће)</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1089,7 +1066,7 @@ Jeste li sigurni da želite nastaviti?</translation>
         <location filename="../process/process_name.cpp" line="99"/>
         <location filename="../process/process_name.cpp" line="104"/>
         <source>Tray</source>
-        <translation>Tray</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1121,7 +1098,7 @@ Jeste li sigurni da želite nastaviti?</translation>
         <location filename="../common/common.cpp" line="89"/>
         <location filename="../gui/process_table_view.cpp" line="691"/>
         <source>Kill process</source>
-        <translation>Убаци процес</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/process_table_view.cpp" line="627"/>
@@ -1175,12 +1152,12 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../model/process_table_model.h" line="32"/>
         <source>Disk write</source>
-        <translation>Писање диска</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../model/process_table_model.h" line="30"/>
         <source>Disk read</source>
-        <translation>Čitanje diska</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../model/process_table_model.h" line="28"/>
@@ -1205,7 +1182,7 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../model/process_table_model.h" line="36"/>
         <source>Nice</source>
-        <translation>Nice</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../model/process_table_model.h" line="38"/>
@@ -1238,27 +1215,27 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="11"/>
         <source>System Protection</source>
-        <translation>Sustavna zaštita</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="12"/>
         <source>Show warnings when the usage exceeds the thresholds</source>
-        <translation>Prikaži upozorenja kada se korištenje premaši pragove</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="13"/>
         <source>CPU warning threshold (%)</source>
-        <translation>Prag upozorenja za procesor (%)</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="14"/>
         <source>Memory warning threshold (%)</source>
-        <translation>Prag upozorenja za memoriju (%)</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="15"/>
         <source>Warning interval (min)</source>
-        <translation>Interval upozorenja (min)</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="16"/>
@@ -1271,12 +1248,12 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../service/service_manager.cpp" line="342"/>
         <source>Failed to set service startup type</source>
-        <translation>Nije uspješno postavljen tip pokretanja usluge</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../service/service_manager.cpp" line="408"/>
         <source>Error: Failed to set service startup type due to the crashed sub process.</source>
-        <translation>Greška: Nije uspješno postavljen tip pokretanja usluge zbog prekida sub procesa.</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1286,7 +1263,7 @@ Jeste li sigurni da želite nastaviti?</translation>
         <location filename="../gui/system_service_table_view.cpp" line="224"/>
         <location filename="../gui/system_service_table_view.cpp" line="292"/>
         <source>Service instance name</source>
-        <translation>Naziv instance usluge</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/service_name_sub_input_dialog.cpp" line="38"/>
@@ -1338,7 +1315,7 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../gui/system_service_table_view.cpp" line="557"/>
         <source>Startup type</source>
-        <translation>Tip pokretanja</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1356,7 +1333,7 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../model/system_service_table_model.h" line="23"/>
         <source>Sub</source>
-        <translation>Pod</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../model/system_service_table_model.h" line="30"/>
@@ -1371,17 +1348,17 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../model/system_service_table_model.h" line="27"/>
         <source>Startup Type</source>
-        <translation>Tip pokretanja</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../model/system_service_table_model.h" line="21"/>
         <source>Start State</source>
-        <translation>Stanje pokretanja</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../model/system_service_table_model.h" line="25"/>
         <source>Start Tactic</source>
-        <translation>Taktika pokretanja</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1394,13 +1371,13 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../gui/dialog/systemprotectionsetting.cpp" line="165"/>
         <source>(Modifiable)</source>
-        <translation>(Promjenjivo)</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/systemprotectionsetting.cpp" line="278"/>
         <location filename="../gui/dialog/systemprotectionsetting.cpp" line="387"/>
         <source>Range: %1-%2</source>
-        <translation>Opseg: %1-%2</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1419,7 +1396,7 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../gui/main_window.cpp" line="150"/>
         <source>Compact</source>
-        <translation>Kompaktan</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/main_window.cpp" line="142"/>
@@ -1459,7 +1436,7 @@ Jeste li sigurni da želite nastaviti?</translation>
         <location filename="../gui/main_window.cpp" line="245"/>
         <location filename="../gui/toolbar.cpp" line="60"/>
         <source>Users</source>
-        <translation>Korisnici</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1467,7 +1444,7 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../gui/accounts_widget.cpp" line="102"/>
         <source>Edit account information</source>
-        <translation>Uredi informacije o računu</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1475,12 +1452,12 @@ Jeste li sigurni da želite nastaviti?</translation>
     <message>
         <location filename="../gui/accounts_widget.cpp" line="152"/>
         <source>Administrator</source>
-        <translation>Administrator</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/accounts_widget.cpp" line="152"/>
         <source>Standard User</source>
-        <translation>Standardni korisnik</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 </TS>
