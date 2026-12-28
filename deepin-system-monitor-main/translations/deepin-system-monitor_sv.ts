@@ -5,7 +5,7 @@
         <location filename="../main.cpp" line="101"/>
         <location filename="../main.cpp" line="105"/>
         <source>System Monitor</source>
-        <translation>Systemövervakning</translation>
+        <translation>Systemövervakaren</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="91"/>
@@ -685,7 +685,7 @@ Vill du fortsätta?</translation>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="159"/>
         <source>Scope:</source>
-        <translation>Omfång:</translation>
+        <translation>Område:</translation>
     </message>
 </context>
 <context>
@@ -795,7 +795,7 @@ Vill du fortsätta?</translation>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="378"/>
         <source>TX dropped</source>
-        <translation>TX-tappade</translation>
+        <translation>Borttappade TX-paket</translation>
     </message>
 </context>
 <context>
@@ -1182,7 +1182,7 @@ Vill du fortsätta?</translation>
     <message>
         <location filename="../model/process_table_model.h" line="36"/>
         <source>Nice</source>
-        <translation>Nice</translation>
+        <translation>Nice-värde</translation>
     </message>
     <message>
         <location filename="../model/process_table_model.h" line="38"/>
