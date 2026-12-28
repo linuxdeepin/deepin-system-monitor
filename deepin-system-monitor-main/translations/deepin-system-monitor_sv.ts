@@ -128,7 +128,7 @@
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="130"/>
         <source>File descriptors</source>
-        <translation>Filbeskrivare</translation>
+        <translation>Fildeskriptorer</translation>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="134"/>
@@ -778,7 +778,7 @@ Vill du fortsätta?</translation>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="388"/>
         <source>TX carrier</source>
-        <translation>TX-bärare</translation>
+        <translation>TX-bärarfel</translation>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="267"/>
@@ -1066,7 +1066,7 @@ Vill du fortsätta?</translation>
         <location filename="../process/process_name.cpp" line="99"/>
         <location filename="../process/process_name.cpp" line="104"/>
         <source>Tray</source>
-        <translation>Systemfält</translation>
+        <translation>Systembricka</translation>
     </message>
 </context>
 <context>
