@@ -1,6 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
-<TS version="2.1" language="he">
+<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="he">
 <context>
     <name>App.About</name>
     <message>
@@ -17,22 +15,17 @@
 </context>
 <context>
     <name>BaseDetailViewWidget</name>
-    <message>
-        <location filename="../gui/base/base_detail_view_widget.cpp" line="29"/>
-        <source>Hide details</source>
-        <translation>הצגת פרטים</translation>
-    </message>
-    <message>
+<message>
         <location filename="../gui/base/base_detail_view_widget.cpp" line="40"/>
         <location filename="../gui/base/base_detail_view_widget.cpp" line="52"/>
         <source>Overall utilization</source>
-        <translation>שימוש כללי</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/base/base_detail_view_widget.cpp" line="43"/>
         <location filename="../gui/base/base_detail_view_widget.cpp" line="54"/>
         <source>Individual utilization</source>
-        <translation>שימוש אישי</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -40,12 +33,12 @@
     <message>
         <location filename="../gui/block_dev_item_widget.cpp" line="154"/>
         <source>Read</source>
-        <translation>קריאה</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_item_widget.cpp" line="158"/>
         <source>Write</source>
-        <translation>כתיבה</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -54,7 +47,7 @@
         <location filename="../gui/cpu_detail_widget.cpp" line="168"/>
         <location filename="../gui/cpu_detail_widget.cpp" line="285"/>
         <source>60 seconds</source>
-        <translation>שעתיים</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -62,7 +55,7 @@
     <message>
         <location filename="../model/cpu_info_model.cpp" line="49"/>
         <source>%1 days %2 hours %3 minutes</source>
-        <translation>%1 ימים %2 שעות %3 דקות</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -70,97 +63,97 @@
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="91"/>
         <source>Utilization</source>
-        <translation>שימוש</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="93"/>
         <source>Frequency</source>
-        <translation></translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="98"/>
         <source>Max frequency</source>
-        <translation>Frequency</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="100"/>
         <source>Average frequency</source>
-        <translation></translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="104"/>
         <source>Up time</source>
-        <translation>זמן הפעלה</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="106"/>
         <source>Sockets</source>
-        <translation>סוקטים</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="110"/>
         <source>Logical processors</source>
-        <translation>מעבדים לוגיים</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="112"/>
         <source>Virtualization</source>
-        <translation>הידרציה</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="116"/>
         <source>L1i cache</source>
-        <translation>סניף L1i</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="118"/>
         <source>L1d cache</source>
-        <translation>סניף L1d</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="122"/>
         <source>L2 cache</source>
-        <translation>סניף L2</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="124"/>
         <source>L3 cache</source>
-        <translation>סניף L3</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="128"/>
         <source>Load average</source>
-        <translation>معدل עומס</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="130"/>
         <source>File descriptors</source>
-        <translation>מפרטים קבצים</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="134"/>
         <source>Processes</source>
-        <translation>กระบวนות</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="136"/>
         <source>Threads</source>
-        <translation>תreads</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="140"/>
         <source>Host name</source>
-        <translation>שם המארח</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="142"/>
         <source>OS type</source>
-        <translation>סוג מערכת הפעלה</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="146"/>
         <source>Version</source>
-        <translation>גרסה</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -168,7 +161,7 @@
     <message>
         <location filename="../gui/accounts_widget.cpp" line="310"/>
         <source>Cancel</source>
-        <translation type="unfinished">ביטול</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -176,7 +169,7 @@
     <message>
         <location filename="../gui/chart_view_widget.cpp" line="321"/>
         <source>60 seconds</source>
-        <translation>פרטים</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -186,22 +179,6 @@
         <location filename="../gui/system_service_table_view.cpp" line="476"/>
         <source>No search results</source>
         <translation>,No תוצאות לחיפוש</translation>
-    </message>
-</context>
-<context>
-    <name>CompactCpuMonitor</name>
-    <message>
-        <location filename="../compact_cpu_monitor.cpp" line="89"/>
-        <source>Details</source>
-        <translation>אזהרה</translation>
-    </message>
-</context>
-<context>
-    <name>CpuMonitor</name>
-    <message>
-        <location filename="../cpu_monitor.cpp" line="72"/>
-        <source>Details</source>
-        <translation>שימוש במעבד שלך גבוה יותר מ-%1%!</translation>
     </message>
 </context>
 <context>
@@ -425,22 +402,22 @@
         <location filename="../dbus/dbusalarmnotify.cpp" line="38"/>
         <location filename="../dbus/dbusalarmnotify.cpp" line="50"/>
         <source>Warning</source>
-        <translation>שימוש הזיכרון שלך גבוה יותר מ-%1%!</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbusalarmnotify.cpp" line="39"/>
         <source>Your CPU usage is higher than %1%!</source>
-        <translation>שימוש שלך ב-CPU גבוה יותר מ-%1%!</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbusalarmnotify.cpp" line="51"/>
         <source>Your memory usage is higher than %1%!</source>
-        <translation>שימוש שלך הזיכרון גבוה יותר מ-%1%!</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbusalarmnotify.cpp" line="71"/>
         <source>View</source>
-        <translation type="unfinished">הצג</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -448,67 +425,67 @@
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="67"/>
         <source>Used</source>
-        <translation>נעשה שימוש בו</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="69"/>
         <source>Available</source>
-        <translation>متاح</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="73"/>
         <source>Shared</source>
-        <translation>נشارك</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="75"/>
         <source>Cached</source>
-        <translation>נמחק</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="79"/>
         <source>Buffers</source>
-        <translation>бу퍼ס</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="81"/>
         <source>Cached swap</source>
-        <translation>החלפת זיכרון מוסתר</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="85"/>
         <source>Active</source>
-        <translation type="unfinished">פעיל</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="87"/>
         <source>Inactive</source>
-        <translation>לא פעיל</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="91"/>
         <source>Dirty</source>
-        <translation>בצורה לא נכונה</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="93"/>
         <source>Mapped</source>
-        <translation>מופה</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="97"/>
         <source>Total swap</source>
-        <translation>החלפת זיכרון כללית</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="99"/>
         <source>Free swap</source>
-        <translation>החלפת זיכרון פנימית</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="103"/>
         <source>Slab</source>
-        <translation>שבל</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -516,72 +493,72 @@
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="70"/>
         <source>Model</source>
-        <translation>מודל</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="72"/>
         <source>Read speed</source>
-        <translation>מהירות קריאה</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="76"/>
         <source>Write speed</source>
-        <translation>מהירות כתיבה</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="78"/>
         <source>Capacity</source>
-        <translation>קיבולת</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="82"/>
         <source>Sectors read</source>
-        <translation>שכבות נקראו</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="84"/>
         <source>Reads/s</source>
-        <translation>reads/s</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="88"/>
         <source>Sectors read/s</source>
-        <translation>שכבות נקראו/שעתיים</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="90"/>
         <source>Reads merged/s</source>
-        <translation>reads merged/s</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="94"/>
         <source>Sectors written</source>
-        <translation>שכבות נכתבו</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="96"/>
         <source>Writes completed </source>
-        <translation>כתובות שהושלמו</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="100"/>
         <source>Writes merged</source>
-        <translation>כתובות מותאמות</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="102"/>
         <source>Writes/s</source>
-        <translation>writes/s</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="106"/>
         <source>Sectors written/s</source>
-        <translation>שכבות נכתבו/שעתיים</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="108"/>
         <source>Writes merged/s</source>
-        <translation>writes merged/s</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -590,7 +567,7 @@
         <location filename="../gui/dialog/error_dialog.cpp" line="73"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">אישור</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -652,13 +629,13 @@ Are you sure you want to continue?</source>
         <location filename="../gui/process_table_view.cpp" line="388"/>
         <source>Force End</source>
         <comment>button</comment>
-        <translation>סיום מוחלט</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/process_table_view.cpp" line="180"/>
         <source>End</source>
         <comment>button</comment>
-        <translation>סיום</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -666,7 +643,7 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../gui/accounts_widget.cpp" line="311"/>
         <source>Logout</source>
-        <translation>יציאה</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -674,7 +651,7 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../gui/main_window.cpp" line="181"/>
         <source>Settings</source>
-        <translation>הגדרות</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -682,7 +659,7 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../gui/mem_stat_view_widget.cpp" line="52"/>
         <source>Size</source>
-        <translation>גודל</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -691,27 +668,27 @@ Are you sure you want to continue?</source>
         <location filename="../gui/netif_summary_view_widget.h" line="157"/>
         <location filename="../gui/netif_summary_view_widget.h" line="159"/>
         <source>IP address:</source>
-        <translation>כתובת IP:</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="157"/>
         <source>Netmask:</source>
-        <translation>מסך רשת:</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="157"/>
         <source>Broadcast:</source>
-        <translation>שידור:</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="159"/>
         <source>Prefixlen:</source>
-        <translation>طول תחומיית IPv6:</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="159"/>
         <source>Scope:</source>
-        <translation>תחום:</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -719,109 +696,109 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="293"/>
         <source>Connection type</source>
-        <translation>סוג חיבור</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="301"/>
         <source>ESSID</source>
-        <translation>ESSID</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="307"/>
         <source>Link quality</source>
-        <translation>คุณภาพสาย</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="312"/>
         <source>Signal strength</source>
-        <translation>กำลังสัญญาณ</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="317"/>
         <source>Noise level</source>
-        <translation>ระดับเสียงรบกวน</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="323"/>
         <source>MAC</source>
-        <translation>MAC</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="328"/>
         <source>Bandwidth</source>
-        <translation>ขีดความสามารถในการส่งข้อมูล</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="333"/>
         <source>RX packets</source>
-        <translation>แพ็กเก็ต RX</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="338"/>
         <source>RX bytes</source>
-        <translation>ไบต์ RX</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="343"/>
         <source>RX errors</source>
-        <translation>ข้อผิดพลาด RX</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="348"/>
         <source>RX dropped</source>
-        <translation>แพ็กเก็ต RX ที่ถูกทิ้ง</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="353"/>
         <source>RX overruns</source>
-        <translation>RX overruns</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="358"/>
         <source>RX frame</source>
-        <translation>เฟรม RX</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="363"/>
         <source>TX packets</source>
-        <translation>แพ็กเก็ต TX</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="368"/>
         <source>TX bytes</source>
-        <translation>ไบต์ TX</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="373"/>
         <source>TX errors</source>
-        <translation>ข้อผิดพลาด TX</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="383"/>
         <source>TX overruns</source>
-        <translation>TX overruns</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="388"/>
         <source>TX carrier</source>
-        <translation>TX carrier</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="267"/>
         <location filename="../gui/netif_summary_view_widget.h" line="269"/>
         <source>IPv4</source>
-        <translation>IPv4</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="282"/>
         <location filename="../gui/netif_summary_view_widget.h" line="284"/>
         <source>IPv6</source>
-        <translation>IPv6</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="378"/>
         <source>TX dropped</source>
-        <translation>แพ็กเก็ต TX ที่ถูกทิ้ง</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -864,7 +841,7 @@ Are you sure you want to continue?</source>
         <location filename="../gui/netif_item_view_widget.cpp" line="95"/>
         <location filename="../gui/netif_item_view_widget.cpp" line="121"/>
         <source>Receive</source>
-        <translation>קבלה</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -944,13 +921,13 @@ Are you sure you want to continue?</source>
         <location filename="../gui/netif_item_view_widget.cpp" line="104"/>
         <location filename="../gui/netif_item_view_widget.cpp" line="130"/>
         <source>Send</source>
-        <translation>שליחה</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_detail_view_widget.cpp" line="21"/>
         <location filename="../gui/detail_view_stacked_widget.cpp" line="185"/>
         <source>Disks</source>
-        <translation>דיסקים</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -958,7 +935,7 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../gui/process_page_widget.cpp" line="67"/>
         <source>Loading</source>
-        <translation>טוען</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1155,7 +1132,7 @@ Are you sure you want to continue?</source>
         <location filename="../gui/process_table_view.cpp" line="1087"/>
         <source>Change</source>
         <comment>button</comment>
-        <translation>לְשַׁקֵּל</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1236,37 +1213,37 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="10"/>
         <source>Settings</source>
-        <translation>הגדרות</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="11"/>
         <source>System Protection</source>
-        <translation>הגנה 시스템</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="12"/>
         <source>Show warnings when the usage exceeds the thresholds</source>
-        <translation>הצגת 경고ים כאשר השימוש מتجاوز את הסף</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="13"/>
         <source>CPU warning threshold (%)</source>
-        <translation>סף 경고 ל-CPU (%)</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="14"/>
         <source>Memory warning threshold (%)</source>
-        <translation>סף 경告 זיכרון (%)</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="15"/>
         <source>Warning interval (min)</source>
-        <translation>תקופת 경고 (דקות)</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="16"/>
         <source>Notifications</source>
-        <translation>התראות</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1379,12 +1356,12 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../model/system_service_table_model.h" line="21"/>
         <source>Start State</source>
-        <translation>מצב הפעלה</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../model/system_service_table_model.h" line="25"/>
         <source>Start Tactic</source>
-        <translation>רמאות הפעלה</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1392,18 +1369,18 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../gui/dialog/systemprotectionsetting.cpp" line="132"/>
         <source>Settings</source>
-        <translation>הגדרות</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/systemprotectionsetting.cpp" line="165"/>
         <source>(Modifiable)</source>
-        <translation>(قابل לעריכה)</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/systemprotectionsetting.cpp" line="278"/>
         <location filename="../gui/dialog/systemprotectionsetting.cpp" line="387"/>
         <source>Range: %1-%2</source>
-        <translation>טווח: %1-%2</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1462,7 +1439,7 @@ Are you sure you want to continue?</source>
         <location filename="../gui/main_window.cpp" line="245"/>
         <location filename="../gui/toolbar.cpp" line="60"/>
         <source>Users</source>
-        <translation>משתמשים</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1470,7 +1447,7 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../gui/accounts_widget.cpp" line="102"/>
         <source>Edit account information</source>
-        <translation>ערוך מידע החשבון</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1478,12 +1455,12 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../gui/accounts_widget.cpp" line="152"/>
         <source>Administrator</source>
-        <translation>מנהל</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/accounts_widget.cpp" line="152"/>
         <source>Standard User</source>
-        <translation>משתמש סטנדרטי</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 </TS>
