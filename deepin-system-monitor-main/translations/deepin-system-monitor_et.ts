@@ -1,6 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
-<TS version="2.1" language="et">
+<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="et">
 <context>
     <name>App.About</name>
     <message>
@@ -17,12 +15,7 @@
 </context>
 <context>
     <name>BaseDetailViewWidget</name>
-    <message>
-        <location filename="../gui/base/base_detail_view_widget.cpp" line="29"/>
-        <source>Hide details</source>
-        <translation>Peida detailid</translation>
-    </message>
-    <message>
+<message>
         <location filename="../gui/base/base_detail_view_widget.cpp" line="40"/>
         <location filename="../gui/base/base_detail_view_widget.cpp" line="52"/>
         <source>Overall utilization</source>
@@ -75,17 +68,17 @@
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="93"/>
         <source>Frequency</source>
-        <translation></translation>
+        <translation>Kohustus</translation>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="98"/>
         <source>Max frequency</source>
-        <translation>Frequency</translation>
+        <translation>Kohustus</translation>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="100"/>
         <source>Average frequency</source>
-        <translation></translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="104"/>
@@ -168,7 +161,7 @@
     <message>
         <location filename="../gui/accounts_widget.cpp" line="310"/>
         <source>Cancel</source>
-        <translation>Tühista</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -186,22 +179,6 @@
         <location filename="../gui/system_service_table_view.cpp" line="476"/>
         <source>No search results</source>
         <translation>Otsimisel ei leitud tulemusi</translation>
-    </message>
-</context>
-<context>
-    <name>CompactCpuMonitor</name>
-    <message>
-        <location filename="../compact_cpu_monitor.cpp" line="89"/>
-        <source>Details</source>
-        <translation>Lisainfo</translation>
-    </message>
-</context>
-<context>
-    <name>CpuMonitor</name>
-    <message>
-        <location filename="../cpu_monitor.cpp" line="72"/>
-        <source>Details</source>
-        <translation>Lisainfo</translation>
     </message>
 </context>
 <context>
@@ -665,7 +642,7 @@ Püüad otsesult jatuda?</translation>
     <message>
         <location filename="../gui/accounts_widget.cpp" line="311"/>
         <source>Logout</source>
-        <translation>Logi välja</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -748,79 +725,79 @@ Püüad otsesult jatuda?</translation>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="328"/>
         <source>Bandwidth</source>
-        <translation>Bandwidth</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="333"/>
         <source>RX packets</source>
-        <translation>Sisepakettide arv</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="338"/>
         <source>RX bytes</source>
-        <translation>Sisepakettide suurus</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="343"/>
         <source>RX errors</source>
-        <translation>Sisepakettide vigad</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="348"/>
         <source>RX dropped</source>
-        <translation>Sisepakettide kaotus</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="353"/>
         <source>RX overruns</source>
-        <translation>Sisepakettide ületused</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="358"/>
         <source>RX frame</source>
-        <translation>Sisepakettide raam</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="363"/>
         <source>TX packets</source>
-        <translation>Väljapakettide arv</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="368"/>
         <source>TX bytes</source>
-        <translation>Väljapakettide suurus</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="373"/>
         <source>TX errors</source>
-        <translation>Väljapakettide vigad</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="383"/>
         <source>TX overruns</source>
-        <translation>Väljapakettide ületused</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="388"/>
         <source>TX carrier</source>
-        <translation>Väljapakettide kandja</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="267"/>
         <location filename="../gui/netif_summary_view_widget.h" line="269"/>
         <source>IPv4</source>
-        <translation>IPv4</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="282"/>
         <location filename="../gui/netif_summary_view_widget.h" line="284"/>
         <source>IPv6</source>
-        <translation>IPv6</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="378"/>
         <source>TX dropped</source>
-        <translation>Väljapakettide kaotus</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -828,17 +805,17 @@ Püüad otsesult jatuda?</translation>
     <message>
         <location filename="../gui/process_attribute_dialog.cpp" line="143"/>
         <source>Command line</source>
-        <translation>Käsuread</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/process_attribute_dialog.cpp" line="148"/>
         <source>Start time</source>
-        <translation>Alustamise aeg</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/process_attribute_dialog.cpp" line="138"/>
         <source>Name</source>
-        <translation type="unfinished">Nimi</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -846,7 +823,7 @@ Püüad otsesult jatuda?</translation>
     <message>
         <location filename="../gui/xwin_kill_preview_background_widget.cpp" line="152"/>
         <source>Click the application you want to end</source>
-        <translation>Klõpsa siin saabuvale rakendusele, mida soovid lõpeta</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -857,13 +834,13 @@ Püüad otsesult jatuda?</translation>
         <location filename="../gui/mem_stat_view_widget.cpp" line="107"/>
         <location filename="../memory_monitor.cpp" line="177"/>
         <source>Memory</source>
-        <translation type="unfinished">Muist</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/netif_item_view_widget.cpp" line="95"/>
         <location filename="../gui/netif_item_view_widget.cpp" line="121"/>
         <source>Receive</source>
-        <translation>Saama</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -875,23 +852,23 @@ Püüad otsesult jatuda?</translation>
         <location filename="../gui/cpu_detail_widget.cpp" line="371"/>
         <location filename="../gui/detail_view_stacked_widget.cpp" line="182"/>
         <source>CPU</source>
-        <translation type="unfinished">CPU</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../compact_disk_monitor.cpp" line="153"/>
         <source>Disk read</source>
-        <translation type="unfinished">Plaaditele lugemine</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../compact_disk_monitor.cpp" line="154"/>
         <source>Disk write</source>
-        <translation type="unfinished">Plaaditele kirjutamine</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../compact_memory_monitor.cpp" line="191"/>
         <location filename="../memory_monitor.cpp" line="203"/>
         <source>Memory</source>
-        <translation type="unfinished">Muist</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../compact_memory_monitor.cpp" line="203"/>
