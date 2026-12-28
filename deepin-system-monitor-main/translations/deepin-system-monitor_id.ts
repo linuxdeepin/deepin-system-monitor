@@ -1,6 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
-<TS version="2.1" language="id">
+<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="id">
 <context>
     <name>App.About</name>
     <message>
@@ -17,22 +15,17 @@
 </context>
 <context>
     <name>BaseDetailViewWidget</name>
-    <message>
-        <location filename="../gui/base/base_detail_view_widget.cpp" line="29"/>
-        <source>Hide details</source>
-        <translation>Sembunyikan detail</translation>
-    </message>
-    <message>
+<message>
         <location filename="../gui/base/base_detail_view_widget.cpp" line="40"/>
         <location filename="../gui/base/base_detail_view_widget.cpp" line="52"/>
         <source>Overall utilization</source>
-        <translation>Penggunaan secara keseluruhan</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/base/base_detail_view_widget.cpp" line="43"/>
         <location filename="../gui/base/base_detail_view_widget.cpp" line="54"/>
         <source>Individual utilization</source>
-        <translation>Penggunaan per individu</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -75,22 +68,22 @@
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="93"/>
         <source>Frequency</source>
-        <translation></translation>
+        <translation>Frekuensi</translation>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="98"/>
         <source>Max frequency</source>
-        <translation>Frequency</translation>
+        <translation>Frekuensi</translation>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="100"/>
         <source>Average frequency</source>
-        <translation></translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="104"/>
         <source>Up time</source>
-        <translation>Waktu aktif</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="106"/>
@@ -168,7 +161,7 @@
     <message>
         <location filename="../gui/accounts_widget.cpp" line="310"/>
         <source>Cancel</source>
-        <translation type="unfinished">Batalkan</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -186,22 +179,6 @@
         <location filename="../gui/system_service_table_view.cpp" line="476"/>
         <source>No search results</source>
         <translation>Tidak ada hasil pencarian</translation>
-    </message>
-</context>
-<context>
-    <name>CompactCpuMonitor</name>
-    <message>
-        <location filename="../compact_cpu_monitor.cpp" line="89"/>
-        <source>Details</source>
-        <translation>Detail</translation>
-    </message>
-</context>
-<context>
-    <name>CpuMonitor</name>
-    <message>
-        <location filename="../cpu_monitor.cpp" line="72"/>
-        <source>Details</source>
-        <translation>Detail</translation>
     </message>
 </context>
 <context>
@@ -267,7 +244,7 @@
     <message>
         <location filename="../dbus/dbus_common.h" line="154"/>
         <source>masked</source>
-        <translation>tersembunyi</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="147"/>
@@ -323,17 +300,17 @@
     <message>
         <location filename="../dbus/dbus_common.h" line="280"/>
         <source>enabled-runtime</source>
-        <translation>diaktifkan-pada-waktu-kerja</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="281"/>
         <source>masked</source>
-        <translation>tersembunyi</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbus_common.h" line="283"/>
         <source>generated</source>
-        <translation>dihasilkan</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -425,22 +402,22 @@
         <location filename="../dbus/dbusalarmnotify.cpp" line="38"/>
         <location filename="../dbus/dbusalarmnotify.cpp" line="50"/>
         <source>Warning</source>
-        <translation>Peringatan</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbusalarmnotify.cpp" line="39"/>
         <source>Your CPU usage is higher than %1%!</source>
-        <translation>Penggunaan CPU Anda melebihi %1%!</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbusalarmnotify.cpp" line="51"/>
         <source>Your memory usage is higher than %1%!</source>
-        <translation>Penggunaan memori Anda melebihi %1%!</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../dbus/dbusalarmnotify.cpp" line="71"/>
         <source>View</source>
-        <translation type="unfinished">Lihat</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -463,17 +440,17 @@
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="75"/>
         <source>Cached</source>
-        <translation>Ditahan</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="79"/>
         <source>Buffers</source>
-        <translation>Buffer</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="81"/>
         <source>Cached swap</source>
-        <translation>Ditahan pertukaran</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/mem_summary_view_widget.cpp" line="85"/>
@@ -561,12 +538,12 @@
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="96"/>
         <source>Writes completed </source>
-        <translation>Tulisan selesai </translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="100"/>
         <source>Writes merged</source>
-        <translation>Tulisan digabungkan</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="102"/>
@@ -663,7 +640,7 @@ Apakah anda yakin ingin melanjutkan?</translation>
     <message>
         <location filename="../gui/accounts_widget.cpp" line="311"/>
         <source>Logout</source>
-        <translation>Keluar</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -671,7 +648,7 @@ Apakah anda yakin ingin melanjutkan?</translation>
     <message>
         <location filename="../gui/main_window.cpp" line="181"/>
         <source>Settings</source>
-        <translation>Pengaturan</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -955,7 +932,7 @@ Apakah anda yakin ingin melanjutkan?</translation>
     <message>
         <location filename="../gui/process_page_widget.cpp" line="67"/>
         <source>Loading</source>
-        <translation>Memuat</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1215,7 +1192,7 @@ Apakah anda yakin ingin melanjutkan?</translation>
     <message>
         <location filename="../model/process_table_model.h" line="23"/>
         <source>Shared memory</source>
-        <translation>Memori berbagi</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../model/process_table_model.h" line="24"/>
@@ -1233,37 +1210,37 @@ Apakah anda yakin ingin melanjutkan?</translation>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="10"/>
         <source>Settings</source>
-        <translation>Pengaturan</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="11"/>
         <source>System Protection</source>
-        <translation>Pengamanan Sistem</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="12"/>
         <source>Show warnings when the usage exceeds the thresholds</source>
-        <translation>Tampilkan peringatan ketika penggunaan melebihi ambang batas</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="13"/>
         <source>CPU warning threshold (%)</source>
-        <translation>Ambang batas peringatan CPU (%) </translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="14"/>
         <source>Memory warning threshold (%)</source>
-        <translation>Ambang batas peringatan memori (%) </translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="15"/>
         <source>Warning interval (min)</source>
-        <translation>Interval peringatan (menit)</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="16"/>
         <source>Notifications</source>
-        <translation>Pemberitahuan</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1376,12 +1353,12 @@ Apakah anda yakin ingin melanjutkan?</translation>
     <message>
         <location filename="../model/system_service_table_model.h" line="21"/>
         <source>Start State</source>
-        <translation>Status Mulai</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../model/system_service_table_model.h" line="25"/>
         <source>Start Tactic</source>
-        <translation>Taktik Mulai</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1389,18 +1366,18 @@ Apakah anda yakin ingin melanjutkan?</translation>
     <message>
         <location filename="../gui/dialog/systemprotectionsetting.cpp" line="132"/>
         <source>Settings</source>
-        <translation>Pengaturan</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/systemprotectionsetting.cpp" line="165"/>
         <source>(Modifiable)</source>
-        <translation>(Dapat Diubah)</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/dialog/systemprotectionsetting.cpp" line="278"/>
         <location filename="../gui/dialog/systemprotectionsetting.cpp" line="387"/>
         <source>Range: %1-%2</source>
-        <translation>Rentang: %1-%2</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1459,7 +1436,7 @@ Apakah anda yakin ingin melanjutkan?</translation>
         <location filename="../gui/main_window.cpp" line="245"/>
         <location filename="../gui/toolbar.cpp" line="60"/>
         <source>Users</source>
-        <translation>Pengguna</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1467,7 +1444,7 @@ Apakah anda yakin ingin melanjutkan?</translation>
     <message>
         <location filename="../gui/accounts_widget.cpp" line="102"/>
         <source>Edit account information</source>
-        <translation>Sunting informasi akun</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1475,12 +1452,12 @@ Apakah anda yakin ingin melanjutkan?</translation>
     <message>
         <location filename="../gui/accounts_widget.cpp" line="152"/>
         <source>Administrator</source>
-        <translation>Administrator</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../gui/accounts_widget.cpp" line="152"/>
         <source>Standard User</source>
-        <translation>Pengguna Biasa</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 </TS>
