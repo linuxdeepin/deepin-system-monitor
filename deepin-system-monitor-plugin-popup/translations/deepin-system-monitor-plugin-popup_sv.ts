@@ -239,7 +239,7 @@
     <message>
         <location filename="../model/process_table_model.h" line="36"/>
         <source>Nice</source>
-        <translation>Nice</translation>
+        <translation>Nice-värde</translation>
     </message>
     <message>
         <location filename="../model/process_table_model.h" line="38"/>
