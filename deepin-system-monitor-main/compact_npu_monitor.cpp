@@ -184,20 +184,28 @@ void CompactNpuMonitor::paintEvent(QPaintEvent *event)
     painter.setRenderHint(QPainter::Antialiasing, true);
 
     if (!m_utilizationData.isEmpty()) {
-        // Newest sample on the right, older samples to the left
+        // Newest sample on the right, older samples to the left; smoothed with cubic
+        // Bezier segments so the curve matches the CPU card style
         QPainterPath path;
         const int count = m_utilizationData.size();
-        for (int i = 0; i < count; ++i) {
-            qreal x = chartRect.right() - (chartRect.width() * i) / pointsNumber;
-            qreal y = chartRect.bottom() - (m_utilizationData[count - 1 - i] / 100.0) * chartRect.height();
-            if (i == 0)
-                path.moveTo(x, y);
-            else
-                path.lineTo(x, y);
+        const qreal step = chartRect.width() / qreal(pointsNumber);
+        auto pointAt = [&](int i) {
+            const qreal x = chartRect.right() - step * i;
+            const qreal y = chartRect.bottom() - (m_utilizationData[count - 1 - i] / 100.0) * chartRect.height();
+            return QPointF(x, y);
+        };
+
+        QPointF previous = pointAt(0);
+        path.moveTo(previous);
+        for (int i = 1; i < count; ++i) {
+            const QPointF current = pointAt(i);
+            const qreal midX = (previous.x() + current.x()) / 2.0;
+            path.cubicTo(QPointF(midX, previous.y()), QPointF(midX, current.y()), current);
+            previous = current;
         }
 
         painter.setClipRect(chartRect.adjusted(1, 1, -1, -1));
-        painter.setPen(QPen(npuColor, 2));
+        painter.setPen(QPen(npuColor, 1.2, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
         painter.drawPath(path);
         painter.setClipping(false);
     }
