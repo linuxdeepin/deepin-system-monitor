@@ -27,11 +27,35 @@ public:
     bool isAvailable() override;
 
 private:
+    using GetCountFn = int (*)(unsigned int *);
+    using GetHandleFn = int (*)(unsigned int, void *);
+    using GetPciInfoFn = int (*)(void *, void *);
+    using GetNameFn = int (*)(void *, char *, int);
+    using GetUtilFn = int (*)(void *, void *);
+    using GetMemFn = int (*)(void *, void *);
+    using GetTempFn = int (*)(void *, int, unsigned int *);
+    using GetPowerFn = int (*)(void *, unsigned int *);
+    using GetClockFn = int (*)(void *, int, unsigned int *);
+    using GetUintFn = int (*)(void *, unsigned int *);
+
     void *m_nvmlLib = nullptr;
     bool m_initialized = false;
     QStringList m_devices;
     bool m_available = false;
     SysfsGpuProvider *m_sysfsProvider = nullptr;
+
+    // Resolved once at load time
+    GetCountFn getCount = nullptr;
+    GetHandleFn getHandle = nullptr;
+    GetPciInfoFn getPciInfo = nullptr;
+    GetNameFn getName = nullptr;
+    GetUtilFn getUtil = nullptr;
+    GetMemFn getMem = nullptr;
+    GetTempFn getTemp = nullptr;
+    GetPowerFn getPower = nullptr;
+    GetClockFn getClockInfo = nullptr;
+    GetUintFn getLinkGen = nullptr;
+    GetUintFn getLinkWidth = nullptr;
 
     bool tryLoadNvml();
     void unloadNvml();

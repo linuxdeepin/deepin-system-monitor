@@ -5,11 +5,16 @@
 #include "sysfs_gpu_provider.h"
 #include "provider_factory.h"
 #include "system/hwmon_reader.h"
+
+#include <cmath>
+#include <limits>
 #include "ddlog.h"
 
 #include <QDir>
 #include <QFile>
 #include <QTextStream>
+
+#include <limits>
 
 using namespace DDLog;
 
@@ -137,6 +142,34 @@ void SysfsGpuProvider::readHwmonMetrics(const QString &deviceId, DeviceStat &sta
     for (const QString &entry : entries) {
         const QString base = hwmonDir.absolutePath() + "/" + entry;
 
+        // amdgpu labels the die temp as "edge" and the VRAM as "mem"; older
+        // drivers have no labels, where temp1 is the edge sensor
+        if (std::isnan(stat.temperature)) {
+            const QStringList temps = QDir(base).entryList(QStringList() << "temp*_input", QDir::Files, QDir::Name);
+            double edge = std::numeric_limits<double>::quiet_NaN();
+            double hotspot = std::numeric_limits<double>::quiet_NaN();
+            for (const QString &tempInput : temps) {
+                const QString labelPath = base + "/" + tempInput.left(tempInput.indexOf('_')) + "_label";
+                const QString label = readSysfsFile(labelPath);
+                const double value = readSysfsInt(base + "/" + tempInput) / 1000.0;
+                if (DeviceStat::isNaN(value) || value <= 0)
+                    continue;
+                // Older hwmon implementations have no labels, where temp1 is the edge sensor
+                if (label.isEmpty())
+                    edge = value;
+                else if (label.contains(QStringLiteral("edge"), Qt::CaseInsensitive))
+                    edge = value;
+                else if (label.contains(QStringLiteral("junction"), Qt::CaseInsensitive)
+                         || label.contains(QStringLiteral("hotspot"), Qt::CaseInsensitive))
+                    hotspot = value;
+            }
+            // The die temperature is the useful one: junction/hotspot only as fallback
+            if (!DeviceStat::isNaN(edge))
+                stat.temperature = edge;
+            else if (!DeviceStat::isNaN(hotspot))
+                stat.temperature = hotspot;
+        }
+
         // freq1_input: core frequency (Hz), common to radeon / amdgpu / i915
         if (DeviceStat::isNaN(stat.coreFrequency)) {
             const qint64 freq = readSysfsInt(base + "/freq1_input");
@@ -158,6 +191,39 @@ void SysfsGpuProvider::readHwmonMetrics(const QString &deviceId, DeviceStat &sta
                 power = readSysfsInt(base + "/power1_input");
             if (!DeviceStat::isNaN(power) && power >= 0)
                 stat.power = power;
+        }
+
+        // Fan speed in percent of the max RPM; amdgpu exposes pwm1(_max), nouveau fan1_input
+        if (!stat.extras.contains(QStringLiteral("fan_speed"))) {
+            qint64 fan = readSysfsInt(base + "/pwm1");
+            qint64 fanMax = readSysfsInt(base + "/pwm1_max");
+            if (DeviceStat::isNaN(fan)) {
+                fan = readSysfsInt(base + "/fan1_input");
+                fanMax = readSysfsInt(base + "/fan1_max");
+            }
+            if (!DeviceStat::isNaN(fan) && fan >= 0 && !DeviceStat::isNaN(fanMax) && fanMax > 0) {
+                const int percent = static_cast<int>(qBound(static_cast<qint64>(0), fan * 100 / fanMax, static_cast<qint64>(100)));
+                stat.extras.insert(QStringLiteral("fan_speed"), percent);
+            }
+        }
+
+        // Hotspot ("junction") and VRAM temperatures, amdgpu hwmon labels
+        const QStringList tempInputs = QDir(base).entryList(QStringList() << "temp*_input", QDir::Files, QDir::Name);
+        for (const QString &tempInput : tempInputs) {
+            const QString stem = tempInput.left(tempInput.indexOf('_'));
+            const QString label = readSysfsFile(base + "/" + stem + "_label");
+            const double value = readSysfsInt(base + "/" + tempInput) / 1000.0;
+            if (DeviceStat::isNaN(value) || value <= 0)
+                continue;
+            if (label.contains(QStringLiteral("junction"), Qt::CaseInsensitive)
+                || label.contains(QStringLiteral("hotspot"), Qt::CaseInsensitive)) {
+                if (!stat.extras.contains(QStringLiteral("hotspot_temp")))
+                    stat.extras.insert(QStringLiteral("hotspot_temp"), value);
+            } else if (label.contains(QStringLiteral("mem"), Qt::CaseInsensitive)
+                       || label.contains(QStringLiteral("hbm"), Qt::CaseInsensitive)) {
+                if (!stat.extras.contains(QStringLiteral("mem_temp")))
+                    stat.extras.insert(QStringLiteral("mem_temp"), value);
+            }
         }
     }
 }
@@ -187,6 +253,12 @@ MetricCaps SysfsGpuProvider::deriveCaps(const DeviceStat &stat)
     // Declare the PCIe link cap only when link data exists, otherwise the UI would render " × "
     if (!stat.linkSpeed.isEmpty() && !stat.linkWidth.isEmpty())
         caps |= CapPcieLink;
+    if (stat.extras.contains(QStringLiteral("fan_speed")))
+        caps |= CapFanSpeed;
+    if (stat.extras.contains(QStringLiteral("hotspot_temp")))
+        caps |= CapHotspotTemp;
+    if (stat.extras.contains(QStringLiteral("mem_temp")))
+        caps |= CapMemTemp;
 
     return caps;
 }

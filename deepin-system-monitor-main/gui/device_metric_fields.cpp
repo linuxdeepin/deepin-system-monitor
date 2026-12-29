@@ -5,6 +5,8 @@
 #include "device_metric_fields.h"
 #include "common/common.h"
 
+#include <limits>
+
 #include <QCoreApplication>
 
 using namespace core::system;
@@ -121,6 +123,29 @@ QList<DeviceMetricField> buildGpuMetricFields()
           QCoreApplication::translate("GpuSummaryTableModel", "Power"),
           [](const DeviceStat &s) {
               return gpuValue(s, CapPower, !DeviceStat::isNaN(s.power), formatPower(s.power));
+          } },
+        { QStringLiteral("fan_speed"),
+          QCoreApplication::translate("GpuSummaryTableModel", "Fan speed"),
+          [](const DeviceStat &s) {
+              const int fan = s.extras.value(QStringLiteral("fan_speed"), -1).toInt();
+              return (s.caps.testFlag(CapFanSpeed) && fan >= 0)
+                      ? QString::number(fan) + "%" : dash();
+          } },
+        { QStringLiteral("hotspot_temp"),
+          QCoreApplication::translate("GpuSummaryTableModel", "GPU hotspot temperature"),
+          [](const DeviceStat &s) {
+              const double temp = s.extras.value(QStringLiteral("hotspot_temp"),
+                                                 std::numeric_limits<double>::quiet_NaN()).toDouble();
+              return (s.caps.testFlag(CapHotspotTemp) && !DeviceStat::isNaN(temp))
+                      ? formatTemp(temp) : dash();
+          } },
+        { QStringLiteral("mem_temp"),
+          QCoreApplication::translate("GpuSummaryTableModel", "Memory temperature"),
+          [](const DeviceStat &s) {
+              const double temp = s.extras.value(QStringLiteral("mem_temp"),
+                                                 std::numeric_limits<double>::quiet_NaN()).toDouble();
+              return (s.caps.testFlag(CapMemTemp) && !DeviceStat::isNaN(temp))
+                      ? formatTemp(temp) : dash();
           } },
         { QStringLiteral("pcie_link"),
           QCoreApplication::translate("GpuSummaryTableModel", "PCIe link"),

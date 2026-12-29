@@ -26,6 +26,9 @@ enum MetricCap {
     CapTemperature   = 1 << 7,
     CapPower         = 1 << 8,
     CapPcieLink      = 1 << 9,
+    CapFanSpeed      = 1 << 10,
+    CapHotspotTemp   = 1 << 11,
+    CapMemTemp       = 1 << 12,
 };
 Q_DECLARE_FLAGS(MetricCaps, MetricCap)
 

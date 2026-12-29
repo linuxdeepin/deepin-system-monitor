@@ -185,12 +185,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../gui/gpu_detail_widget.cpp" line="41"/>
+        <location filename="../gui/gpu_detail_widget.cpp" line="40"/>
         <source>GPU</source>
         <translation>GPU</translation>
     </message>
     <message>
-        <location filename="../gui/npu_detail_widget.cpp" line="41"/>
+        <location filename="../gui/npu_detail_widget.cpp" line="40"/>
         <source>NPU</source>
         <translation>NPU</translation>
     </message>
@@ -601,14 +601,14 @@
 <context>
     <name>GpuSummaryTableModel</name>
     <message>
-        <location filename="../gui/device_metric_fields.cpp" line="87"/>
+        <location filename="../gui/device_metric_fields.cpp" line="89"/>
         <source>Memory usage</source>
         <translation>ئىچكى ساقلىغۇچ ئىشلىتىش نىسبىتى</translation>
     </message>
     <message>
         <location filename="../compact_gpu_monitor.cpp" line="111"/>
         <location filename="../gpu_monitor.cpp" line="233"/>
-        <location filename="../gui/device_metric_fields.cpp" line="75"/>
+        <location filename="../gui/device_metric_fields.cpp" line="77"/>
         <location filename="../gui/gpu_stat_view_widget.cpp" line="42"/>
         <source>GPU utilization</source>
         <translation>GPU ئىشلىتىش نىسبىتى</translation>
@@ -620,42 +620,57 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../gui/device_metric_fields.cpp" line="93"/>
+        <location filename="../gui/device_metric_fields.cpp" line="95"/>
         <source>Used memory</source>
         <translation>ئىشلىتىلگەن ئىچكى ساقلىغۇچ</translation>
     </message>
     <message>
-        <location filename="../gui/device_metric_fields.cpp" line="98"/>
+        <location filename="../gui/device_metric_fields.cpp" line="100"/>
         <source>Available memory</source>
         <translation>ئىشلىتىشكە بولىدىغان ئىچكى ساقلىغۇچ</translation>
     </message>
     <message>
-        <location filename="../gui/device_metric_fields.cpp" line="104"/>
+        <location filename="../gui/device_metric_fields.cpp" line="106"/>
         <source>Total memory</source>
         <translation>ئومۇمىي ئىچكى ساقلىغۇچ</translation>
     </message>
     <message>
-        <location filename="../gui/device_metric_fields.cpp" line="109"/>
+        <location filename="../gui/device_metric_fields.cpp" line="111"/>
         <source>Core frequency</source>
         <translation>يادرو چاستوتىسى</translation>
     </message>
     <message>
-        <location filename="../gui/device_metric_fields.cpp" line="115"/>
+        <location filename="../gui/device_metric_fields.cpp" line="117"/>
         <source>Memory frequency</source>
         <translation>ئىچكى ساقلىغۇچ چاستوتىسى</translation>
     </message>
     <message>
-        <location filename="../gui/device_metric_fields.cpp" line="81"/>
+        <location filename="../gui/device_metric_fields.cpp" line="83"/>
         <source>Temperature</source>
         <translation>GPU تېمپېراتۇرا</translation>
     </message>
     <message>
-        <location filename="../gui/device_metric_fields.cpp" line="121"/>
+        <location filename="../gui/device_metric_fields.cpp" line="123"/>
         <source>Power</source>
         <translation>قۇۋۋەت سەرپىياتى</translation>
     </message>
     <message>
-        <location filename="../gui/device_metric_fields.cpp" line="126"/>
+        <location filename="../gui/device_metric_fields.cpp" line="128"/>
+        <source>Fan speed</source>
+        <translation>شامال تېزلەتمىسى</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="135"/>
+        <source>GPU hotspot temperature</source>
+        <translation>GPU قىزىق نۇقتا تېمپېراتۇرا</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="143"/>
+        <source>Memory temperature</source>
+        <translation>ھېكايە تېمپېراتۇرا</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="151"/>
         <source>PCIe link</source>
         <translation>PCIe ئۇلىنىشى</translation>
     </message>
@@ -903,7 +918,7 @@ Are you sure you want to continue?</source>
     <name>NpuSummaryTableModel</name>
     <message>
         <location filename="../compact_npu_monitor.cpp" line="147"/>
-        <location filename="../gui/device_metric_fields.cpp" line="147"/>
+        <location filename="../gui/device_metric_fields.cpp" line="172"/>
         <location filename="../gui/npu_stat_view_widget.cpp" line="43"/>
         <location filename="../gui/npu_stat_view_widget.cpp" line="126"/>
         <location filename="../npu_monitor.cpp" line="234"/>
@@ -911,54 +926,54 @@ Are you sure you want to continue?</source>
         <translation>ئىچكى ساقلىغۇچ ئىشلىتىش نىسبىتى</translation>
     </message>
     <message>
-        <location filename="../gui/device_metric_fields.cpp" line="137"/>
+        <location filename="../gui/device_metric_fields.cpp" line="162"/>
         <location filename="../gui/npu_stat_view_widget.cpp" line="42"/>
         <location filename="../npu_monitor.cpp" line="233"/>
         <source>Compute utilization</source>
         <translation>ھېسابلاش ئىشلىتىش نىسبىتى</translation>
     </message>
     <message>
-        <location filename="../gui/device_metric_fields.cpp" line="152"/>
+        <location filename="../gui/device_metric_fields.cpp" line="177"/>
         <source>Used memory</source>
         <translation>ئىشلىتىلگەن ئىچكى ساقلىغۇچ</translation>
     </message>
     <message>
-        <location filename="../gui/device_metric_fields.cpp" line="157"/>
+        <location filename="../gui/device_metric_fields.cpp" line="182"/>
         <source>Available memory</source>
         <translation>ئىشلىتىشكە بولىدىغان ئىچكى ساقلىغۇچ</translation>
     </message>
     <message>
-        <location filename="../gui/device_metric_fields.cpp" line="162"/>
+        <location filename="../gui/device_metric_fields.cpp" line="187"/>
         <source>Total memory</source>
         <translation>ئومۇمىي ئىچكى ساقلىغۇچ</translation>
     </message>
     <message>
-        <location filename="../gui/device_metric_fields.cpp" line="167"/>
+        <location filename="../gui/device_metric_fields.cpp" line="192"/>
         <source>Realtime frequency</source>
         <translation>ئانلىق چاستوتا</translation>
     </message>
     <message>
-        <location filename="../gui/device_metric_fields.cpp" line="172"/>
+        <location filename="../gui/device_metric_fields.cpp" line="197"/>
         <source>Memory bandwidth</source>
         <translation>ئىچكى ساقلىغۇچ بەلۋاغ كەڭلىكى</translation>
     </message>
     <message>
-        <location filename="../gui/device_metric_fields.cpp" line="175"/>
+        <location filename="../gui/device_metric_fields.cpp" line="200"/>
         <source>Memory type</source>
         <translation>ئىچكى ساقلىغۇچ تىپى</translation>
     </message>
     <message>
-        <location filename="../gui/device_metric_fields.cpp" line="178"/>
+        <location filename="../gui/device_metric_fields.cpp" line="203"/>
         <source>Power</source>
         <translation>قۇۋۋەت سەرپىياتى</translation>
     </message>
     <message>
-        <location filename="../gui/device_metric_fields.cpp" line="183"/>
+        <location filename="../gui/device_metric_fields.cpp" line="208"/>
         <source>PCIe link</source>
         <translation>PCIe ئۇلىنىشى</translation>
     </message>
     <message>
-        <location filename="../gui/device_metric_fields.cpp" line="142"/>
+        <location filename="../gui/device_metric_fields.cpp" line="167"/>
         <source>Temperature</source>
         <translation>NPU تېمپېراتۇرا</translation>
     </message>
@@ -1098,7 +1113,7 @@ Are you sure you want to continue?</source>
         <location filename="../compact_gpu_monitor.cpp" line="132"/>
         <location filename="../gpu_monitor.cpp" line="211"/>
         <location filename="../gui/detail_view_stacked_widget.cpp" line="224"/>
-        <location filename="../gui/gpu_detail_widget.cpp" line="40"/>
+        <location filename="../gui/gpu_detail_widget.cpp" line="39"/>
         <source>GPU</source>
         <translation>GPU</translation>
     </message>
@@ -1106,7 +1121,7 @@ Are you sure you want to continue?</source>
         <location filename="../compact_npu_monitor.cpp" line="115"/>
         <location filename="../compact_npu_monitor.cpp" line="125"/>
         <location filename="../gui/detail_view_stacked_widget.cpp" line="226"/>
-        <location filename="../gui/npu_detail_widget.cpp" line="40"/>
+        <location filename="../gui/npu_detail_widget.cpp" line="39"/>
         <location filename="../npu_monitor.cpp" line="211"/>
         <source>NPU</source>
         <translation>NPU</translation>

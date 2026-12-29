@@ -203,3 +203,73 @@ TEST_F(UT_SysfsGpuProvider, Match_ReturnsFalseForUnknownDevice)
     EXPECT_FALSE(provider.match("0000:99:99.0"));
     EXPECT_TRUE(provider.match("0000:03:00.0"));
 }
+
+// amdgpu 的 hwmon 标签：edge 为核心温度，junction/hotspot 为热点温度，mem 为显存温度
+TEST_F(UT_SysfsGpuProvider, Collect_ReadsLabeledTemperatures)
+{
+    const QString hwmon = m_pciPath + "/hwmon/hwmon0";
+    QDir().mkpath(hwmon);
+    writeFile(hwmon + "/name", "amdgpu");
+    writeFile(hwmon + "/temp1_input", "51000");
+    writeFile(hwmon + "/temp1_label", "edge");
+    writeFile(hwmon + "/temp2_input", "62000");
+    writeFile(hwmon + "/temp2_label", "junction");
+    writeFile(hwmon + "/temp3_input", "54000");
+    writeFile(hwmon + "/temp3_label", "mem (HBM)");
+
+    SysfsGpuProvider provider;
+    provider.discoverDevices();
+    DeviceStat stat = provider.collect("0000:03:00.0");
+    // 核心温度取 edge，热点/显存温度进 extras
+    EXPECT_NEAR(stat.temperature, 51.0, 0.01);
+    EXPECT_NEAR(stat.extras.value("hotspot_temp").toDouble(), 62.0, 0.01);
+    EXPECT_NEAR(stat.extras.value("mem_temp").toDouble(), 54.0, 0.01);
+    MetricCaps caps = provider.capabilities("0000:03:00.0");
+    EXPECT_TRUE(caps.testFlag(CapHotspotTemp));
+    EXPECT_TRUE(caps.testFlag(CapMemTemp));
+}
+
+// 无标签的老 hwmon：temp1 就是 edge
+TEST_F(UT_SysfsGpuProvider, Collect_UnlabeledTemp1_IsEdge)
+{
+    const QString hwmon = m_pciPath + "/hwmon/hwmon0";
+    QDir().mkpath(hwmon);
+    writeFile(hwmon + "/name", "amdgpu");
+    writeFile(hwmon + "/temp1_input", "48500");
+
+    SysfsGpuProvider provider;
+    provider.discoverDevices();
+    DeviceStat stat = provider.collect("0000:03:00.0");
+    EXPECT_NEAR(stat.temperature, 48.5, 0.01);
+}
+
+// amdgpu pwm 风扇转速：pwm1/pwm1_max 折算为百分比
+TEST_F(UT_SysfsGpuProvider, Collect_ReadsFanSpeedPwm)
+{
+    const QString hwmon = m_pciPath + "/hwmon/hwmon0";
+    QDir().mkpath(hwmon);
+    writeFile(hwmon + "/name", "amdgpu");
+    writeFile(hwmon + "/pwm1", "128");       // 半速
+    writeFile(hwmon + "/pwm1_max", "255");
+
+    SysfsGpuProvider provider;
+    provider.discoverDevices();
+    DeviceStat stat = provider.collect("0000:03:00.0");
+    EXPECT_EQ(stat.extras.value("fan_speed").toInt(), 50);
+    EXPECT_TRUE(provider.capabilities("0000:03:00.0").testFlag(CapFanSpeed));
+}
+
+// pwm1_max 缺失时不报风扇（避免除零）
+TEST_F(UT_SysfsGpuProvider, Collect_FanWithoutMax_NotReported)
+{
+    const QString hwmon = m_pciPath + "/hwmon/hwmon0";
+    QDir().mkpath(hwmon);
+    writeFile(hwmon + "/name", "amdgpu");
+    writeFile(hwmon + "/pwm1", "128");
+
+    SysfsGpuProvider provider;
+    provider.discoverDevices();
+    DeviceStat stat = provider.collect("0000:03:00.0");
+    EXPECT_FALSE(stat.extras.contains("fan_speed"));
+    EXPECT_FALSE(provider.capabilities("0000:03:00.0").testFlag(CapFanSpeed));
+}

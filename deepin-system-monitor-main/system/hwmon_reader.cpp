@@ -181,7 +181,8 @@ double HwmonReader::readDeviceTemperature(const QString &pciBdf) const
 
         // Prefer the overall temperature (amdgpu edge / nvme Composite), otherwise the first valid reading
         const double overall = averageWhere(readings, [](const TempReading &r) {
-            return labelHasAny(r.label, { QStringLiteral("edge"), QStringLiteral("composite") });
+            return labelHasAny(r.label, { QStringLiteral("edge"), QStringLiteral("composite"),
+                                          QStringLiteral("junction"), QStringLiteral("hotspot") });
         });
         if (!std::isnan(overall))
             return overall;
