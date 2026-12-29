@@ -51,6 +51,7 @@
 
 //Self
 #include "process_page_widget.h"
+#include "xwin_kill_preview_widget.h"  // 完整类型：避免 delete 不完整类型跳过析构（posted 事件残留 → sendPostedEvents UAF 崩溃）
 #include "detail_view_stacked_widget.h"
 #include "settings.h"
 #include "main_window.h"
