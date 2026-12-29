@@ -160,7 +160,7 @@
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="149"/>
         <source>Temperature</source>
-        <translation>溫度</translation>
+        <translation>CPU 溫度</translation>
     </message>
 </context>
 <context>
@@ -581,7 +581,7 @@
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="127"/>
         <source>Temperature</source>
-        <translation type="unfinished">溫度</translation>
+        <translation>存儲溫度</translation>
     </message>
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="113"/>
@@ -647,7 +647,7 @@
     <message>
         <location filename="../gui/device_metric_fields.cpp" line="81"/>
         <source>Temperature</source>
-        <translation>溫度</translation>
+        <translation>GPU 溫度</translation>
     </message>
     <message>
         <location filename="../gui/device_metric_fields.cpp" line="121"/>
@@ -960,7 +960,7 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../gui/device_metric_fields.cpp" line="142"/>
         <source>Temperature</source>
-        <translation>溫度</translation>
+        <translation>NPU 溫度</translation>
     </message>
 </context>
 <context>

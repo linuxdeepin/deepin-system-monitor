@@ -31,7 +31,6 @@ NPUDetailWidget::NPUDetailWidget(QWidget *parent)
     m_summary = new NPUSummaryTable(m_model, this);
     m_summary->setObjectName("NPUSummary");
     m_summary->setAccessibleName("NPUSummary");
-    m_summary->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Maximum);
 
     m_centralLayout->addWidget(m_deviceCombo);
     m_centralLayout->addWidget(m_graphicsTable);

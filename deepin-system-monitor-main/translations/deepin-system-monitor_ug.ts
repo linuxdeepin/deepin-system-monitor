@@ -160,7 +160,7 @@
     <message>
         <location filename="../gui/cpu_summary_view_widget.h" line="149"/>
         <source>Temperature</source>
-        <translation>تېمپېراتۇرا</translation>
+        <translation>CPU تېمپېراتۇرا</translation>
     </message>
 </context>
 <context>
@@ -586,7 +586,7 @@
     <message>
         <location filename="../gui/block_dev_summary_view_widget.cpp" line="127"/>
         <source>Temperature</source>
-        <translation type="unfinished">تېمپېراتۇرا</translation>
+        <translation>دىسكا تېمپېراتۇرا</translation>
     </message>
 </context>
 <context>
@@ -647,7 +647,7 @@
     <message>
         <location filename="../gui/device_metric_fields.cpp" line="81"/>
         <source>Temperature</source>
-        <translation>تېمپېراتۇرا</translation>
+        <translation>GPU تېمپېراتۇرا</translation>
     </message>
     <message>
         <location filename="../gui/device_metric_fields.cpp" line="121"/>
@@ -960,7 +960,7 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../gui/device_metric_fields.cpp" line="142"/>
         <source>Temperature</source>
-        <translation>تېمپېراتۇرا</translation>
+        <translation>NPU تېمپېراتۇرا</translation>
     </message>
 </context>
 <context>

@@ -31,7 +31,6 @@ GPUDetailWidget::GPUDetailWidget(QWidget *parent)
     m_summary = new GPUSummaryTable(m_model, this);
     m_summary->setObjectName("GPUSummary");
     m_summary->setAccessibleName("GPUSummary");
-    m_summary->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Maximum);
 
     m_centralLayout->addWidget(m_deviceCombo);
     m_centralLayout->addWidget(m_graphicsTable);

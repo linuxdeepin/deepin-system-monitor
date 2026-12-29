@@ -38,6 +38,8 @@ protected:
     void paintEvent(QPaintEvent *event) override;
 
 private:
+    void updateFixedHeight();
+
     QFont m_font;
     DeviceSummaryTableModel *m_model = nullptr;
 };
