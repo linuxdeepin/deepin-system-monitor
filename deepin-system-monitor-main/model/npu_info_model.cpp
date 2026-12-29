@@ -17,6 +17,13 @@ NPUInfoModel::NPUInfoModel(QObject *parent)
     connect(SystemMonitor::instance(), &SystemMonitor::statInfoUpdated, this, &NPUInfoModel::updateModel);
 }
 
+Q_GLOBAL_STATIC(NPUInfoModel, theInstanceN )
+
+NPUInfoModel *NPUInfoModel::instance()
+{
+    return theInstanceN ();
+}
+
 NPUInfoModel::~NPUInfoModel()
 {
 }

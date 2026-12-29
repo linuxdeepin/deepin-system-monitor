@@ -4,6 +4,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "detail_view_stacked_widget.h"
+
+#include "model/gpu_info_model.h"
+#include "model/npu_info_model.h"
 #include "cpu_detail_widget.h"
 #include "mem_detail_view_widget.h"
 #include "netif_detail_view_widget.h"
@@ -221,6 +224,8 @@ void DetailViewStackedWidget::onShowPerformMenu(QPoint pos)
         netifAct->setObjectName("NetifAct");
         blockDevAct = m_menu->addAction(DApplication::translate("Process.Graph.View", "Disks"));
         blockDevAct->setObjectName("BlockDevAct");
+        // GPU / NPU entries exist from the start; onShowPerformMenu re-checks
+        // the device presence each time the menu opens (hot plug / slow probe)
         gpuAct = m_menu->addAction(DApplication::translate("Process.Graph.View", "GPU"));
         gpuAct->setObjectName("GpuAct");
         npuAct = m_menu->addAction(DApplication::translate("Process.Graph.View", "NPU"));
@@ -243,6 +248,12 @@ void DetailViewStackedWidget::onShowPerformMenu(QPoint pos)
     }
 
 
+
+    // Hide the GPU / NPU entries when no such device is present
+    auto *gpuModel = GPUInfoModel::instance();
+    auto *npuModel = NPUInfoModel::instance();
+    gpuAct->setVisible(gpuModel->deviceCount() > 0);
+    npuAct->setVisible(npuModel->deviceCount() > 0);
 
     if (this->currentWidget() == m_cpudetailWidget) {
         qCDebug(app) << "Current widget is CPU, checking CPU action";

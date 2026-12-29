@@ -21,6 +21,7 @@
 #include <DStackedWidget>
 
 #include <QHBoxLayout>
+#include <QScrollArea>
 #include <QVBoxLayout>
 #include <QShowEvent>
 #include <QHideEvent>
@@ -93,11 +94,27 @@ void PerformanceMonitorPage::onLoadLeftDataWidgetDelay()
 {
     qCDebug(app) << "PerformanceMonitorPage onLoadLeftDataWidgetDelay";
     m_compactView = new MonitorCompactView(m_views);
-
     m_expandView = new MonitorExpandView(m_views);
 
-    m_views->insertWidget(kDisplayModeCompact, m_compactView);
-    m_views->insertWidget(kDisplayModeExpand, m_expandView);
+    // Wrap both monitor views in scroll areas: many GPUs / NPUs produce more
+    // cards than fit the sidebar, the user scrolls through them instead of
+    // the cards shrinking or overflowing
+    m_compactScroll = new QScrollArea(m_views);
+    m_compactScroll->setWidget(m_compactView);
+    m_compactScroll->setWidgetResizable(true);
+    m_compactScroll->setFrameShape(QFrame::NoFrame);
+    m_compactScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    m_compactScroll->setObjectName("CompactMonitorScroll");
+
+    m_expandScroll = new QScrollArea(m_views);
+    m_expandScroll->setWidget(m_expandView);
+    m_expandScroll->setWidgetResizable(true);
+    m_expandScroll->setFrameShape(QFrame::NoFrame);
+    m_expandScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    m_expandScroll->setObjectName("ExpandMonitorScroll");
+
+    m_views->insertWidget(kDisplayModeCompact, m_compactScroll);
+    m_views->insertWidget(kDisplayModeExpand, m_expandScroll);
 
     const QVariant &mode = Settings::instance()->getOption(kSettingKeyDisplayMode, kDisplayModeCompact);
     m_views->setCurrentIndex(qBound(0, mode.toInt(), m_views->count() - 1));

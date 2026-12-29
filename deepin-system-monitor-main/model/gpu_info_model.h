@@ -25,6 +25,9 @@ public:
     explicit GPUInfoModel(QObject *parent = nullptr);
     ~GPUInfoModel();
 
+    // Shared instance for lightweight existence checks (menus, visibility)
+    static GPUInfoModel *instance();
+
     QList<core::system::DeviceStat> devices() const;
     int deviceCount() const;
     core::system::DeviceStat deviceAt(int index) const;

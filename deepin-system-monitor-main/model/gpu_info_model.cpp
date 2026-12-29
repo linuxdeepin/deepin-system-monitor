@@ -19,6 +19,13 @@ GPUInfoModel::GPUInfoModel(QObject *parent)
     connect(SystemMonitor::instance(), &SystemMonitor::statInfoUpdated, this, &GPUInfoModel::updateModel);
 }
 
+Q_GLOBAL_STATIC(GPUInfoModel, theInstanceG )
+
+GPUInfoModel *GPUInfoModel::instance()
+{
+    return theInstanceG ();
+}
+
 GPUInfoModel::~GPUInfoModel()
 {
 }

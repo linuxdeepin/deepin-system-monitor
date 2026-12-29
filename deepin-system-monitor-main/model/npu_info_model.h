@@ -25,6 +25,9 @@ public:
     explicit NPUInfoModel(QObject *parent = nullptr);
     ~NPUInfoModel();
 
+    // Shared instance for lightweight existence checks (menus, visibility)
+    static NPUInfoModel *instance();
+
     QList<core::system::DeviceStat> devices() const;
     int deviceCount() const;
     core::system::DeviceStat deviceAt(int index) const;
