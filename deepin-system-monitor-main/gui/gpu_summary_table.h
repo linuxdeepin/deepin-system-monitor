@@ -6,9 +6,6 @@
 #define GPU_SUMMARY_TABLE_H
 
 #include <DTableView>
-#include <QAbstractTableModel>
-#include <QStyledItemDelegate>
-#include <QPainter>
 #include <QHeaderView>
 #include <DApplication>
 #include <DStyle>
@@ -16,18 +13,22 @@
 
 #include "base/base_detail_item_delegate.h"
 #include "model/gpu_info_model.h"
-#include "system/provider/device_stat.h"
 
 #include <common/common.h>
 
 DWIDGET_USE_NAMESPACE
 
-class GPUSummaryTableModel;
+class DeviceSummaryTableModel;
+
 class GPUSummaryTable : public DTableView
 {
     Q_OBJECT
 public:
     explicit GPUSummaryTable(GPUInfoModel *model, QWidget *parent = nullptr);
+
+    // 多卡：切换展示的设备
+    void setDeviceIndex(int index);
+    int deviceIndex() const;
 
 public slots:
     void fontChanged(const QFont &font);
@@ -38,26 +39,7 @@ protected:
 
 private:
     QFont m_font;
-    GPUSummaryTableModel *m_model;
-};
-
-class GPUSummaryTableModel : public QAbstractTableModel
-{
-    Q_OBJECT
-public:
-    explicit GPUSummaryTableModel(GPUInfoModel *model, QObject *parent = nullptr);
-    ~GPUSummaryTableModel() override = default;
-
-    int rowCount(const QModelIndex &) const override { return 5; }
-    int columnCount(const QModelIndex &) const override { return 2; }
-    QVariant data(const QModelIndex &index, int role) const override;
-    Qt::ItemFlags flags(const QModelIndex &) const override { return Qt::NoItemFlags; }
-
-private slots:
-    void onModelUpdated();
-
-private:
-    GPUInfoModel *m_model;
+    DeviceSummaryTableModel *m_model = nullptr;
 };
 
 #endif // GPU_SUMMARY_TABLE_H

@@ -45,6 +45,9 @@ public:
     QPixmap exportPng() const;
     void setDataInvalid(int dataIndex);
 
+    // 清空历史曲线（切换设备时用）
+    void clearData();
+
 protected:
     void paintEvent(QPaintEvent *);
     void resizeEvent(QResizeEvent *event);

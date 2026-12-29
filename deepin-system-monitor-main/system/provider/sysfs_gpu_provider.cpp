@@ -3,16 +3,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "sysfs_gpu_provider.h"
+#include "provider_factory.h"
 #include "system/hwmon_reader.h"
 #include "ddlog.h"
 
 #include <QDir>
 #include <QFile>
 #include <QTextStream>
-
-#include <fcntl.h>
-#include <sys/ioctl.h>
-#include <unistd.h>
 
 using namespace DDLog;
 
@@ -24,24 +21,6 @@ static const char *kSysfsRoot = "/tmp/sys";
 #else
 static const char *kSysfsRoot = "/sys";
 #endif
-
-namespace {
-
-// 旧版 radeon 驱动不提供 mem_info_vram_*，显存容量只能通过 DRM_IOCTL_RADEON_GEM_INFO 查询。
-// 结构与 ioctl 号取自内核 uapi（drm/radeon_drm.h），此处本地定义，避免新增 libdrm 编译依赖。
-struct RadeonGemInfo {
-    quint64 gartSize;
-    quint64 vramSize;
-    quint64 vramVisible;
-};
-
-constexpr int kDrmIoctlBase = 'd';
-constexpr int kDrmCommandBase = 0x40;
-constexpr int kRadeonGemInfo = 0x1c;
-constexpr unsigned long kIoctlRadeonGemInfo =
-        _IOWR(kDrmIoctlBase, kDrmCommandBase + kRadeonGemInfo, struct RadeonGemInfo);
-
-} // namespace
 
 QString SysfsGpuProvider::sysfsRoot()
 {
@@ -148,33 +127,6 @@ qint64 SysfsGpuProvider::readSysfsInt(const QString &path) const
     return ok ? result : DeviceStat::NaN_INT64;
 }
 
-qint64 SysfsGpuProvider::readRadeonVramSize(const QString &deviceId) const
-{
-    // 仅当设备没有 mem_info_vram_total 时才需要，amdgpu 走 sysfs 即可
-    const QString drmPath = sysfsRoot() + "/bus/pci/devices/" + deviceId + "/drm";
-    QDir drmDir(drmPath);
-    if (!drmDir.exists())
-        return DeviceStat::NaN_INT64;
-
-    // 用 render node：/dev/dri/cardN 需要 DRM master 权限，普通用户拿不到
-    const QStringList entries = drmDir.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
-    for (const QString &entry : entries) {
-        if (!entry.startsWith("renderD"))
-            continue;
-        const QByteArray devPath = QStringLiteral("/dev/dri/").append(entry).toLocal8Bit();
-        const int fd = ::open(devPath.constData(), O_RDWR | O_CLOEXEC);
-        if (fd < 0)
-            continue;
-
-        RadeonGemInfo info {};
-        const int ret = ::ioctl(fd, kIoctlRadeonGemInfo, &info);
-        ::close(fd);
-        if (ret == 0 && info.vramSize > 0)
-            return static_cast<qint64>(info.vramSize);
-    }
-    return DeviceStat::NaN_INT64;
-}
-
 void SysfsGpuProvider::readHwmonMetrics(const QString &deviceId, DeviceStat &stat) const
 {
     QDir hwmonDir(sysfsRoot() + "/bus/pci/devices/" + deviceId + "/hwmon");
@@ -275,13 +227,6 @@ DeviceStat SysfsGpuProvider::collect(const QString &deviceId)
             stat.coreFrequency = static_cast<int>(freqVal);
     }
 
-    // 旧版 radeon 驱动：显存总量只能通过 DRM ioctl 取
-    if (DeviceStat::isNaN(stat.memTotal)) {
-        const qint64 vramSize = readRadeonVramSize(deviceId);
-        if (!DeviceStat::isNaN(vramSize) && vramSize > 0)
-            stat.memTotal = vramSize;
-    }
-
     // 频率 / 功耗：hwmon（radeon、amdgpu 都提供 freq1_input，amdgpu 额外提供 power1_average）
     readHwmonMetrics(deviceId, stat);
 
@@ -298,3 +243,5 @@ DeviceStat SysfsGpuProvider::collect(const QString &deviceId)
 
 } // namespace system
 } // namespace core
+
+REGISTER_DEVICE_PROVIDER(SysfsGpuProvider, 50);

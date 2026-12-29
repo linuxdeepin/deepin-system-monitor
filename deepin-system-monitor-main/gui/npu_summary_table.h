@@ -6,9 +6,6 @@
 #define NPU_SUMMARY_TABLE_H
 
 #include <DTableView>
-#include <QAbstractTableModel>
-#include <QStyledItemDelegate>
-#include <QPainter>
 #include <QHeaderView>
 #include <DApplication>
 #include <DStyle>
@@ -16,18 +13,22 @@
 
 #include "base/base_detail_item_delegate.h"
 #include "model/npu_info_model.h"
-#include "system/provider/device_stat.h"
 
 #include <common/common.h>
 
 DWIDGET_USE_NAMESPACE
 
-class NPUSummaryTableModel;
+class DeviceSummaryTableModel;
+
 class NPUSummaryTable : public DTableView
 {
     Q_OBJECT
 public:
     explicit NPUSummaryTable(NPUInfoModel *model, QWidget *parent = nullptr);
+
+    // 多卡：切换展示的设备
+    void setDeviceIndex(int index);
+    int deviceIndex() const;
 
 public slots:
     void fontChanged(const QFont &font);
@@ -38,26 +39,7 @@ protected:
 
 private:
     QFont m_font;
-    NPUSummaryTableModel *m_model;
-};
-
-class NPUSummaryTableModel : public QAbstractTableModel
-{
-    Q_OBJECT
-public:
-    explicit NPUSummaryTableModel(NPUInfoModel *model, QObject *parent = nullptr);
-    ~NPUSummaryTableModel() override = default;
-
-    int rowCount(const QModelIndex &) const override { return 6; }
-    int columnCount(const QModelIndex &) const override { return 2; }
-    QVariant data(const QModelIndex &index, int role) const override;
-    Qt::ItemFlags flags(const QModelIndex &) const override { return Qt::NoItemFlags; }
-
-private slots:
-    void onModelUpdated();
-
-private:
-    NPUInfoModel *m_model;
+    DeviceSummaryTableModel *m_model = nullptr;
 };
 
 #endif // NPU_SUMMARY_TABLE_H

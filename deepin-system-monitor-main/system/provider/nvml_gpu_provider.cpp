@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "nvml_gpu_provider.h"
+#include "provider_factory.h"
 #include "sysfs_gpu_provider.h"
 #include "ddlog.h"
 
@@ -210,3 +211,5 @@ DeviceStat NvmlGpuProvider::collect(const QString &deviceId)
 
 } // namespace system
 } // namespace core
+
+REGISTER_DEVICE_PROVIDER(NvmlGpuProvider, 100);

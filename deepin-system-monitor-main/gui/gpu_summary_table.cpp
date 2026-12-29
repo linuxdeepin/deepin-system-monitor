@@ -3,18 +3,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "gpu_summary_table.h"
+#include "device_metric_fields.h"
+#include "device_summary_table_model.h"
 #include "ddlog.h"
 #include "common/common.h"
 
-#include <QApplication>
 #include <QPainter>
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-#include <DApplicationHelper>
-#else
-#include <DGuiApplicationHelper>
-#endif
 
-using namespace common::format;
 using namespace DDLog;
 using namespace core::system;
 
@@ -23,7 +18,16 @@ GPUSummaryTable::GPUSummaryTable(GPUInfoModel *model, QWidget *parent)
 {
     setObjectName("GPUSummaryTable");
     setAccessibleName("GPUSummaryTable");
-    m_model = new GPUSummaryTableModel(model, this);
+
+    // 字段表驱动：新增指标不需要改这里
+    m_model = new DeviceSummaryTableModel(
+        buildGpuMetricFields(),
+        [model](int deviceIndex) {
+            if (!model || deviceIndex < 0 || deviceIndex >= model->deviceCount())
+                return DeviceStat();
+            return model->deviceAt(deviceIndex);
+        },
+        this);
     setModel(m_model);
 
     horizontalHeader()->setVisible(false);
@@ -37,6 +41,20 @@ GPUSummaryTable::GPUSummaryTable(GPUInfoModel *model, QWidget *parent)
     setFrameShape(QFrame::NoFrame);
 
     QScroller::grabGesture(this->viewport(), QScroller::LeftMouseButtonGesture);
+
+    if (model)
+        connect(model, &GPUInfoModel::modelUpdated, this, &GPUSummaryTable::onModelUpdate);
+}
+
+void GPUSummaryTable::setDeviceIndex(int index)
+{
+    if (m_model)
+        m_model->setDeviceIndex(index);
+}
+
+int GPUSummaryTable::deviceIndex() const
+{
+    return m_model ? m_model->deviceIndex() : 0;
 }
 
 void GPUSummaryTable::fontChanged(const QFont &font)
@@ -50,116 +68,12 @@ void GPUSummaryTable::fontChanged(const QFont &font)
 
 void GPUSummaryTable::onModelUpdate()
 {
-    m_model->layoutChanged();
+    if (m_model)
+        m_model->refresh();
     update();
 }
 
 void GPUSummaryTable::paintEvent(QPaintEvent *event)
 {
     DTableView::paintEvent(event);
-}
-
-GPUSummaryTableModel::GPUSummaryTableModel(GPUInfoModel *model, QObject *parent)
-    : QAbstractTableModel(parent), m_model(model)
-{
-    connect(m_model, &GPUInfoModel::modelUpdated, this, &GPUSummaryTableModel::onModelUpdated);
-}
-
-void GPUSummaryTableModel::onModelUpdated()
-{
-    layoutChanged();
-}
-
-QVariant GPUSummaryTableModel::data(const QModelIndex &index, int role) const
-{
-    if (!index.isValid())
-        return QVariant();
-
-    int row = index.row();
-    int column = index.column();
-
-    DeviceStat stat;
-    if (m_model->deviceCount() > 0)
-        stat = m_model->deviceAt(0);
-
-    int fieldIndex = row * 2 + column;
-
-    if (role == Qt::DisplayRole) {
-        switch (fieldIndex) {
-        case 0:
-            return QApplication::translate("GpuSummaryTableModel", "GPU utilization");
-        case 1:
-            return QApplication::translate("GpuSummaryTableModel", "Temperature");
-        case 2:
-            return QApplication::translate("GpuSummaryTableModel", "Memory usage");
-        case 3:
-            return QApplication::translate("GpuSummaryTableModel", "Used memory");
-        case 4:
-            return QApplication::translate("GpuSummaryTableModel", "Available memory");
-        case 5:
-            return QApplication::translate("GpuSummaryTableModel", "Total memory");
-        case 6:
-            return QApplication::translate("GpuSummaryTableModel", "Core frequency");
-        case 7:
-            return QApplication::translate("GpuSummaryTableModel", "Memory frequency");
-        case 8:
-            return QApplication::translate("GpuSummaryTableModel", "Power");
-        case 9:
-            return QApplication::translate("GpuSummaryTableModel", "PCIe link");
-        default:
-            break;
-        }
-    } else if (role == Qt::UserRole) {
-        if (!stat.valid)
-            return QStringLiteral("--");
-
-        switch (fieldIndex) {
-        case 0:
-            return stat.caps.testFlag(CapUtilization) && !DeviceStat::isNaN(stat.utilization)
-                ? QString::number(stat.utilization) + "%" : QStringLiteral("--");
-        case 1:
-            return stat.caps.testFlag(CapTemperature) && !DeviceStat::isNaN(stat.temperature)
-                ? QString::number(stat.temperature, 'f', 1) + " °C" : QStringLiteral("--");
-        case 2:
-            return stat.caps.testFlag(CapMemUsage) && !DeviceStat::isNaN(stat.memUsage)
-                ? QString::number(stat.memUsage) + "%" : QStringLiteral("--");
-        case 3:
-            return stat.caps.testFlag(CapMemUsed) && !DeviceStat::isNaN(stat.memUsed)
-                ? formatUnit_memory_disk(stat.memUsed, B, 1) : QStringLiteral("--");
-        case 4:
-            return stat.caps.testFlag(CapMemAvailable) && !DeviceStat::isNaN(stat.memAvailable)
-                ? formatUnit_memory_disk(stat.memAvailable, B, 1) : QStringLiteral("--");
-        case 5:
-            return stat.caps.testFlag(CapMemTotal) && !DeviceStat::isNaN(stat.memTotal)
-                ? formatUnit_memory_disk(stat.memTotal, B, 1) : QStringLiteral("--");
-        case 6:
-            return stat.caps.testFlag(CapCoreFreq) && !DeviceStat::isNaN(stat.coreFrequency)
-                ? QString::number(stat.coreFrequency) + " MHz" : QStringLiteral("--");
-        case 7:
-            return stat.caps.testFlag(CapMemFreq) && !DeviceStat::isNaN(stat.memFrequency)
-                ? QString::number(stat.memFrequency) + " MHz" : QStringLiteral("--");
-        case 8:
-            return stat.caps.testFlag(CapPower) && !DeviceStat::isNaN(stat.power)
-                ? QString::number(stat.power / 1000000.0, 'f', 2) + " W" : QStringLiteral("--");
-        case 9:
-            return stat.caps.testFlag(CapPcieLink)
-                ? stat.linkSpeed + " × " + stat.linkWidth : QStringLiteral("--");
-        default:
-            break;
-        }
-    } else if (
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        role == Qt::TextColorRole
-#else
-        role == Qt::ForegroundRole
-#endif
-    ) {
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        const auto &palette = DApplicationHelper::instance()->applicationPalette();
-#else
-        const auto &palette = DGuiApplicationHelper::instance()->applicationPalette();
-#endif
-        return palette.color(DPalette::Text);
-    }
-    return QVariant();
 }

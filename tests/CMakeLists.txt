@@ -279,6 +279,8 @@ set(HPP_GUI
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/gpu_stat_view_widget.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/npu_stat_view_widget.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/gpu_summary_table.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/device_metric_fields.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/device_summary_table_model.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/npu_summary_table.h
 )
 set(CPP_GUI
@@ -332,6 +334,8 @@ set(CPP_GUI
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/gpu_stat_view_widget.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/npu_stat_view_widget.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/gpu_summary_table.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/device_metric_fields.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/device_summary_table_model.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/npu_summary_table.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/dialog/settingsdialog.cpp
 )
@@ -438,6 +442,8 @@ set(HPP_SYSTEM
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/nvml_gpu_provider.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/pci_enumerate_provider.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/device_stat_merger.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/provider_factory.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/radeon_drm_provider.h
 )
 
 set(CPP_SYSTEM
@@ -476,6 +482,8 @@ set(CPP_SYSTEM
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/nvml_gpu_provider.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/pci_enumerate_provider.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/device_stat_merger.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/provider_factory.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/radeon_drm_provider.cpp
 )
 
 set(HPP_WM

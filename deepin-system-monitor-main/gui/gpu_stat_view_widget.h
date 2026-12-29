@@ -24,6 +24,10 @@ public:
     void setThresholdValue(int value);
     void setMaxDataCount(int count);
 
+    // 多卡：切换展示的设备
+    void setDeviceIndex(int index);
+    int deviceIndex() const { return m_deviceIndex; }
+
 public slots:
     void updateStat();
 
@@ -39,6 +43,7 @@ private:
     QList<qreal> m_utilizationData;
     QList<qreal> m_memUsageData;
     int m_maxDataCount = 30;
+    int m_deviceIndex = 0;
 };
 
 #endif // GPU_STAT_VIEW_WIDGET_H

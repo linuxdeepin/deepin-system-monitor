@@ -7,6 +7,8 @@
 
 #include "base/base_detail_view_widget.h"
 
+#include <DComboBox>
+
 class GPUInfoModel;
 class GPUStatViewWidget;
 class GPUSummaryTable;
@@ -18,13 +20,20 @@ class GPUDetailWidget : public BaseDetailViewWidget
 public:
     explicit GPUDetailWidget(QWidget *parent = nullptr);
 
+public slots:
+    // 设备列表变化时同步多卡下拉框
+    void onModelUpdated();
+
 private slots:
     void detailFontChanged(const QFont &font);
+    void onDeviceIndexChanged(int index);
 
 private:
     GPUInfoModel *m_model;
     GPUStatViewWidget *m_graphicsTable;
     GPUSummaryTable *m_summary;
+    DComboBox *m_deviceCombo = nullptr;
+    QStringList m_comboNames;
 };
 
 #endif // GPU_DETAIL_WIDGET_H

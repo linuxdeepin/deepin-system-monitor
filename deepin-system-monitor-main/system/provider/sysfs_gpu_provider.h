@@ -36,7 +36,6 @@ private:
     QString readSysfsFile(const QString &path) const;
     qint64 readSysfsInt(const QString &path) const;
     QString findDrmCardPath(const QString &deviceId) const;
-    qint64 readRadeonVramSize(const QString &deviceId) const;
     void readHwmonMetrics(const QString &deviceId, DeviceStat &stat) const;
     static MetricCaps deriveCaps(const DeviceStat &stat);
 };

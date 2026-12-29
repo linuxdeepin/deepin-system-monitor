@@ -10,6 +10,7 @@
 
 #include <DApplication>
 #include <QApplication>
+#include <QSignalBlocker>
 #include <QSizePolicy>
 
 using namespace DDLog;
@@ -20,12 +21,19 @@ GPUDetailWidget::GPUDetailWidget(QWidget *parent)
     qCDebug(app) << "GPUDetailWidget constructor";
     setObjectName("GPUDetailWidget");
 
+    // 多卡时用于切换展示的设备，单卡时隐藏
+    m_deviceCombo = new DComboBox(this);
+    m_deviceCombo->setObjectName("GPUDeviceCombo");
+    m_deviceCombo->setAccessibleName("GPUDeviceCombo");
+    m_deviceCombo->setVisible(false);
+
     m_graphicsTable = new GPUStatViewWidget(m_model, this);
     m_summary = new GPUSummaryTable(m_model, this);
     m_summary->setObjectName("GPUSummary");
     m_summary->setAccessibleName("GPUSummary");
     m_summary->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Maximum);
 
+    m_centralLayout->addWidget(m_deviceCombo);
     m_centralLayout->addWidget(m_graphicsTable);
     m_centralLayout->addWidget(m_summary);
 
@@ -36,6 +44,35 @@ GPUDetailWidget::GPUDetailWidget(QWidget *parent)
 
     connect(dynamic_cast<QGuiApplication *>(DApplication::instance()), &DApplication::fontChanged,
             this, &GPUDetailWidget::detailFontChanged);
+    connect(m_model, &GPUInfoModel::modelUpdated, this, &GPUDetailWidget::onModelUpdated);
+    connect(m_deviceCombo, QOverload<int>::of(&DComboBox::currentIndexChanged),
+            this, &GPUDetailWidget::onDeviceIndexChanged);
+}
+
+void GPUDetailWidget::onModelUpdated()
+{
+    const int count = m_model->deviceCount();
+    QStringList names;
+    for (int i = 0; i < count; ++i) {
+        const core::system::DeviceStat stat = m_model->deviceAt(i);
+        names << (stat.productName.isEmpty() ? QStringLiteral("GPU %1").arg(i + 1) : stat.productName);
+    }
+    // 设备列表没变就不动下拉框，避免打断用户选择
+    if (names == m_comboNames)
+        return;
+
+    m_comboNames = names;
+    const QSignalBlocker blocker(m_deviceCombo);
+    m_deviceCombo->clear();
+    m_deviceCombo->addItems(names);
+    m_deviceCombo->setCurrentIndex(qBound(0, m_summary->deviceIndex(), qMax(0, count - 1)));
+    m_deviceCombo->setVisible(count > 1);
+}
+
+void GPUDetailWidget::onDeviceIndexChanged(int index)
+{
+    m_graphicsTable->setDeviceIndex(index);
+    m_summary->setDeviceIndex(index);
 }
 
 void GPUDetailWidget::detailFontChanged(const QFont &font)

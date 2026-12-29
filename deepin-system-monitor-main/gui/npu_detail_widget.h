@@ -7,6 +7,8 @@
 
 #include "base/base_detail_view_widget.h"
 
+#include <DComboBox>
+
 class NPUInfoModel;
 class NPUStatViewWidget;
 class NPUSummaryTable;
@@ -18,13 +20,20 @@ class NPUDetailWidget : public BaseDetailViewWidget
 public:
     explicit NPUDetailWidget(QWidget *parent = nullptr);
 
+public slots:
+    // 设备列表变化时同步多卡下拉框
+    void onModelUpdated();
+
 private slots:
     void detailFontChanged(const QFont &font);
+    void onDeviceIndexChanged(int index);
 
 private:
     NPUInfoModel *m_model;
     NPUStatViewWidget *m_graphicsTable;
     NPUSummaryTable *m_summary;
+    DComboBox *m_deviceCombo = nullptr;
+    QStringList m_comboNames;
 };
 
 #endif // NPU_DETAIL_WIDGET_H

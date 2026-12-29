@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "sysfs_npu_provider.h"
+#include "provider_factory.h"
 #include "ddlog.h"
 
 #include <QDir>
@@ -176,3 +177,5 @@ DeviceStat SysfsNpuProvider::collect(const QString &deviceId)
 
 } // namespace system
 } // namespace core
+
+REGISTER_DEVICE_PROVIDER(SysfsNpuProvider, 50);

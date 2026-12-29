@@ -280,6 +280,8 @@ set(HPP_GUI
     gui/gpu_stat_view_widget.h
     gui/npu_stat_view_widget.h
     gui/gpu_summary_table.h
+    gui/device_metric_fields.h
+    gui/device_summary_table_model.h
     gui/npu_summary_table.h
 )
 set(CPP_GUI
@@ -335,6 +337,8 @@ set(CPP_GUI
     gui/gpu_stat_view_widget.cpp
     gui/npu_stat_view_widget.cpp
     gui/gpu_summary_table.cpp
+    gui/device_metric_fields.cpp
+    gui/device_summary_table_model.cpp
     gui/npu_summary_table.cpp
 )
 
@@ -429,6 +433,8 @@ set(HPP_SYSTEM
     system/provider/nvml_gpu_provider.h
     system/provider/pci_enumerate_provider.h
     system/provider/device_stat_merger.h
+    system/provider/provider_factory.h
+    system/provider/radeon_drm_provider.h
 )
 set(CPP_SYSTEM
     system/system_monitor.cpp
@@ -466,6 +472,8 @@ set(CPP_SYSTEM
     system/provider/nvml_gpu_provider.cpp
     system/provider/pci_enumerate_provider.cpp
     system/provider/device_stat_merger.cpp
+    system/provider/provider_factory.cpp
+    system/provider/radeon_drm_provider.cpp
 )
 
 set(HPP_WM

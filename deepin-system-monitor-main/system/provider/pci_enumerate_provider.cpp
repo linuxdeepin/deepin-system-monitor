@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "pci_enumerate_provider.h"
+#include "provider_factory.h"
 #include "ddlog.h"
 
 #include <QDir>
@@ -224,3 +225,13 @@ QString PciEnumerateProvider::readSysfsFile(const QString &path) const
 
 } // namespace system
 } // namespace core
+
+REGISTER_DEVICE_PROVIDER_FACTORY(PciEnumerateGpuRegistrar, 10,
+    ([]() -> core::system::IDeviceDataProvider * {
+        return new core::system::PciEnumerateProvider(core::system::GPU);
+    }))
+
+REGISTER_DEVICE_PROVIDER_FACTORY(PciEnumerateNpuRegistrar, 10,
+    ([]() -> core::system::IDeviceDataProvider * {
+        return new core::system::PciEnumerateProvider(core::system::NPU);
+    }))

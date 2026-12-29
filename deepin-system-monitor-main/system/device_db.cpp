@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "device_db.h"
+#include "provider/provider_factory.h"
 #include "ddlog.h"
 
 #include "cpu_set.h"
@@ -171,12 +172,11 @@ HwmonReader *DeviceDB::hwmonReader()
 
 void DeviceDB::registerProviders()
 {
+    // provider 各自通过 REGISTER_DEVICE_PROVIDER 自注册到工厂表，
+    // 新增厂商/驱动适配器不需要改这里
     auto *registry = DataProviderRegistry::instance();
-    registry->registerProvider(new SysfsNpuProvider(), 50);
-    registry->registerProvider(new SysfsGpuProvider(), 50);
-    registry->registerProvider(new NvmlGpuProvider(), 100);
-    registry->registerProvider(new PciEnumerateProvider(GPU), 10);
-    registry->registerProvider(new PciEnumerateProvider(NPU), 10);
+    registry->clear();
+    DeviceProviderFactory::instance()->registerAll(registry);
 }
 
 } // namespace system

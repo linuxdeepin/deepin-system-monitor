@@ -429,6 +429,15 @@ void ChartViewWidget::setZoomEnabled(bool enabled)
     setMouseTracking(enabled);
 }
 
+void ChartViewWidget::clearData()
+{
+    m_listData1.clear();
+    m_listData2.clear();
+    m_data1Invalid = false;
+    m_data2Invalid = false;
+    update();
+}
+
 void ChartViewWidget::setDataInvalid(int dataIndex)
 {
     if (dataIndex == 0)

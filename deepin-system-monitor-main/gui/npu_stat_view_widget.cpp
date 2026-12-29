@@ -84,10 +84,23 @@ void NPUStatViewWidget::setMaxDataCount(int count)
     m_chart2->setMaxDataCount(count);
 }
 
+void NPUStatViewWidget::setDeviceIndex(int index)
+{
+    if (index == m_deviceIndex)
+        return;
+    m_deviceIndex = index;
+    // 切换设备后清掉旧设备的历史曲线，避免两张卡的数据混在一起
+    m_utilizationData.clear();
+    m_memUsageData.clear();
+    m_chart1->clearData();
+    m_chart2->clearData();
+    updateStat();
+}
+
 void NPUStatViewWidget::updateStat()
 {
-    if (m_model->deviceCount() > 0) {
-        DeviceStat stat = m_model->deviceAt(0);
+    if (m_deviceIndex >= 0 && m_deviceIndex < m_model->deviceCount()) {
+        DeviceStat stat = m_model->deviceAt(m_deviceIndex);
         if (stat.valid) {
             qreal util = DeviceStat::isNaN(stat.utilization) ? 0.0 : stat.utilization;
             qreal memUsage = DeviceStat::isNaN(stat.memUsage) ? 0.0 : stat.memUsage;
@@ -116,6 +129,10 @@ void NPUStatViewWidget::updateStat()
             m_chart1->setDataInvalid(0);
             m_chart2->setDataInvalid(0);
         }
+    } else {
+        // 设备列表变化（拔卡/索引越界）：曲线置为无效
+        m_chart1->setDataInvalid(0);
+        m_chart2->setDataInvalid(0);
     }
     update();
 }
