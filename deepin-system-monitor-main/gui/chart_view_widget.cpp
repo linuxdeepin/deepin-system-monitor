@@ -89,6 +89,17 @@ void ChartViewWidget::setData1Color(const QColor &color)
     m_data1Color = color;
 }
 
+void ChartViewWidget::setFixedMaxData(qreal max)
+{
+    m_fixedMaxData = max;
+    if (max > 0) {
+        m_maxData = QVariant(max);
+        m_maxData1 = QVariant(max);
+        m_maxData2 = QVariant(max);
+    }
+    update();
+}
+
 void ChartViewWidget::addData1(const QVariant &data)
 {
     // qCDebug(app) << "ChartViewWidget::addData1";
@@ -100,6 +111,9 @@ void ChartViewWidget::addData1(const QVariant &data)
         qCDebug(app) << "Data1 list is full, pop one";
         m_listData1.pop_front();
     }
+
+    if (m_fixedMaxData > 0)
+        return;
 
     auto maxElement = std::max_element(m_listData1.begin(), m_listData1.end(),
         [](const QVariant &a, const QVariant &b) {
@@ -147,6 +161,9 @@ void ChartViewWidget::addData2(const QVariant &data)
         qCDebug(app) << "Data2 list is full, pop one";
         m_listData2.pop_front();
     }
+
+    if (m_fixedMaxData > 0)
+        return;
 
     auto maxElement = std::max_element(m_listData2.begin(), m_listData2.end(),
         [](const QVariant &a, const QVariant &b) {

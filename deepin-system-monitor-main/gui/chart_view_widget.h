@@ -48,6 +48,9 @@ public:
     // Clear the history curves (used when switching device)
     void clearData();
 
+    // Pin the Y axis upper bound instead of auto scaling with the data (percentage curves)
+    void setFixedMaxData(qreal max);
+
 protected:
     void paintEvent(QPaintEvent *);
     void resizeEvent(QResizeEvent *event);
@@ -87,6 +90,7 @@ private:
     QVariant m_maxData  = 1;
     QVariant m_maxData1 = 1;
     QVariant m_maxData2 = 1;
+    qreal m_fixedMaxData = 0.0;   // > 0 disables auto scaling
 
     QList<QVariant> m_listData1;
     QList<QVariant> m_listData2;

@@ -28,6 +28,10 @@ NPUStatViewWidget::NPUStatViewWidget(NPUInfoModel *model, QWidget *parent)
     m_chart1->setData1Color(QColor("#55D500"));
     m_chart2->setData1Color(QColor("#C362FF"));
 
+    // Both curves are percentages: keep the axis fixed at 0-100 instead of auto scaling
+    m_chart1->setFixedMaxData(100);
+    m_chart2->setFixedMaxData(100);
+
     m_chart1->setMinimumHeight(200);
     m_chart2->setMinimumHeight(200);
     m_chart1->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);

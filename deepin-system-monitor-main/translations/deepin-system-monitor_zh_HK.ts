@@ -174,7 +174,7 @@
 <context>
     <name>ChartViewWidget</name>
     <message>
-        <location filename="../gui/chart_view_widget.cpp" line="358"/>
+        <location filename="../gui/chart_view_widget.cpp" line="375"/>
         <source>60 seconds</source>
         <translation>60秒</translation>
     </message>
@@ -602,20 +602,18 @@
     <name>GpuSummaryTableModel</name>
     <message>
         <location filename="../gui/device_metric_fields.cpp" line="87"/>
-        <location filename="../gui/gpu_stat_view_widget.cpp" line="39"/>
-        <location filename="../gui/gpu_stat_view_widget.cpp" line="122"/>
         <source>Memory usage</source>
         <translation>記憶體使用率</translation>
     </message>
     <message>
         <location filename="../compact_gpu_monitor.cpp" line="111"/>
         <location filename="../gui/device_metric_fields.cpp" line="75"/>
-        <location filename="../gui/gpu_stat_view_widget.cpp" line="38"/>
+        <location filename="../gui/gpu_stat_view_widget.cpp" line="42"/>
         <source>GPU utilization</source>
         <translation>GPU使用率</translation>
     </message>
     <message>
-        <location filename="../compact_gpu_monitor.cpp" line="155"/>
+        <location filename="../compact_gpu_monitor.cpp" line="163"/>
         <source>Video memory</source>
         <translation>顯存</translation>
     </message>
@@ -658,6 +656,12 @@
         <location filename="../gui/device_metric_fields.cpp" line="126"/>
         <source>PCIe link</source>
         <translation>PCIe鏈路</translation>
+    </message>
+    <message>
+        <location filename="../gui/gpu_stat_view_widget.cpp" line="43"/>
+        <location filename="../gui/gpu_stat_view_widget.cpp" line="126"/>
+        <source>Dedicated memory usage</source>
+        <translation>專用顯存使用</translation>
     </message>
 </context>
 <context>
@@ -898,14 +902,14 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../compact_npu_monitor.cpp" line="147"/>
         <location filename="../gui/device_metric_fields.cpp" line="147"/>
-        <location filename="../gui/npu_stat_view_widget.cpp" line="39"/>
-        <location filename="../gui/npu_stat_view_widget.cpp" line="122"/>
+        <location filename="../gui/npu_stat_view_widget.cpp" line="43"/>
+        <location filename="../gui/npu_stat_view_widget.cpp" line="126"/>
         <source>Memory usage</source>
         <translation>記憶體使用率</translation>
     </message>
     <message>
         <location filename="../gui/device_metric_fields.cpp" line="137"/>
-        <location filename="../gui/npu_stat_view_widget.cpp" line="38"/>
+        <location filename="../gui/npu_stat_view_widget.cpp" line="42"/>
         <source>Compute utilization</source>
         <translation>計算使用率</translation>
     </message>

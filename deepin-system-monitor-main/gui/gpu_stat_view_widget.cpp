@@ -28,6 +28,10 @@ GPUStatViewWidget::GPUStatViewWidget(GPUInfoModel *model, QWidget *parent)
     m_chart1->setData1Color(QColor("#1094D8"));
     m_chart2->setData1Color(QColor("#F7B300"));
 
+    // Both curves are percentages: keep the axis fixed at 0-100 instead of auto scaling
+    m_chart1->setFixedMaxData(100);
+    m_chart2->setFixedMaxData(100);
+
     m_chart1->setMinimumHeight(200);
     m_chart2->setMinimumHeight(200);
     m_chart1->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
@@ -36,7 +40,7 @@ GPUStatViewWidget::GPUStatViewWidget(GPUInfoModel *model, QWidget *parent)
     m_chart1Title = new QLabel(this);
     m_chart2Title = new QLabel(this);
     m_chart1Title->setText(QApplication::translate("GpuSummaryTableModel", "GPU utilization"));
-    m_chart2Title->setText(QApplication::translate("GpuSummaryTableModel", "Memory usage"));
+    m_chart2Title->setText(QApplication::translate("GpuSummaryTableModel", "Dedicated memory usage"));
 
     QVBoxLayout *leftLayout = new QVBoxLayout();
     leftLayout->setContentsMargins(0, 0, 5, 0);
@@ -119,7 +123,7 @@ void GPUStatViewWidget::updateStat()
             if (!DeviceStat::isNaN(stat.memUsed) && !DeviceStat::isNaN(stat.memTotal) && stat.memTotal > 0) {
                 double pct = static_cast<double>(stat.memUsed) / static_cast<double>(stat.memTotal) * 100.0;
                 m_chart2Title->setText(
-                    QApplication::translate("GpuSummaryTableModel", "Memory usage") +
+                    QApplication::translate("GpuSummaryTableModel", "Dedicated memory usage") +
                     QString(" (%1 / %2, %3%)")
                         .arg(formatUnit_memory_disk(stat.memUsed, B, 1))
                         .arg(formatUnit_memory_disk(stat.memTotal, B, 1))
