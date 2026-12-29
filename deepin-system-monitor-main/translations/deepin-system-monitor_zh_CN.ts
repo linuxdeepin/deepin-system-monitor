@@ -607,6 +607,7 @@
     </message>
     <message>
         <location filename="../compact_gpu_monitor.cpp" line="111"/>
+        <location filename="../gpu_monitor.cpp" line="233"/>
         <location filename="../gui/device_metric_fields.cpp" line="75"/>
         <location filename="../gui/gpu_stat_view_widget.cpp" line="42"/>
         <source>GPU utilization</source>
@@ -614,6 +615,7 @@
     </message>
     <message>
         <location filename="../compact_gpu_monitor.cpp" line="163"/>
+        <location filename="../gpu_monitor.cpp" line="234"/>
         <source>Video memory</source>
         <translation>显存</translation>
     </message>
@@ -904,12 +906,14 @@ Are you sure you want to continue?</source>
         <location filename="../gui/device_metric_fields.cpp" line="147"/>
         <location filename="../gui/npu_stat_view_widget.cpp" line="43"/>
         <location filename="../gui/npu_stat_view_widget.cpp" line="126"/>
+        <location filename="../npu_monitor.cpp" line="234"/>
         <source>Memory usage</source>
         <translation>内存使用率</translation>
     </message>
     <message>
         <location filename="../gui/device_metric_fields.cpp" line="137"/>
         <location filename="../gui/npu_stat_view_widget.cpp" line="42"/>
+        <location filename="../npu_monitor.cpp" line="233"/>
         <source>Compute utilization</source>
         <translation>计算利用率</translation>
     </message>
@@ -1015,11 +1019,13 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <location filename="../compact_disk_monitor.cpp" line="179"/>
+        <location filename="../disk_monitor.cpp" line="191"/>
         <source>Disk read</source>
         <translation>磁盘读取</translation>
     </message>
     <message>
         <location filename="../compact_disk_monitor.cpp" line="180"/>
+        <location filename="../disk_monitor.cpp" line="193"/>
         <source>Disk write</source>
         <translation>磁盘写入</translation>
     </message>
@@ -1082,6 +1088,7 @@ Are you sure you want to continue?</source>
         <translation>发送</translation>
     </message>
     <message>
+        <location filename="../disk_monitor.cpp" line="171"/>
         <location filename="../gui/block_dev_detail_view_widget.cpp" line="21"/>
         <location filename="../gui/detail_view_stacked_widget.cpp" line="222"/>
         <source>Disks</source>
@@ -1089,6 +1096,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <location filename="../compact_gpu_monitor.cpp" line="132"/>
+        <location filename="../gpu_monitor.cpp" line="211"/>
         <location filename="../gui/detail_view_stacked_widget.cpp" line="224"/>
         <location filename="../gui/gpu_detail_widget.cpp" line="40"/>
         <source>GPU</source>
@@ -1099,6 +1107,7 @@ Are you sure you want to continue?</source>
         <location filename="../compact_npu_monitor.cpp" line="125"/>
         <location filename="../gui/detail_view_stacked_widget.cpp" line="226"/>
         <location filename="../gui/npu_detail_widget.cpp" line="40"/>
+        <location filename="../npu_monitor.cpp" line="211"/>
         <source>NPU</source>
         <translation>NPU</translation>
     </message>

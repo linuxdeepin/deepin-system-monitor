@@ -100,6 +100,9 @@ set(HPP_GLOBAL
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/cpu_monitor.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/memory_monitor.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/network_monitor.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/disk_monitor.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gpu_monitor.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/npu_monitor.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_cpu_monitor.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_memory_monitor.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_network_monitor.h
@@ -118,6 +121,9 @@ set(CPP_GLOBAL
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/cpu_monitor.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/memory_monitor.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/network_monitor.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/disk_monitor.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gpu_monitor.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/npu_monitor.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_cpu_monitor.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_memory_monitor.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_network_monitor.cpp
@@ -694,6 +700,9 @@ list(APPEND UT_CPP
 # compile and pass against Qt 6.8 in this task before being re-included.
 list(APPEND UT_CPP
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_cpu_monitor.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_disk_monitor.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_gpu_monitor.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_npu_monitor.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_memory_monitor.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_compact_cpu_monitor.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_compact_memory_monitor.cpp

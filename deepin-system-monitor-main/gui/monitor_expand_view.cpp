@@ -8,6 +8,9 @@
 #include "cpu_monitor.h"
 #include "memory_monitor.h"
 #include "network_monitor.h"
+#include "disk_monitor.h"
+#include "gpu_monitor.h"
+#include "npu_monitor.h"
 #include "detailwidgetmanager.h"
 #include "ddlog.h"
 
@@ -36,6 +39,13 @@ MonitorExpandView::MonitorExpandView(QWidget *parent)
     m_memoryMonitor = new MemoryMonitor(this);
     // network monitor view
     m_networkMonitor = new NetworkMonitor(this);
+    // disk monitor view
+    m_diskMonitor = new DiskMonitor(this);
+    // gpu monitor view
+    m_gpuMonitor = new GpuMonitor(this);
+    // npu monitor view
+    m_npuMonitor = new NpuMonitor(this);
+
 
     // monitor view layout
     QVBoxLayout *layout = new QVBoxLayout(this);
@@ -51,6 +61,12 @@ MonitorExpandView::MonitorExpandView(QWidget *parent)
     layout->addWidget(m_memoryMonitor, 0, Qt::AlignHCenter);
     layout->addStretch(2);
     layout->addWidget(m_networkMonitor, 0, Qt::AlignHCenter);
+    layout->addStretch(2);
+    layout->addWidget(m_diskMonitor, 0, Qt::AlignHCenter);
+    layout->addStretch(2);
+    layout->addWidget(m_gpuMonitor, 0, Qt::AlignHCenter);
+    layout->addStretch(2);
+    layout->addWidget(m_npuMonitor, 0, Qt::AlignHCenter);
     layout->addStretch(1);
     // set monitor view layout
     setLayout(layout);
@@ -65,4 +81,7 @@ MonitorExpandView::MonitorExpandView(QWidget *parent)
     connect(m_cpuMonitor, &CpuMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
     connect(m_memoryMonitor, &MemoryMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
     connect(m_networkMonitor, &NetworkMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
+    connect(m_diskMonitor, &DiskMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
+    connect(m_gpuMonitor, &GpuMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
+    connect(m_npuMonitor, &NpuMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
 }

@@ -86,6 +86,9 @@ set(HPP_GLOBAL
     cpu_monitor.h
     memory_monitor.h
     network_monitor.h
+    disk_monitor.h
+    gpu_monitor.h
+    npu_monitor.h
     compact_cpu_monitor.h
     compact_memory_monitor.h
     compact_network_monitor.h
@@ -122,6 +125,9 @@ set(CPP_GLOBAL
     cpu_monitor.cpp
     memory_monitor.cpp
     network_monitor.cpp
+    disk_monitor.cpp
+    gpu_monitor.cpp
+    npu_monitor.cpp
     compact_cpu_monitor.cpp
     compact_memory_monitor.cpp
     compact_network_monitor.cpp
