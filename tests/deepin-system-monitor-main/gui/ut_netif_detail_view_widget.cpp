@@ -117,7 +117,7 @@ TEST_F(UT_NetifDetailViewWidget, test_updateData_02_withData)
     EXPECT_EQ(m_tester->m_netifstatWIdget->m_mapItemView.size(), 1);
     EXPECT_TRUE(m_tester->m_netifstatWIdget->m_mapItemView.contains("aa"));
     // 概览子视图联动（信号 netifItemClicked -> onNetifItemClicked）：
-    // 无 IPv4/IPv6 地址 -> 连接类型+MAC+带宽+RX(6)+TX(6)+温度 = 16 行
+    // No IPv4/IPv6 -> connection type + MAC + bandwidth + RX(6) + TX(6) + temperature = 16 rows
     EXPECT_EQ(m_tester->m_netifsummaryWidget->m_netInfoModel->rowCount(QModelIndex()), 16);
 }
 

@@ -27,7 +27,7 @@ static const char *kSysfsRoot = "/sys";
 
 namespace {
 
-// 结构与 ioctl 号取自内核 uapi（drm/radeon_drm.h），本地定义避免新增 libdrm 编译依赖
+// Struct and ioctl number come from the kernel uapi (drm/radeon_drm.h); defined locally to avoid a libdrm build dependency
 struct RadeonGemInfo {
     quint64 gartSize;
     quint64 vramSize;
@@ -49,7 +49,7 @@ QString RadeonDrmProvider::sysfsRoot()
 
 RadeonDrmProvider::RadeonDrmProvider()
 {
-    // 显存容量是静态属性，探一次即可，不必每秒重扫
+    // VRAM size is static: probe once instead of rescanning every second
     discoverDevices();
 }
 
@@ -65,7 +65,7 @@ QStringList RadeonDrmProvider::discoverDevices()
 
     const QStringList bdfs = pciDir.entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
     for (const QString &bdf : bdfs) {
-        // 只有带 render node 的设备才可能走 ioctl 查询
+        // Only devices with a render node can be queried via ioctl
         QDir drmDir(pciPath + "/" + bdf + "/drm");
         if (!drmDir.exists())
             continue;
@@ -102,7 +102,7 @@ qint64 RadeonDrmProvider::readVramSize(const QString &deviceId) const
     for (const QString &entry : entries) {
         if (!entry.startsWith("renderD"))
             continue;
-        // 用 render node：/dev/dri/cardN 需要 DRM master 权限，普通用户拿不到
+        // Use the render node: /dev/dri/cardN needs DRM master, which regular users lack
         const QByteArray devPath = QStringLiteral("/dev/dri/").append(entry).toLocal8Bit();
         const int fd = ::open(devPath.constData(), O_RDWR | O_CLOEXEC);
         if (fd < 0)

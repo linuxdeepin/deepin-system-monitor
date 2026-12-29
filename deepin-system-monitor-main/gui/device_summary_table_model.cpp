@@ -29,7 +29,7 @@ DeviceSummaryTableModel::DeviceSummaryTableModel(QList<DeviceMetricField> fields
 
 int DeviceSummaryTableModel::rowCount(const QModelIndex &) const
 {
-    // 每行两个字段
+    // Two fields per row
     return (m_fields.size() + 1) / 2;
 }
 
@@ -61,7 +61,7 @@ QVariant DeviceSummaryTableModel::data(const QModelIndex &index, int role) const
         return QVariant();
 
     const int fieldIndex = index.row() * 2 + index.column();
-    // 字段数为奇数时，最后一个格子留空（不显示任何内容）
+    // With an odd field count the trailing cell stays empty
     if (fieldIndex < 0 || fieldIndex >= m_fields.size())
         return QVariant();
 
@@ -72,7 +72,7 @@ QVariant DeviceSummaryTableModel::data(const QModelIndex &index, int role) const
 
     if (role == Qt::UserRole) {
         const core::system::DeviceStat stat = m_provider(m_deviceIndex);
-        // 设备无驱动/数据未就绪：统一显示占位符
+        // No driver / data not ready: show the placeholder
         if (!stat.valid)
             return QStringLiteral("--");
         return field.format(stat);

@@ -19,7 +19,7 @@ NPUSummaryTable::NPUSummaryTable(NPUInfoModel *model, QWidget *parent)
     setObjectName("NPUSummaryTable");
     setAccessibleName("NPUSummaryTable");
 
-    // 字段表驱动：新增指标不需要改这里
+    // Driven by the field table: new metrics need no change here
     m_model = new DeviceSummaryTableModel(
         buildNpuMetricFields(),
         [model](int deviceIndex) {

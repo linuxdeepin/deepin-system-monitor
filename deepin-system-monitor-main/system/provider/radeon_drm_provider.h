@@ -11,11 +11,11 @@ namespace core {
 namespace system {
 
 /**
- * @brief 旧版 radeon 驱动的显存容量采集。
+ * @brief VRAM size collection for the legacy radeon driver.
  *
- * radeon 驱动不提供 mem_info_vram_*，只能通过
- * DRM_IOCTL_RADEON_GEM_INFO（render node）查询显存总量。
- * 单独成 provider，避免驱动专有逻辑渗进通用的 sysfs provider。
+ * radeon does not expose mem_info_vram_*, so the size can only be queried via
+ * DRM_IOCTL_RADEON_GEM_INFO on the render node. Kept as a separate provider so
+ * driver-specific logic does not leak into the generic sysfs provider.
  */
 class RadeonDrmProvider : public IDeviceDataProvider
 {

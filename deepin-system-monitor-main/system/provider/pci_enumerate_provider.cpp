@@ -19,7 +19,7 @@ namespace system {
 
 namespace {
 
-// pci.ids 按需加载一次（文件约 1.6 MB，collect() 每秒调用，不能每次重读）
+// pci.ids is loaded once on demand (about 1.6 MB; collect() runs every second)
 class PciIdsDatabase
 {
 public:
@@ -29,7 +29,7 @@ public:
         return db;
     }
 
-    // vendorId / deviceId 形如 "1002"
+    // vendorId / deviceId look like "1002"
     QString vendorName(const QString &vendorId) const
     {
         return m_vendors.value(vendorId);
@@ -43,7 +43,7 @@ public:
 private:
     PciIdsDatabase()
     {
-        // Debian 在 /usr/share/misc/pci.ids，其它发行版多在 /usr/share/hwdata/pci.ids
+        // Debian ships /usr/share/misc/pci.ids; other distros mostly /usr/share/hwdata/pci.ids
         static const QStringList paths = { QStringLiteral("/usr/share/misc/pci.ids"),
                                            QStringLiteral("/usr/share/hwdata/pci.ids") };
         QString filePath;
@@ -67,11 +67,11 @@ private:
             if (line.isEmpty() || line.startsWith(QLatin1Char('#')))
                 continue;
             if (line.startsWith(QLatin1Char('C')) || line.startsWith(QLatin1Char('S')))
-                continue; // 设备类 / 子系统条目，与设备名无关
+                continue; // device class / subsystem entries, irrelevant to the device name
 
             if (line.startsWith(QLatin1Char('\t'))) {
                 if (line.startsWith(QStringLiteral("\t\t")))
-                    continue; // 子设备条目
+                    continue; // subdevice entry
                 if (currentVendor.isEmpty())
                     continue;
                 // "\t6779  Caicos [Radeon HD 6450/7450/8450 / R5 230 OEM]"
@@ -203,8 +203,8 @@ DeviceStat PciEnumerateProvider::collect(const QString &deviceId)
         QString vendorName = vendorNames.value(vendorId.toLower(), vendorId);
         stat.vendorName = vendorName;
 
-        // 优先用 pci.ids 里的真实型号名（如 "Caicos [Radeon HD 6450/7450/8450]"），
-        // 查不到再退回占位名
+        // Prefer the real model name from pci.ids (e.g. "Caicos [Radeon HD 6450/7450/8450]"),
+        // fall back to the placeholder name when not found
         const QString pciName = PciIdsDatabase::instance().deviceName(
                     normalizePciId(vendorId), normalizePciId(deviceIdStr));
         stat.productName = pciName.isEmpty()

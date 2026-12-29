@@ -21,7 +21,7 @@ public:
     explicit GPUDetailWidget(QWidget *parent = nullptr);
 
 public slots:
-    // 设备列表变化时同步多卡下拉框
+    // Sync the multi-GPU combo when the device list changes
     void onModelUpdated();
 
 private slots:

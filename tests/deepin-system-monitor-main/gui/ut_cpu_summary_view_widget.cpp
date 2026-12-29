@@ -358,7 +358,7 @@ TEST_F(UT_CPUSummaryTableModel, Data_UnknownRole_ReturnsEmptyVariant)
     EXPECT_EQ(v.toString(), QString(""));
 }
 
-// 末行第二列（9,1）温度字段，无传感器时显示占位符 "--"
+// Last row second column (9,1) temperature field, shows "--" without a sensor
 TEST_F(UT_CPUSummaryTableModel, Data_UserRoleLastRowColumnOne_ReturnsEmptyVariant)
 {
     // Arrange
@@ -366,7 +366,7 @@ TEST_F(UT_CPUSummaryTableModel, Data_UserRoleLastRowColumnOne_ReturnsEmptyVarian
     QModelIndex idx = m_tester->index(9, 1);
     // Act
     QVariant v = m_tester->data(idx, Qt::UserRole);
-    // Assert：无传感器时为 "--"，否则为 "xx.x °C"
+    // Assert: "--" without a sensor, otherwise "xx.x °C"
     EXPECT_TRUE(v.isValid());
     const QString text = v.toString();
     EXPECT_TRUE(text == QStringLiteral("--") || text.endsWith(" °C"));
@@ -542,7 +542,7 @@ TEST_F(UT_CPUDetailSummaryTable, CPUDetailTable_Constructed_BuildsModelHidesHead
     EXPECT_TRUE(vHeader->isHidden());
 }
 
-// fontChanged 更新字体并固定高度 300
+// fontChanged updates the font and fixes the height at 300
 TEST_F(UT_CPUDetailSummaryTable, FontChanged_NewFont_AppliesFontFixedHeight260)
 {
     // Arrange

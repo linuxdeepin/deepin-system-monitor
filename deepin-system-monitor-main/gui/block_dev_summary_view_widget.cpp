@@ -46,7 +46,7 @@ public:
     explicit DeailTableModelBlock(QObject *parent = nullptr);
     virtual ~DeailTableModelBlock();
 
-    // 当前设备温度，读不到（或无传感器）时返回 NaN
+    // Current device temperature; NaN when unavailable or no sensor
     double diskTemperature() const
     {
         auto *db = DeviceDB::instance();
@@ -170,7 +170,7 @@ protected:
                 if (column == 0)
                     return m_blockInfo.writeRequestMergedPerSecond();
                 else if (column == 1) {
-                    // 读不到磁盘温度时与其它字段一样显示 "--"
+                    // Show "--" like the other fields when disk temperature is unavailable
                     double temp = diskTemperature();
                     return std::isnan(temp) ? QStringLiteral("--")
                                             : QString::number(temp, 'f', 1) + " °C";

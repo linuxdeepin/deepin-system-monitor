@@ -22,7 +22,7 @@ class DeviceSummaryTableModel : public QAbstractTableModel
     Q_OBJECT
 
 public:
-    // 按设备下标取当前设备状态（支持多卡切换）
+    // Device state by index (supports multi-GPU switching)
     using StatProvider = std::function<core::system::DeviceStat(int deviceIndex)>;
 
     DeviceSummaryTableModel(QList<DeviceMetricField> fields, StatProvider provider,
@@ -33,12 +33,12 @@ public:
     QVariant data(const QModelIndex &index, int role) const override;
     Qt::ItemFlags flags(const QModelIndex &) const override;
 
-    // 多卡：切换当前展示的设备（非法下标回退到 0）
+    // Multi-GPU: switch the shown device (invalid index falls back to 0)
     void setDeviceIndex(int index);
     int deviceIndex() const { return m_deviceIndex; }
 
 public slots:
-    // 底层数据变化后刷新整表
+    // Refresh the whole table after the underlying data changed
     void refresh();
 
 private:

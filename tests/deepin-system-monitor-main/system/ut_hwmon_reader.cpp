@@ -45,7 +45,7 @@ protected:
         f.close();
     }
 
-    // 创建一个额外的 hwmon 目录（hwmon1/hwmon2...），测试结束后清理
+    // Create an extra hwmon dir (hwmon1/hwmon2...), cleaned up after the test
     QString addHwmon(const QString &name)
     {
         const QString path = HwmonReader::sysfsRoot() + "/class/hwmon/" + name;
@@ -54,7 +54,7 @@ protected:
         return path;
     }
 
-    // 创建假设备目录，并让 hwmonPath/device 指向它
+    // Create a fake device dir and point hwmonPath/device at it
     QString addDeviceDir(const QString &relativePath, const QString &hwmonPath)
     {
         const QString devicePath = HwmonReader::sysfsRoot() + "/" + relativePath;
@@ -64,7 +64,7 @@ protected:
         return devicePath;
     }
 
-    // 创建 /sys/class/block/<dev> 链接，指向假设备目录下的块设备目录
+    // Create the /sys/class/block/<dev> link to the block dir inside the fake device dir
     void addBlockDevice(const QString &deviceName, const QString &deviceDir)
     {
         const QString blockDir = deviceDir + "/" + deviceName;
@@ -128,7 +128,7 @@ TEST_F(UT_HwmonReader, ReadCpuTemperature_NoHwmon_ReturnsNaN)
     EXPECT_TRUE(std::isnan(temp));
 }
 
-// 有 package 总温度时优先取 package，而不是核心温度
+// Prefer the package temperature over the core temperatures when present
 TEST_F(UT_HwmonReader, ReadCpuTemperature_PackagePreferredOverCores)
 {
     writeFile(m_hwmonBase + "/name", "coretemp");
@@ -142,7 +142,7 @@ TEST_F(UT_HwmonReader, ReadCpuTemperature_PackagePreferredOverCores)
     EXPECT_NEAR(temp, 77.0, 0.01);
 }
 
-// 没有 package 总温度时取所有核心温度的平均值
+// Without a package temperature, average all core temperatures
 TEST_F(UT_HwmonReader, ReadCpuTemperature_CoreAverageWithoutPackage)
 {
     writeFile(m_hwmonBase + "/name", "coretemp");
@@ -155,7 +155,7 @@ TEST_F(UT_HwmonReader, ReadCpuTemperature_CoreAverageWithoutPackage)
     EXPECT_NEAR(temp, 75.0, 0.01);
 }
 
-// 未接传感器（0）与异常超大值不应被当成温度
+// Unused (0) and bogus huge readings must not be treated as a temperature
 TEST_F(UT_HwmonReader, ReadCpuTemperature_InvalidRawValuesSkipped)
 {
     writeFile(m_hwmonBase + "/name", "coretemp");
@@ -169,7 +169,7 @@ TEST_F(UT_HwmonReader, ReadCpuTemperature_InvalidRawValuesSkipped)
     EXPECT_NEAR(temp, 62.0, 0.01);
 }
 
-// k10temp 的 Tctl 带偏移量，应优先取 Tdie
+// k10temp Tctl carries an offset, so Tdie takes priority
 TEST_F(UT_HwmonReader, ReadCpuTemperature_K10tempTdiePreferredOverTctl)
 {
     writeFile(m_hwmonBase + "/name", "k10temp");
@@ -182,7 +182,7 @@ TEST_F(UT_HwmonReader, ReadCpuTemperature_K10tempTdiePreferredOverTctl)
     EXPECT_NEAR(temp, 55.0, 0.01);
 }
 
-// CPU 专用驱动优先于 acpitz（acpitz 往往只是主板/机箱温区）
+// CPU-specific drivers take priority over acpitz (often just a board / chassis zone)
 TEST_F(UT_HwmonReader, ReadCpuTemperature_CpuDriverPreferredOverAcpitz)
 {
     writeFile(m_hwmonBase + "/name", "acpitz");
@@ -217,7 +217,7 @@ TEST_F(UT_HwmonReader, ReadMemTemperature_NoSensor_ReturnsNaN)
     EXPECT_TRUE(std::isnan(temp) || temp >= -100);
 }
 
-// 主板 SuperIO 上的内存通道（如 nct67xx 的 Agent0 Dimm0）
+// Memory channel on board SuperIO (e.g. nct67xx Agent0 Dimm0)
 TEST_F(UT_HwmonReader, ReadMemTemperature_DimmLabelOnSuperIo)
 {
     writeFile(m_hwmonBase + "/name", "nct6793");
@@ -229,7 +229,7 @@ TEST_F(UT_HwmonReader, ReadMemTemperature_DimmLabelOnSuperIo)
     EXPECT_NEAR(temp, 45.5, 0.01);
 }
 
-// DIMM 通道未接传感器（读数为 0）时应返回 NaN，不能显示 0 °C
+// An unused DIMM channel (reading 0) must yield NaN instead of 0 °C
 TEST_F(UT_HwmonReader, ReadMemTemperature_DimmChannelUnusedReturnsNaN)
 {
     writeFile(m_hwmonBase + "/name", "nct6793");
@@ -263,7 +263,7 @@ TEST_F(UT_HwmonReader, ReadDiskTemperature_NoSensor_ReturnsNaN)
     EXPECT_TRUE(std::isnan(temp));
 }
 
-// nvme 的 hwmon device 是 nvme0，块设备名是 nvme0n1，需按真实路径匹配并优先取 Composite
+// nvme's hwmon device is nvme0 while the block device is nvme0n1; match by real path and prefer Composite
 TEST_F(UT_HwmonReader, ReadDiskTemperature_NvmeByBlockPath)
 {
     writeFile(m_hwmonBase + "/name", "nvme");
@@ -278,13 +278,13 @@ TEST_F(UT_HwmonReader, ReadDiskTemperature_NvmeByBlockPath)
     EXPECT_FALSE(std::isnan(temp));
     EXPECT_NEAR(temp, 48.85, 0.01);
 
-    // 分区名同样应能匹配到所属磁盘
+    // A partition name should match its parent disk as well
     double partTemp = reader.readDiskTemperature("nvme0n1p1");
     EXPECT_FALSE(std::isnan(partTemp));
     EXPECT_NEAR(partTemp, 48.85, 0.01);
 }
 
-// GPU 设备路径上有多层 BDF（根端口 → 设备），应取最后一个
+// The GPU path contains several BDFs (root port -> device); the last one must be used
 TEST_F(UT_HwmonReader, ReadDeviceTemperature_LastBdfInPath)
 {
     writeFile(m_hwmonBase + "/name", "radeon");
@@ -296,7 +296,7 @@ TEST_F(UT_HwmonReader, ReadDeviceTemperature_LastBdfInPath)
     EXPECT_FALSE(std::isnan(temp));
     EXPECT_NEAR(temp, 51.5, 0.01);
 
-    // 根端口 BDF 不是该设备，不应命中
+    // The root port BDF is not the device and must not match
     EXPECT_TRUE(std::isnan(reader.readDeviceTemperature("0000:00:01.0")));
 }
 

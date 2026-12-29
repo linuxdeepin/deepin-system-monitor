@@ -21,7 +21,7 @@ NPUDetailWidget::NPUDetailWidget(QWidget *parent)
     qCDebug(app) << "NPUDetailWidget constructor";
     setObjectName("NPUDetailWidget");
 
-    // 多卡时用于切换展示的设备，单卡时隐藏
+    // Device selector for multi-GPU; hidden when only one device exists
     m_deviceCombo = new DComboBox(this);
     m_deviceCombo->setObjectName("NPUDeviceCombo");
     m_deviceCombo->setAccessibleName("NPUDeviceCombo");
@@ -57,7 +57,7 @@ void NPUDetailWidget::onModelUpdated()
         const core::system::DeviceStat stat = m_model->deviceAt(i);
         names << (stat.productName.isEmpty() ? QStringLiteral("NPU %1").arg(i + 1) : stat.productName);
     }
-    // 设备列表没变就不动下拉框，避免打断用户选择
+    // Leave the combo untouched when the device list is unchanged so the user selection is kept
     if (names == m_comboNames)
         return;
 

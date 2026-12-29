@@ -45,7 +45,7 @@ public:
     QPixmap exportPng() const;
     void setDataInvalid(int dataIndex);
 
-    // 清空历史曲线（切换设备时用）
+    // Clear the history curves (used when switching device)
     void clearData();
 
 protected:

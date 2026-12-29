@@ -50,7 +50,7 @@ protected:
     DeviceSummaryTableModel *m_model = nullptr;
 };
 
-// 字段数 3：两列布局 -> 2 行
+// 3 fields: two-column layout -> 2 rows
 TEST_F(UT_DeviceSummaryTableModel, RowCount_CeilsTwoColumns)
 {
     EXPECT_EQ(m_model->rowCount(), 2);
@@ -64,7 +64,7 @@ TEST_F(UT_DeviceSummaryTableModel, DisplayRole_ShowsFieldLabels)
     EXPECT_EQ(m_model->data(m_model->index(1, 0), Qt::DisplayRole).toString(), QStringLiteral("LabelC"));
 }
 
-// 最后一个空位（3 个字段的第 4 格）不显示任何内容
+// The trailing empty cell (4th cell of 3 fields) shows nothing
 TEST_F(UT_DeviceSummaryTableModel, TrailingCell_IsEmpty)
 {
     EXPECT_FALSE(m_model->data(m_model->index(1, 1), Qt::DisplayRole).isValid());
@@ -77,7 +77,7 @@ TEST_F(UT_DeviceSummaryTableModel, UserRole_UsesFieldFormatter)
     EXPECT_EQ(m_model->data(m_model->index(0, 1), Qt::UserRole).toString(), QStringLiteral("42"));
 }
 
-// 设备无效（无驱动/数据未就绪）时统一显示 "--"
+// Invalid device (no driver / data not ready) shows "--"
 TEST_F(UT_DeviceSummaryTableModel, UserRole_InvalidStat_ShowsDash)
 {
     DeviceSummaryTableModel model(makeFields(), [](int) { return makeStat(0, false); }, nullptr);
@@ -85,7 +85,7 @@ TEST_F(UT_DeviceSummaryTableModel, UserRole_InvalidStat_ShowsDash)
     EXPECT_EQ(model.data(model.index(0, 1), Qt::UserRole).toString(), QStringLiteral("--"));
 }
 
-// 多卡切换：换设备下标后取到另一张卡的数据
+// Multi-GPU: switching the index reads the other device
 TEST_F(UT_DeviceSummaryTableModel, SetDeviceIndex_SwitchesData)
 {
     EXPECT_EQ(m_model->deviceIndex(), 0);
@@ -96,7 +96,7 @@ TEST_F(UT_DeviceSummaryTableModel, SetDeviceIndex_SwitchesData)
     EXPECT_EQ(m_model->data(m_model->index(0, 0), Qt::UserRole).toString(), QStringLiteral("20"));
 }
 
-// 非法下标回退到 0
+// Negative index falls back to 0
 TEST_F(UT_DeviceSummaryTableModel, SetDeviceIndex_NegativeFallsBackToZero)
 {
     m_model->setDeviceIndex(1);
@@ -104,7 +104,7 @@ TEST_F(UT_DeviceSummaryTableModel, SetDeviceIndex_NegativeFallsBackToZero)
     EXPECT_EQ(m_model->deviceIndex(), 0);
 }
 
-// GPU/NPU 字段表：温度必须在第 1 行第 2 列（索引 1）
+// GPU/NPU field tables: temperature must be row 1 column 2 (index 1)
 TEST(UT_DeviceMetricFields, TemperatureIsFirstRowSecondColumn)
 {
     const auto gpuFields = buildGpuMetricFields();
@@ -116,7 +116,7 @@ TEST(UT_DeviceMetricFields, TemperatureIsFirstRowSecondColumn)
     EXPECT_EQ(npuFields.at(1).key, QStringLiteral("temperature"));
 }
 
-// 字段表里的格式化函数在指标缺失时返回 "--"
+// Field formatters return "--" when the metric is missing
 TEST(UT_DeviceMetricFields, MissingMetric_ReturnsDash)
 {
     const auto gpuFields = buildGpuMetricFields();

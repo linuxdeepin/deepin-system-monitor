@@ -93,7 +93,7 @@ bool SysfsGpuProvider::match(const QString &deviceId)
 
 MetricCaps SysfsGpuProvider::capabilities(const QString &deviceId)
 {
-    // 能力集直接由采集结果推导，保证与 collect() 展示的字段一致
+    // Capabilities derive from the collected values so they match what collect() shows
     return collect(deviceId).caps;
 }
 
@@ -137,21 +137,21 @@ void SysfsGpuProvider::readHwmonMetrics(const QString &deviceId, DeviceStat &sta
     for (const QString &entry : entries) {
         const QString base = hwmonDir.absolutePath() + "/" + entry;
 
-        // freq1_input：核心频率（Hz），radeon / amdgpu / i915 通用
+        // freq1_input: core frequency (Hz), common to radeon / amdgpu / i915
         if (DeviceStat::isNaN(stat.coreFrequency)) {
             const qint64 freq = readSysfsInt(base + "/freq1_input");
             if (!DeviceStat::isNaN(freq) && freq > 0)
                 stat.coreFrequency = static_cast<int>(freq / 1000000);
         }
 
-        // freq2_input：显存频率（Hz），仅部分驱动提供（amdgpu）
+        // freq2_input: memory frequency (Hz), provided by some drivers (amdgpu)
         if (DeviceStat::isNaN(stat.memFrequency)) {
             const qint64 freq = readSysfsInt(base + "/freq2_input");
             if (!DeviceStat::isNaN(freq) && freq > 0)
                 stat.memFrequency = static_cast<int>(freq / 1000000);
         }
 
-        // power1_average：功耗（微瓦），部分驱动只有 power1_input
+        // power1_average: power draw (microwatt); some drivers only expose power1_input
         if (DeviceStat::isNaN(stat.power)) {
             qint64 power = readSysfsInt(base + "/power1_average");
             if (DeviceStat::isNaN(power))
@@ -166,7 +166,7 @@ MetricCaps SysfsGpuProvider::deriveCaps(const DeviceStat &stat)
 {
     MetricCaps caps;
 
-    // 温度由 hwmon 提供，采集时无传感器也只是缺值，声明为可用能力
+    // Temperature comes from hwmon; a missing sensor is just a missing value, so declare the cap
     caps |= CapTemperature;
     if (!DeviceStat::isNaN(stat.utilization))
         caps |= CapUtilization;
@@ -184,7 +184,7 @@ MetricCaps SysfsGpuProvider::deriveCaps(const DeviceStat &stat)
         caps |= CapMemFreq;
     if (!DeviceStat::isNaN(stat.power))
         caps |= CapPower;
-    // 只有真读到链路信息才声明，否则 UI 会拼出 " × "
+    // Declare the PCIe link cap only when link data exists, otherwise the UI would render " × "
     if (!stat.linkSpeed.isEmpty() && !stat.linkWidth.isEmpty())
         caps |= CapPcieLink;
 
@@ -227,7 +227,7 @@ DeviceStat SysfsGpuProvider::collect(const QString &deviceId)
             stat.coreFrequency = static_cast<int>(freqVal);
     }
 
-    // 频率 / 功耗：hwmon（radeon、amdgpu 都提供 freq1_input，amdgpu 额外提供 power1_average）
+    // Frequency / power from hwmon (radeon and amdgpu both expose freq1_input; amdgpu also power1_average)
     readHwmonMetrics(deviceId, stat);
 
     if (!DeviceStat::isNaN(stat.memUsed) && !DeviceStat::isNaN(stat.memTotal) && stat.memTotal > 0) {

@@ -104,7 +104,7 @@ TEST_F(UT_PciEnumerateProvider, Collect_SetsProductNameFromVendor)
     DeviceStat stat = provider.collect("0000:01:00.0");
     EXPECT_FALSE(stat.valid);
     EXPECT_EQ(stat.vendorName, "NVIDIA");
-    // pci.ids 命中时用真实型号名（如 GP104 [GeForce GTX 1080]），未命中退回 "NVIDIA GPU"
+    // When pci.ids hits, use the real model name (e.g. GP104 [GeForce GTX 1080]); otherwise "NVIDIA GPU"
     EXPECT_FALSE(stat.productName.isEmpty());
     EXPECT_TRUE(stat.productName.contains("NVIDIA") || stat.productName.contains("GPU")
                 || stat.productName.contains("GeForce"));

@@ -268,7 +268,7 @@ TEST_F(UT_NetInfoModel, test_refreshNetifInfo_02_wiredNet)
     // Act：以命中 MAC 刷新
     m_tester->refreshNetifInfo("aa");
 
-    // Assert：IPv4 + IPv6 + Connection type + MAC + Bandwidth + RX(6) + TX(6) + 温度 = 18 行
+    // Assert: IPv4 + IPv6 + Connection type + MAC + Bandwidth + RX(6) + TX(6) + temperature = 18 rows
     EXPECT_EQ(m_tester->rowCount(QModelIndex()), 18);
 
     // IPv4 行：地址/掩码/广播

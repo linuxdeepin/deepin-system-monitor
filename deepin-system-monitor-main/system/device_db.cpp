@@ -172,8 +172,8 @@ HwmonReader *DeviceDB::hwmonReader()
 
 void DeviceDB::registerProviders()
 {
-    // provider 各自通过 REGISTER_DEVICE_PROVIDER 自注册到工厂表，
-    // 新增厂商/驱动适配器不需要改这里
+    // Providers self-register into the factory table via REGISTER_DEVICE_PROVIDER,
+    // adding a vendor / driver adapter needs no change here
     auto *registry = DataProviderRegistry::instance();
     registry->clear();
     DeviceProviderFactory::instance()->registerAll(registry);

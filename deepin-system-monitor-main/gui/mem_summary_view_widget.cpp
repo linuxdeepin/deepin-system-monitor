@@ -39,7 +39,7 @@ public:
     explicit DeailTableModel(QObject *parent = nullptr);
     virtual ~DeailTableModel();
 
-    // 内存温度，读不到（或没有传感器）时返回 NaN
+    // Memory temperature; NaN when unavailable or no sensor
     static double memTemperature()
     {
         auto *db = DeviceDB::instance();
@@ -54,7 +54,7 @@ private:
 protected:
     int rowCount(const QModelIndex &) const
     {
-        // 0~6：每行 2 个字段，最后一行为 Slab | Temperature
+        // Rows 0-6: two fields per row, the last row is Slab | Temperature
         return 7;
     }
 
@@ -169,7 +169,7 @@ protected:
                 if (column == 0)
                     return formatUnit_memory_disk(m_memInfo->slab() << 10, B, 1);
                 else if (column == 1) {
-                    // 读不到内存温度时与其它字段一样显示 "--"
+                    // Show "--" like the other fields when memory temperature is unavailable
                     double temp = memTemperature();
                     return std::isnan(temp) ? QStringLiteral("--")
                                             : QString::number(temp, 'f', 1) + " °C";

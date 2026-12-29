@@ -26,7 +26,7 @@ class NPUSummaryTable : public DTableView
 public:
     explicit NPUSummaryTable(NPUInfoModel *model, QWidget *parent = nullptr);
 
-    // 多卡：切换展示的设备
+    // Multi-GPU: switch the shown device
     void setDeviceIndex(int index);
     int deviceIndex() const;
 

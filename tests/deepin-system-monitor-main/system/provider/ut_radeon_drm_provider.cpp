@@ -40,7 +40,7 @@ protected:
     }
 };
 
-// 带 render node 的显示设备才由本 provider 负责
+// This provider only handles display devices with a render node
 TEST_F(UT_RadeonDrmProvider, Discover_FindsDeviceWithRenderNode)
 {
     RadeonDrmProvider provider;
@@ -50,7 +50,7 @@ TEST_F(UT_RadeonDrmProvider, Discover_FindsDeviceWithRenderNode)
     EXPECT_FALSE(provider.match("0000:99:00.0"));
 }
 
-// 没有 render node 的设备不纳入
+// Devices without a render node are skipped
 TEST_F(UT_RadeonDrmProvider, Discover_SkipsDeviceWithoutRenderNode)
 {
     QDir(m_renderPath).removeRecursively();
@@ -59,7 +59,7 @@ TEST_F(UT_RadeonDrmProvider, Discover_SkipsDeviceWithoutRenderNode)
     EXPECT_FALSE(provider.isAvailable());
 }
 
-// 没有对应的 /dev/dri/renderD999 时 ioctl 失败，显存容量保持 NaN（不崩溃）
+// Without /dev/dri/renderD999 the ioctl fails and VRAM size stays NaN (no crash)
 TEST_F(UT_RadeonDrmProvider, Collect_NoRenderNodeDevice_MemTotalNaN)
 {
     RadeonDrmProvider provider;

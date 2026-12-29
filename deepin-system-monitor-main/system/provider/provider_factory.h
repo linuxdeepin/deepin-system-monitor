@@ -17,11 +17,11 @@ namespace system {
 class DataProviderRegistry;
 
 /**
- * @brief provider 自注册表。
+ * @brief Self-registration table for device data providers.
  *
- * 新增厂商/驱动适配器只需在自己的实现文件里写一行
- * REGISTER_DEVICE_PROVIDER(XxxProvider, 优先级)，框架代码不需要改动。
- * DeviceDB 初始化时把工厂表里的 provider 全部注册到 DataProviderRegistry。
+ * A new vendor / driver adapter only needs one line in its own source file:
+ * REGISTER_DEVICE_PROVIDER(XxxProvider, priority). Framework code stays untouched.
+ * DeviceDB registers every provider in this table into DataProviderRegistry on init.
  */
 class DeviceProviderFactory
 {
@@ -59,7 +59,7 @@ private:
     const RegistrarName RegistrarName##Instance;                               \
     }
 
-// 默认构造的 provider：REGISTER_DEVICE_PROVIDER(SysfsGpuProvider, 50);
+// For default-constructible providers: REGISTER_DEVICE_PROVIDER(SysfsGpuProvider, 50);
 #define REGISTER_DEVICE_PROVIDER(ProviderClass, Priority)                          \
     REGISTER_DEVICE_PROVIDER_FACTORY(                                              \
         ProviderClass##Registrar, Priority,                                        \

@@ -68,7 +68,7 @@ private:
 protected:
     int rowCount(const QModelIndex &) const
     {
-        // 0~9：每行 2 个字段，最后一行为 Version | Temperature
+        // Rows 0-9: two fields per row, the last row is Version | Temperature
         return 10;
     }
 
@@ -219,7 +219,7 @@ protected:
                 if (column == 0)
                     return m_model->osVersion();
                 else if (column == 1) {
-                    // 读不到温度时与其它字段一样显示 "--"
+                    // Show "--" like the other fields when temperature is unavailable
                     double temp = m_model->cpuTemperature();
                     return std::isnan(temp) ? QStringLiteral("--")
                                             : QString::number(temp, 'f', 1) + " °C";

@@ -403,7 +403,7 @@ public:
             auto *hwmon = DeviceDB::instance()->hwmonReader();
             if (hwmon) {
                 double temp = hwmon->readNetifTemperature(ifaceName);
-                // 读不到网卡温度时与其它字段一样显示 "--"
+                // Show "--" like the other fields when NIC temperature is unavailable
                 stInfo.strValue = std::isnan(temp)
                     ? QStringLiteral("--")
                     : QString::number(temp, 'f', 1) + " °C";

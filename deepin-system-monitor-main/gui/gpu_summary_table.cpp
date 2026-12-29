@@ -19,7 +19,7 @@ GPUSummaryTable::GPUSummaryTable(GPUInfoModel *model, QWidget *parent)
     setObjectName("GPUSummaryTable");
     setAccessibleName("GPUSummaryTable");
 
-    // 字段表驱动：新增指标不需要改这里
+    // Driven by the field table: new metrics need no change here
     m_model = new DeviceSummaryTableModel(
         buildGpuMetricFields(),
         [model](int deviceIndex) {

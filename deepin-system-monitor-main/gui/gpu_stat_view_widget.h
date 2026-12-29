@@ -24,7 +24,7 @@ public:
     void setThresholdValue(int value);
     void setMaxDataCount(int count);
 
-    // 多卡：切换展示的设备
+    // Multi-GPU: switch the shown device
     void setDeviceIndex(int index);
     int deviceIndex() const { return m_deviceIndex; }
 

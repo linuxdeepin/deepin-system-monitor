@@ -137,7 +137,7 @@ TEST_F(UT_SysfsGpuProvider, Collect_i915Frequency)
     EXPECT_TRUE(caps.testFlag(CapCoreFreq));
 }
 
-// 旧版 radeon 驱动没有 gpu_busy_percent，但 hwmon 提供了 freq1_input
+// Legacy radeon has no gpu_busy_percent but hwmon provides freq1_input
 TEST_F(UT_SysfsGpuProvider, Collect_ReadsHwmonFrequencyAndPower)
 {
     const QString hwmon = m_pciPath + "/hwmon/hwmon0";
@@ -160,7 +160,7 @@ TEST_F(UT_SysfsGpuProvider, Collect_ReadsHwmonFrequencyAndPower)
     EXPECT_TRUE(caps.testFlag(CapPower));
 }
 
-// hwmon 只有 power1_input 时也读功耗
+// Power is also read when hwmon only exposes power1_input
 TEST_F(UT_SysfsGpuProvider, Collect_ReadsPowerInputFallback)
 {
     const QString hwmon = m_pciPath + "/hwmon/hwmon0";
@@ -173,7 +173,7 @@ TEST_F(UT_SysfsGpuProvider, Collect_ReadsPowerInputFallback)
     EXPECT_EQ(stat.power, 15000000);
 }
 
-// 显存已用/总量都有时，可用显存 = 总量 - 已用
+// With both used and total available, available = total - used
 TEST_F(UT_SysfsGpuProvider, Collect_ComputesMemAvailable)
 {
     SysfsGpuProvider provider;
@@ -183,7 +183,7 @@ TEST_F(UT_SysfsGpuProvider, Collect_ComputesMemAvailable)
     EXPECT_TRUE(provider.capabilities("0000:03:00.0").testFlag(CapMemAvailable));
 }
 
-// 只有显存总量（如旧版 radeon）：可用显存未知，保持 NaN
+// With only the total (legacy radeon) the available value is unknown and stays NaN
 TEST_F(UT_SysfsGpuProvider, Collect_TotalOnly_MemAvailableStaysNaN)
 {
     QFile::remove(m_devPath + "/mem_info_vram_used");

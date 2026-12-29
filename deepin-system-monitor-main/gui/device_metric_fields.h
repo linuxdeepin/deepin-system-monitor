@@ -22,14 +22,14 @@
 struct DeviceMetricField {
     QString key;    // 字段标识，便于日志与单测引用
     QString label;  // 显示名（调用方负责翻译）
-    // 返回显示文本；指标缺失时返回 "--"
+    // Display text; returns "--" when the metric is missing
     std::function<QString(const core::system::DeviceStat &)> format;
 };
 
-// GPU 详情表字段（顺序即表格顺序，两列一行）
+// GPU summary table fields (order is the table order, two columns per row)
 QList<DeviceMetricField> buildGpuMetricFields();
 
-// NPU 详情表字段
+// NPU summary table fields
 QList<DeviceMetricField> buildNpuMetricFields();
 
 #endif // DEVICE_METRIC_FIELDS_H

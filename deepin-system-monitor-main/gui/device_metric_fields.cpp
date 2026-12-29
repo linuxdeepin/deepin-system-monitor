@@ -60,7 +60,7 @@ QString formatMemType(const DeviceStat &stat)
     return !type.isEmpty() ? type : dash();
 }
 
-// GPU 侧的取值同时校验能力位与数值，避免驱动声明了能力但没给值
+// GPU values require both the capability flag and a real value, in case a driver declares a cap without data
 QString gpuValue(const DeviceStat &stat, MetricCap cap, bool valid, const QString &text)
 {
     return (stat.caps.testFlag(cap) && valid) ? text : dash();

@@ -9,7 +9,7 @@
 
 using namespace core::system;
 
-// 内置 provider 通过 REGISTER_DEVICE_PROVIDER 自注册，工厂表不应为空
+// Built-in providers self-register via REGISTER_DEVICE_PROVIDER, so the factory must not be empty
 TEST(UT_DeviceProviderFactory, BuiltinProvidersRegistered)
 {
     auto *factory = DeviceProviderFactory::instance();
@@ -17,7 +17,7 @@ TEST(UT_DeviceProviderFactory, BuiltinProvidersRegistered)
     EXPECT_GE(factory->count(), 6);
 }
 
-// registerAll 把工厂表里的 provider 全部注册到 registry
+// registerAll registers every provider in the factory table
 TEST(UT_DeviceProviderFactory, RegisterAll_PopulatesRegistry)
 {
     auto *factory = DeviceProviderFactory::instance();
@@ -26,7 +26,7 @@ TEST(UT_DeviceProviderFactory, RegisterAll_PopulatesRegistry)
     registry->clear();
     factory->registerAll(registry);
 
-    // 每个 provider 都应当能在 registry 里被查到
+    // Every provider should be discoverable in the registry
     bool foundGpu = false;
     bool foundNpu = false;
     for (const QString &id : registry->discoverAllDevices(GPU)) {
@@ -37,7 +37,7 @@ TEST(UT_DeviceProviderFactory, RegisterAll_PopulatesRegistry)
         if (!registry->findProviders(NPU, id).isEmpty())
             foundNpu = true;
     }
-    // 测试环境没有真实设备时至少不应崩溃，且 registry 已被填充
+    // Without real devices the registry may be empty; it must not crash
     EXPECT_TRUE(foundGpu || registry->discoverAllDevices(GPU).isEmpty());
     EXPECT_TRUE(foundNpu || registry->discoverAllDevices(NPU).isEmpty());
 }

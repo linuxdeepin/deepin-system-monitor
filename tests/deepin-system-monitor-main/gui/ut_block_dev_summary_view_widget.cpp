@@ -295,7 +295,7 @@ TEST_F(UT_BlockDevSummaryViewWidget, test_data_userRole_countCells)
     }
 }
 
-// UserRole：row6 col1 温度字段（读不到时显示 "--"）
+// UserRole: row6 col1 temperature field (shows "--" when unavailable)
 TEST_F(UT_BlockDevSummaryViewWidget, test_data_userRole_row6col1)
 {
     // Arrange
@@ -304,7 +304,7 @@ TEST_F(UT_BlockDevSummaryViewWidget, test_data_userRole_row6col1)
     // Act
     QVariant value = m_tester->model()->data(m_tester->model()->index(6, 1), Qt::UserRole);
 
-    // Assert：无传感器时为占位符 "--"，否则为 "xx.x °C"
+    // Assert: placeholder "--" without a sensor, otherwise "xx.x °C"
     EXPECT_TRUE(value.isValid());
     const QString text = value.toString();
     EXPECT_TRUE(text == QStringLiteral("--") || text.endsWith(" °C"));
