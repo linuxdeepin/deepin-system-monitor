@@ -11,7 +11,6 @@
 #include "system/provider/device_stat.h"
 
 class GPUInfoModel;
-class BaseCommandLinkButton;
 
 class CompactGpuMonitor : public QWidget
 {
@@ -21,18 +20,11 @@ public:
     explicit CompactGpuMonitor(QWidget *parent = nullptr);
     ~CompactGpuMonitor();
 
-public:
-    void setDetailButtonVisible(bool visible);
-
 signals:
-    void signalDetailInfoClicked();
     void clicked(QString msgCode);
 
 public slots:
     void updateStatus();
-
-private slots:
-    void onDetailInfoClicked();
 
 protected:
     void paintEvent(QPaintEvent *event) Q_DECL_OVERRIDE;
@@ -42,7 +34,6 @@ protected:
 
 private:
     void changeFont(const QFont &font);
-    void resizeItemRect();
 
 private:
     QList<qreal> m_utilizationData;
@@ -56,7 +47,6 @@ private:
     QFont m_statFont;
 
     GPUInfoModel *m_model;
-    BaseCommandLinkButton *m_detailButton;
     bool m_visible = false;
     core::system::DeviceStat m_currentStat;
 };

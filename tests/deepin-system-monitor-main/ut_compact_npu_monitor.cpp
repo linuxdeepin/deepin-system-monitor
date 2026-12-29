@@ -4,7 +4,6 @@
 
 #include "compact_npu_monitor.h"
 #include "model/npu_info_model.h"
-#include "gui/base/base_commandlink_button.h"
 #include "system/provider/device_stat.h"
 
 #include <gtest/gtest.h>
@@ -18,21 +17,11 @@ TEST(UT_CompactNpuMonitor, Constructor_InitializesCorrectly)
     delete monitor;
 }
 
-TEST(UT_CompactNpuMonitor, SetDetailButtonVisible_TogglesVisibility)
+TEST(UT_CompactNpuMonitor, UpdateStatus_NoDevice_HidesWidget)
 {
     auto *monitor = new CompactNpuMonitor();
-    monitor->setDetailButtonVisible(false);
-    monitor->setDetailButtonVisible(true);
-    SUCCEED();
-    delete monitor;
-}
-
-TEST(UT_CompactNpuMonitor, SignalDetailInfoClicked_EmitsCorrectly)
-{
-    auto *monitor = new CompactNpuMonitor();
-    QSignalSpy spy(monitor, &CompactNpuMonitor::signalDetailInfoClicked);
-    emit monitor->signalDetailInfoClicked();
-    EXPECT_EQ(spy.count(), 1);
+    monitor->updateStatus();
+    EXPECT_FALSE(monitor->isVisible());
     delete monitor;
 }
 

@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "compact_npu_monitor.h"
-#include "gui/base/base_commandlink_button.h"
 #include "model/npu_info_model.h"
 #include "common/common.h"
 #include "ddlog.h"
@@ -41,13 +40,6 @@ CompactNpuMonitor::CompactNpuMonitor(QWidget *parent)
 
     pointsNumber = int(statusBarMaxWidth / 10);
 
-    m_detailButton = new BaseCommandLinkButton(DApplication::translate("Process.Graph.View", "NPU"), this);
-    m_detailButton->setObjectName("CompactNpuDetailButton");
-    m_detailButton->setAccessibleName("CompactNpuDetailButton");
-    DFontSizeManager::instance()->bind(m_detailButton, DFontSizeManager::T8, QFont::Medium);
-    m_detailButton->setVisible(false);
-    connect(m_detailButton, &BaseCommandLinkButton::clicked, this, &CompactNpuMonitor::onDetailInfoClicked);
-
     changeFont(DApplication::font());
     connect(dynamic_cast<QGuiApplication *>(DApplication::instance()), &DApplication::fontChanged,
             this, &CompactNpuMonitor::changeFont);
@@ -65,26 +57,7 @@ void CompactNpuMonitor::changeFont(const QFont &font)
     m_titleFont.setPointSizeF(m_titleFont.pointSizeF() + 2);
     m_statFont = font;
     m_statFont.setPointSizeF(m_statFont.pointSizeF() - 1);
-    resizeItemRect();
     update();
-}
-
-void CompactNpuMonitor::resizeItemRect()
-{
-    if (m_detailButton) {
-        int btnWidth = m_detailButton->fontMetrics().horizontalAdvance(DApplication::translate("Process.Graph.View", "NPU")) + 20;
-        m_detailButton->setGeometry(width() - btnWidth - 10, 5, btnWidth, 30);
-    }
-}
-
-void CompactNpuMonitor::setDetailButtonVisible(bool visible)
-{
-    m_detailButton->setVisible(visible);
-}
-
-void CompactNpuMonitor::onDetailInfoClicked()
-{
-    emit signalDetailInfoClicked();
 }
 
 void CompactNpuMonitor::updateStatus()
@@ -160,7 +133,7 @@ void CompactNpuMonitor::paintEvent(QPaintEvent *event)
         memText = formatUnit_memory_disk(m_currentStat.memUsed, B, 1) + " / " +
                   formatUnit_memory_disk(m_currentStat.memTotal, B, 1);
     } else {
-        memText = DApplication::translate("ChartViewWidget", "Not available");
+        memText = QStringLiteral("--");
     }
 
     QString tempText;
@@ -240,7 +213,6 @@ void CompactNpuMonitor::paintEvent(QPaintEvent *event)
 void CompactNpuMonitor::resizeEvent(QResizeEvent *event)
 {
     Q_UNUSED(event)
-    resizeItemRect();
 }
 
 void CompactNpuMonitor::mouseReleaseEvent(QMouseEvent *ev)

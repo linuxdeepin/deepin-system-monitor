@@ -69,6 +69,7 @@ set(CPP_GLOBAL
 
 set(CPP_SYSTEM
     ${MAIN_APP_DIR}/system/diskio_info.cpp
+    ${MAIN_APP_DIR}/system/hwmon_reader.cpp
     ${POPUP_DIR}/system/cpu_set.cpp
     ${MAIN_APP_DIR}/system/cpu.cpp
     ${POPUP_DIR}/system/device_db.cpp

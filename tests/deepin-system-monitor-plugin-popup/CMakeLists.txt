@@ -65,6 +65,7 @@ add_executable(test_deepin-system-monitor-plugin-popup
     ${MAIN_APP_DIR}/common/perf.cpp
     ${MAIN_APP_DIR}/settings.cpp
     ${MAIN_APP_DIR}/system/diskio_info.cpp
+    ${MAIN_APP_DIR}/system/hwmon_reader.cpp
     ${MAIN_APP_DIR}/system/cpu.cpp
     ${MAIN_APP_DIR}/system/mem.cpp
     ${MAIN_APP_DIR}/system/net_info.cpp

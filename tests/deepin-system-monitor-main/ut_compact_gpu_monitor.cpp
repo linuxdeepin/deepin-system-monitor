@@ -4,7 +4,6 @@
 
 #include "compact_gpu_monitor.h"
 #include "model/gpu_info_model.h"
-#include "gui/base/base_commandlink_button.h"
 #include "system/provider/device_stat.h"
 
 #include <gtest/gtest.h>
@@ -18,21 +17,11 @@ TEST(UT_CompactGpuMonitor, Constructor_InitializesCorrectly)
     delete monitor;
 }
 
-TEST(UT_CompactGpuMonitor, SetDetailButtonVisible_TogglesVisibility)
+TEST(UT_CompactGpuMonitor, UpdateStatus_NoDevice_HidesWidget)
 {
     auto *monitor = new CompactGpuMonitor();
-    monitor->setDetailButtonVisible(false);
-    monitor->setDetailButtonVisible(true);
-    SUCCEED();
-    delete monitor;
-}
-
-TEST(UT_CompactGpuMonitor, SignalDetailInfoClicked_EmitsCorrectly)
-{
-    auto *monitor = new CompactGpuMonitor();
-    QSignalSpy spy(monitor, &CompactGpuMonitor::signalDetailInfoClicked);
-    emit monitor->signalDetailInfoClicked();
-    EXPECT_EQ(spy.count(), 1);
+    monitor->updateStatus();
+    EXPECT_FALSE(monitor->isVisible());
     delete monitor;
 }
 
