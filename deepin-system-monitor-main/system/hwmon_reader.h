@@ -5,8 +5,9 @@
 #ifndef HWMON_READER_H
 #define HWMON_READER_H
 
-#include <QMap>
+#include <QList>
 #include <QString>
+#include <QStringList>
 
 namespace core {
 namespace system {
@@ -25,8 +26,17 @@ public:
 
     static QString sysfsRoot();
 
+    // 单个传感器的读数：label 来自 tempN_label（可能为空）
+    struct TempReading {
+        QString label;
+        double value = 0.0;
+    };
+
 private:
+    // 读取 hwmon 目录下全部有效温度读数，无效通道（未接/越界/故障）已过滤
+    QList<TempReading> readTemps(const QString &hwmonPath) const;
     double readHwmonTemp(const QString &hwmonPath) const;
+    QStringList hwmonPaths() const;
     QString readSysfsFile(const QString &path) const;
     QString resolvePciBdf(const QString &hwmonDeviceLink) const;
 };
