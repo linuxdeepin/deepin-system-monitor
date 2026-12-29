@@ -443,6 +443,7 @@ set(HPP_SYSTEM
     system/provider/device_stat_merger.h
     system/provider/provider_factory.h
     system/provider/radeon_drm_provider.h
+    system/provider/stub_multi_device_provider.h
 )
 set(CPP_SYSTEM
     system/system_monitor.cpp
@@ -482,6 +483,7 @@ set(CPP_SYSTEM
     system/provider/device_stat_merger.cpp
     system/provider/provider_factory.cpp
     system/provider/radeon_drm_provider.cpp
+    system/provider/stub_multi_device_provider.cpp
 )
 
 set(HPP_WM

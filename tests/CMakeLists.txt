@@ -452,6 +452,7 @@ set(HPP_SYSTEM
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/device_stat_merger.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/provider_factory.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/radeon_drm_provider.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/stub_multi_device_provider.h
 )
 
 set(CPP_SYSTEM
@@ -492,6 +493,7 @@ set(CPP_SYSTEM
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/device_stat_merger.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/provider_factory.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/radeon_drm_provider.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/system/provider/stub_multi_device_provider.cpp
 )
 
 set(HPP_WM
@@ -919,6 +921,7 @@ list(APPEND UT_CPP
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/provider/ut_sysfs_npu_provider.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/provider/ut_sysfs_gpu_provider.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/provider/ut_nvml_gpu_provider.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/provider/ut_stub_multi_device_provider.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/provider/ut_pci_enumerate_provider.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/ut_hwmon_reader.cpp)
 # --- end APPENDED block ------------------------------------------------------
