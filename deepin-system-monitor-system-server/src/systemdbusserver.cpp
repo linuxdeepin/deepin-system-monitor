@@ -21,6 +21,7 @@
 
 #include <sys/sysinfo.h>
 #include <unistd.h>
+#include <cstddef>
 #include <QStringList>
 #include <QDebug>
 #include <QRegularExpression>
@@ -124,33 +125,50 @@ QString SystemDBusServer::setServiceEnableImpl(const QString &serviceName, bool 
 {
     qCDebug(app) << "setServiceEnableImpl called for service:" << serviceName << "enable:" << enable;
 
-    // 不允许包含';' ' '字符，服务名称长度同样限制
+    // 不允许包含空白、';'、'/'，拒绝以 '-' 开头的参数名，服务名称长度同样限制
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    if (serviceName.isEmpty() || (serviceName.size() > SHRT_MAX) || serviceName.contains(QRegExp("[; ]"))) {
+    if (serviceName.isEmpty() || (serviceName.size() > SHRT_MAX)
+            || serviceName.startsWith('-')
+            || serviceName.contains(QRegExp("[;\\s/]"))) {
 #else
-    if (serviceName.isEmpty() || (serviceName.size() > SHRT_MAX) || serviceName.contains(QRegularExpression("[; ]"))) {
+    if (serviceName.isEmpty() || (serviceName.size() > SHRT_MAX)
+            || serviceName.startsWith('-')
+            || serviceName.contains(QRegularExpression("[;\\s/]"))) {
 #endif
         qCWarning(app) << "Invalid service name:" << serviceName;
         return QString(strerror(EINVAL));
     }
 
-    // 判断服务是否存在
-    QProcess listPorcess;
-    listPorcess.start("systemctl", { "list-unit-files", "--type=service", "--no-pager" });
-    listPorcess.waitForFinished();
-    QByteArray serviceList = listPorcess.readAll();
-    qCDebug(app) << "Checking for service existence...";
-    if (!serviceList.contains(serviceName.toUtf8())) {
-        qCWarning(app) << "Service does not exist:" << serviceName;
-        return QString(strerror(EINVAL));
-    }
-    qCDebug(app) << "Service" << serviceName << "exists.";
-
-    // 鉴权处理
+    // 鉴权必须早于任何 root 子进程启动，避免未认证调用触发 systemctl
     if (!checkAuthorization(message().service(), s_PolkitActionSet)) {
         qCWarning(app) << "Polkit authorization failed for service:" << serviceName;
         return QString(strerror(EPERM));
     }
+
+    // 判断服务是否存在（精确匹配 unit 名，避免子串匹配误判）
+    QProcess listPorcess;
+    listPorcess.start("systemctl", { "list-unit-files", "--type=service", "--no-pager" });
+    listPorcess.waitForFinished();
+    const QByteArray serviceList = listPorcess.readAll();
+    qCDebug(app) << "Checking for service existence...";
+    bool serviceExists = false;
+    const QByteArray targetService = serviceName.toUtf8();
+    const QList<QByteArray> serviceLines = serviceList.split('\n');
+    for (const QByteArray &line : serviceLines) {
+        const QByteArray trimmed = line.trimmed();
+        if (trimmed.isEmpty())
+            continue;
+        const QByteArray unitName = trimmed.split(' ').first();
+        if (unitName == targetService) {
+            serviceExists = true;
+            break;
+        }
+    }
+    if (!serviceExists) {
+        qCWarning(app) << "Service does not exist:" << serviceName;
+        return QString(strerror(EINVAL));
+    }
+    qCDebug(app) << "Service" << serviceName << "exists.";
 
     // 执行设置
     QProcess process;
@@ -293,9 +311,40 @@ QVariantMap SystemDBusServer::getProcessInfoBatch(const QList<int> &pids)
             context.server = this;
             
             // 设置回调函数来处理 DKapture 数据
-            auto callback = [](void *ctx, const void *data, size_t /*data_sz*/) -> int {
+            auto callback = [](void *ctx, const void *data, size_t data_sz) -> int {
+                if (!ctx || !data)
+                    return -1;
+
                 DKaptureContext *context = static_cast<DKaptureContext *>(ctx);
+                const size_t hdrSize = offsetof(DKapture::DataHdr, data);
+                if (data_sz < hdrSize)
+                    return -1;
+
                 const DKapture::DataHdr *hdr = static_cast<const DKapture::DataHdr *>(data);
+                size_t payloadSize = 0;
+                switch (hdr->type) {
+                    case DKapture::PROC_PID_STAT:
+                        payloadSize = sizeof(ProcPidStat);
+                        break;
+                    case DKapture::PROC_PID_IO:
+                        payloadSize = sizeof(ProcPidIo);
+                        break;
+                    case DKapture::PROC_PID_STATM:
+                        payloadSize = sizeof(ProcPidStatm);
+                        break;
+                    case DKapture::PROC_PID_STATUS:
+                        payloadSize = sizeof(ProcPidStatus);
+                        break;
+                    case DKapture::PROC_PID_SCHEDSTAT:
+                        payloadSize = sizeof(ProcPidSchedstat);
+                        break;
+                    default:
+                        break;
+                }
+                if (payloadSize > 0
+                        && (hdr->dsz < payloadSize || data_sz < hdrSize + payloadSize)) {
+                    return -1;
+                }
                 
                 // qCDebug(app) << "SystemServer: DKapture callback called for PID" << hdr->pid << "type" << hdr->type;
                 

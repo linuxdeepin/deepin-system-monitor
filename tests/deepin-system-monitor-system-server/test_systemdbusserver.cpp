@@ -11,7 +11,7 @@
 // | SystemDBusServer      | mid   | -                             | 1   | 1      |
 // | exitDBusServer        | low   | -                             | 1   | 1      |
 // | resetExitTimer        | mid   | -                             | 1   | 1      |
-// | setServiceEnable      | high  | 空/超长/非法字符/未找到/拒绝/成功/失败 | 7   | 11     |
+// | setServiceEnable      | high  | 空/超长/非法字符/未找到/拒绝/成功/失败 | 7   | 14     |
 // | isDKaptureAvailable   | mid   | 未初始化/可用                 | 2   | 2      |
 // | getProcessInfoBatch   | high  | 不可用/STAT字段/PID过滤/多类型合并/ |  |   |        |
 // |                       |       | 读失败/空列表/CPU溢出保护/traffic跳过| 8   | 8      |
@@ -425,29 +425,57 @@ TEST_F(SystemDBusServerTest, SetServiceEnable_TooLongName_ReturnsEINVAL)
     EXPECT_EQ(g_sysctl.allCalls.size(), 0);
 }
 
+TEST_F(SystemDBusServerTest, SetServiceEnable_NameWithLeadingDash_ReturnsEINVAL)
+{
+    // Arrange: 参数样式服务名必须在鉴权和 systemctl 之前被拒绝
+    g_sysctl.polkitAllow = true;
+    ASSERT_TRUE(g_sysctl.allCalls.isEmpty());
+    // Act
+    QString ret = server->setServiceEnable("-fake.service", true);
+    // Assert
+    EXPECT_EQ(ret.toStdString(), strerror(EINVAL));
+    EXPECT_EQ(g_sysctl.polkitCalls, 0);
+    EXPECT_EQ(g_sysctl.allCalls.size(), 0);
+}
+
 TEST_F(SystemDBusServerTest, SetServiceEnable_ServiceNotFound_ReturnsEINVAL)
 {
-    // Arrange: list-unit-files 输出不含目标服务
+    // Arrange: 鉴权通过但 list-unit-files 输出不含目标服务
+    g_sysctl.polkitAllow = true;
     g_sysctl.listUnitFilesOut = "other.service ...";
     // Act
     QString ret = server->setServiceEnable("fake.service", true);
-    // Assert: 未鉴权、未执行 enable
+    // Assert: 鉴权后仅查询列表、未执行 enable
     EXPECT_EQ(ret.toStdString(), strerror(EINVAL));
-    EXPECT_EQ(g_sysctl.polkitCalls, 0);
+    EXPECT_EQ(g_sysctl.polkitCalls, 1);
+    ASSERT_EQ(g_sysctl.allCalls.size(), 1);
+    EXPECT_EQ(g_sysctl.allCalls.at(0).first(), "list-unit-files");
+}
+
+TEST_F(SystemDBusServerTest, SetServiceEnable_SubstringUnitName_ReturnsEINVAL)
+{
+    // Arrange: 仅作为其他 unit 名子串出现，不能通过存在性检查
+    g_sysctl.polkitAllow = true;
+    g_sysctl.listUnitFilesOut = "fake.service.extra enabled\n";
+    // Act
+    QString ret = server->setServiceEnable("fake.service", true);
+    // Assert
+    EXPECT_EQ(ret.toStdString(), strerror(EINVAL));
+    EXPECT_EQ(g_sysctl.polkitCalls, 1);
     ASSERT_EQ(g_sysctl.allCalls.size(), 1);
     EXPECT_EQ(g_sysctl.allCalls.at(0).first(), "list-unit-files");
 }
 
 TEST_F(SystemDBusServerTest, SetServiceEnable_PolkitDenied_ReturnsEPERM)
 {
-    // Arrange: 服务存在但鉴权失败
+    // Arrange: 鉴权失败时必须在启动 root systemctl 子进程前返回
     g_sysctl.polkitAllow = false;
     // Act
     QString ret = server->setServiceEnable("fake.service", true);
     // Assert
     EXPECT_EQ(ret.toStdString(), strerror(EPERM));
     EXPECT_EQ(g_sysctl.polkitCalls, 1);
-    EXPECT_EQ(g_sysctl.allCalls.size(), 1);   // 未执行 enable
+    EXPECT_EQ(g_sysctl.allCalls.size(), 0);
 }
 
 TEST_F(SystemDBusServerTest, SetServiceEnable_EnableSuccess_ReturnsEmpty)
@@ -492,6 +520,27 @@ TEST_F(SystemDBusServerTest, SetServiceEnable_StatusMismatch_ReturnsCommandOutpu
 }
 
 // ═══════════════════ getProcessInfoBatch ═══════════════════
+
+TEST_F(SystemDBusServerTest, GetProcessInfoBatch_TruncatedRecord_IgnoredWithoutCrash)
+{
+    // Arrange: STAT 记录只有头部和不足的 payload
+    makeDkaptureAvailable();
+    const size_t hdrSize = offsetof(DKapture::DataHdr, data);
+    std::vector<char> truncated(hdrSize + sizeof(ProcPidStat) - 1, 0);
+    auto *hdr = reinterpret_cast<DKapture::DataHdr *>(truncated.data());
+    hdr->type = DKapture::PROC_PID_STAT;
+    hdr->dsz = static_cast<unsigned int>(sizeof(ProcPidStat));
+    hdr->pid = 100;
+    hdr->tgid = 100;
+    fake.records.push_back(truncated);
+
+    // Act
+    QVariantMap result = server->getProcessInfoBatch({ 100 });
+
+    // Assert: 截断记录不进入结果，回调不越界读取 payload
+    EXPECT_TRUE(result["success"].toBool());
+    EXPECT_TRUE(result["data"].toMap().isEmpty());
+}
 
 TEST_F(SystemDBusServerTest, GetProcessInfoBatch_NotAvailable_ReturnsError)
 {
