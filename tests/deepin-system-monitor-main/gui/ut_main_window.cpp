@@ -193,7 +193,7 @@ void stub_singleShot(int msec, const QObject *receiver, const char *member)
     ++s_stubSingleShotCount;
     s_stubSingleShotMsec = msec;
 }
-// 拦截 QDBusConnection::asyncCall：onKillProcess 的 killWindow 会真的杀掉当前焦点窗口
+// Stub QDBusConnection::asyncCall: onKillProcess's killWindow would really kill the focused window
 static QDBusPendingCall stub_dbusAsyncCall(QDBusConnection *, const QDBusMessage &, int)
 {
     return QDBusPendingCall::fromCompletedCall(QDBusMessage());
@@ -478,7 +478,7 @@ TEST_F(UT_MainWindow, OnKillProcess_KWinRegistered_HidesWindowForPick)
     Stub stub;
     stub.set((fptr_reg)&QDBusConnectionInterface::isServiceRegistered, stub_isServiceRegistered);
     stub.set((fptr_ss)&QTimer::singleShot, stub_singleShot);
-    // 拦截 300ms 后真正发出的 killWindow，避免杀掉当前获得焦点的窗口
+    // Intercept the killWindow sent after 300 ms so the focused window is not killed
     stub.set((fptr_async)&QDBusConnection::asyncCall, stub_dbusAsyncCall);
     m_tester->show();
     QApplication::processEvents();
@@ -532,8 +532,8 @@ TEST_F(UT_MainWindow, EventFilter_FindKey_FocusesToolbarInput)
 TEST_F(UT_MainWindow, EventFilter_KillShortcut_EmitsKillProcessPerformed)
 {
     // Arrange（B19 分支）
-    // 断开 killProcessPerformed -> onKillProcess：否则会真的给 KWin 发 killWindow，
-    // 把当前获得焦点的窗口（跑单测的终端）杀掉
+    // Disconnect killProcessPerformed -> onKillProcess: otherwise KWin would really receive killWindow,
+    // killing the focused window (the terminal running the tests)
     QObject::disconnect(m_tester, &MainWindow::killProcessPerformed, m_tester, nullptr);
     QSignalSpy spy(m_tester, &MainWindow::killProcessPerformed);
     QObject watched;

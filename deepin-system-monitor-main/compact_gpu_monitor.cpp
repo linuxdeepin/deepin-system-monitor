@@ -5,6 +5,7 @@
 #include "compact_gpu_monitor.h"
 #include "model/gpu_info_model.h"
 #include "common/common.h"
+#include "gui/compact_card_style.h"
 #include "ddlog.h"
 
 #include <DApplication>
@@ -53,10 +54,8 @@ CompactGpuMonitor::~CompactGpuMonitor()
 
 void CompactGpuMonitor::changeFont(const QFont &font)
 {
-    m_titleFont = font;
-    m_titleFont.setPointSizeF(m_titleFont.pointSizeF() + 2);
-    m_statFont = font;
-    m_statFont.setPointSizeF(m_statFont.pointSizeF() - 1);
+    m_titleFont = CompactCard::titleFont(font);
+    m_statFont = CompactCard::statFont(font);
     update();
 }
 
@@ -104,10 +103,19 @@ void CompactGpuMonitor::paintEvent(QPaintEvent *event)
 #endif
     auto palette = dAppHelper->applicationPalette();
 
-    painter.setPen(palette.color(DPalette::Text));
+    // Title row: section dot + title + temperature on the right, consistent with the CPU / disk cards
+    const int titleTop = 5;
+    const int titleHeight = 30;
+    const QRect titleRow(0, titleTop, rect().width(), titleHeight);
+    const int titleX = CompactCard::drawSectionDot(painter, 10, titleRow, CompactCard::sectionColor());
+    painter.setPen(CompactCard::titleColor(palette));
     painter.setFont(m_titleFont);
-    painter.drawText(QRect(10, 5, width() - 100, 30), Qt::AlignLeft | Qt::AlignVCenter,
+    painter.drawText(QRect(titleX, titleTop, width() - titleX - 10, titleHeight),
+                     Qt::AlignLeft | Qt::AlignVCenter,
                      DApplication::translate("Process.Graph.View", "GPU"));
+    CompactCard::drawTemperature(painter, titleRow,
+                                 CompactCard::temperatureText(m_currentStat.temperature),
+                                 m_statFont, CompactCard::statColor(palette));
 
     if (!m_visible) {
         // Tier 4 placeholder: device name + driver not installed
@@ -136,17 +144,9 @@ void CompactGpuMonitor::paintEvent(QPaintEvent *event)
         memText = QStringLiteral("--");
     }
 
-    QString tempText;
-    if (!DeviceStat::isNaN(m_currentStat.temperature)) {
-        tempText = QString::number(m_currentStat.temperature, 'f', 1) + " °C";
-    }
-
     QString memLine = DApplication::translate("GpuSummaryTableModel", "Memory usage") + " " + memText;
     int memWidth = painter.fontMetrics().horizontalAdvance(memLine);
     painter.drawText(QRect(10, textY, width() - 20, lineHeight), Qt::AlignLeft, memLine);
-    if (!tempText.isEmpty()) {
-        painter.drawText(QRect(10, textY, width() - 20, lineHeight), Qt::AlignRight, tempText);
-    }
 
     int chartTop = textY + lineHeight + 5;
     int chartHeight = height() - chartTop - 5;

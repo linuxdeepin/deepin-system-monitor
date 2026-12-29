@@ -281,6 +281,7 @@ set(HPP_GUI
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/gpu_summary_table.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/device_metric_fields.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/device_summary_table_model.h
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/compact_card_style.h
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/npu_summary_table.h
 )
 set(CPP_GUI
@@ -336,6 +337,7 @@ set(CPP_GUI
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/gpu_summary_table.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/device_metric_fields.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/device_summary_table_model.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/compact_card_style.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/npu_summary_table.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/dialog/settingsdialog.cpp
 )

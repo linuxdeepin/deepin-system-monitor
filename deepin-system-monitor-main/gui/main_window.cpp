@@ -504,6 +504,12 @@ void MainWindow::onKillProcess()
         hide();
         QTimer::singleShot(300,this,[this](){
             qCDebug(app) << "Sending kill window request to KWin";
+#ifdef ENABLE_AUTO_UNIT_TEST
+            // Never send a real killWindow from unit tests: it would kill the
+            // currently focused window (the terminal running the tests)
+            qCDebug(app) << "Skip killWindow in unit test environment";
+            return;
+#endif
             auto message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"),
                                                         QStringLiteral("/KWin"),
                                                         QStringLiteral("org.kde.KWin"),

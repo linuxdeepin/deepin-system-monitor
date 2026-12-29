@@ -282,6 +282,7 @@ set(HPP_GUI
     gui/gpu_summary_table.h
     gui/device_metric_fields.h
     gui/device_summary_table_model.h
+    gui/compact_card_style.h
     gui/npu_summary_table.h
 )
 set(CPP_GUI
@@ -339,6 +340,7 @@ set(CPP_GUI
     gui/gpu_summary_table.cpp
     gui/device_metric_fields.cpp
     gui/device_summary_table_model.cpp
+    gui/compact_card_style.cpp
     gui/npu_summary_table.cpp
 )
 
