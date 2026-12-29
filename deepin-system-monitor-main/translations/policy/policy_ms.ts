@@ -31,5 +31,15 @@
 			<source>Set service startup type</source>
 			<translation>Tetapkan jenis permulaan perkhidmatan</translation>
 		</message>
+		<message>
+			<location filename="com.deepin.pkexec.deepin-system-monitor.logout!message" line="0"/>
+			<source>Logging out other users is required to change process priority</source>
+			<translation>Mendaftar keluar diperlukan untuk mengubah keutamaan proses</translation>
+		</message>
+		<message>
+			<location filename="com.deepin.pkexec.deepin-system-monitor.logout!description" line="0"/>
+			<source>Logout other users</source>
+			<translation>Daftar keluar pengguna lain</translation>
+		</message>
 	</context>
 </TS>
