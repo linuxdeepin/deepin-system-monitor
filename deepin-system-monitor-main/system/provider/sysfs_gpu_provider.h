@@ -35,6 +35,7 @@ private:
     void probeDevices();
     QString readSysfsFile(const QString &path) const;
     qint64 readSysfsInt(const QString &path) const;
+    QString findDrmCardPath(const QString &deviceId) const;
 };
 
 } // namespace system

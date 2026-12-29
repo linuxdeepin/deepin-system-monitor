@@ -6,6 +6,7 @@
 #include "ddlog.h"
 
 #include <QDir>
+#include <algorithm>
 #include <QFile>
 #include <QTextStream>
 
@@ -53,9 +54,12 @@ void PciEnumerateProvider::probeDevices()
             f.close();
             if (m_type == GPU && cls.startsWith("0x03")) {
                 m_devices.append(bdf);
+            } else if (m_type == NPU && cls.startsWith("0x1200")) {
+                m_devices.append(bdf);
             }
         }
     }
+    std::sort(m_devices.begin(), m_devices.end());
     m_available = !m_devices.isEmpty();
 }
 
@@ -87,7 +91,36 @@ DeviceStat PciEnumerateProvider::collect(const QString &deviceId)
     stat.deviceId = deviceId;
     stat.caps = MetricCaps();
     stat.valid = false;
+
+    // Read PCI vendor/device IDs for placeholder device name
+    QString pciBase = sysfsRoot() + "/bus/pci/devices/" + deviceId;
+    QString vendorId = readSysfsFile(pciBase + "/vendor");
+    QString deviceIdStr = readSysfsFile(pciBase + "/device");
+
+    if (!vendorId.isEmpty()) {
+        static const QMap<QString, QString> vendorNames = {
+            {"0x10de", "NVIDIA"},
+            {"0x1002", "AMD"},
+            {"0x8086", "Intel"},
+            {"0x1ed5", "Metax"},
+            {"0x10ee", "Xilinx"},
+            {"0x102b", "Matrox"},
+        };
+        QString vendorName = vendorNames.value(vendorId.toLower(), vendorId);
+        stat.vendorName = vendorName;
+        stat.productName = vendorName + " " +
+            (m_type == GPU ? QStringLiteral("GPU") : QStringLiteral("NPU"));
+    }
+
     return stat;
+}
+
+QString PciEnumerateProvider::readSysfsFile(const QString &path) const
+{
+    QFile f(path);
+    if (!f.open(QIODevice::ReadOnly | QIODevice::Text))
+        return {};
+    return QTextStream(&f).readAll().trimmed();
 }
 
 } // namespace system

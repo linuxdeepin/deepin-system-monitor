@@ -5,27 +5,27 @@
     <name>App.About</name>
     <message>
         <location filename="../main.cpp" line="165"/>
-        <location filename="../main.cpp" line="165"/>
+        <location filename="../main.cpp" line="169"/>
         <source>System Monitor</source>
         <translation>سىستېما نازارەتچىسى</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="157"/>
+        <location filename="../main.cpp" line="155"/>
         <source>System Monitor is a tool to monitor realtime system load, view and control processes and services running on your system.</source>
         <translation>سىستېما نازارەتچىسى سىستېمىڭىزدا ئىجرا بولۇۋاتقان سىستېمىنىڭ يۈكىنى نازارەت قىلىش ، كۆرۈش ۋە كونترول قىلىش جەريانى ۋە مۇلازىمەتلىرىنى نازارەت قىلىدىغان قورال.</translation>
     </message>
 </context>
 <context>
     <name>BaseDetailViewWidget</name>
-<message>
-        <location filename="../gui/base/base_detail_view_widget.cpp" line="35"/>
-        <location filename="../gui/base/base_detail_view_widget.cpp" line="47"/>
+    <message>
+        <location filename="../gui/base/base_detail_view_widget.cpp" line="36"/>
+        <location filename="../gui/base/base_detail_view_widget.cpp" line="48"/>
         <source>Overall utilization</source>
         <translation>ئومۇمىي پايدىلىنىش نىسبىتى</translation>
     </message>
     <message>
-        <location filename="../gui/base/base_detail_view_widget.cpp" line="38"/>
-        <location filename="../gui/base/base_detail_view_widget.cpp" line="49"/>
+        <location filename="../gui/base/base_detail_view_widget.cpp" line="39"/>
+        <location filename="../gui/base/base_detail_view_widget.cpp" line="50"/>
         <source>Individual utilization</source>
         <translation>شەخسىي پايدىلىنىش نىسبىتى</translation>
     </message>
@@ -33,12 +33,12 @@
 <context>
     <name>BlockDevItemWidget</name>
     <message>
-        <location filename="../gui/block_dev_item_widget.cpp" line="154"/>
+        <location filename="../gui/block_dev_item_widget.cpp" line="165"/>
         <source>Read</source>
         <translation>ئوقۇش</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_item_widget.cpp" line="158"/>
+        <location filename="../gui/block_dev_item_widget.cpp" line="169"/>
         <source>Write</source>
         <translation>يېزىش</translation>
     </message>
@@ -46,8 +46,8 @@
 <context>
     <name>CPUDetailGrapTableItem</name>
     <message>
-        <location filename="../gui/cpu_detail_widget.cpp" line="168"/>
-        <location filename="../gui/cpu_detail_widget.cpp" line="285"/>
+        <location filename="../gui/cpu_detail_widget.cpp" line="187"/>
+        <location filename="../gui/cpu_detail_widget.cpp" line="314"/>
         <source>60 seconds</source>
         <translation>60 سېكونت</translation>
     </message>
@@ -55,7 +55,7 @@
 <context>
     <name>CPUInfoModel</name>
     <message>
-        <location filename="../model/cpu_info_model.cpp" line="49"/>
+        <location filename="../model/cpu_info_model.cpp" line="60"/>
         <source>%1 days %2 hours %3 minutes</source>
         <translation>%1 كۈن %2 سائەت %3 مىنۇت</translation>
     </message>
@@ -157,30 +157,103 @@
         <source>Version</source>
         <translation>نەشرى</translation>
     </message>
+    <message>
+        <location filename="../gui/cpu_summary_view_widget.h" line="148"/>
+        <source>Temperature</source>
+        <translation>تېمپېراتۇرا</translation>
+    </message>
 </context>
 <context>
     <name>Cancel</name>
     <message>
-        <location filename="../gui/accounts_widget.cpp" line="310"/>
+        <location filename="../gui/accounts_widget.cpp" line="314"/>
         <source>Cancel</source>
-        <translation type="unfinished">بىكار قىلىش</translation>
+        <translation>بىكار قىلىش</translation>
     </message>
 </context>
 <context>
     <name>ChartViewWidget</name>
     <message>
-        <location filename="../gui/chart_view_widget.cpp" line="321"/>
+        <location filename="../gui/chart_view_widget.cpp" line="358"/>
         <source>60 seconds</source>
         <translation>60 سېكونت</translation>
+    </message>
+    <message>
+        <location filename="../compact_gpu_monitor.cpp" line="152"/>
+        <location filename="../compact_npu_monitor.cpp" line="152"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="166"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="169"/>
+        <location filename="../gui/chart_view_widget.cpp" line="451"/>
+        <location filename="../gui/chart_view_widget.cpp" line="457"/>
+        <location filename="../gui/cpu_summary_view_widget.h" line="224"/>
+        <location filename="../gui/gpu_summary_table.cpp" line="119"/>
+        <location filename="../gui/gpu_summary_table.cpp" line="122"/>
+        <location filename="../gui/gpu_summary_table.cpp" line="125"/>
+        <location filename="../gui/gpu_summary_table.cpp" line="128"/>
+        <location filename="../gui/gpu_summary_table.cpp" line="131"/>
+        <location filename="../gui/gpu_summary_table.cpp" line="134"/>
+        <location filename="../gui/gpu_summary_table.cpp" line="137"/>
+        <location filename="../gui/gpu_summary_table.cpp" line="140"/>
+        <location filename="../gui/gpu_summary_table.cpp" line="143"/>
+        <location filename="../gui/gpu_summary_table.cpp" line="146"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="167"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="170"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="407"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="410"/>
+        <location filename="../gui/npu_summary_table.cpp" line="121"/>
+        <location filename="../gui/npu_summary_table.cpp" line="124"/>
+        <location filename="../gui/npu_summary_table.cpp" line="127"/>
+        <location filename="../gui/npu_summary_table.cpp" line="130"/>
+        <location filename="../gui/npu_summary_table.cpp" line="133"/>
+        <location filename="../gui/npu_summary_table.cpp" line="136"/>
+        <location filename="../gui/npu_summary_table.cpp" line="140"/>
+        <location filename="../gui/npu_summary_table.cpp" line="144"/>
+        <location filename="../gui/npu_summary_table.cpp" line="148"/>
+        <location filename="../gui/npu_summary_table.cpp" line="151"/>
+        <location filename="../gui/npu_summary_table.cpp" line="154"/>
+        <source>Not available</source>
+        <translation>ئىشلەتكىلى بولمايدۇ</translation>
+    </message>
+    <message>
+        <location filename="../gui/gpu_detail_widget.cpp" line="33"/>
+        <source>GPU</source>
+        <translation>GPU</translation>
+    </message>
+    <message>
+        <location filename="../gui/gpu_summary_table.cpp" line="114"/>
+        <location filename="../gui/npu_summary_table.cpp" line="116"/>
+        <source>Not ready</source>
+        <translation>تەييارلىقسىز</translation>
+    </message>
+    <message>
+        <location filename="../gui/npu_detail_widget.cpp" line="33"/>
+        <source>NPU</source>
+        <translation>NPU</translation>
     </message>
 </context>
 <context>
     <name>Common.Search</name>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="493"/>
-        <location filename="../gui/system_service_table_view.cpp" line="476"/>
+        <location filename="../gui/process_table_view.cpp" line="523"/>
+        <location filename="../gui/system_service_table_view.cpp" line="477"/>
         <source>No search results</source>
         <translation>ئىزدەش نەتىجىسى يوق</translation>
+    </message>
+</context>
+<context>
+    <name>CompactCpuMonitor</name>
+    <message>
+        <location filename="../compact_cpu_monitor.cpp" line="89"/>
+        <source>Details</source>
+        <translation>تەپسىلىي ئۇچۇر</translation>
+    </message>
+</context>
+<context>
+    <name>CpuMonitor</name>
+    <message>
+        <location filename="../cpu_monitor.cpp" line="72"/>
+        <source>Details</source>
+        <translation>تەپسىلىي ئۇچۇر</translation>
     </message>
 </context>
 <context>
@@ -419,146 +492,146 @@
     <message>
         <location filename="../dbus/dbusalarmnotify.cpp" line="71"/>
         <source>View</source>
-        <translation type="unfinished">كۆرۈش</translation>
+        <translation>كۆرۈش</translation>
     </message>
 </context>
 <context>
     <name>DeailTableModel</name>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="67"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="75"/>
         <source>Used</source>
         <translation>ئىشلەتكىنى</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="69"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="77"/>
         <source>Available</source>
         <translation>ئىشلەتكىلى بولىدىغىنى</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="73"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="81"/>
         <source>Shared</source>
         <translation>ئىچكى ساقلىغۇچ ھەمبەھرىلىنىش</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="75"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="83"/>
         <source>Cached</source>
         <translation>يۇقىرى سۈرئەتلىك غەملەك</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="79"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="87"/>
         <source>Buffers</source>
         <translation>سانلىق مەلۇمات غەملىكى</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="81"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="89"/>
         <source>Cached swap</source>
         <translation>غەملەك ئالماشتۇرۇش رايونى</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="85"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="93"/>
         <source>Active</source>
         <translation>ئاكتىپ</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="87"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="95"/>
         <source>Inactive</source>
         <translation>پاسسىپ غەملەك ھۆججىتى</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="91"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="99"/>
         <source>Dirty</source>
         <translation>مەينەت بەت</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="93"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="101"/>
         <source>Mapped</source>
         <translation>ئەكس ئەتتۈرۈش چوڭلۇقى</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="97"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="105"/>
         <source>Total swap</source>
         <translation>بوشلۇق ئالماشتۇرۇش سىغىمى</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="99"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="107"/>
         <source>Free swap</source>
         <translation>ئالماشتۇرۇشقا بولىدىغان بوشلۇق</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="103"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="111"/>
         <source>Slab</source>
         <translation>ئىچكى يادرو سانلىق مەلۇمات قۇرۇلمىسى ساقلىغۇچى</translation>
+    </message>
+    <message>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="113"/>
+        <source>Temperature</source>
+        <translation>تېمپېراتۇرا</translation>
     </message>
 </context>
 <context>
     <name>DeailTableModelBlock</name>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="70"/>
-        <source>Model</source>
-        <translation>تىپى</translation>
-    </message>
-    <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="72"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="78"/>
         <source>Read speed</source>
         <translation>ئوقۇش سۈرئىتى</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="76"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="80"/>
         <source>Write speed</source>
         <translation>يېزىش سۈرئىتى</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="78"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="84"/>
         <source>Capacity</source>
         <translation>سىغىمى</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="82"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="86"/>
         <source>Sectors read</source>
         <translation>بۇ سېكتورنىڭ قېتىم سانى</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="84"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="90"/>
         <source>Reads/s</source>
         <translation>ھەر سېكونتتىكى مەشغۇلات سانى</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="88"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="92"/>
         <source>Sectors read/s</source>
         <translation>بۇ سېكتورنى ھەر سېكونتتا ئوقۇش سانى</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="90"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="96"/>
         <source>Reads merged/s</source>
         <translation>ھەر سېكونتتىكى قوشۇپ مەشغۇلات قىلىش سانى</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="94"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="98"/>
         <source>Sectors written</source>
         <translation>بۇ سېكتورغا يېزىش قېتىم سانى</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="96"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="102"/>
         <source>Writes completed </source>
         <translation>يېزىپ تاماملانغان سانى</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="100"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="104"/>
         <source>Writes merged</source>
         <translation>قوشۇپ يېزىش تاماملانغان سانى</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="102"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="108"/>
         <source>Writes/s</source>
         <translation>ھەر سېكونتتىكى يېزىش سۈرئىتى</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="106"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="110"/>
         <source>Sectors written/s</source>
         <translation>بۇ سېكتورغا ھەر سېكونتتا يېزىش سانى</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="108"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="114"/>
         <source>Writes merged/s</source>
         <translation>ھەر سېكونتتىكى قوشۇپ يېزىش سانى</translation>
     </message>
@@ -566,21 +639,78 @@
 <context>
     <name>Error.Dialog</name>
     <message>
-        <location filename="../gui/dialog/error_dialog.cpp" line="73"/>
+        <location filename="../gui/dialog/error_dialog.cpp" line="75"/>
         <source>OK</source>
         <comment>button</comment>
         <translation>ماقۇل</translation>
     </message>
 </context>
 <context>
+    <name>GpuSummaryTableModel</name>
+    <message>
+        <location filename="../compact_gpu_monitor.cpp" line="160"/>
+        <location filename="../gui/gpu_stat_view_widget.cpp" line="39"/>
+        <location filename="../gui/gpu_stat_view_widget.cpp" line="109"/>
+        <location filename="../gui/gpu_summary_table.cpp" line="92"/>
+        <source>Memory usage</source>
+        <translation>ئىچكى ساقلىغۇچ ئىشلىتىش نىسبىتى</translation>
+    </message>
+    <message>
+        <location filename="../gui/gpu_stat_view_widget.cpp" line="38"/>
+        <location filename="../gui/gpu_summary_table.cpp" line="90"/>
+        <source>GPU utilization</source>
+        <translation>GPU ئىشلىتىش نىسبىتى</translation>
+    </message>
+    <message>
+        <location filename="../gui/gpu_summary_table.cpp" line="94"/>
+        <source>Used memory</source>
+        <translation>ئىشلىتىلگەن ئىچكى ساقلىغۇچ</translation>
+    </message>
+    <message>
+        <location filename="../gui/gpu_summary_table.cpp" line="96"/>
+        <source>Available memory</source>
+        <translation>ئىشلىتىشكە بولىدىغان ئىچكى ساقلىغۇچ</translation>
+    </message>
+    <message>
+        <location filename="../gui/gpu_summary_table.cpp" line="98"/>
+        <source>Total memory</source>
+        <translation>ئومۇمىي ئىچكى ساقلىغۇچ</translation>
+    </message>
+    <message>
+        <location filename="../gui/gpu_summary_table.cpp" line="100"/>
+        <source>Core frequency</source>
+        <translation>يادرو چاستوتىسى</translation>
+    </message>
+    <message>
+        <location filename="../gui/gpu_summary_table.cpp" line="102"/>
+        <source>Memory frequency</source>
+        <translation>ئىچكى ساقلىغۇچ چاستوتىسى</translation>
+    </message>
+    <message>
+        <location filename="../gui/gpu_summary_table.cpp" line="104"/>
+        <source>Temperature</source>
+        <translation>تېمپېراتۇرا</translation>
+    </message>
+    <message>
+        <location filename="../gui/gpu_summary_table.cpp" line="106"/>
+        <source>Power</source>
+        <translation>قۇۋۋەت سەرپىياتى</translation>
+    </message>
+    <message>
+        <location filename="../gui/gpu_summary_table.cpp" line="108"/>
+        <source>PCIe link</source>
+        <translation>PCIe ئۇلىنىشى</translation>
+    </message>
+</context>
+<context>
     <name>Help.Shortcut.System</name>
     <message>
-        <location filename="../common/common.cpp" line="32"/>
+        <location filename="../common/common.cpp" line="34"/>
         <source>System</source>
         <translation>سىستېما</translation>
     </message>
     <message>
-        <location filename="../common/common.cpp" line="38"/>
+        <location filename="../common/common.cpp" line="40"/>
         <source>Display shortcuts</source>
         <translation>تېزلەتمە كۆرسەت</translation>
     </message>
@@ -588,50 +718,50 @@
 <context>
     <name>Kill.Process.Dialog</name>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="173"/>
+        <location filename="../gui/process_table_view.cpp" line="178"/>
         <source>Ending this process may cause data loss.
 Are you sure you want to continue?</source>
         <translation>بۇ جەرياننى ئاخىرلاشتۇرۇش سانلىق مەلۇماتلارنىڭ يوقىلىشىنى كەلتۈرۈپ چىقىرىشى مۇمكىن.
 داۋاملاشتۇرۇشنى خالامسىز؟</translation>
     </message>
     <message>
-        <location filename="../gui/process_page_widget.cpp" line="530"/>
-        <location filename="../gui/process_table_view.cpp" line="172"/>
-        <location filename="../gui/process_table_view.cpp" line="379"/>
+        <location filename="../gui/process_page_widget.cpp" line="490"/>
+        <location filename="../gui/process_table_view.cpp" line="177"/>
+        <location filename="../gui/process_table_view.cpp" line="409"/>
         <source>End process</source>
         <translation>جەرياننى ئاخىرلاشتۇرۇش</translation>
     </message>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="380"/>
+        <location filename="../gui/process_table_view.cpp" line="410"/>
         <source>Force ending this process may cause data loss.
 Are you sure you want to continue?</source>
         <translation>بۇ جەرياننى ئاخىرلاشتۇرىدىغان كۈچ سانلىق مەلۇماتلارنىڭ يوقىلىشىنى كەلتۈرۈپ چىقىرىشى مۇمكىن.
 داۋاملاشتۇرۇشنى خالامسىز؟</translation>
     </message>
     <message>
-        <location filename="../gui/process_page_widget.cpp" line="531"/>
+        <location filename="../gui/process_page_widget.cpp" line="491"/>
         <source>Force ending this application may cause data loss.
 Are you sure you want to continue?</source>
         <translation>بۇ پروگراممىنى ئاخىرلاشتۇرىدىغان كۈچ سانلىق مەلۇماتلارنىڭ يوقىلىشىنى كەلتۈرۈپ چىقىرىشى مۇمكىن.
 داۋاملاشتۇرۇشنى خالامسىز؟</translation>
     </message>
     <message>
-        <location filename="../gui/process_page_widget.cpp" line="539"/>
-        <location filename="../gui/process_table_view.cpp" line="179"/>
-        <location filename="../gui/process_table_view.cpp" line="387"/>
+        <location filename="../gui/process_page_widget.cpp" line="499"/>
+        <location filename="../gui/process_table_view.cpp" line="184"/>
+        <location filename="../gui/process_table_view.cpp" line="417"/>
         <source>Cancel</source>
         <comment>button</comment>
         <translation>بىكار قىلىش</translation>
     </message>
     <message>
-        <location filename="../gui/process_page_widget.cpp" line="540"/>
-        <location filename="../gui/process_table_view.cpp" line="388"/>
+        <location filename="../gui/process_page_widget.cpp" line="500"/>
+        <location filename="../gui/process_table_view.cpp" line="418"/>
         <source>Force End</source>
         <comment>button</comment>
         <translation>مەجبۇرى ئاخرلاشتۇرۇش</translation>
     </message>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="180"/>
+        <location filename="../gui/process_table_view.cpp" line="185"/>
         <source>End</source>
         <comment>button</comment>
         <translation>ئاخىرلاشتۇرۇش</translation>
@@ -640,7 +770,7 @@ Are you sure you want to continue?</source>
 <context>
     <name>Logout</name>
     <message>
-        <location filename="../gui/accounts_widget.cpp" line="311"/>
+        <location filename="../gui/accounts_widget.cpp" line="315"/>
         <source>Logout</source>
         <translation>چېكىتىش</translation>
     </message>
@@ -648,7 +778,7 @@ Are you sure you want to continue?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../gui/main_window.cpp" line="217"/>
+        <location filename="../gui/main_window.cpp" line="224"/>
         <source>Settings</source>
         <translation>تەڭشەك</translation>
     </message>
@@ -656,7 +786,7 @@ Are you sure you want to continue?</source>
 <context>
     <name>MemStatViewWidget</name>
     <message>
-        <location filename="../gui/mem_stat_view_widget.cpp" line="52"/>
+        <location filename="../gui/mem_stat_view_widget.cpp" line="73"/>
         <source>Size</source>
         <translation>سىغىمى</translation>
     </message>
@@ -664,28 +794,28 @@ Are you sure you want to continue?</source>
 <context>
     <name>NetInfoDetailItemDelegate</name>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="157"/>
         <location filename="../gui/netif_summary_view_widget.h" line="159"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="161"/>
         <source>IP address:</source>
         <translation>IP ئادرېسى:</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="157"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="159"/>
         <source>Netmask:</source>
         <translation>تارماق تور يوشۇرۇن نومۇرى:</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="157"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="159"/>
         <source>Broadcast:</source>
         <translation>رادىيو:</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="159"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="161"/>
         <source>Prefixlen:</source>
         <translation>يوشۇرۇن نومۇر ئۇزۇنلۇقى:</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="159"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="161"/>
         <source>Scope:</source>
         <translation>دائىرە</translation>
     </message>
@@ -693,127 +823,194 @@ Are you sure you want to continue?</source>
 <context>
     <name>NetInfoModel</name>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="293"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="295"/>
         <source>Connection type</source>
         <translation>ئۇلىنىش تىپى</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="301"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="303"/>
         <source>ESSID</source>
         <translation>مۇلازىمىتېرنىڭ باشقا نامى</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="307"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="309"/>
         <source>Link quality</source>
         <translation>سىگنال سۈپىتى</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="312"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="314"/>
         <source>Signal strength</source>
         <translation>سىگنال كۈچى</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="317"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="323"/>
         <source>Noise level</source>
         <translation>تۆۋەن شاۋقۇن</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="323"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="330"/>
         <source>MAC</source>
         <translation>MAC</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="328"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="335"/>
         <source>Bandwidth</source>
         <translation>سۈرئەت نىسبىتى</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="333"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="340"/>
         <source>RX packets</source>
         <translation>قوبۇللىغان بولاق سانى</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="338"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="345"/>
         <source>RX bytes</source>
         <translation>جەمئىي قوبۇللىغىنى</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="343"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="350"/>
         <source>RX errors</source>
         <translation>قوبۇللاش(خاتا بولاق)</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="348"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="355"/>
         <source>RX dropped</source>
         <translation>قوبۇللاش(تاشلىۋېتىلگەن بولاق)</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="353"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="360"/>
         <source>RX overruns</source>
         <translation>قوبۇللاش FIFO</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="358"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="365"/>
         <source>RX frame</source>
         <translation>گۇرۇپپا كاندۇك خاتالىقى</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="363"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="370"/>
         <source>TX packets</source>
         <translation>يوللانغان بولاق سانى</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="368"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="375"/>
         <source>TX bytes</source>
         <translation>جەمئىي ئەۋەتىلگىنى</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="373"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="380"/>
         <source>TX errors</source>
         <translation>يوللاش (خاتا بولاق)</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="383"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="390"/>
         <source>TX overruns</source>
         <translation>يوللاشFIFO</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="388"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="395"/>
         <source>TX carrier</source>
         <translation>توشۇش زىيىنى</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="267"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="401"/>
+        <source>Temperature</source>
+        <translation>تېمپېراتۇرا</translation>
+    </message>
+    <message>
         <location filename="../gui/netif_summary_view_widget.h" line="269"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="271"/>
         <source>IPv4</source>
         <translation>IPv4</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="282"/>
         <location filename="../gui/netif_summary_view_widget.h" line="284"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="286"/>
         <source>IPv6</source>
         <translation>IPv6</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="378"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="385"/>
         <source>TX dropped</source>
         <translation>يوللاش (تاشلىۋېتىلگەن بولاق)</translation>
     </message>
 </context>
 <context>
+    <name>NpuSummaryTableModel</name>
+    <message>
+        <location filename="../compact_npu_monitor.cpp" line="160"/>
+        <location filename="../gui/npu_stat_view_widget.cpp" line="39"/>
+        <location filename="../gui/npu_stat_view_widget.cpp" line="109"/>
+        <location filename="../gui/npu_summary_table.cpp" line="92"/>
+        <source>Memory usage</source>
+        <translation>ئىچكى ساقلىغۇچ ئىشلىتىش نىسبىتى</translation>
+    </message>
+    <message>
+        <location filename="../gui/npu_stat_view_widget.cpp" line="38"/>
+        <location filename="../gui/npu_summary_table.cpp" line="90"/>
+        <source>Compute utilization</source>
+        <translation>ھېسابلاش ئىشلىتىش نىسبىتى</translation>
+    </message>
+    <message>
+        <location filename="../gui/npu_summary_table.cpp" line="94"/>
+        <source>Used memory</source>
+        <translation>ئىشلىتىلگەن ئىچكى ساقلىغۇچ</translation>
+    </message>
+    <message>
+        <location filename="../gui/npu_summary_table.cpp" line="96"/>
+        <source>Available memory</source>
+        <translation>ئىشلىتىشكە بولىدىغان ئىچكى ساقلىغۇچ</translation>
+    </message>
+    <message>
+        <location filename="../gui/npu_summary_table.cpp" line="98"/>
+        <source>Total memory</source>
+        <translation>ئومۇمىي ئىچكى ساقلىغۇچ</translation>
+    </message>
+    <message>
+        <location filename="../gui/npu_summary_table.cpp" line="100"/>
+        <source>Realtime frequency</source>
+        <translation>ئانلىق چاستوتا</translation>
+    </message>
+    <message>
+        <location filename="../gui/npu_summary_table.cpp" line="102"/>
+        <source>Memory bandwidth</source>
+        <translation>ئىچكى ساقلىغۇچ بەلۋاغ كەڭلىكى</translation>
+    </message>
+    <message>
+        <location filename="../gui/npu_summary_table.cpp" line="104"/>
+        <source>Memory type</source>
+        <translation>ئىچكى ساقلىغۇچ تىپى</translation>
+    </message>
+    <message>
+        <location filename="../gui/npu_summary_table.cpp" line="106"/>
+        <source>Power</source>
+        <translation>قۇۋۋەت سەرپىياتى</translation>
+    </message>
+    <message>
+        <location filename="../gui/npu_summary_table.cpp" line="108"/>
+        <source>PCIe link</source>
+        <translation>PCIe ئۇلىنىشى</translation>
+    </message>
+    <message>
+        <location filename="../gui/npu_summary_table.cpp" line="110"/>
+        <source>Temperature</source>
+        <translation>تېمپېراتۇرا</translation>
+    </message>
+</context>
+<context>
     <name>Process.Attributes.Dialog</name>
     <message>
-        <location filename="../gui/process_attribute_dialog.cpp" line="143"/>
+        <location filename="../gui/process_attribute_dialog.cpp" line="144"/>
         <source>Command line</source>
         <translation>بۇيرۇق قۇرى</translation>
     </message>
     <message>
-        <location filename="../gui/process_attribute_dialog.cpp" line="148"/>
+        <location filename="../gui/process_attribute_dialog.cpp" line="149"/>
         <source>Start time</source>
         <translation>باشلىنىش ۋاقتى</translation>
     </message>
     <message>
-        <location filename="../gui/process_attribute_dialog.cpp" line="138"/>
+        <location filename="../gui/process_attribute_dialog.cpp" line="139"/>
         <source>Name</source>
         <translation>ئىسمى</translation>
     </message>
@@ -829,9 +1026,9 @@ Are you sure you want to continue?</source>
 <context>
     <name>Process.Graph.Title</name>
     <message>
-        <location filename="../gui/detail_view_stacked_widget.cpp" line="183"/>
-        <location filename="../gui/mem_detail_view_widget.cpp" line="25"/>
-        <location filename="../gui/mem_stat_view_widget.cpp" line="107"/>
+        <location filename="../gui/detail_view_stacked_widget.cpp" line="218"/>
+        <location filename="../gui/mem_detail_view_widget.cpp" line="28"/>
+        <location filename="../gui/mem_stat_view_widget.cpp" line="134"/>
         <location filename="../memory_monitor.cpp" line="177"/>
         <source>Memory</source>
         <translation>ساقلىغۇ</translation>
@@ -846,11 +1043,11 @@ Are you sure you want to continue?</source>
 <context>
     <name>Process.Graph.View</name>
     <message>
-        <location filename="../compact_cpu_monitor.cpp" line="203"/>
-        <location filename="../cpu_monitor.cpp" line="205"/>
-        <location filename="../cpu_monitor.cpp" line="205"/>
-        <location filename="../gui/cpu_detail_widget.cpp" line="371"/>
-        <location filename="../gui/detail_view_stacked_widget.cpp" line="182"/>
+        <location filename="../compact_cpu_monitor.cpp" line="241"/>
+        <location filename="../cpu_monitor.cpp" line="235"/>
+        <location filename="../cpu_monitor.cpp" line="244"/>
+        <location filename="../gui/cpu_detail_widget.cpp" line="402"/>
+        <location filename="../gui/detail_view_stacked_widget.cpp" line="216"/>
         <source>CPU</source>
         <translation>بىر تەرەپ قىلغۇچ</translation>
     </message>
@@ -866,22 +1063,22 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <location filename="../compact_memory_monitor.cpp" line="191"/>
-        <location filename="../memory_monitor.cpp" line="203"/>
+        <location filename="../memory_monitor.cpp" line="208"/>
         <source>Memory</source>
         <translation>ساقلىغۇ</translation>
     </message>
     <message>
         <location filename="../compact_memory_monitor.cpp" line="203"/>
         <location filename="../compact_memory_monitor.cpp" line="210"/>
-        <location filename="../gui/mem_stat_view_widget.cpp" line="115"/>
-        <location filename="../memory_monitor.cpp" line="214"/>
-        <location filename="../memory_monitor.cpp" line="221"/>
+        <location filename="../gui/mem_stat_view_widget.cpp" line="142"/>
+        <location filename="../memory_monitor.cpp" line="219"/>
+        <location filename="../memory_monitor.cpp" line="226"/>
         <source>Swap</source>
         <translation>ئالماشتۇرۇش</translation>
     </message>
     <message>
         <location filename="../compact_memory_monitor.cpp" line="204"/>
-        <location filename="../memory_monitor.cpp" line="215"/>
+        <location filename="../memory_monitor.cpp" line="220"/>
         <source>Not enabled</source>
         <translation>قوزغىتىلمىدى</translation>
     </message>
@@ -898,8 +1095,8 @@ Are you sure you want to continue?</source>
         <translation>يۈكلەش</translation>
     </message>
     <message>
-        <location filename="../gui/detail_view_stacked_widget.cpp" line="184"/>
-        <location filename="../gui/netif_detail_view_widget.cpp" line="28"/>
+        <location filename="../gui/detail_view_stacked_widget.cpp" line="220"/>
+        <location filename="../gui/netif_detail_view_widget.cpp" line="35"/>
         <location filename="../network_monitor.cpp" line="198"/>
         <source>Network</source>
         <translation>تور</translation>
@@ -924,15 +1121,33 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <location filename="../gui/block_dev_detail_view_widget.cpp" line="21"/>
-        <location filename="../gui/detail_view_stacked_widget.cpp" line="185"/>
+        <location filename="../gui/detail_view_stacked_widget.cpp" line="222"/>
         <source>Disks</source>
         <translation>دىسكا</translation>
+    </message>
+    <message>
+        <location filename="../compact_gpu_monitor.cpp" line="44"/>
+        <location filename="../compact_gpu_monitor.cpp" line="75"/>
+        <location filename="../compact_gpu_monitor.cpp" line="135"/>
+        <location filename="../gui/detail_view_stacked_widget.cpp" line="224"/>
+        <location filename="../gui/gpu_detail_widget.cpp" line="32"/>
+        <source>GPU</source>
+        <translation>GPU</translation>
+    </message>
+    <message>
+        <location filename="../compact_npu_monitor.cpp" line="44"/>
+        <location filename="../compact_npu_monitor.cpp" line="75"/>
+        <location filename="../compact_npu_monitor.cpp" line="135"/>
+        <location filename="../gui/detail_view_stacked_widget.cpp" line="226"/>
+        <location filename="../gui/npu_detail_widget.cpp" line="32"/>
+        <source>NPU</source>
+        <translation>NPU</translation>
     </message>
 </context>
 <context>
     <name>Process.Loading</name>
     <message>
-        <location filename="../gui/process_page_widget.cpp" line="67"/>
+        <location filename="../gui/process_page_widget.cpp" line="63"/>
         <source>Loading</source>
         <translation>يۈكلىنىۋاتىدۇ</translation>
     </message>
@@ -940,54 +1155,54 @@ Are you sure you want to continue?</source>
 <context>
     <name>Process.Priority</name>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="633"/>
-        <location filename="../process/process.cpp" line="55"/>
+        <location filename="../gui/process_table_view.cpp" line="675"/>
+        <location filename="../process/process.cpp" line="56"/>
         <source>Very high</source>
         <translation>بەك ئېگىز</translation>
     </message>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="641"/>
-        <location filename="../process/process.cpp" line="56"/>
+        <location filename="../gui/process_table_view.cpp" line="683"/>
+        <location filename="../process/process.cpp" line="57"/>
         <source>High</source>
         <translation>ئېگىز</translation>
     </message>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="649"/>
-        <location filename="../process/process.cpp" line="57"/>
+        <location filename="../gui/process_table_view.cpp" line="691"/>
+        <location filename="../process/process.cpp" line="58"/>
         <source>Normal</source>
         <translation>نورمال</translation>
     </message>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="657"/>
-        <location filename="../process/process.cpp" line="58"/>
+        <location filename="../gui/process_table_view.cpp" line="699"/>
+        <location filename="../process/process.cpp" line="59"/>
         <source>Low</source>
         <translation>تۆۋەن</translation>
     </message>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="665"/>
-        <location filename="../process/process.cpp" line="59"/>
+        <location filename="../gui/process_table_view.cpp" line="707"/>
+        <location filename="../process/process.cpp" line="60"/>
         <source>Very low</source>
         <translation>بەك تۆۋەن</translation>
     </message>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="673"/>
-        <location filename="../process/process.cpp" line="60"/>
+        <location filename="../gui/process_table_view.cpp" line="715"/>
+        <location filename="../process/process.cpp" line="61"/>
         <source>Custom</source>
         <translation>بەلگىلەش</translation>
     </message>
     <message>
-        <location filename="../process/process.cpp" line="61"/>
+        <location filename="../process/process.cpp" line="62"/>
         <source>Invalid</source>
         <translation>ئىناۋەتسىز</translation>
     </message>
     <message>
-        <location filename="../process/process_db.cpp" line="199"/>
+        <location filename="../process/process_db.cpp" line="201"/>
         <source>PID: %1, Error: [%2] %3</source>
         <translation>PID:%1 ، خاتالىق: [%2] %3</translation>
     </message>
     <message>
-        <location filename="../process/process_db.cpp" line="156"/>
-        <location filename="../process/process_db.cpp" line="196"/>
+        <location filename="../process/process_db.cpp" line="158"/>
+        <location filename="../process/process_db.cpp" line="198"/>
         <source>Failed to change process priority</source>
         <translation>جەرياننىڭ تەرتىپىنى ئۆزگەرتەلمىدى</translation>
     </message>
@@ -995,17 +1210,17 @@ Are you sure you want to continue?</source>
 <context>
     <name>Process.Show.Mode</name>
     <message>
-        <location filename="../gui/process_page_widget.cpp" line="61"/>
+        <location filename="../gui/process_page_widget.cpp" line="57"/>
         <source>Applications</source>
         <translation>قوللىنىشچان پروگراممىلار</translation>
     </message>
     <message>
-        <location filename="../gui/process_page_widget.cpp" line="63"/>
+        <location filename="../gui/process_page_widget.cpp" line="59"/>
         <source>My processes</source>
         <translation>مېنىڭ جەريانلىرىم</translation>
     </message>
     <message>
-        <location filename="../gui/process_page_widget.cpp" line="65"/>
+        <location filename="../gui/process_page_widget.cpp" line="61"/>
         <source>All processes</source>
         <translation>بارلىق جەريانلار</translation>
     </message>
@@ -1013,32 +1228,34 @@ Are you sure you want to continue?</source>
 <context>
     <name>Process.Signal</name>
     <message>
-        <location filename="../process/process_db.cpp" line="267"/>
+        <location filename="../process/process_db.cpp" line="303"/>
         <source>Failed to pause process</source>
         <translation>جەرياننى توختىتالمىدى</translation>
     </message>
     <message>
-        <location filename="../process/process_db.cpp" line="270"/>
+        <location filename="../process/process_db.cpp" line="306"/>
         <source>Failed to resume process</source>
         <translation>جەرياننى ئەسلىگە كەلتۈرەلمىدى</translation>
     </message>
     <message>
-        <location filename="../process/process_db.cpp" line="273"/>
+        <location filename="../process/process_db.cpp" line="246"/>
+        <location filename="../process/process_db.cpp" line="309"/>
         <source>Failed to kill process</source>
         <translation>جەرياننى ئۆلتۈرەلمىدى</translation>
     </message>
     <message>
-        <location filename="../process/process_db.cpp" line="276"/>
+        <location filename="../process/process_db.cpp" line="312"/>
         <source>Unknown error</source>
         <translation>نامەلۇم خاتالىق</translation>
     </message>
     <message>
-        <location filename="../process/process_db.cpp" line="337"/>
+        <location filename="../process/process_db.cpp" line="373"/>
         <source>Failed in sending signal to process</source>
         <translation>بىر تەرەپ قىلىش سىگنالى ئەۋەتىش مەغلۇب بولدى</translation>
     </message>
     <message>
-        <location filename="../process/process_db.cpp" line="264"/>
+        <location filename="../process/process_db.cpp" line="245"/>
+        <location filename="../process/process_db.cpp" line="300"/>
         <source>Failed to end process</source>
         <translation>جەرياننى ئاخىرلاشتۇرمىدى</translation>
     </message>
@@ -1046,7 +1263,7 @@ Are you sure you want to continue?</source>
 <context>
     <name>Process.Summary</name>
     <message>
-        <location filename="../gui/process_page_widget.cpp" line="58"/>
+        <location filename="../gui/process_page_widget.cpp" line="54"/>
         <source>(%1 applications and %2 processes are running)</source>
         <translation>(%1 قوللىنىشچان پروگرامما ۋە%2 جەريان ئىجرا بولۇۋاتىدۇ)</translation>
     </message>
@@ -1054,19 +1271,20 @@ Are you sure you want to continue?</source>
 <context>
     <name>Process.Table</name>
     <message>
-        <location filename="../model/process_table_model.cpp" line="269"/>
+        <location filename="../model/process_table_model.cpp" line="278"/>
         <source>No response</source>
         <translation>ھېچقانداق جاۋاب يوق</translation>
     </message>
     <message>
-        <location filename="../model/process_table_model.cpp" line="275"/>
+        <location filename="../model/process_table_model.cpp" line="284"/>
         <source>Suspend</source>
         <translation>توختىتىش</translation>
     </message>
     <message>
-        <location filename="../process/process_name.cpp" line="90"/>
-        <location filename="../process/process_name.cpp" line="99"/>
-        <location filename="../process/process_name.cpp" line="104"/>
+        <location filename="../process/process_name.cpp" line="93"/>
+        <location filename="../process/process_name.cpp" line="102"/>
+        <location filename="../process/process_name.cpp" line="105"/>
+        <location filename="../process/process_name.cpp" line="110"/>
         <source>Tray</source>
         <translation>تەخسە</translation>
     </message>
@@ -1074,42 +1292,42 @@ Are you sure you want to continue?</source>
 <context>
     <name>Process.Table.Context.Menu</name>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="680"/>
+        <location filename="../gui/process_table_view.cpp" line="722"/>
         <source>View command location</source>
         <translation>بۇيرۇق ئورنىنى كۆرۈش</translation>
     </message>
     <message>
-        <location filename="../common/common.cpp" line="83"/>
-        <location filename="../gui/process_table_view.cpp" line="684"/>
+        <location filename="../common/common.cpp" line="85"/>
+        <location filename="../gui/process_table_view.cpp" line="726"/>
         <source>Properties</source>
         <translation>خاسلىقى</translation>
     </message>
     <message>
-        <location filename="../common/common.cpp" line="66"/>
-        <location filename="../gui/process_table_view.cpp" line="608"/>
+        <location filename="../common/common.cpp" line="68"/>
+        <location filename="../gui/process_table_view.cpp" line="642"/>
         <source>End process</source>
         <translation>جەرياننى ئاخىرلاشتۇرۇش</translation>
     </message>
     <message>
-        <location filename="../common/common.cpp" line="78"/>
-        <location filename="../gui/process_table_view.cpp" line="620"/>
+        <location filename="../common/common.cpp" line="80"/>
+        <location filename="../gui/process_table_view.cpp" line="654"/>
         <source>Resume process</source>
         <translation>جەرياننى ئەسلىگە كەلتۈرۈش</translation>
     </message>
     <message>
-        <location filename="../common/common.cpp" line="89"/>
-        <location filename="../gui/process_table_view.cpp" line="691"/>
+        <location filename="../common/common.cpp" line="91"/>
+        <location filename="../gui/process_table_view.cpp" line="733"/>
         <source>Kill process</source>
         <translation>جەرياننى ئۆلتۈرۈش</translation>
     </message>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="627"/>
+        <location filename="../gui/process_table_view.cpp" line="669"/>
         <source>Change priority</source>
         <translation>تەرتىپنى ئۆزگەرتىش</translation>
     </message>
     <message>
-        <location filename="../common/common.cpp" line="72"/>
-        <location filename="../gui/process_table_view.cpp" line="614"/>
+        <location filename="../common/common.cpp" line="74"/>
+        <location filename="../gui/process_table_view.cpp" line="648"/>
         <source>Suspend process</source>
         <translation>جەرياننى توختىتىش</translation>
     </message>
@@ -1117,18 +1335,18 @@ Are you sure you want to continue?</source>
 <context>
     <name>Process.Table.Custom.Priority.Dialog</name>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="1052"/>
+        <location filename="../gui/process_table_view.cpp" line="1159"/>
         <source>Custom Priority</source>
         <translation>ئالدىنلىق دەرىجىسىنى بەلگىلەش</translation>
     </message>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="1085"/>
+        <location filename="../gui/process_table_view.cpp" line="1192"/>
         <source>Cancel</source>
         <comment>button</comment>
         <translation>بىكار قىلىش</translation>
     </message>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="1087"/>
+        <location filename="../gui/process_table_view.cpp" line="1194"/>
         <source>Change</source>
         <comment>button</comment>
         <translation>ئۆزگەرتىش</translation>
@@ -1205,237 +1423,245 @@ Are you sure you want to continue?</source>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../system/cpu_set.cpp" line="426"/>
+        <location filename="../system/cpu_set.cpp" line="457"/>
         <source>Not support</source>
         <translation>قوللىمايدۇ</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="26"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="23"/>
         <source>Settings</source>
         <translation>تەڭشەك</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="27"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="24"/>
         <source>System Protection</source>
         <translation>سىستېما مۇداپىئەسى</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="37"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="34"/>
         <source>Show warnings when the usage exceeds the thresholds</source>
         <translation>سانلىق قىممەت تۆۋەندىكى چەك قىممەتتىن يۇقىرى بولغاندا ئاپتوماتىك سىگنال بەرسۇن</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="38"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="35"/>
         <source>CPU warning threshold (%)</source>
         <translation>CPU نىڭ ئىشلىتىلىشى &#xa0;(%)</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="39"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="36"/>
         <source>Memory warning threshold (%)</source>
         <translation>ئىچكى ساقلىغۇچنىڭ ئىشلىتىلىشى &#xa0;(%)</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="40"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="37"/>
         <source>Warning interval (min)</source>
         <translation>سىگنال بېرىش ئارىلىقى (مىنۇت)</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="28"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="25"/>
         <source>Notifications</source>
         <translation>ئۇقتۇرۇش</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="29"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="26"/>
         <source>List Display</source>
         <translation>تىزىملىك كۆرسىتىش</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="33"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="30"/>
         <source>Process columns</source>
-        <translation type="unfinished"></translation>
+        <translation>ئىجرا ئىستونى</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="34"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="31"/>
         <source>Service columns</source>
-        <translation type="unfinished"></translation>
+        <translation>مۇلازىمەت ئىستونى</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="35"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="32"/>
         <source>User columns</source>
-        <translation type="unfinished"></translation>
+        <translation>ئىشلەتكۈچى ئىستونى</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="42"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="55"/>
         <source>CPU</source>
         <translation>بىر تەرەپ قىلغۇچ</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="43"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="56"/>
         <source>User</source>
         <translation>ئىشلەتكۈچى</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="44"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="57"/>
         <source>Memory</source>
         <translation>ئەتكەس</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="45"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="58"/>
         <source>Share Memory</source>
         <translation>ئورتاق ئەتكەس</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="46"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="59"/>
         <source>Virtual Memory</source>
         <translation>مەۋھۇم ئەتكەس</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="47"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="60"/>
         <source>Upload</source>
         <translation>يۈكلەش</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="48"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="61"/>
         <source>Download</source>
         <translation>چۈشۈرۈش</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="49"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="62"/>
         <source>Disk Read</source>
         <translation>دىسكا ئوقۇش</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="50"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="63"/>
         <source>Disk Write</source>
         <translation>دىسكا يېزىش</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="51"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="64"/>
         <source>PID</source>
         <translation>جەريان نومۇرى</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="52"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="65"/>
         <source>Nice</source>
         <translation>Nice</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="53"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="66"/>
         <source>Priority</source>
         <translation>ئالدىنقى دەرىجە</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="55"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="68"/>
         <source>Load State</source>
         <translation>ئەتكەس يۈكلەش</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="56"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="69"/>
         <source>Active State</source>
         <translation>قوزغىتىش ھالىتى</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="57"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="70"/>
         <source>Sub State</source>
         <translation>ئىجرا ھالىتى</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="58"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="71"/>
         <source>State</source>
         <translation>قوزغىتىش ئىستراتېگىيىسى</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="59"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="72"/>
         <source>Description</source>
         <translation>چۈشەندۈرۈش</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="60"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="73"/>
         <source>Startup Mode</source>
         <translation>قوزغىتىش ئۇسۇلى</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="30"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="27"/>
         <source>Services Columns</source>
         <translation>سىستېما مۇلازىمىتى ئىستونى</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="31"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="28"/>
         <source>Users Columns</source>
         <translation>ئىشلەتكۈچى ئىستونى</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="42"/>
         <source>Monitor Settings</source>
         <translation>نازارەت قىلىش تەڭشىكى</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="43"/>
         <source>Monitor Duration</source>
         <translation>نازارەت قىلىش ۋاقتى</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="44"/>
         <source>Sample Interval</source>
         <translation>نەمۇنە ئېلىش چاستوتىسى</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="38"/>
         <source>GPU warning threshold (%)</source>
         <translation>GPU ئىشلىتىش (%)</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="39"/>
         <source>NPU warning threshold (%)</source>
         <translation>NPU ئىشلىتىش (%)</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="40"/>
         <source>Temperature warning threshold (°C)</source>
         <translation>تېمپېراتۇرا ئاگاھلاندۇرۇش چەك قىممىتى (°C)</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="45"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="750"/>
         <source>1 minute</source>
         <translation>1 مىنۇت</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="46"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="751"/>
         <source>5 minutes</source>
         <translation>5 مىنۇت</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="47"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="752"/>
         <source>15 minutes</source>
         <translation>15 مىنۇت</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="48"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="753"/>
         <source>30 minutes</source>
         <translation>30 مىنۇت</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="49"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="754"/>
         <source>60 minutes</source>
         <translation>60 مىنۇت</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="50"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="812"/>
         <source>1 second</source>
         <translation>1 سېكۇنت</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="51"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="813"/>
         <source>2 seconds</source>
         <translation>2 سېكۇنت</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="52"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="814"/>
         <source>5 seconds</source>
         <translation>5 سېكۇنت</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="99"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="53"/>
         <source>Remember last monitoring layout, indicator selection and preference settings</source>
         <translation>ئالدىنقى قېتىملىق نازارەت قىلىش ئورۇنلاشتۇرۇشى، كۆرسەتكۈچ تاللىنىشى ۋە مايىللىق تەڭشەكلىرىنى ئەستە ساقلاش</translation>
     </message>
@@ -1456,19 +1682,19 @@ Are you sure you want to continue?</source>
 <context>
     <name>Service.Instance.Name.Dialog</name>
     <message>
-        <location filename="../gui/system_service_table_view.cpp" line="157"/>
-        <location filename="../gui/system_service_table_view.cpp" line="224"/>
-        <location filename="../gui/system_service_table_view.cpp" line="292"/>
+        <location filename="../gui/system_service_table_view.cpp" line="158"/>
+        <location filename="../gui/system_service_table_view.cpp" line="225"/>
+        <location filename="../gui/system_service_table_view.cpp" line="293"/>
         <source>Service instance name</source>
         <translation>مۇلازىمەت ئۈلگە ئىسمى</translation>
     </message>
     <message>
-        <location filename="../gui/service_name_sub_input_dialog.cpp" line="38"/>
+        <location filename="../gui/service_name_sub_input_dialog.cpp" line="40"/>
         <source>OK</source>
         <translation>ماقۇل</translation>
     </message>
     <message>
-        <location filename="../gui/service_name_sub_input_dialog.cpp" line="39"/>
+        <location filename="../gui/service_name_sub_input_dialog.cpp" line="41"/>
         <source>Cancel</source>
         <translation>بىكار قىلىش</translation>
     </message>
@@ -1476,41 +1702,41 @@ Are you sure you want to continue?</source>
 <context>
     <name>Service.Table.Context.Menu</name>
     <message>
-        <location filename="../common/common.cpp" line="118"/>
-        <location filename="../gui/system_service_table_view.cpp" line="562"/>
+        <location filename="../common/common.cpp" line="120"/>
+        <location filename="../gui/system_service_table_view.cpp" line="572"/>
         <source>Refresh</source>
         <translation>يېڭىلاش</translation>
     </message>
     <message>
-        <location filename="../common/common.cpp" line="103"/>
-        <location filename="../gui/system_service_table_view.cpp" line="542"/>
+        <location filename="../common/common.cpp" line="105"/>
+        <location filename="../gui/system_service_table_view.cpp" line="545"/>
         <source>Start</source>
         <translation>باشلاش</translation>
     </message>
     <message>
-        <location filename="../common/common.cpp" line="108"/>
-        <location filename="../gui/system_service_table_view.cpp" line="547"/>
+        <location filename="../common/common.cpp" line="110"/>
+        <location filename="../gui/system_service_table_view.cpp" line="551"/>
         <source>Stop</source>
         <translation>توختاڭ</translation>
     </message>
     <message>
-        <location filename="../common/common.cpp" line="113"/>
-        <location filename="../gui/system_service_table_view.cpp" line="552"/>
+        <location filename="../common/common.cpp" line="115"/>
+        <location filename="../gui/system_service_table_view.cpp" line="557"/>
         <source>Restart</source>
         <translation>قايتا قوزغىتىڭ</translation>
     </message>
     <message>
-        <location filename="../gui/system_service_table_view.cpp" line="558"/>
+        <location filename="../gui/system_service_table_view.cpp" line="564"/>
         <source>Auto</source>
         <translation>ئاپتوماتىك</translation>
     </message>
     <message>
-        <location filename="../gui/system_service_table_view.cpp" line="559"/>
+        <location filename="../gui/system_service_table_view.cpp" line="568"/>
         <source>Manual</source>
         <translation>قولدا</translation>
     </message>
     <message>
-        <location filename="../gui/system_service_table_view.cpp" line="557"/>
+        <location filename="../gui/system_service_table_view.cpp" line="563"/>
         <source>Startup type</source>
         <translation>باشلاش تىپى</translation>
     </message>
@@ -1561,18 +1787,18 @@ Are you sure you want to continue?</source>
 <context>
     <name>SystemProtectionSetting</name>
     <message>
-        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="135"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="150"/>
         <source>Settings</source>
         <translation>تەڭشەك</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="355"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="357"/>
         <source>(Modifiable)</source>
         <translation>(چەك قىممەتنى ئۆزگەرتىشكە بولىدۇ)</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="470"/>
-        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="470"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="537"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="658"/>
         <source>Range: %1-%2</source>
         <translation>قىممەت دائىرىسى: %1-%2</translation>
     </message>
@@ -1580,23 +1806,23 @@ Are you sure you want to continue?</source>
 <context>
     <name>Title.Bar.Context.Menu</name>
     <message>
-        <location filename="../common/common.cpp" line="59"/>
-        <location filename="../gui/main_window.cpp" line="165"/>
+        <location filename="../common/common.cpp" line="61"/>
+        <location filename="../gui/main_window.cpp" line="169"/>
         <source>Force end application</source>
         <translation>قوللىنىشچان پروگراممىنى كۈچلەندۈرۈش</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.cpp" line="183"/>
+        <location filename="../gui/main_window.cpp" line="187"/>
         <source>Expand</source>
         <translation>كېڭەيتىش</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.cpp" line="186"/>
+        <location filename="../gui/main_window.cpp" line="190"/>
         <source>Compact</source>
         <translation>ئىخچام</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.cpp" line="178"/>
+        <location filename="../gui/main_window.cpp" line="182"/>
         <source>View</source>
         <translation>كۆرۈش</translation>
     </message>
@@ -1604,8 +1830,8 @@ Are you sure you want to continue?</source>
 <context>
     <name>Title.Bar.Search</name>
     <message>
-        <location filename="../common/common.cpp" line="44"/>
-        <location filename="../gui/toolbar.cpp" line="95"/>
+        <location filename="../common/common.cpp" line="46"/>
+        <location filename="../gui/toolbar.cpp" line="119"/>
         <source>Search</source>
         <translation>ئىزدەش</translation>
     </message>
@@ -1613,30 +1839,30 @@ Are you sure you want to continue?</source>
 <context>
     <name>Title.Bar.Switch</name>
     <message>
-        <location filename="../common/common.cpp" line="53"/>
-        <location filename="../gui/main_window.cpp" line="265"/>
-        <location filename="../gui/main_window.cpp" line="265"/>
-        <location filename="../gui/toolbar.cpp" line="45"/>
+        <location filename="../common/common.cpp" line="55"/>
+        <location filename="../gui/main_window.cpp" line="272"/>
+        <location filename="../gui/main_window.cpp" line="295"/>
+        <location filename="../gui/toolbar.cpp" line="47"/>
         <source>Processes</source>
         <translation>جەريانلار</translation>
     </message>
     <message>
-        <location filename="../common/common.cpp" line="98"/>
-        <location filename="../gui/main_window.cpp" line="265"/>
-        <location filename="../gui/main_window.cpp" line="265"/>
-        <location filename="../gui/main_window.cpp" line="265"/>
-        <location filename="../gui/toolbar.cpp" line="53"/>
+        <location filename="../common/common.cpp" line="100"/>
+        <location filename="../gui/main_window.cpp" line="272"/>
+        <location filename="../gui/main_window.cpp" line="295"/>
+        <location filename="../gui/main_window.cpp" line="305"/>
+        <location filename="../gui/toolbar.cpp" line="66"/>
         <source>Services</source>
         <translation>مۇلازىمەتلەر</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.cpp" line="298"/>
-        <location filename="../gui/toolbar.cpp" line="60"/>
+        <location filename="../gui/main_window.cpp" line="305"/>
+        <location filename="../gui/toolbar.cpp" line="75"/>
         <source>Users</source>
         <translation>كىشىلەر</translation>
     </message>
-        <message>
-        <location filename="../gui/toolbar.cpp" line="50"/>
+    <message>
+        <location filename="../gui/toolbar.cpp" line="57"/>
         <source>Performance</source>
         <translation>ئىقتىدارلىق كۆزىتىش</translation>
     </message>
@@ -1644,7 +1870,7 @@ Are you sure you want to continue?</source>
 <context>
     <name>User.Account.Operation</name>
     <message>
-        <location filename="../gui/accounts_widget.cpp" line="102"/>
+        <location filename="../gui/accounts_widget.cpp" line="106"/>
         <source>Edit account information</source>
         <translation>ھەققىدە ئىشلەپ چىقۇر</translation>
     </message>
@@ -1652,15 +1878,14 @@ Are you sure you want to continue?</source>
 <context>
     <name>User.Account.Type</name>
     <message>
-        <location filename="../gui/accounts_widget.cpp" line="152"/>
+        <location filename="../gui/accounts_widget.cpp" line="156"/>
         <source>Administrator</source>
         <translation>مۇھىتىنىڭ ئەھۋالى</translation>
     </message>
     <message>
-        <location filename="../gui/accounts_widget.cpp" line="152"/>
+        <location filename="../gui/accounts_widget.cpp" line="156"/>
         <source>Standard User</source>
         <translation>تىرە قىلغۇچى</translation>
     </message>
 </context>
-
 </TS>

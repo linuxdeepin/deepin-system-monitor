@@ -332,7 +332,7 @@ INSTANTIATE_TEST_SUITE_P(BranchTable, GetMoveOrientationParamTest,
 
 TEST_F(UT_AnimationStackedWidget, SetCurrentWidget_WhileRunning_NoReentry)
 {
-    // Arrange：模拟动画进行中
+    // Arrange：模拟动画进行中（直切模式下不再有重入保护）
     m_tester->m_IsAnimation = true;
     m_tester->m_NextIndex = 42;
     int index = 1;
@@ -340,10 +340,10 @@ TEST_F(UT_AnimationStackedWidget, SetCurrentWidget_WhileRunning_NoReentry)
     // Act：调用私有 setCurrentWidget
     call_private_fun::AnimationStackedWidgetsetCurrentWidget(*m_tester, index, 100);
 
-    // Assert：不重入，索引与状态均未被改动
-    EXPECT_TRUE(m_tester->m_IsAnimation);
-    EXPECT_EQ(m_tester->m_NextIndex, 42);
-    EXPECT_EQ(m_tester->currentIndex(), 0);
+    // Assert：直切模式下直接切换，m_IsAnimation 复位为 false，索引切换到 1
+    EXPECT_FALSE(m_tester->m_IsAnimation);
+    EXPECT_EQ(m_tester->m_NextIndex, 1);
+    EXPECT_EQ(m_tester->currentIndex(), 1);
 }
 
 TEST_F(UT_AnimationStackedWidget, SetCurrentWidget_SameIndex_EmitsFinished)
@@ -361,21 +361,21 @@ TEST_F(UT_AnimationStackedWidget, SetCurrentWidget_SameIndex_EmitsFinished)
     EXPECT_EQ(m_tester->currentIndex(), 0);
 }
 
-TEST_F(UT_AnimationStackedWidget, SetCurrentWidget_NewIndex_StartsAnimation)
+TEST_F(UT_AnimationStackedWidget, SetCurrentWidget_NewIndex_DirectSwitch)
 {
     // Arrange：切换到新页 1
+    QSignalSpy finishedSpy(m_tester, &AnimationStackedWidget::signalIsFinished);
     int index = 1;
 
-    // Act：调用私有 setCurrentWidget，起始值 100
+    // Act：调用私有 setCurrentWidget，直切模式
     call_private_fun::AnimationStackedWidgetsetCurrentWidget(*m_tester, index, 100);
 
-    // Assert：进入动画态、记录下一页、隐藏当前页，动画区间 [100→0]
-    EXPECT_TRUE(m_tester->m_IsAnimation);
+    // Assert：直切模式直接切换、记录下一页、隐藏当前页、立即发 finished
+    EXPECT_FALSE(m_tester->m_IsAnimation);
     EXPECT_EQ(m_tester->m_NextIndex, 1);
     EXPECT_TRUE(m_tester->widget(0)->isHidden());
-    EXPECT_EQ(m_tester->m_Animation->startValue(), QVariant(100));
-    EXPECT_EQ(m_tester->m_Animation->endValue(), QVariant(0));
-    m_tester->m_Animation->stop();
+    EXPECT_EQ(m_tester->currentIndex(), 1);
+    EXPECT_EQ(finishedSpy.count(), 1);
 }
 
 TEST_F(UT_AnimationStackedWidget, SetCurrentWidget_ReentryGuard_StubKeepsNoop)
@@ -414,29 +414,29 @@ TEST_F(UT_AnimationStackedWidget, SetCurrent_ValidWidget_SwitchesWithOrientation
     // Arrange：当前页 0，目标页 1（LR → 前进）
     ASSERT_EQ(m_tester->currentIndex(), 0);
 
-    // Act：setCurrent(widget)
+    // Act：setCurrent(widget)，直切模式
     m_tester->setCurrent(m_pageB);
 
-    // Assert：方向为 RightToLeft 且动画已启动（B3 分支）
+    // Assert：方向为 RightToLeft，直切完成，索引已切换
     EXPECT_EQ(m_tester->m_moveOri, AnimationStackedWidget::RightToLeft);
-    EXPECT_TRUE(m_tester->m_IsAnimation);
+    EXPECT_FALSE(m_tester->m_IsAnimation);
     EXPECT_EQ(m_tester->m_NextIndex, 1);
-    m_tester->m_Animation->stop();
+    EXPECT_EQ(m_tester->currentIndex(), 1);
 }
 
-TEST_F(UT_AnimationStackedWidget, SetCurrent_ByIndex_StartsSwitchToTarget)
+TEST_F(UT_AnimationStackedWidget, SetCurrent_ByIndex_DirectSwitchToTarget)
 {
     // Arrange：索引入口 setCurrent(int)
     QSignalSpy finishedSpy(m_tester, &AnimationStackedWidget::signalIsFinished);
 
-    // Act：切到索引 1
+    // Act：切到索引 1，直切模式
     m_tester->setCurrent(1);
 
-    // Assert：动画态 + 目标索引正确（同页场景索引 0 时不发 finished）
-    EXPECT_TRUE(m_tester->m_IsAnimation);
+    // Assert：直切完成，索引已切换，立即发 finished
+    EXPECT_FALSE(m_tester->m_IsAnimation);
     EXPECT_EQ(m_tester->m_NextIndex, 1);
-    EXPECT_EQ(finishedSpy.count(), 0);
-    m_tester->m_Animation->stop();
+    EXPECT_EQ(m_tester->currentIndex(), 1);
+    EXPECT_EQ(finishedSpy.count(), 1);
 }
 
 TEST_F(UT_AnimationStackedWidget, SetCurrent_SameIndex_EmitsFinished)

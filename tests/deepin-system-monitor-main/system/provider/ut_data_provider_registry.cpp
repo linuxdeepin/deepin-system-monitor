@@ -102,3 +102,17 @@ TEST_F(UT_DataProviderRegistry, Match_ReturnsTrueForKnownDevice)
     EXPECT_TRUE(DataProviderRegistry::instance()->match(NPU, "0000:03:00.0"));
     EXPECT_FALSE(DataProviderRegistry::instance()->match(NPU, "0000:99:00.0"));
 }
+
+TEST_F(UT_DataProviderRegistry, DiscoverAllDevices_SortedByBdf)
+{
+    auto *p1 = new MockProvider("p1", GPU, {"0000:03:00.0", "0000:01:00.0"}, true);
+    auto *p2 = new MockProvider("p2", GPU, {"0000:02:00.0"}, true);
+    DataProviderRegistry::instance()->registerProvider(p1, 50);
+    DataProviderRegistry::instance()->registerProvider(p2, 40);
+    auto devices = DataProviderRegistry::instance()->discoverAllDevices(GPU);
+    ASSERT_EQ(devices.size(), 3);
+    // Devices should be sorted in ascending BDF order
+    EXPECT_EQ(devices[0], "0000:01:00.0");
+    EXPECT_EQ(devices[1], "0000:02:00.0");
+    EXPECT_EQ(devices[2], "0000:03:00.0");
+}

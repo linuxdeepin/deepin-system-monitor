@@ -10,6 +10,7 @@
 
 #include <DApplication>
 #include <QApplication>
+#include <QSizePolicy>
 
 using namespace DDLog;
 
@@ -23,6 +24,7 @@ NPUDetailWidget::NPUDetailWidget(QWidget *parent)
     m_summary = new NPUSummaryTable(m_model, this);
     m_summary->setObjectName("NPUSummary");
     m_summary->setAccessibleName("NPUSummary");
+    m_summary->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Maximum);
 
     m_centralLayout->addWidget(m_graphicsTable);
     m_centralLayout->addWidget(m_summary);

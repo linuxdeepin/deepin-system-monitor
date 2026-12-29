@@ -48,7 +48,7 @@ public:
     explicit NPUSummaryTableModel(NPUInfoModel *model, QObject *parent = nullptr);
     ~NPUSummaryTableModel() override = default;
 
-    int rowCount(const QModelIndex &) const override { return 5; }
+    int rowCount(const QModelIndex &) const override { return 6; }
     int columnCount(const QModelIndex &) const override { return 2; }
     QVariant data(const QModelIndex &index, int role) const override;
     Qt::ItemFlags flags(const QModelIndex &) const override { return Qt::NoItemFlags; }

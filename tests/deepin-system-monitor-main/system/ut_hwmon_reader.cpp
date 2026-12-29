@@ -97,3 +97,45 @@ TEST_F(UT_HwmonReader, ReadMemTemperature_NoSensor_ReturnsNaN)
     // May or may not find dram depending on environment; just check it doesn't crash
     EXPECT_TRUE(std::isnan(temp) || temp >= -100);
 }
+
+TEST_F(UT_HwmonReader, ReadDiskTemperature_Drivetemp)
+{
+    writeFile(m_hwmonBase + "/name", "drivetemp");
+    writeFile(m_hwmonBase + "/temp1_input", "35000"); // 35.0 C
+
+    // Create a device symlink pointing to a disk path
+    QFile::link("/dev/sda", m_hwmonBase + "/device");
+
+    HwmonReader reader;
+    double temp = reader.readDiskTemperature("sda");
+    EXPECT_FALSE(std::isnan(temp));
+    EXPECT_NEAR(temp, 35.0, 0.01);
+}
+
+TEST_F(UT_HwmonReader, ReadDiskTemperature_NoSensor_ReturnsNaN)
+{
+    HwmonReader reader;
+    // Remove the hwmon entry so there is nothing to find
+    QDir(m_hwmonBase).removeRecursively();
+    double temp = reader.readDiskTemperature("sda");
+    EXPECT_TRUE(std::isnan(temp));
+}
+
+TEST_F(UT_HwmonReader, ReadNetifTemperature_WithIfaceName)
+{
+    writeFile(m_hwmonBase + "/name", "eth0");
+    writeFile(m_hwmonBase + "/temp1_input", "45000"); // 45.0 C
+
+    HwmonReader reader;
+    double temp = reader.readNetifTemperature("eth0");
+    EXPECT_FALSE(std::isnan(temp));
+    EXPECT_NEAR(temp, 45.0, 0.01);
+}
+
+TEST_F(UT_HwmonReader, ReadNetifTemperature_NoSensor_ReturnsNaN)
+{
+    QDir(m_hwmonBase).removeRecursively();
+    HwmonReader reader;
+    double temp = reader.readNetifTemperature("eth0");
+    EXPECT_TRUE(std::isnan(temp));
+}

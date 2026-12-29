@@ -69,6 +69,7 @@ void DataProviderRegistry::refreshCache(DeviceType type)
         }
     }
     m_deviceCache[type] = QStringList(devices.begin(), devices.end());
+    std::sort(m_deviceCache[type].begin(), m_deviceCache[type].end());
     m_cacheTime[type] = QDateTime::currentDateTime();
 }
 

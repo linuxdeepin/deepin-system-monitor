@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -14,7 +14,10 @@
 #include "system/block_device_info_db.h"
 #include "system/device_db.h"
 #include "base/base_detail_item_delegate.h"
+#include "system/hwmon_reader.h"
 #include "ddlog.h"
+
+#include <cmath>
 
 #include <QHeaderView>
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
@@ -155,8 +158,16 @@ protected:
             case  6:
                 if (column == 0)
                     return m_blockInfo.writeRequestMergedPerSecond();
-                else if (column == 1)
-                    return "";
+                else if (column == 1) {
+                    auto *db = DeviceDB::instance();
+                    if (db && db->hwmonReader()) {
+                        double temp = db->hwmonReader()->readDiskTemperature(currDeciveName);
+                        if (std::isnan(temp))
+                            return QApplication::translate("ChartViewWidget", "Not available");
+                        return QString::number(temp, 'f', 1) + " °C";
+                    }
+                    return QApplication::translate("ChartViewWidget", "Not available");
+                }
                 break;
             }
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)

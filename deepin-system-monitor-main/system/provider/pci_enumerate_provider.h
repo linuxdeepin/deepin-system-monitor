@@ -31,6 +31,7 @@ private:
     QStringList m_devices;
     bool m_available = false;
     void probeDevices();
+    QString readSysfsFile(const QString &path) const;
 };
 
 } // namespace system

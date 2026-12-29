@@ -59,6 +59,11 @@ CPUDetailSummaryTable::CPUDetailSummaryTable(CPUInfoModel *dataModel, QWidget *p
     scroller->setScrollerProperties(prop);
     // enable touch gesture
     QScroller::grabGesture(viewport(), QScroller::TouchGesture);
+
+    // Ensure all rows are accessible when content exceeds viewport height
+    setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
+    setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 }
 
 void CPUDetailSummaryTable::onModelUpdate()
@@ -72,7 +77,7 @@ void CPUDetailSummaryTable::fontChanged(const QFont &font)
     // qCDebug(app) << "CPUDetailSummaryTable::fontChanged";
     m_font = font;
     this->setFont(m_font);
-    setFixedHeight(260);
+    setFixedHeight(300);
 }
 
 void CPUDetailSummaryTable::paintEvent(QPaintEvent *event)

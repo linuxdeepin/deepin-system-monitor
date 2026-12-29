@@ -898,6 +898,7 @@ list(APPEND UT_CPP
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/provider/ut_device_stat_merger.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/provider/ut_data_provider_registry.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/provider/ut_sysfs_npu_provider.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/provider/ut_sysfs_gpu_provider.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/provider/ut_pci_enumerate_provider.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/ut_hwmon_reader.cpp)
 # --- end APPENDED block ------------------------------------------------------

@@ -92,11 +92,52 @@ bool SysfsGpuProvider::match(const QString &deviceId)
 
 MetricCaps SysfsGpuProvider::capabilities(const QString &deviceId)
 {
-    Q_UNUSED(deviceId)
     MetricCaps caps;
     caps |= CapTemperature;
     caps |= CapPcieLink;
+
+    QString cardPath = findDrmCardPath(deviceId);
+    if (!cardPath.isEmpty()) {
+        // amdgpu: gpu_busy_percent
+        qint64 busyVal = readSysfsInt(cardPath + "/gpu_busy_percent");
+        if (busyVal != DeviceStat::NaN_INT64 && busyVal >= 0 && busyVal <= 100)
+            caps |= CapUtilization;
+
+        // amdgpu: VRAM memory info
+        qint64 vramUsed = readSysfsInt(cardPath + "/device/mem_info_vram_used");
+        qint64 vramTotal = readSysfsInt(cardPath + "/device/mem_info_vram_total");
+        if (vramUsed != DeviceStat::NaN_INT64 && vramUsed >= 0)
+            caps |= CapMemUsed;
+        if (vramTotal != DeviceStat::NaN_INT64 && vramTotal > 0) {
+            caps |= CapMemTotal;
+            if (caps.testFlag(CapMemUsed))
+                caps |= CapMemUsage;
+            qint64 vramFree = readSysfsInt(cardPath + "/device/mem_info_vis_vram_used");
+            if (vramFree != DeviceStat::NaN_INT64)
+                caps |= CapMemAvailable;
+        }
+
+        // i915: gt_cur_freq_mhz
+        qint64 freqVal = readSysfsInt(cardPath + "/gt_cur_freq_mhz");
+        if (freqVal != DeviceStat::NaN_INT64 && freqVal > 0)
+            caps |= CapCoreFreq;
+    }
+
     return caps;
+}
+
+QString SysfsGpuProvider::findDrmCardPath(const QString &deviceId) const
+{
+    QString drmPath = sysfsRoot() + "/bus/pci/devices/" + deviceId + "/drm";
+    QDir drmDir(drmPath);
+    if (!drmDir.exists())
+        return {};
+    QStringList entries = drmDir.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+    for (const QString &entry : entries) {
+        if (entry.startsWith("card") && !entry.contains("-"))
+            return drmPath + "/" + entry;
+    }
+    return {};
 }
 
 QString SysfsGpuProvider::readSysfsFile(const QString &path) const
@@ -128,6 +169,30 @@ DeviceStat SysfsGpuProvider::collect(const QString &deviceId)
     double temp = m_hwmonReader->readDeviceTemperature(deviceId);
     if (!std::isnan(temp))
         stat.temperature = temp;
+
+    // Read DRM-based GPU metrics (amdgpu / i915)
+    QString cardPath = findDrmCardPath(deviceId);
+    if (!cardPath.isEmpty()) {
+        // amdgpu: gpu_busy_percent
+        qint64 busyVal = readSysfsInt(cardPath + "/gpu_busy_percent");
+        if (busyVal != DeviceStat::NaN_INT64 && busyVal >= 0 && busyVal <= 100)
+            stat.utilization = static_cast<int>(busyVal);
+
+        // amdgpu: VRAM memory info
+        qint64 vramUsed = readSysfsInt(cardPath + "/device/mem_info_vram_used");
+        qint64 vramTotal = readSysfsInt(cardPath + "/device/mem_info_vram_total");
+        if (vramUsed != DeviceStat::NaN_INT64 && vramUsed >= 0)
+            stat.memUsed = vramUsed;
+        if (vramTotal != DeviceStat::NaN_INT64 && vramTotal > 0)
+            stat.memTotal = vramTotal;
+        if (!DeviceStat::isNaN(stat.memUsed) && !DeviceStat::isNaN(stat.memTotal) && stat.memTotal > 0)
+            stat.memUsage = static_cast<int>((stat.memUsed * 100) / stat.memTotal);
+
+        // i915: gt_cur_freq_mhz
+        qint64 freqVal = readSysfsInt(cardPath + "/gt_cur_freq_mhz");
+        if (freqVal != DeviceStat::NaN_INT64 && freqVal > 0)
+            stat.coreFrequency = static_cast<int>(freqVal);
+    }
 
     stat.caps = capabilities(deviceId);
     stat.valid = true;

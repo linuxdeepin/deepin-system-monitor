@@ -20,6 +20,8 @@ public:
     double readDeviceTemperature(const QString &pciBdf) const;
     double readCpuTemperature() const;
     double readMemTemperature() const;
+    double readDiskTemperature(const QString &deviceName) const;
+    double readNetifTemperature(const QString &ifaceName) const;
 
     static QString sysfsRoot();
 

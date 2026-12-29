@@ -45,6 +45,7 @@ CompactNpuMonitor::CompactNpuMonitor(QWidget *parent)
     m_detailButton->setObjectName("CompactNpuDetailButton");
     m_detailButton->setAccessibleName("CompactNpuDetailButton");
     DFontSizeManager::instance()->bind(m_detailButton, DFontSizeManager::T8, QFont::Medium);
+    m_detailButton->setVisible(false);
     connect(m_detailButton, &BaseCommandLinkButton::clicked, this, &CompactNpuMonitor::onDetailInfoClicked);
 
     changeFont(DApplication::font());
@@ -105,8 +106,10 @@ void CompactNpuMonitor::updateStatus()
                 m_memUsageData.removeLast();
             setVisible(true);
         } else {
+            // Tier 4 placeholder: device detected but no driver data
             m_visible = false;
-        setVisible(false);
+            m_currentStat = stat;
+            setVisible(true);
         }
     } else {
         m_visible = false;
@@ -134,6 +137,15 @@ void CompactNpuMonitor::paintEvent(QPaintEvent *event)
                      DApplication::translate("Process.Graph.View", "NPU"));
 
     if (!m_visible) {
+        // Tier 4 placeholder: device name + driver not installed
+        painter.setFont(m_statFont);
+        painter.setPen(palette.color(DPalette::TextTips));
+        QString deviceName = m_currentStat.productName.isEmpty()
+            ? DApplication::translate("Process.Graph.View", "NPU") + " 0"
+            : m_currentStat.productName;
+        painter.drawText(QRect(10, 35, width() - 20, 20), Qt::AlignLeft, deviceName);
+        painter.drawText(QRect(10, 55, width() - 20, 20), Qt::AlignLeft,
+                         DApplication::translate("ChartViewWidget", "Driver not installed"));
         return;
     }
 
@@ -142,16 +154,6 @@ void CompactNpuMonitor::paintEvent(QPaintEvent *event)
 
     int textY = 35;
     int lineHeight = 20;
-
-    QString deviceName = m_currentStat.productName.isEmpty()
-        ? DApplication::translate("Process.Graph.View", "NPU") + " 0"
-        : m_currentStat.productName;
-    QString utilText = DeviceStat::isNaN(m_currentStat.utilization)
-        ? DApplication::translate("ChartViewWidget", "Not available")
-        : QString::number(m_currentStat.utilization) + "%";
-    painter.drawText(QRect(10, textY, width() - 20, lineHeight), Qt::AlignLeft,
-                     deviceName + "  " + utilText + " (" +
-                     DApplication::translate("NpuSummaryTableModel", "Compute utilization") + ")");
 
     QString memText;
     if (!DeviceStat::isNaN(m_currentStat.memUsed) && !DeviceStat::isNaN(m_currentStat.memTotal)) {
@@ -167,23 +169,46 @@ void CompactNpuMonitor::paintEvent(QPaintEvent *event)
     }
 
     QString memLine = DApplication::translate("NpuSummaryTableModel", "Memory usage") + " " + memText;
+    int memWidth = painter.fontMetrics().horizontalAdvance(memLine);
+    painter.drawText(QRect(10, textY, width() - 20, lineHeight), Qt::AlignLeft, memLine);
     if (!tempText.isEmpty()) {
-        int memWidth = painter.fontMetrics().horizontalAdvance(memLine);
-        painter.drawText(QRect(10, textY + lineHeight, width() - 20, lineHeight), Qt::AlignLeft, memLine);
-        painter.drawText(QRect(10 + memWidth + 20, textY + lineHeight, width() - 20, lineHeight), Qt::AlignLeft, tempText);
-    } else {
-        painter.drawText(QRect(10, textY + lineHeight, width() - 20, lineHeight), Qt::AlignLeft, memLine);
+        painter.drawText(QRect(10, textY, width() - 20, lineHeight), Qt::AlignRight, tempText);
     }
 
-    int chartTop = textY + lineHeight * 2 + 5;
+    int chartTop = textY + lineHeight + 5;
     int chartHeight = height() - chartTop - 5;
     QRect chartRect(10, chartTop, width() - 20, chartHeight);
 
-    painter.setPen(palette.color(DPalette::TextTips));
-    painter.drawText(QRect(10, chartTop - 15, width() - 20, 15), Qt::AlignLeft,
-                     DApplication::translate("NpuSummaryTableModel", "Compute utilization"));
-
     QColor npuColor("#55D500");
+    QColor frameColor = palette.color(DPalette::TextTips);
+    frameColor.setAlphaF(0.3);
+
+    QPen framePen(frameColor, 1);
+    painter.setPen(framePen);
+    painter.setBrush(palette.color(QPalette::Base));
+    painter.setRenderHint(QPainter::Antialiasing, false);
+    painter.drawRect(chartRect);
+
+    QPen gridPen;
+    QVector<qreal> dashes;
+    dashes << 2 << 2;
+    gridPen.setDashPattern(dashes);
+    gridPen.setColor(frameColor);
+    gridPen.setWidth(0);
+    painter.setPen(gridPen);
+
+    int gridLineX = chartRect.left();
+    while (gridLineX + gridSize + 1 < chartRect.right()) {
+        gridLineX += gridSize + 1;
+        painter.drawLine(gridLineX, chartRect.top() + 1, gridLineX, chartRect.bottom() - 1);
+    }
+    int gridLineY = chartRect.top();
+    while (gridLineY + gridSize + 1 < chartRect.bottom()) {
+        gridLineY += gridSize + 1;
+        painter.drawLine(chartRect.left() + 1, gridLineY, chartRect.right() - 1, gridLineY);
+    }
+
+    painter.setRenderHint(QPainter::Antialiasing, true);
 
     if (!m_utilizationData.isEmpty()) {
         QPainterPath path;
@@ -195,8 +220,20 @@ void CompactNpuMonitor::paintEvent(QPaintEvent *event)
             else
                 path.lineTo(x, y);
         }
+
+        QPainterPath fillPath = path;
+        fillPath.lineTo(chartRect.left() + (chartRect.width() * (m_utilizationData.size() - 1)) / pointsNumber,
+                        chartRect.bottom());
+        fillPath.lineTo(chartRect.left(), chartRect.bottom());
+        fillPath.closeSubpath();
+        QColor fillColor = npuColor;
+        fillColor.setAlphaF(0.15);
+        painter.fillPath(fillPath, fillColor);
+
+        painter.setClipRect(chartRect.adjusted(1, 1, -1, -1));
         painter.setPen(QPen(npuColor, 2));
         painter.drawPath(path);
+        painter.setClipping(false);
     }
 }
 

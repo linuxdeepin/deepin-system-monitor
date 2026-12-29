@@ -174,5 +174,77 @@ double HwmonReader::readMemTemperature() const
     return std::numeric_limits<double>::quiet_NaN();
 }
 
+
+double HwmonReader::readDiskTemperature(const QString &deviceName) const
+{
+    QString hwmonBase = sysfsRoot() + "/class/hwmon";
+    QDir hwmonDir(hwmonBase);
+    if (!hwmonDir.exists())
+        return std::numeric_limits<double>::quiet_NaN();
+
+    QStringList hwmonEntries = hwmonDir.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+    for (const QString &hwmonX : hwmonEntries) {
+        QString hwmonPath = hwmonBase + "/" + hwmonX;
+        QString name = readSysfsFile(hwmonPath + "/name");
+        // drivetemp, nvme, or temp-based hwmon for disk devices
+        if (name == "drivetemp" || name == "nvme" || name.contains("temp")) {
+            QString deviceLink = hwmonPath + "/device";
+            QFileInfo linkInfo(deviceLink);
+            if (linkInfo.exists() || linkInfo.isSymLink()) {
+                QString resolved = linkInfo.canonicalFilePath();
+                // Check if the device link contains the disk device name
+                if (resolved.contains(deviceName, Qt::CaseInsensitive) ||
+                    resolved.contains(QRegularExpression(deviceName + "[0-9]*$", QRegularExpression::CaseInsensitiveOption))) {
+                    return readHwmonTemp(hwmonPath);
+                }
+            }
+            // Fallback: check temp_label for disk name
+            QDir dir(hwmonPath);
+            QStringList labelFiles = dir.entryList(QStringList() << "temp*_label", QDir::Files);
+            for (const QString &labelFile : labelFiles) {
+                QString label = readSysfsFile(hwmonPath + "/" + labelFile);
+                if (label.contains("disk", Qt::CaseInsensitive) ||
+                    label.contains("drive", Qt::CaseInsensitive)) {
+                    QString baseName = labelFile;
+                    baseName.chop(6);
+                    QString valStr = readSysfsFile(hwmonPath + "/" + baseName + "_input");
+                    bool ok = false;
+                    double val = valStr.toDouble(&ok);
+                    if (ok && val >= -1000)
+                        return val / 1000.0;
+                }
+            }
+        }
+    }
+    return std::numeric_limits<double>::quiet_NaN();
+}
+
+double HwmonReader::readNetifTemperature(const QString &ifaceName) const
+{
+    QString hwmonBase = sysfsRoot() + "/class/hwmon";
+    QDir hwmonDir(hwmonBase);
+    if (!hwmonDir.exists())
+        return std::numeric_limits<double>::quiet_NaN();
+
+    QStringList hwmonEntries = hwmonDir.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+    for (const QString &hwmonX : hwmonEntries) {
+        QString hwmonPath = hwmonBase + "/" + hwmonX;
+        QString deviceLink = hwmonPath + "/device";
+        QFileInfo linkInfo(deviceLink);
+        if (linkInfo.exists() || linkInfo.isSymLink()) {
+            QString resolved = linkInfo.canonicalFilePath();
+            if (resolved.contains(ifaceName, Qt::CaseInsensitive)) {
+                return readHwmonTemp(hwmonPath);
+            }
+        }
+        // Fallback: check name field
+        QString name = readSysfsFile(hwmonPath + "/name");
+        if (name.contains(ifaceName, Qt::CaseInsensitive)) {
+            return readHwmonTemp(hwmonPath);
+        }
+    }
+    return std::numeric_limits<double>::quiet_NaN();
+}
+
 } // namespace system
 } // namespace core

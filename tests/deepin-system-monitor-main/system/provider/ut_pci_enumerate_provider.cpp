@@ -69,3 +69,41 @@ TEST_F(UT_PciEnumerateProvider, Match_ReturnsFalseForUnknownDevice)
     provider.discoverDevices();
     EXPECT_FALSE(provider.match("0000:99:00.0"));
 }
+
+TEST_F(UT_PciEnumerateProvider, DiscoverNPUDevices_FindsAcceleratorClass)
+{
+    // Create a separate NPU device with class 0x1200
+    QString npuPath = PciEnumerateProvider::sysfsRoot() + "/bus/pci/devices/0000:02:00.0";
+    QDir().mkpath(npuPath);
+    writeFile(npuPath + "/class", "0x120000");
+
+    PciEnumerateProvider provider(NPU);
+    auto devices = provider.discoverDevices();
+    EXPECT_TRUE(devices.contains("0000:02:00.0"));
+    EXPECT_TRUE(provider.isAvailable());
+
+    QDir(npuPath).removeRecursively();
+}
+
+TEST_F(UT_PciEnumerateProvider, DiscoverNPUDevices_NoGPUMatch)
+{
+    // GPU class 0x03 should not match NPU provider
+    PciEnumerateProvider npuProvider(NPU);
+    auto devices = npuProvider.discoverDevices();
+    EXPECT_FALSE(devices.contains("0000:01:00.0"));
+}
+
+TEST_F(UT_PciEnumerateProvider, Collect_SetsProductNameFromVendor)
+{
+    // Create vendor and device files
+    writeFile(m_devPath + "/vendor", "0x10de");
+    writeFile(m_devPath + "/device", "0x1b80");
+
+    PciEnumerateProvider provider(GPU);
+    provider.discoverDevices();
+    DeviceStat stat = provider.collect("0000:01:00.0");
+    EXPECT_FALSE(stat.valid);
+    EXPECT_EQ(stat.vendorName, "NVIDIA");
+    EXPECT_TRUE(stat.productName.contains("NVIDIA"));
+    EXPECT_TRUE(stat.productName.contains("GPU"));
+}

@@ -13,6 +13,7 @@
 #include <QLabel>
 #include <QApplication>
 #include <DPalette>
+#include <QSizePolicy>
 
 using namespace DDLog;
 using namespace core::system;
@@ -26,6 +27,11 @@ NPUStatViewWidget::NPUStatViewWidget(NPUInfoModel *model, QWidget *parent)
 
     m_chart1->setData1Color(QColor("#55D500"));
     m_chart2->setData1Color(QColor("#C362FF"));
+
+    m_chart1->setMinimumHeight(200);
+    m_chart2->setMinimumHeight(200);
+    m_chart1->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    m_chart2->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
     m_chart1Title = new QLabel(this);
     m_chart2Title = new QLabel(this);
@@ -43,6 +49,8 @@ NPUStatViewWidget::NPUStatViewWidget(NPUInfoModel *model, QWidget *parent)
     rightLayout->setSpacing(5);
     rightLayout->addWidget(m_chart2Title);
     rightLayout->addWidget(m_chart2);
+
+    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
     QHBoxLayout *layout = new QHBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);

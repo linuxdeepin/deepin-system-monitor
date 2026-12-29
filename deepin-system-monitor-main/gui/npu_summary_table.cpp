@@ -106,6 +106,8 @@ QVariant NPUSummaryTableModel::data(const QModelIndex &index, int role) const
             return QApplication::translate("NpuSummaryTableModel", "Power");
         case 9:
             return QApplication::translate("NpuSummaryTableModel", "PCIe link");
+        case 10:
+            return QApplication::translate("NpuSummaryTableModel", "Temperature");
         default:
             break;
         }
@@ -147,6 +149,9 @@ QVariant NPUSummaryTableModel::data(const QModelIndex &index, int role) const
         case 9:
             return !stat.linkSpeed.isEmpty()
                 ? stat.linkSpeed + " × " + stat.linkWidth : QApplication::translate("ChartViewWidget", "Not available");
+        case 10:
+            return !DeviceStat::isNaN(stat.temperature)
+                ? QString::number(stat.temperature, 'f', 1) + " °C" : QApplication::translate("ChartViewWidget", "Not available");
         default:
             break;
         }
