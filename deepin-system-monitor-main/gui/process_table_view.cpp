@@ -335,7 +335,16 @@ void ProcessTableView::openExecDirWithFM()
                     whichProcess.waitForFinished();
                     QString output(whichProcess.readAllStandardOutput());
 
-                    QDir flatpakRootDir(output.split("Location:")[1].split("\n")[0].simplified());
+                    const QStringList locationParts = output.split("Location:");
+                    if (locationParts.size() < 2) {
+                        qCWarning(app) << "Failed to parse flatpak info output for" << flatpakAppidEnv;
+                        return;
+                    }
+                    const QStringList locationLines = locationParts.at(1).split('\n');
+                    if (locationLines.isEmpty()) {
+                        return;
+                    }
+                    QDir flatpakRootDir(locationLines.first().simplified());
                     if (flatpakRootDir.cd("files") && flatpakRootDir.cd("bin")) {
                         // Need split full path to get last filename.
                         const QString &path = QString(flatpakRootDir.absoluteFilePath(cmdline.split("/").last())).trimmed();
