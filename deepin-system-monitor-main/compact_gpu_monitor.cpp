@@ -69,13 +69,13 @@ void CompactGpuMonitor::updateStatus()
             qreal util = DeviceStat::isNaN(stat.utilization) ? 0.0 : stat.utilization;
             qreal memUsage = DeviceStat::isNaN(stat.memUsage) ? 0.0 : stat.memUsage;
 
-            m_utilizationData.prepend(util);
-            m_memUsageData.prepend(memUsage);
+            m_utilizationData.append(util);
+            m_memUsageData.append(memUsage);
 
             while (m_utilizationData.size() > pointsNumber + 1)
-                m_utilizationData.removeLast();
+                m_utilizationData.removeFirst();
             while (m_memUsageData.size() > pointsNumber + 1)
-                m_memUsageData.removeLast();
+                m_memUsageData.removeFirst();
             setVisible(true);
         } else {
             // Tier 4 placeholder: device detected but no driver data
@@ -202,24 +202,17 @@ void CompactGpuMonitor::paintEvent(QPaintEvent *event)
     painter.setRenderHint(QPainter::Antialiasing, true);
 
     if (!m_utilizationData.isEmpty()) {
+        // Newest sample on the right, older samples to the left
         QPainterPath path;
-        for (int i = 0; i < m_utilizationData.size(); ++i) {
-            qreal x = chartRect.left() + (chartRect.width() * i) / pointsNumber;
-            qreal y = chartRect.bottom() - (m_utilizationData[i] / 100.0) * chartRect.height();
+        const int count = m_utilizationData.size();
+        for (int i = 0; i < count; ++i) {
+            qreal x = chartRect.right() - (chartRect.width() * i) / pointsNumber;
+            qreal y = chartRect.bottom() - (m_utilizationData[count - 1 - i] / 100.0) * chartRect.height();
             if (i == 0)
                 path.moveTo(x, y);
             else
                 path.lineTo(x, y);
         }
-
-        QPainterPath fillPath = path;
-        fillPath.lineTo(chartRect.left() + (chartRect.width() * (m_utilizationData.size() - 1)) / pointsNumber,
-                        chartRect.bottom());
-        fillPath.lineTo(chartRect.left(), chartRect.bottom());
-        fillPath.closeSubpath();
-        QColor fillColor = gpuColor;
-        fillColor.setAlphaF(0.15);
-        painter.fillPath(fillPath, fillColor);
 
         painter.setClipRect(chartRect.adjusted(1, 1, -1, -1));
         painter.setPen(QPen(gpuColor, 2));
