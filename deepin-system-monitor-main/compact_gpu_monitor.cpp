@@ -222,6 +222,9 @@ void CompactGpuMonitor::paintEvent(QPaintEvent *event)
             previous = current;
         }
 
+        // Clear the background brush left over from drawRect(), otherwise the
+        // implicitly closed path would paint a filled block over the grid
+        painter.setBrush(Qt::NoBrush);
         painter.setClipRect(chartRect.adjusted(1, 1, -1, -1));
         painter.setPen(QPen(gpuColor, 1.2, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
         painter.drawPath(path);
