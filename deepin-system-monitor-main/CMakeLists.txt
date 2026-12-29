@@ -433,6 +433,7 @@ set(HPP_WM
     wm/wm_atom.h
     wm/wm_connection.h
     wm/wm_info.h
+    wm/wm_property.h
     wm/wm_window_list.h
     wm/wm_window_tree.h
 )

@@ -466,6 +466,24 @@ TEST_F(UT_WMWindowList, GetWindowIcon_InvalidDimensions_BreaksParseLoop)
     EXPECT_EQ(icon.width(), 0);
 }
 
+TEST_F(UT_WMWindowList, GetWindowIcon_TruncatedPixelData_ReturnsNullImage)
+{
+    // Arrange：声明 1024x1024 图标但属性只有 w/h 和一个像素，不能越界读取
+    FakeX::instance().trayWindows = { 0x201 };
+    stub.set((fptr_tray)&WMWindowList::getTrayWindows, stub_getTrayWindows);
+    FakeX::instance().windows[0x101].iconData = { 1024, 1024, 0 };
+    WMWindowList wm;
+    wm.updateWindowListCache();
+
+    // Act
+    const QImage icon = wm.getWindowIcon(3001);
+
+    // Assert
+    EXPECT_TRUE(icon.isNull());
+    EXPECT_EQ(icon.width(), 0);
+    EXPECT_EQ(icon.height(), 0);
+}
+
 TEST_F(UT_WMWindowList, GetWindowIcon_PidNotInCache_QueriesSentinelWindow)
 {
     // Arrange：pid 不在缓存 → winId=UINT32_MAX，属性缺失

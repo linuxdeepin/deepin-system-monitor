@@ -5,6 +5,7 @@
 
 #include "wm_window_list.h"
 #include "wm_atom.h"
+#include "wm_property.h"
 #include "common/thread_manager.h"
 #include "system/system_monitor.h"
 #include "system/system_monitor_thread.h"
@@ -208,30 +209,33 @@ QImage WMWindowList::getWindowIcon(pid_t pid) const
     XGetPropertyReply reply(xcb_get_property_reply(conn, cookie, nullptr));
 
     if (reply) {
-        int len = xcb_get_property_value_length(reply.get());
-        if (len < 2) {
+        if (!propertyHas32BitItems(reply.get(), offsetImagePointerWH + 1)) {
             qCDebug(app) << "No valid icon data found for pid:" << pid;
             return {};
         }
 
-        uint *data = reinterpret_cast<uint *>(xcb_get_property_value(reply.get()));
+        const auto *data = reinterpret_cast<const uint32_t *>(xcb_get_property_value(reply.get()));
         if (data) {
+            const auto *data_end = data + reply->value_len;
             //get the maximum image from data
-            int max_w = 0;
-            int max_h = 0;
+            uint32_t max_w = 0;
+            uint32_t max_h = 0;
 
-            uint *max_icon = nullptr;
-            uint *data_end = reinterpret_cast<uint *>(xcb_get_property_value_end(reply.get()).data);
+            const uint32_t *max_icon = nullptr;
 
-            while ((data + offsetImagePointerWH) < data_end) {
-
-                int w = static_cast<int>(data[0]);
-                int h = static_cast<int>(data[1]);
-                int size = w * h;
+            while (static_cast<size_t>(data_end - data) >= static_cast<size_t>(offsetImagePointerWH)) {
+                const uint32_t w = data[0];
+                const uint32_t h = data[1];
 
                 data += offsetImagePointerWH;
 
-                if (size <= 0 || w > maxImageW || h > maxImageH) {
+                if (w == 0 || h == 0 || w > static_cast<uint32_t>(maxImageW)
+                        || h > static_cast<uint32_t>(maxImageH)) {
+                    break;
+                }
+
+                const size_t size = static_cast<size_t>(w) * h;
+                if (size > static_cast<size_t>(data_end - data)) {
                     break;
                 }
 
@@ -245,21 +249,21 @@ QImage WMWindowList::getWindowIcon(pid_t pid) const
             }
 
             if (max_icon != nullptr) {
-                if (max_w > maxImageW || max_h > maxImageH) {
-                    return QImage();
+                QImage img(static_cast<int>(max_w), static_cast<int>(max_h), QImage::Format_ARGB32);
+                if (img.isNull()) {
+                    return {};
                 }
 
-                QImage img(max_w, max_h, QImage::Format_ARGB32);
+                const size_t byteCount = static_cast<size_t>(max_w) * max_h;
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                int byteCount = img.byteCount() / 4;
+                if (byteCount != static_cast<size_t>(img.byteCount() / 4)) {
 #else
-                int byteCount = img.sizeInBytes() / 4;
+                if (byteCount != static_cast<size_t>(img.sizeInBytes() / 4)) {
 #endif
-
-                for (int i = 0; i < byteCount; ++i) {
-                    //Save covert uchar* to uint*
-                    (reinterpret_cast<uint *>(img.bits()))[i] = max_icon[i];
+                    return {};
                 }
+
+                std::memcpy(img.bits(), max_icon, byteCount * sizeof(uint32_t));
                 return img;
             }
         }
@@ -330,11 +334,17 @@ void WMWindowList::updateWindowListCache()
 
     m_guiAppcache.clear();
     const xcb_get_property_reply_t *R = reply.get();
-    xcb_window_t *clientList = reinterpret_cast<xcb_window_t *>(xcb_get_property_value(R));
-    int len = xcb_get_property_value_length(R);
+    if (!propertyHas32BitItems(R)) {
+        qCWarning(app) << "Invalid _NET_CLIENT_LIST_STACKING property format";
+        return;
+    }
 
-    for (int i = 0, index = 0; index < len; i++, index += sizeof(xcb_window_t)) {
-        auto wid = clientList[i];
+    for (uint32_t i = 0; i < R->value_len; ++i) {
+        uint32_t rawWid = 0;
+        if (!readProperty32(R, i, &rawWid)) {
+            break;
+        }
+        auto wid = static_cast<WMWId>(rawWid);
         auto winfo = getWindowInfo(wid);
         const QStringList &windowtype = getWindowType(wid);
         if (winfo && (windowtype.contains("_NET_WM_WINDOW_TYPE_NORMAL") || windowtype.contains("_NET_WM_WINDOW_TYPE_DIALOG"))) {
@@ -360,10 +370,12 @@ pid_t WMWindowList::getWindowPid(WMWId winId) const
 
     XGetPropertyReply pidReply(xcb_get_property_reply(conn, pidCookie, nullptr));
     if (pidReply && pidReply->type == XCB_ATOM_CARDINAL) {
-        auto *pid = reinterpret_cast<pid_t *>(xcb_get_property_value(pidReply.get()));
-        return *pid;
-    } else
-        return -1;
+        uint32_t pid = 0;
+        if (readProperty32(pidReply.get(), 0, &pid)) {
+            return static_cast<pid_t>(pid);
+        }
+    }
+    return -1;
 }
 
 QByteArray WMWindowList::getAtomName(xcb_connection_t *conn, xcb_atom_t atom) const
@@ -391,11 +403,14 @@ QStringList WMWindowList::getWindowType(WMWId winId) const
     auto windowTypeCookie = xcb_get_property(conn, 0, winId, m_conn.atom(WMAtom::_NET_WM_WINDOW_TYPE), XCB_ATOM_ATOM, 0, BUFSIZ);
 
     XGetPropertyReply windowTypeReply(xcb_get_property_reply(conn, windowTypeCookie, nullptr));
-    if (windowTypeReply && windowTypeReply->type != XCB_NONE && windowTypeReply->value_len > 0) {
-        auto *atoms = reinterpret_cast<xcb_atom_t *>(xcb_get_property_value(windowTypeReply.get()));
-        Q_ASSERT(atoms != nullptr);
-        for (uint32_t i = 0; i < windowTypeReply->value_len; ++i) {
-            windowType << getAtomName(conn, atoms[i]);
+    if (windowTypeReply && windowTypeReply->type != XCB_NONE && propertyHas32BitItems(windowTypeReply.get(), 1)) {
+        const uint32_t count = qMin(windowTypeReply->value_len, kMaxWindowPropertyAtoms);
+        for (uint32_t i = 0; i < count; ++i) {
+            uint32_t atom = 0;
+            if (!readProperty32(windowTypeReply.get(), i, &atom)) {
+                break;
+            }
+            windowType << getAtomName(conn, atom);
         } // !for
     }
     return windowType;
@@ -416,11 +431,13 @@ WMWindow WMWindowList::getWindowInfo(WMWId winId)
     xcb_flush(conn);
 
     XGetPropertyReply pidReply(xcb_get_property_reply(conn, pidCookie, nullptr));
+    window->pid = -1;
     if (pidReply && pidReply->type == XCB_ATOM_CARDINAL) {
-        auto *pid = reinterpret_cast<pid_t *>(xcb_get_property_value(pidReply.get()));
-        window->pid = *pid;
-    } else
-        window->pid = -1;
+        uint32_t pid = 0;
+        if (readProperty32(pidReply.get(), 0, &pid)) {
+            window->pid = static_cast<pid_t>(pid);
+        }
+    }
 
     const char *name {};
     int len {};
@@ -441,7 +458,7 @@ WMWindow WMWindowList::getWindowInfo(WMWId winId)
         }
     }
 
-    if (len != 0) {
+    if (len > 0 && name != nullptr) {
         qCDebug(app) << "Window name:" << QByteArray::fromRawData(name, len) << "Length:" << len << "Encoding:" << encoding;
         if (encoding == XCB_ATOM_STRING) {
             window->title = QString::fromLocal8Bit(name, len);
