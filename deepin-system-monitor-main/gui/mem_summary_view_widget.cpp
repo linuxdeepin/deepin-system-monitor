@@ -12,6 +12,7 @@
 #include "ddlog.h"
 
 #include <cmath>
+#include <limits>
 
 #include <QHeaderView>
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
@@ -38,13 +39,23 @@ public:
     explicit DeailTableModel(QObject *parent = nullptr);
     virtual ~DeailTableModel();
 
+    // 内存温度，读不到（或没有传感器）时返回 NaN
+    static double memTemperature()
+    {
+        auto *db = DeviceDB::instance();
+        if (db && db->hwmonReader())
+            return db->hwmonReader()->readMemTemperature();
+        return std::numeric_limits<double>::quiet_NaN();
+    }
+
 private:
     MemInfo *m_memInfo;
 
 protected:
     int rowCount(const QModelIndex &) const
     {
-        return 8;
+        // 0~6：每行 2 个字段，最后一行为 Slab | Temperature
+        return 7;
     }
 
     int columnCount(const QModelIndex &) const
@@ -112,8 +123,6 @@ protected:
                 else if (column == 1)
                     return QApplication::translate("DeailTableModel", "Temperature");
                 break;
-            case 7:
-                break;
             default:
                 break;
             }
@@ -160,14 +169,10 @@ protected:
                 if (column == 0)
                     return formatUnit_memory_disk(m_memInfo->slab() << 10, B, 1);
                 else if (column == 1) {
-                    auto *db = DeviceDB::instance();
-                    if (db && db->hwmonReader()) {
-                        double temp = db->hwmonReader()->readMemTemperature();
-                        if (std::isnan(temp))
-                            return QApplication::translate("ChartViewWidget", "Not available");
-                        return QString::number(temp, 'f', 1) + " °C";
-                    }
-                    return QApplication::translate("ChartViewWidget", "Not available");
+                    // 读不到内存温度时与其它字段一样显示 "--"
+                    double temp = memTemperature();
+                    return std::isnan(temp) ? QStringLiteral("--")
+                                            : QString::number(temp, 'f', 1) + " °C";
                 }
                 break;
             default:

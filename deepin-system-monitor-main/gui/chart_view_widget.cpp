@@ -448,13 +448,13 @@ QByteArray ChartViewWidget::exportCsv() const
         QString data2Str;
         if (i < m_listData1.size()) {
             if (m_data1Invalid)
-                data1Str = DApplication::translate("ChartViewWidget", "Not available");
+                data1Str = QStringLiteral("--");
             else
                 data1Str = m_listData1[i].toString();
         }
         if (i < m_listData2.size()) {
             if (m_data2Invalid)
-                data2Str = DApplication::translate("ChartViewWidget", "Not available");
+                data2Str = QStringLiteral("--");
             else
                 data2Str = m_listData2[i].toString();
         }

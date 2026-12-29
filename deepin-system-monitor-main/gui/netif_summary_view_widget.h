@@ -403,11 +403,12 @@ public:
             auto *hwmon = DeviceDB::instance()->hwmonReader();
             if (hwmon) {
                 double temp = hwmon->readNetifTemperature(ifaceName);
+                // 读不到网卡温度时与其它字段一样显示 "--"
                 stInfo.strValue = std::isnan(temp)
-                    ? QApplication::translate("ChartViewWidget", "Not available")
+                    ? QStringLiteral("--")
                     : QString::number(temp, 'f', 1) + " °C";
             } else {
-                stInfo.strValue = QApplication::translate("ChartViewWidget", "Not available");
+                stInfo.strValue = QStringLiteral("--");
             }
             m_listInfo << stInfo;
         }

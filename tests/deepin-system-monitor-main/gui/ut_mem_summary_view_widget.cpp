@@ -98,7 +98,7 @@ protected:
 };
 
 // 构造：模型挂接、固定 7 行 2 列、高度固定 260
-TEST_F(UT_MemSummaryViewWidget, Ctor_DefaultState_8Rows2ColsHeight260)
+TEST_F(UT_MemSummaryViewWidget, Ctor_DefaultState_7Rows2ColsHeight260)
 {
     // Arrange：SetUp 已完成构造与模型数据打桩
     ASSERT_NE(m_tester, nullptr);
@@ -108,7 +108,7 @@ TEST_F(UT_MemSummaryViewWidget, Ctor_DefaultState_8Rows2ColsHeight260)
 
     // Assert
     ASSERT_NE(model, nullptr);
-    EXPECT_EQ(model->rowCount(), 8);
+    EXPECT_EQ(model->rowCount(), 7);
     EXPECT_EQ(model->columnCount(), 2);
     EXPECT_EQ(m_tester->height(), 260);
 }
@@ -241,7 +241,7 @@ TEST_F(UT_MemSummaryViewWidget, test_data_userRole_usedAvailable)
 TEST_F(UT_MemSummaryViewWidget, test_data_userRole_otherCells)
 {
     // Arrange：先确认矩阵规格，再逐格构造索引
-    EXPECT_EQ(m_tester->model()->rowCount(), 8);
+    EXPECT_EQ(m_tester->model()->rowCount(), 7);
 
     // Act：在循环中逐格读取 UserRole 数据
     struct Cell { int row; int col; quint64 value; };

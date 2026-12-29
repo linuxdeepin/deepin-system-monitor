@@ -183,7 +183,7 @@ TEST_F(UT_NetInfoModel, test_refreshNetifInfo_04_multiAddr)
     m_tester->refreshNetifInfo("aa");
 
     // Assert：首地址无序号 + 后续地址带序号
-    EXPECT_EQ(m_tester->rowCount(QModelIndex()), 19);  // 17 + IPv4 2 + IPv6 2 - 无序号重复计数
+    EXPECT_EQ(m_tester->rowCount(QModelIndex()), 20);  // 18 + IPv4 2 + IPv6 2 - 无序号重复计数
     int row4b = findRow(m_tester, QApplication::translate("NetInfoModel", "IPv4") + " 2");
     ASSERT_GE(row4b, 0);
     EXPECT_EQ(m_tester->data(m_tester->index(row4b, 1), Qt::DisplayRole).toString(),
@@ -268,8 +268,8 @@ TEST_F(UT_NetInfoModel, test_refreshNetifInfo_02_wiredNet)
     // Act：以命中 MAC 刷新
     m_tester->refreshNetifInfo("aa");
 
-    // Assert：IPv4 + IPv6 + Connection type + MAC + Bandwidth + RX(6) + TX(6) = 17 行
-    EXPECT_EQ(m_tester->rowCount(QModelIndex()), 17);
+    // Assert：IPv4 + IPv6 + Connection type + MAC + Bandwidth + RX(6) + TX(6) + 温度 = 18 行
+    EXPECT_EQ(m_tester->rowCount(QModelIndex()), 18);
 
     // IPv4 行：地址/掩码/广播
     int row4 = findRow(m_tester, "IPv4");
@@ -301,7 +301,7 @@ TEST_F(UT_NetInfoModel, test_refreshNetifInfo_03_emptyDB)
     {
         injectInfoDB(stub_infoDB_one());
         m_tester->refreshNetifInfo("aa");
-        ASSERT_EQ(m_tester->rowCount(QModelIndex()), 17);
+        ASSERT_EQ(m_tester->rowCount(QModelIndex()), 18);
     }
 
     // Act：清空数据源后再次刷新
@@ -726,7 +726,7 @@ TEST_F(UT_NetifSummaryViewWidget, test_onNetifItemClicked_01)
 
     // Assert：记录 key 并刷新模型数据
     EXPECT_EQ(m_tester->m_strCurrentKey, QString("aa"));
-    EXPECT_EQ(m_tester->m_netInfoModel->rowCount(QModelIndex()), 17);
+    EXPECT_EQ(m_tester->m_netInfoModel->rowCount(QModelIndex()), 18);
 }
 
 TEST_F(UT_NetifSummaryViewWidget, test_onNetifItemClicked_02_unknownMac)
@@ -747,7 +747,7 @@ TEST_F(UT_NetifSummaryViewWidget, test_onModelUpdate_01_refresh)
     // Arrange：注入数据并选中条目
     injectInfoDB(stub_infoDB_one());
     m_tester->onNetifItemClicked("aa");
-    ASSERT_EQ(m_tester->m_netInfoModel->rowCount(QModelIndex()), 17);
+    ASSERT_EQ(m_tester->m_netInfoModel->rowCount(QModelIndex()), 18);
 
     // Act：数据源清空后触发 DB 更新回调
     injectInfoDB(stub_infoDB_empty());
@@ -760,7 +760,7 @@ TEST_F(UT_NetifSummaryViewWidget, test_onModelUpdate_01_refresh)
     // 数据恢复后重新填充
     injectInfoDB(stub_infoDB_one());
     m_tester->onModelUpdate();
-    EXPECT_EQ(m_tester->m_netInfoModel->rowCount(QModelIndex()), 17);
+    EXPECT_EQ(m_tester->m_netInfoModel->rowCount(QModelIndex()), 18);
     EXPECT_EQ(m_tester->m_strCurrentKey, QString("aa"));
 }
 

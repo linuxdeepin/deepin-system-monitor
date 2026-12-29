@@ -18,6 +18,7 @@
 #include "ddlog.h"
 
 #include <cmath>
+#include <limits>
 
 #include <QHeaderView>
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
@@ -44,6 +45,16 @@ class DeailTableModelBlock : public QAbstractTableModel
 public:
     explicit DeailTableModelBlock(QObject *parent = nullptr);
     virtual ~DeailTableModelBlock();
+
+    // 当前设备温度，读不到（或无传感器）时返回 NaN
+    double diskTemperature() const
+    {
+        auto *db = DeviceDB::instance();
+        if (db && db->hwmonReader() && !currDeciveName.isEmpty())
+            return db->hwmonReader()->readDiskTemperature(currDeciveName);
+        return std::numeric_limits<double>::quiet_NaN();
+    }
+
 protected:
     int rowCount(const QModelIndex &) const
     {
@@ -113,7 +124,7 @@ protected:
                 if (column == 0)
                     return QApplication::translate("DeailTableModelBlock", "Writes merged/s");
                 else if (column == 1)
-                    return "";
+                    return QApplication::translate("DeailTableModelBlock", "Temperature");
                 break;
 
             }
@@ -159,14 +170,10 @@ protected:
                 if (column == 0)
                     return m_blockInfo.writeRequestMergedPerSecond();
                 else if (column == 1) {
-                    auto *db = DeviceDB::instance();
-                    if (db && db->hwmonReader()) {
-                        double temp = db->hwmonReader()->readDiskTemperature(currDeciveName);
-                        if (std::isnan(temp))
-                            return QApplication::translate("ChartViewWidget", "Not available");
-                        return QString::number(temp, 'f', 1) + " °C";
-                    }
-                    return QApplication::translate("ChartViewWidget", "Not available");
+                    // 读不到磁盘温度时与其它字段一样显示 "--"
+                    double temp = diskTemperature();
+                    return std::isnan(temp) ? QStringLiteral("--")
+                                            : QString::number(temp, 'f', 1) + " °C";
                 }
                 break;
             }

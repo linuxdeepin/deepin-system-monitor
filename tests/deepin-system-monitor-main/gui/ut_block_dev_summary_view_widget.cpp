@@ -219,7 +219,7 @@ TEST_F(UT_BlockDevSummaryViewWidget, test_data_displayRole_matrix)
         {3, 0, "Reads merged/s"},     {3, 1, "Sectors written"},
         {4, 0, "Writes completed "},  {4, 1, "Writes merged"},
         {5, 0, "Writes/s"},           {5, 1, "Sectors written/s"},
-        {6, 0, "Writes merged/s"},    {6, 1, ""},
+        {6, 0, "Writes merged/s"},    {6, 1, "Temperature"},
     };
 
     // Act：逐单元格读取 DisplayRole 数据
@@ -295,7 +295,7 @@ TEST_F(UT_BlockDevSummaryViewWidget, test_data_userRole_countCells)
     }
 }
 
-// UserRole：row6 col1 返回空字符串分支
+// UserRole：row6 col1 温度字段（读不到时显示 "--"）
 TEST_F(UT_BlockDevSummaryViewWidget, test_data_userRole_row6col1)
 {
     // Arrange
@@ -304,9 +304,10 @@ TEST_F(UT_BlockDevSummaryViewWidget, test_data_userRole_row6col1)
     // Act
     QVariant value = m_tester->model()->data(m_tester->model()->index(6, 1), Qt::UserRole);
 
-    // Assert
+    // Assert：无传感器时为占位符 "--"，否则为 "xx.x °C"
     EXPECT_TRUE(value.isValid());
-    EXPECT_EQ(value.toString(), QString(""));
+    const QString text = value.toString();
+    EXPECT_TRUE(text == QStringLiteral("--") || text.endsWith(" °C"));
 }
 
 // 前景色分支返回调色板文本色

@@ -117,8 +117,8 @@ TEST_F(UT_NetifDetailViewWidget, test_updateData_02_withData)
     EXPECT_EQ(m_tester->m_netifstatWIdget->m_mapItemView.size(), 1);
     EXPECT_TRUE(m_tester->m_netifstatWIdget->m_mapItemView.contains("aa"));
     // 概览子视图联动（信号 netifItemClicked -> onNetifItemClicked）：
-    // 无 IPv4/IPv6 地址 -> 连接类型+MAC+带宽+RX(6)+TX(6) = 15 行
-    EXPECT_EQ(m_tester->m_netifsummaryWidget->m_netInfoModel->rowCount(QModelIndex()), 15);
+    // 无 IPv4/IPv6 地址 -> 连接类型+MAC+带宽+RX(6)+TX(6)+温度 = 16 行
+    EXPECT_EQ(m_tester->m_netifsummaryWidget->m_netInfoModel->rowCount(QModelIndex()), 16);
 }
 
 // 分支说明(detailFontChanged): 基类标题字体 + 统计/详情子视图字体同步

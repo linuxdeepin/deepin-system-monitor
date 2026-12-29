@@ -476,12 +476,12 @@ TEST_F(UT_CPUDetailWidget, test_detailFontChanged_01)
 
 TEST_F(UT_CPUDetailWidget, test_detailFontChanged_02)
 {
-    // fontChanged 内部 setFixedHeight(260)
+    // fontChanged 内部 setFixedHeight(300)
     QFont font;
     font.setBold(false);
     m_tester3->detailFontChanged(font);
 
-    EXPECT_EQ(m_tester3->m_summary->minimumHeight(), 260);
+    EXPECT_EQ(m_tester3->m_summary->minimumHeight(), 300);
 }
 
 // ---------------------------------------------------------------------------

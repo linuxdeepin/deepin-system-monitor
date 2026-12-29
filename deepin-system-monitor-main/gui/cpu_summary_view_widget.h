@@ -68,7 +68,8 @@ private:
 protected:
     int rowCount(const QModelIndex &) const
     {
-        return 11;
+        // 0~9：每行 2 个字段，最后一行为 Version | Temperature
+        return 10;
     }
 
     int columnCount(const QModelIndex &) const
@@ -147,8 +148,6 @@ protected:
                 else if (column == 1)
                     return QApplication::translate("CPUSummaryTableModel", "Temperature");
                 break;
-            case 10:
-                break;
             default:
                 break;
             }
@@ -220,9 +219,10 @@ protected:
                 if (column == 0)
                     return m_model->osVersion();
                 else if (column == 1) {
+                    // 读不到温度时与其它字段一样显示 "--"
                     double temp = m_model->cpuTemperature();
-                    return std::isnan(temp) ? QApplication::translate("ChartViewWidget", "Not available")
-                        : QString::number(temp, 'f', 1) + " °C";
+                    return std::isnan(temp) ? QStringLiteral("--")
+                                            : QString::number(temp, 'f', 1) + " °C";
                 }
                 break;
             default:

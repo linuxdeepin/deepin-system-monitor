@@ -332,7 +332,7 @@ INSTANTIATE_TEST_SUITE_P(CPUSummaryTableModel,
                              CellParam { 8, 0, "ut-host" },
                              CellParam { 8, 1, "Linux" },
                              CellParam { 9, 0, "25" },
-                             CellParam { 9, 1, "Temperature" }));
+                             CellParam { 9, 1, "--" }));
 
 // 无效索引返回空 QVariant
 TEST_F(UT_CPUSummaryTableModel, Data_InvalidIndex_ReturnsEmptyVariant)
@@ -358,7 +358,7 @@ TEST_F(UT_CPUSummaryTableModel, Data_UnknownRole_ReturnsEmptyVariant)
     EXPECT_EQ(v.toString(), QString(""));
 }
 
-// 末行第二列（9,1）温度字段，无传感器时返回 Not available
+// 末行第二列（9,1）温度字段，无传感器时显示占位符 "--"
 TEST_F(UT_CPUSummaryTableModel, Data_UserRoleLastRowColumnOne_ReturnsEmptyVariant)
 {
     // Arrange
@@ -366,9 +366,10 @@ TEST_F(UT_CPUSummaryTableModel, Data_UserRoleLastRowColumnOne_ReturnsEmptyVarian
     QModelIndex idx = m_tester->index(9, 1);
     // Act
     QVariant v = m_tester->data(idx, Qt::UserRole);
-    // Assert
+    // Assert：无传感器时为 "--"，否则为 "xx.x °C"
     EXPECT_TRUE(v.isValid());
-    EXPECT_EQ(v.toString(), QString("Not available"));
+    const QString text = v.toString();
+    EXPECT_TRUE(text == QStringLiteral("--") || text.endsWith(" °C"));
 }
 
 // 频率数据不可用（"-"）时显示 "-"
@@ -419,7 +420,7 @@ TEST_F(UT_CPUSummaryTableModel, Data_ForegroundRole_ReturnsPaletteTextColor)
 TEST_F(UT_CPUSummaryTableModel, GridModel_FixedDimensions_TenRowsTwoColumns)
 {
     // Arrange
-    const int kExpectedRows = 11;
+    const int kExpectedRows = 10;
     const int kExpectedCols = 2;
     // Act
     int rows = m_tester->rowCount(QModelIndex());
@@ -451,7 +452,7 @@ TEST_F(UT_CPUSummaryTableModel, OnModelUpdated_GridTransition_EmitsFullDataChang
     // Assert
     EXPECT_EQ(spy.count(), 1);
     EXPECT_EQ(spy.first().at(0).toModelIndex().row(), 0);
-    EXPECT_EQ(spy.first().at(1).toModelIndex().row(), 10);
+    EXPECT_EQ(spy.first().at(1).toModelIndex().row(), 9);
 }
 
 // CPUInfoModel 的 modelUpdated 信号通过构造时的 connect 联动 dataChanged
@@ -475,7 +476,7 @@ TEST_F(UT_CPUSummaryTableModel, Constructor_WithModel_DataImmediatelyReadable)
     int rows = m_tester->rowCount(QModelIndex());
     QVariant firstCell = m_tester->data(m_tester->index(0, 0), Qt::DisplayRole);
     // Assert
-    EXPECT_EQ(rows, 11);
+    EXPECT_EQ(rows, 10);
     EXPECT_EQ(firstCell.toString(), kFirstLabel);
     EXPECT_TRUE(firstCell.isValid());
 }
@@ -488,7 +489,7 @@ TEST_F(UT_CPUSummaryTableModel, Constructor_DoesNotOwnExternalModel_PointerPrese
     // Act: 再次构造一个实例，传入同一模型
     CPUSummaryTableModel another(passed, nullptr);
     // Assert
-    EXPECT_EQ(another.rowCount(QModelIndex()), 11);
+    EXPECT_EQ(another.rowCount(QModelIndex()), 10);
     EXPECT_NE(&another, m_tester);
     EXPECT_EQ(another.index(0, 0).row(), 0);
 }
@@ -541,7 +542,7 @@ TEST_F(UT_CPUDetailSummaryTable, CPUDetailTable_Constructed_BuildsModelHidesHead
     EXPECT_TRUE(vHeader->isHidden());
 }
 
-// fontChanged 更新字体并固定高度 260
+// fontChanged 更新字体并固定高度 300
 TEST_F(UT_CPUDetailSummaryTable, FontChanged_NewFont_AppliesFontFixedHeight260)
 {
     // Arrange
@@ -551,8 +552,8 @@ TEST_F(UT_CPUDetailSummaryTable, FontChanged_NewFont_AppliesFontFixedHeight260)
     m_tester->fontChanged(f);
     // Assert
     EXPECT_EQ(m_tester->font().pointSize(), 9);
-    EXPECT_EQ(m_tester->minimumHeight(), 260);
-    EXPECT_EQ(m_tester->maximumHeight(), 260);
+    EXPECT_EQ(m_tester->minimumHeight(), 300);
+    EXPECT_EQ(m_tester->maximumHeight(), 300);
 }
 
 // onModelUpdate 触发视口重绘
