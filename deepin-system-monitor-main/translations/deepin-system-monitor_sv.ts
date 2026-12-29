@@ -906,13 +906,13 @@ Vill du fortsätta?</translation>
         <location filename="../compact_network_monitor.cpp" line="160"/>
         <location filename="../network_monitor.cpp" line="218"/>
         <source>Total Received</source>
-        <translation>Totalt mottaget</translation>
+        <translation>Totalt mottagna byte</translation>
     </message>
     <message>
         <location filename="../compact_network_monitor.cpp" line="165"/>
         <location filename="../network_monitor.cpp" line="223"/>
         <source>Total Sent</source>
-        <translation>Totalt skickat</translation>
+        <translation>Totalt skickade byte</translation>
     </message>
     <message>
         <location filename="../gui/netif_item_view_widget.cpp" line="104"/>
