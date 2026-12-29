@@ -6,6 +6,7 @@
 #include "ddlog.h"
 
 #include <QDir>
+#include <QHash>
 #include <algorithm>
 #include <QFile>
 #include <QTextStream>
@@ -15,7 +16,99 @@ using namespace DDLog;
 namespace core {
 namespace system {
 
-#ifdef QT_DEBUG
+namespace {
+
+// pci.ids 按需加载一次（文件约 1.6 MB，collect() 每秒调用，不能每次重读）
+class PciIdsDatabase
+{
+public:
+    static const PciIdsDatabase &instance()
+    {
+        static PciIdsDatabase db;
+        return db;
+    }
+
+    // vendorId / deviceId 形如 "1002"
+    QString vendorName(const QString &vendorId) const
+    {
+        return m_vendors.value(vendorId);
+    }
+
+    QString deviceName(const QString &vendorId, const QString &deviceId) const
+    {
+        return m_devices.value(vendorId + QLatin1Char(':') + deviceId);
+    }
+
+private:
+    PciIdsDatabase()
+    {
+        // Debian 在 /usr/share/misc/pci.ids，其它发行版多在 /usr/share/hwdata/pci.ids
+        static const QStringList paths = { QStringLiteral("/usr/share/misc/pci.ids"),
+                                           QStringLiteral("/usr/share/hwdata/pci.ids") };
+        QString filePath;
+        for (const QString &p : paths) {
+            if (QFile::exists(p)) {
+                filePath = p;
+                break;
+            }
+        }
+        if (filePath.isEmpty())
+            return;
+
+        QFile file(filePath);
+        if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+            return;
+
+        QTextStream in(&file);
+        QString currentVendor;
+        while (!in.atEnd()) {
+            const QString line = in.readLine();
+            if (line.isEmpty() || line.startsWith(QLatin1Char('#')))
+                continue;
+            if (line.startsWith(QLatin1Char('C')) || line.startsWith(QLatin1Char('S')))
+                continue; // 设备类 / 子系统条目，与设备名无关
+
+            if (line.startsWith(QLatin1Char('\t'))) {
+                if (line.startsWith(QStringLiteral("\t\t")))
+                    continue; // 子设备条目
+                if (currentVendor.isEmpty())
+                    continue;
+                // "\t6779  Caicos [Radeon HD 6450/7450/8450 / R5 230 OEM]"
+                const QString trimmed = line.mid(1).trimmed();
+                const int sep = trimmed.indexOf(QLatin1Char(' '));
+                if (sep != 4)
+                    continue;
+                const QString devId = trimmed.left(4).toLower();
+                const QString name = trimmed.mid(sep + 1).trimmed();
+                if (!devId.isEmpty() && !name.isEmpty())
+                    m_devices.insert(currentVendor + QLatin1Char(':') + devId, name);
+            } else {
+                // "1002  Advanced Micro Devices, Inc. [AMD/ATI]"
+                const int sep = line.indexOf(QLatin1Char(' '));
+                if (sep != 4)
+                    continue;
+                currentVendor = line.left(4).toLower();
+                m_vendors.insert(currentVendor, line.mid(sep + 1).trimmed());
+            }
+        }
+    }
+
+    QHash<QString, QString> m_vendors;
+    QHash<QString, QString> m_devices;
+};
+
+// "0x1002" -> "1002"
+QString normalizePciId(const QString &raw)
+{
+    QString id = raw.trimmed().toLower();
+    if (id.startsWith(QStringLiteral("0x")))
+        id = id.mid(2);
+    return id;
+}
+
+} // namespace
+
+#ifdef ENABLE_AUTO_UNIT_TEST
 static const char *kSysfsRoot = "/tmp/sys";
 #else
 static const char *kSysfsRoot = "/sys";
@@ -108,8 +201,14 @@ DeviceStat PciEnumerateProvider::collect(const QString &deviceId)
         };
         QString vendorName = vendorNames.value(vendorId.toLower(), vendorId);
         stat.vendorName = vendorName;
-        stat.productName = vendorName + " " +
-            (m_type == GPU ? QStringLiteral("GPU") : QStringLiteral("NPU"));
+
+        // 优先用 pci.ids 里的真实型号名（如 "Caicos [Radeon HD 6450/7450/8450]"），
+        // 查不到再退回占位名
+        const QString pciName = PciIdsDatabase::instance().deviceName(
+                    normalizePciId(vendorId), normalizePciId(deviceIdStr));
+        stat.productName = pciName.isEmpty()
+                ? vendorName + " " + (m_type == GPU ? QStringLiteral("GPU") : QStringLiteral("NPU"))
+                : pciName;
     }
 
     return stat;

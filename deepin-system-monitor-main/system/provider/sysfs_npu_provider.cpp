@@ -15,7 +15,7 @@ using namespace DDLog;
 namespace core {
 namespace system {
 
-#ifdef QT_DEBUG
+#ifdef ENABLE_AUTO_UNIT_TEST
 static const char *kSysfsRoot = "/tmp/sys";
 #else
 static const char *kSysfsRoot = "/sys";

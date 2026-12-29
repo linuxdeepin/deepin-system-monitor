@@ -137,6 +137,65 @@ TEST_F(UT_SysfsGpuProvider, Collect_i915Frequency)
     EXPECT_TRUE(caps.testFlag(CapCoreFreq));
 }
 
+// 旧版 radeon 驱动没有 gpu_busy_percent，但 hwmon 提供了 freq1_input
+TEST_F(UT_SysfsGpuProvider, Collect_ReadsHwmonFrequencyAndPower)
+{
+    const QString hwmon = m_pciPath + "/hwmon/hwmon0";
+    QDir().mkpath(hwmon);
+    writeFile(hwmon + "/name", "radeon");
+    writeFile(hwmon + "/freq1_input", "625000000");   // 625 MHz
+    writeFile(hwmon + "/freq2_input", "1000000000");  // 1000 MHz
+    writeFile(hwmon + "/power1_average", "25000000"); // 25 W
+
+    SysfsGpuProvider provider;
+    provider.discoverDevices();
+    DeviceStat stat = provider.collect("0000:03:00.0");
+    EXPECT_EQ(stat.coreFrequency, 625);
+    EXPECT_EQ(stat.memFrequency, 1000);
+    EXPECT_EQ(stat.power, 25000000);
+
+    MetricCaps caps = provider.capabilities("0000:03:00.0");
+    EXPECT_TRUE(caps.testFlag(CapCoreFreq));
+    EXPECT_TRUE(caps.testFlag(CapMemFreq));
+    EXPECT_TRUE(caps.testFlag(CapPower));
+}
+
+// hwmon 只有 power1_input 时也读功耗
+TEST_F(UT_SysfsGpuProvider, Collect_ReadsPowerInputFallback)
+{
+    const QString hwmon = m_pciPath + "/hwmon/hwmon0";
+    QDir().mkpath(hwmon);
+    writeFile(hwmon + "/power1_input", "15000000");
+
+    SysfsGpuProvider provider;
+    provider.discoverDevices();
+    DeviceStat stat = provider.collect("0000:03:00.0");
+    EXPECT_EQ(stat.power, 15000000);
+}
+
+// 显存已用/总量都有时，可用显存 = 总量 - 已用
+TEST_F(UT_SysfsGpuProvider, Collect_ComputesMemAvailable)
+{
+    SysfsGpuProvider provider;
+    provider.discoverDevices();
+    DeviceStat stat = provider.collect("0000:03:00.0");
+    EXPECT_EQ(stat.memAvailable, 8589934592LL - 2147483648LL);
+    EXPECT_TRUE(provider.capabilities("0000:03:00.0").testFlag(CapMemAvailable));
+}
+
+// 只有显存总量（如旧版 radeon）：可用显存未知，保持 NaN
+TEST_F(UT_SysfsGpuProvider, Collect_TotalOnly_MemAvailableStaysNaN)
+{
+    QFile::remove(m_devPath + "/mem_info_vram_used");
+
+    SysfsGpuProvider provider;
+    provider.discoverDevices();
+    DeviceStat stat = provider.collect("0000:03:00.0");
+    EXPECT_EQ(stat.memTotal, 8589934592LL);
+    EXPECT_TRUE(DeviceStat::isNaN(stat.memAvailable));
+    EXPECT_TRUE(DeviceStat::isNaN(stat.memUsage));
+}
+
 TEST_F(UT_SysfsGpuProvider, Match_ReturnsFalseForUnknownDevice)
 {
     SysfsGpuProvider provider;
