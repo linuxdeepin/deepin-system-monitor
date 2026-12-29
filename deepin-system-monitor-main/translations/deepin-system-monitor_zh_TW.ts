@@ -179,18 +179,18 @@
         <translation>60秒</translation>
     </message>
     <message>
-        <location filename="../compact_gpu_monitor.cpp" line="121"/>
-        <location filename="../compact_npu_monitor.cpp" line="121"/>
+        <location filename="../compact_gpu_monitor.cpp" line="136"/>
+        <location filename="../compact_npu_monitor.cpp" line="129"/>
         <source>Driver not installed</source>
         <translation>未安裝驅動</translation>
     </message>
     <message>
-        <location filename="../gui/gpu_detail_widget.cpp" line="33"/>
+        <location filename="../gui/gpu_detail_widget.cpp" line="41"/>
         <source>GPU</source>
         <translation>GPU</translation>
     </message>
     <message>
-        <location filename="../gui/npu_detail_widget.cpp" line="33"/>
+        <location filename="../gui/npu_detail_widget.cpp" line="41"/>
         <source>NPU</source>
         <translation>NPU</translation>
     </message>
@@ -601,56 +601,61 @@
 <context>
     <name>GpuSummaryTableModel</name>
     <message>
-        <location filename="../compact_gpu_monitor.cpp" line="144"/>
+        <location filename="../gui/device_metric_fields.cpp" line="87"/>
         <location filename="../gui/gpu_stat_view_widget.cpp" line="39"/>
-        <location filename="../gui/gpu_stat_view_widget.cpp" line="109"/>
-        <location filename="../gui/gpu_summary_table.cpp" line="94"/>
+        <location filename="../gui/gpu_stat_view_widget.cpp" line="122"/>
         <source>Memory usage</source>
         <translation>記憶體使用率</translation>
     </message>
     <message>
+        <location filename="../compact_gpu_monitor.cpp" line="111"/>
+        <location filename="../gui/device_metric_fields.cpp" line="75"/>
         <location filename="../gui/gpu_stat_view_widget.cpp" line="38"/>
-        <location filename="../gui/gpu_summary_table.cpp" line="90"/>
         <source>GPU utilization</source>
         <translation>GPU使用率</translation>
     </message>
     <message>
-        <location filename="../gui/gpu_summary_table.cpp" line="96"/>
+        <location filename="../compact_gpu_monitor.cpp" line="155"/>
+        <source>Video memory</source>
+        <translation>顯存</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="93"/>
         <source>Used memory</source>
         <translation>已用記憶體</translation>
     </message>
     <message>
-        <location filename="../gui/gpu_summary_table.cpp" line="98"/>
+        <location filename="../gui/device_metric_fields.cpp" line="98"/>
         <source>Available memory</source>
         <translation>可用記憶體</translation>
     </message>
     <message>
-        <location filename="../gui/gpu_summary_table.cpp" line="100"/>
+        <location filename="../gui/device_metric_fields.cpp" line="104"/>
         <source>Total memory</source>
         <translation>總記憶體</translation>
     </message>
     <message>
-        <location filename="../gui/gpu_summary_table.cpp" line="102"/>
+        <location filename="../gui/device_metric_fields.cpp" line="109"/>
         <source>Core frequency</source>
         <translation>核心頻率</translation>
     </message>
     <message>
-        <location filename="../gui/gpu_summary_table.cpp" line="104"/>
+        <location filename="../gui/device_metric_fields.cpp" line="115"/>
         <source>Memory frequency</source>
         <translation>記憶體頻率</translation>
     </message>
     <message>
-        <location filename="../gui/gpu_summary_table.cpp" line="92"/>
+        <location filename="../gui/device_metric_fields.cpp" line="81"/>
         <source>Temperature</source>
         <translation>溫度</translation>
     </message>
     <message>
-        <location filename="../gui/gpu_summary_table.cpp" line="106"/>
+        <location filename="../gui/device_metric_fields.cpp" line="121"/>
         <source>Power</source>
         <translation>功耗</translation>
     </message>
     <message>
-        <location filename="../gui/gpu_summary_table.cpp" line="108"/>
+        <location filename="../gui/device_metric_fields.cpp" line="126"/>
         <source>PCIe link</source>
         <translation>PCIe鏈路</translation>
     </message>
@@ -891,61 +896,61 @@ Are you sure you want to continue?</source>
 <context>
     <name>NpuSummaryTableModel</name>
     <message>
-        <location filename="../compact_npu_monitor.cpp" line="144"/>
+        <location filename="../compact_npu_monitor.cpp" line="147"/>
+        <location filename="../gui/device_metric_fields.cpp" line="147"/>
         <location filename="../gui/npu_stat_view_widget.cpp" line="39"/>
-        <location filename="../gui/npu_stat_view_widget.cpp" line="109"/>
-        <location filename="../gui/npu_summary_table.cpp" line="94"/>
+        <location filename="../gui/npu_stat_view_widget.cpp" line="122"/>
         <source>Memory usage</source>
         <translation>記憶體使用率</translation>
     </message>
     <message>
+        <location filename="../gui/device_metric_fields.cpp" line="137"/>
         <location filename="../gui/npu_stat_view_widget.cpp" line="38"/>
-        <location filename="../gui/npu_summary_table.cpp" line="90"/>
         <source>Compute utilization</source>
         <translation>計算使用率</translation>
     </message>
     <message>
-        <location filename="../gui/npu_summary_table.cpp" line="96"/>
+        <location filename="../gui/device_metric_fields.cpp" line="152"/>
         <source>Used memory</source>
         <translation>已用記憶體</translation>
     </message>
     <message>
-        <location filename="../gui/npu_summary_table.cpp" line="98"/>
+        <location filename="../gui/device_metric_fields.cpp" line="157"/>
         <source>Available memory</source>
         <translation>可用記憶體</translation>
     </message>
     <message>
-        <location filename="../gui/npu_summary_table.cpp" line="100"/>
+        <location filename="../gui/device_metric_fields.cpp" line="162"/>
         <source>Total memory</source>
         <translation>總記憶體</translation>
     </message>
     <message>
-        <location filename="../gui/npu_summary_table.cpp" line="102"/>
+        <location filename="../gui/device_metric_fields.cpp" line="167"/>
         <source>Realtime frequency</source>
         <translation>即時頻率</translation>
     </message>
     <message>
-        <location filename="../gui/npu_summary_table.cpp" line="104"/>
+        <location filename="../gui/device_metric_fields.cpp" line="172"/>
         <source>Memory bandwidth</source>
         <translation>記憶體頻寬</translation>
     </message>
     <message>
-        <location filename="../gui/npu_summary_table.cpp" line="106"/>
+        <location filename="../gui/device_metric_fields.cpp" line="175"/>
         <source>Memory type</source>
         <translation>記憶體類型</translation>
     </message>
     <message>
-        <location filename="../gui/npu_summary_table.cpp" line="108"/>
+        <location filename="../gui/device_metric_fields.cpp" line="178"/>
         <source>Power</source>
         <translation>功耗</translation>
     </message>
     <message>
-        <location filename="../gui/npu_summary_table.cpp" line="110"/>
+        <location filename="../gui/device_metric_fields.cpp" line="183"/>
         <source>PCIe link</source>
         <translation>PCIe鏈路</translation>
     </message>
     <message>
-        <location filename="../gui/npu_summary_table.cpp" line="92"/>
+        <location filename="../gui/device_metric_fields.cpp" line="142"/>
         <source>Temperature</source>
         <translation>溫度</translation>
     </message>
@@ -996,7 +1001,7 @@ Are you sure you want to continue?</source>
 <context>
     <name>Process.Graph.View</name>
     <message>
-        <location filename="../compact_cpu_monitor.cpp" line="203"/>
+        <location filename="../compact_cpu_monitor.cpp" line="199"/>
         <location filename="../cpu_monitor.cpp" line="196"/>
         <location filename="../cpu_monitor.cpp" line="205"/>
         <location filename="../gui/cpu_detail_widget.cpp" line="402"/>
@@ -1005,12 +1010,12 @@ Are you sure you want to continue?</source>
         <translation>處理器</translation>
     </message>
     <message>
-        <location filename="../compact_disk_monitor.cpp" line="153"/>
+        <location filename="../compact_disk_monitor.cpp" line="179"/>
         <source>Disk read</source>
         <translation>磁碟讀取</translation>
     </message>
     <message>
-        <location filename="../compact_disk_monitor.cpp" line="154"/>
+        <location filename="../compact_disk_monitor.cpp" line="180"/>
         <source>Disk write</source>
         <translation>磁碟寫入</translation>
     </message>
@@ -1079,18 +1084,17 @@ Are you sure you want to continue?</source>
         <translation>磁碟</translation>
     </message>
     <message>
-        <location filename="../compact_gpu_monitor.cpp" line="110"/>
-        <location filename="../compact_gpu_monitor.cpp" line="117"/>
+        <location filename="../compact_gpu_monitor.cpp" line="132"/>
         <location filename="../gui/detail_view_stacked_widget.cpp" line="224"/>
-        <location filename="../gui/gpu_detail_widget.cpp" line="32"/>
+        <location filename="../gui/gpu_detail_widget.cpp" line="40"/>
         <source>GPU</source>
         <translation>GPU</translation>
     </message>
     <message>
-        <location filename="../compact_npu_monitor.cpp" line="110"/>
-        <location filename="../compact_npu_monitor.cpp" line="117"/>
+        <location filename="../compact_npu_monitor.cpp" line="115"/>
+        <location filename="../compact_npu_monitor.cpp" line="125"/>
         <location filename="../gui/detail_view_stacked_widget.cpp" line="226"/>
-        <location filename="../gui/npu_detail_widget.cpp" line="32"/>
+        <location filename="../gui/npu_detail_widget.cpp" line="40"/>
         <source>NPU</source>
         <translation>NPU</translation>
     </message>

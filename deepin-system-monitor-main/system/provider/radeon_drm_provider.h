@@ -11,11 +11,13 @@ namespace core {
 namespace system {
 
 /**
- * @brief VRAM size collection for the legacy radeon driver.
+ * @brief Metrics for the legacy radeon driver: VRAM, utilization, temperature, clocks.
  *
- * radeon does not expose mem_info_vram_*, so the size can only be queried via
- * DRM_IOCTL_RADEON_GEM_INFO on the render node. Kept as a separate provider so
- * driver-specific logic does not leak into the generic sysfs provider.
+ * radeon does not expose mem_info_vram_* or gpu_busy_percent, so these values are
+ * queried through DRM_IOCTL_RADEON_GEM_INFO / DRM_IOCTL_RADEON_INFO on the render
+ * node (utilization is derived from GRBM_STATUS busy bits, same heuristic as nvtop).
+ * Kept as a separate provider so driver-specific logic does not leak into the
+ * generic sysfs provider.
  */
 class RadeonDrmProvider : public IDeviceDataProvider
 {
@@ -33,7 +35,9 @@ public:
     static QString sysfsRoot();
 
 private:
-    qint64 readVramSize(const QString &deviceId) const;
+    QString renderNodePath(const QString &deviceId) const;
+    bool radeonInfo(int fd, quint32 request, quint32 *value) const;
+    quint16 pciDeviceId(const QString &deviceId) const;
 
     QStringList m_devices;
     bool m_available = false;

@@ -103,19 +103,26 @@ void CompactGpuMonitor::paintEvent(QPaintEvent *event)
 #endif
     auto palette = dAppHelper->applicationPalette();
 
-    // Title row: section dot + title + temperature on the right, consistent with the CPU / disk cards
+    // Title row: section dot + utilization label + utilization value (same pattern as the CPU card)
     const int titleTop = 5;
     const int titleHeight = 30;
     const QRect titleRow(0, titleTop, rect().width(), titleHeight);
     const int titleX = CompactCard::drawSectionDot(painter, 10, titleRow, CompactCard::sectionColor());
+    const QString titleText = DApplication::translate("GpuSummaryTableModel", "GPU utilization");
     painter.setPen(CompactCard::titleColor(palette));
     painter.setFont(m_titleFont);
     painter.drawText(QRect(titleX, titleTop, width() - titleX - 10, titleHeight),
-                     Qt::AlignLeft | Qt::AlignVCenter,
-                     DApplication::translate("Process.Graph.View", "GPU"));
-    CompactCard::drawTemperature(painter, titleRow,
-                                 CompactCard::temperatureText(m_currentStat.temperature),
-                                 m_statFont, CompactCard::statColor(palette));
+                     Qt::AlignLeft | Qt::AlignVCenter, titleText);
+
+    const QString utilText = DeviceStat::isNaN(m_currentStat.utilization)
+            ? QStringLiteral("--")
+            : QString::number(m_currentStat.utilization) + "%";
+    QFontMetrics fmTitle(m_titleFont);
+    const int utilX = titleX + fmTitle.horizontalAdvance(titleText) + 4;
+    painter.setPen(CompactCard::statColor(palette));
+    painter.setFont(m_statFont);
+    painter.drawText(QRect(utilX, titleTop, width() - utilX - 10, titleHeight),
+                     Qt::AlignLeft | Qt::AlignVCenter, utilText);
 
     if (!m_visible) {
         // Tier 4 placeholder: device name + driver not installed
@@ -138,15 +145,26 @@ void CompactGpuMonitor::paintEvent(QPaintEvent *event)
 
     QString memText;
     if (!DeviceStat::isNaN(m_currentStat.memUsed) && !DeviceStat::isNaN(m_currentStat.memTotal)) {
-        memText = formatUnit_memory_disk(m_currentStat.memUsed, B, 1) + " / " +
-                  formatUnit_memory_disk(m_currentStat.memTotal, B, 1);
+        // Compact "1.8/8.0 GB" when both values share the same unit
+        const QString used = formatUnit_memory_disk(m_currentStat.memUsed, B, 1);
+        const QString total = formatUnit_memory_disk(m_currentStat.memTotal, B, 1);
+        const QString usedUnit = used.section(QLatin1Char(' '), 1);
+        const QString totalUnit = total.section(QLatin1Char(' '), 1);
+        if (!usedUnit.isEmpty() && usedUnit == totalUnit)
+            memText = used.section(QLatin1Char(' '), 0, 0) + QLatin1Char('/')
+                    + total.section(QLatin1Char(' '), 0, 0) + QLatin1Char(' ') + usedUnit;
+        else
+            memText = used + " / " + total;
     } else {
         memText = QStringLiteral("--");
     }
 
-    QString memLine = DApplication::translate("GpuSummaryTableModel", "Memory usage") + " " + memText;
-    int memWidth = painter.fontMetrics().horizontalAdvance(memLine);
+    // Video memory line with the temperature on the right, consistent with the other side cards
+    QString memLine = DApplication::translate("GpuSummaryTableModel", "Video memory") + " " + memText;
     painter.drawText(QRect(10, textY, width() - 20, lineHeight), Qt::AlignLeft, memLine);
+    CompactCard::drawTemperature(painter, QRect(0, textY, rect().width(), lineHeight),
+                                 CompactCard::temperatureText(m_currentStat.temperature),
+                                 m_statFont, CompactCard::statColor(palette));
 
     int chartTop = textY + lineHeight + 5;
     int chartHeight = height() - chartTop - 5;
