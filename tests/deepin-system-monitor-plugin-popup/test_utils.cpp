@@ -180,9 +180,17 @@ TEST(PopupUtilsTest, GetDesktopFileIcon_NoIconLine_ReturnsDefaultPixmapSize)
     EXPECT_EQ(pix.size(), expected.size());
 }
 
-// 注：desktopFile 路径不存在时 getDesktopFileIcon 的 while(!in.eof()) 循环不会退出
-// （open 失败只置 failbit、eofbit 仍为 false，getline 直接 no-op），属被测源码缺陷，
-// 会让用例无限挂死，故不设该负面用例。
+TEST(PopupUtilsTest, GetDesktopFileIcon_MissingFile_ReturnsDefaultPixmapWithoutHang)
+{
+    // Arrange：desktop 文件不存在（ifstream 打开失败）
+    //  回归点：原实现 while (!in.eof()) 在 open 失败时 eofbit 恒为 false、getline 为
+    //  no-op，会导致死循环；现改为 while (std::getline(in, line)) 正常退出并回退默认图标
+    // Act
+    const QPixmap pix = getDesktopFileIcon("/nonexistent/ut.desktop", 16);
+    // Assert：返回默认可执行文件图标（与 fromTheme 默认图标尺寸一致）
+    const QPixmap expected = QIcon::fromTheme(QStringLiteral("application-x-executable")).pixmap(16, 16);
+    EXPECT_EQ(pix.size(), expected.size());
+}
 
 // ═══════════════════ /proc 查询 ═══════════════════
 
