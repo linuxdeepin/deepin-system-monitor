@@ -9,6 +9,9 @@
         <file>icons/deepin/builtin/light/icon_cpu_light.svg</file>
         <file>icons/deepin/builtin/light/icon_memory_light.svg</file>
         <file>icons/deepin/builtin/light/icon_network_light.svg</file>
+        <file>icons/deepin/builtin/light/icon_disk_light.svg</file>
+        <file>icons/deepin/builtin/light/icon_gpu_light.svg</file>
+        <file>icons/deepin/builtin/light/icon_npu_light.svg</file>
         <file>icons/deepin/builtin/light/me_highlight.svg</file>
         <file>icons/deepin/builtin/light/me_normal.svg</file>
         <file>icons/deepin/builtin/light/service_highlight.svg</file>
@@ -20,6 +23,9 @@
         <file>icons/deepin/builtin/dark/icon_cpu_light.svg</file>
         <file>icons/deepin/builtin/dark/icon_memory_light.svg</file>
         <file>icons/deepin/builtin/dark/icon_network_light.svg</file>
+        <file>icons/deepin/builtin/dark/icon_disk_light.svg</file>
+        <file>icons/deepin/builtin/dark/icon_gpu_light.svg</file>
+        <file>icons/deepin/builtin/dark/icon_npu_light.svg</file>
         <file>icons/deepin/builtin/dark/me_highlight.svg</file>
         <file>icons/deepin/builtin/dark/me_normal_dark.svg</file>
         <file>resources/settings.json</file>

@@ -14,6 +14,7 @@ class CPUSet;
 class NetInfo;
 class DiskIOInfo;
 class BlockDeviceInfoDB;
+class HwmonReader;
 
 /**
  * @brief The DeviceDB class
@@ -31,6 +32,7 @@ public:
     DiskIOInfo *diskIoInfo();
     BlockDeviceInfoDB *blockDeviceInfoDB();
     NetInfo *netInfo();
+    HwmonReader *hwmonReader();
 
     void update();
 
@@ -40,6 +42,7 @@ private:
     NetInfo *m_netInfo;
     BlockDeviceInfoDB *m_blkDevInfoDB;
     DiskIOInfo *m_diskIoInfo;
+    HwmonReader *m_hwmonReader;
 };
 
 } // namespace system

@@ -122,6 +122,7 @@ SET(HPP_SYSTEM
     ${MAIN_APP_DIR}/system/system_monitor.h
     ${MAIN_APP_DIR}/system/block_device_info_db.h
     ${MAIN_APP_DIR}/system/block_device.h
+    ${MAIN_APP_DIR}/system/hwmon_reader.h
 )
 
 SET(CPP_SYSTEM
@@ -136,6 +137,7 @@ SET(CPP_SYSTEM
     ${MAIN_APP_DIR}/system/system_monitor.cpp
     ${MAIN_APP_DIR}/system/block_device_info_db.cpp
     ${MAIN_APP_DIR}/system/block_device.cpp
+    ${MAIN_APP_DIR}/system/hwmon_reader.cpp
 )
 
 SET(HPP_GUI

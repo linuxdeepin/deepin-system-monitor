@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -14,7 +14,11 @@
 #include "system/block_device_info_db.h"
 #include "system/device_db.h"
 #include "base/base_detail_item_delegate.h"
+#include "system/hwmon_reader.h"
 #include "ddlog.h"
+
+#include <cmath>
+#include <limits>
 
 #include <QHeaderView>
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
@@ -41,6 +45,16 @@ class DeailTableModelBlock : public QAbstractTableModel
 public:
     explicit DeailTableModelBlock(QObject *parent = nullptr);
     virtual ~DeailTableModelBlock();
+
+    // Current device temperature; NaN when unavailable or no sensor
+    double diskTemperature() const
+    {
+        auto *db = DeviceDB::instance();
+        if (db && db->hwmonReader() && !currDeciveName.isEmpty())
+            return db->hwmonReader()->readDiskTemperature(currDeciveName);
+        return std::numeric_limits<double>::quiet_NaN();
+    }
+
 protected:
     int rowCount(const QModelIndex &) const
     {
@@ -110,7 +124,7 @@ protected:
                 if (column == 0)
                     return QApplication::translate("DeailTableModelBlock", "Writes merged/s");
                 else if (column == 1)
-                    return "";
+                    return QApplication::translate("DeailTableModelBlock", "Temperature");
                 break;
 
             }
@@ -155,8 +169,12 @@ protected:
             case  6:
                 if (column == 0)
                     return m_blockInfo.writeRequestMergedPerSecond();
-                else if (column == 1)
-                    return "";
+                else if (column == 1) {
+                    // Show "--" like the other fields when disk temperature is unavailable
+                    double temp = diskTemperature();
+                    return std::isnan(temp) ? QStringLiteral("--")
+                                            : QString::number(temp, 'f', 1) + " °C";
+                }
                 break;
             }
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)

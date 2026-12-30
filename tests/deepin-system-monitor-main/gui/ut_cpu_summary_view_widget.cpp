@@ -264,11 +264,7 @@ TEST_P(DisplayRole_LabelGrid_Test, DisplayRole_LabelGrid_YieldsExpectedText)
     QVariant v = m_tester->data(m_tester->index(param.row, param.column), Qt::DisplayRole);
     // Assert
     EXPECT_EQ(v.toString(), QString(param.expected));
-    // 末行第二列无数据 -> 空 QVariant；其余单元格均为有效字符串
-    if (param.row == 9 && param.column == 1)
-        EXPECT_FALSE(v.isValid());
-    else
-        EXPECT_TRUE(v.canConvert<QString>());
+    EXPECT_TRUE(v.canConvert<QString>());
 }
 
 INSTANTIATE_TEST_SUITE_P(CPUSummaryTableModel,
@@ -293,7 +289,7 @@ INSTANTIATE_TEST_SUITE_P(CPUSummaryTableModel,
                              CellParam { 8, 0, "Host name" },
                              CellParam { 8, 1, "OS type" },
                              CellParam { 9, 0, "Version" },
-                             CellParam { 9, 1, "" }));
+                             CellParam { 9, 1, "Temperature" }));
 
 // UserRole 数值网格：桩定值下的全部取值
 class UserRole_ValueGrid_Test
@@ -311,11 +307,7 @@ TEST_P(UserRole_ValueGrid_Test, UserRole_ValueGrid_YieldsStubbedValue)
     QVariant v = m_tester->data(m_tester->index(param.row, param.column), Qt::UserRole);
     // Assert
     EXPECT_EQ(v.toString(), QString(param.expected));
-    // 末行第二列无数据 -> 空 QVariant；其余单元格均为有效字符串
-    if (param.row == 9 && param.column == 1)
-        EXPECT_FALSE(v.isValid());
-    else
-        EXPECT_TRUE(v.canConvert<QString>());
+    EXPECT_TRUE(v.canConvert<QString>());
 }
 
 INSTANTIATE_TEST_SUITE_P(CPUSummaryTableModel,
@@ -340,7 +332,7 @@ INSTANTIATE_TEST_SUITE_P(CPUSummaryTableModel,
                              CellParam { 8, 0, "ut-host" },
                              CellParam { 8, 1, "Linux" },
                              CellParam { 9, 0, "25" },
-                             CellParam { 9, 1, "" }));
+                             CellParam { 9, 1, "--" }));
 
 // 无效索引返回空 QVariant
 TEST_F(UT_CPUSummaryTableModel, Data_InvalidIndex_ReturnsEmptyVariant)
@@ -366,7 +358,7 @@ TEST_F(UT_CPUSummaryTableModel, Data_UnknownRole_ReturnsEmptyVariant)
     EXPECT_EQ(v.toString(), QString(""));
 }
 
-// 末行第二列（9,1）无数据，返回空 QVariant
+// Last row second column (9,1) temperature field, shows "--" without a sensor
 TEST_F(UT_CPUSummaryTableModel, Data_UserRoleLastRowColumnOne_ReturnsEmptyVariant)
 {
     // Arrange
@@ -374,9 +366,10 @@ TEST_F(UT_CPUSummaryTableModel, Data_UserRoleLastRowColumnOne_ReturnsEmptyVarian
     QModelIndex idx = m_tester->index(9, 1);
     // Act
     QVariant v = m_tester->data(idx, Qt::UserRole);
-    // Assert
-    EXPECT_FALSE(v.isValid());
-    EXPECT_EQ(v.toString(), QString(""));
+    // Assert: "--" without a sensor, otherwise "xx.x °C"
+    EXPECT_TRUE(v.isValid());
+    const QString text = v.toString();
+    EXPECT_TRUE(text == QStringLiteral("--") || text.endsWith(" °C"));
 }
 
 // 频率数据不可用（"-"）时显示 "-"
@@ -549,7 +542,7 @@ TEST_F(UT_CPUDetailSummaryTable, CPUDetailTable_Constructed_BuildsModelHidesHead
     EXPECT_TRUE(vHeader->isHidden());
 }
 
-// fontChanged 更新字体并固定高度 260
+// fontChanged updates the font and fixes the height at 300
 TEST_F(UT_CPUDetailSummaryTable, FontChanged_NewFont_AppliesFontFixedHeight260)
 {
     // Arrange
@@ -559,8 +552,8 @@ TEST_F(UT_CPUDetailSummaryTable, FontChanged_NewFont_AppliesFontFixedHeight260)
     m_tester->fontChanged(f);
     // Assert
     EXPECT_EQ(m_tester->font().pointSize(), 9);
-    EXPECT_EQ(m_tester->minimumHeight(), 260);
-    EXPECT_EQ(m_tester->maximumHeight(), 260);
+    EXPECT_EQ(m_tester->minimumHeight(), 300);
+    EXPECT_EQ(m_tester->maximumHeight(), 300);
 }
 
 // onModelUpdate 触发视口重绘

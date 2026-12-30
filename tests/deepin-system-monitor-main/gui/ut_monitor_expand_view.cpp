@@ -80,7 +80,7 @@ TEST_F(UT_MonitorExpandView, Ctor_ThreeMonitors_FrameStyleNoFrame)
     EXPECT_NE(netMonitor, nullptr);
     EXPECT_EQ(m_tester->frameStyle(), static_cast<int>(DFrame::NoFrame));
     EXPECT_FALSE(m_tester->autoFillBackground());
-    EXPECT_EQ(m_tester->layout()->spacing(), 0);
+    EXPECT_EQ(m_tester->layout()->spacing(), 10);
 }
 
 TEST_F(UT_MonitorExpandView, Ctor_ConnectsCardClickToJumpDetailWidget)

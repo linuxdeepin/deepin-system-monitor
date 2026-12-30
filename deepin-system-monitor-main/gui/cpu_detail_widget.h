@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -32,6 +32,10 @@ public:
     void setVerticalLast(bool isVerticalLast);
 
     void setColor(QColor color);
+
+    void setThresholdVisible(bool visible);
+    void setThresholdValue(int value);
+    void setMaxDataCount(int count);
 
 public slots:
     void updateStat();
@@ -68,6 +72,9 @@ private:
     bool m_isHorizontalLast = false;
     bool m_isVerticalLast = false;
     bool m_isMutliCoreMode = false; // 是否多核显示
+    bool m_thresholdVisible = false;
+    int m_thresholdValue = 90;
+    int m_maxDataCount = 30;
 };
 
 class CPUDetailGrapTable : public QWidget
@@ -92,6 +99,10 @@ public:
     //! \param model
     //!
     void setMultiModeLayout(CPUInfoModel *model);
+
+    void setThresholdVisible(bool visible);
+    void setThresholdValue(int value);
+    void setMaxDataCount(int count);
 
 private:
     bool m_isMutliCoreMode = false;

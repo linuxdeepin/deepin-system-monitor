@@ -18,6 +18,7 @@ DWIDGET_USE_NAMESPACE
 
 class MonitorCompactView;
 class MonitorExpandView;
+class QScrollArea;
 class DetailViewStackedWidget;
 class QShowEvent;
 class QHideEvent;
@@ -73,6 +74,9 @@ private:
     DetailViewStackedWidget *m_rightStackView = nullptr;
     MonitorExpandView *m_expandView = nullptr;
     MonitorCompactView *m_compactView = nullptr;
+    // Scroll wrappers so a machine with many GPU / NPU cards can scroll the sidebar
+    QScrollArea *m_compactScroll = nullptr;
+    QScrollArea *m_expandScroll = nullptr;
     // Detail jumps queued before the monitor view was ready (MSG_CPU/MSG_MEM/MSG_NET/MSG_DISK)
     QString m_pendingDetailJump;
     bool m_detailReady = false;

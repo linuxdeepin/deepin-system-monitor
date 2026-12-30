@@ -13,6 +13,9 @@ DWIDGET_USE_NAMESPACE
 class CpuMonitor;
 class MemoryMonitor;
 class NetworkMonitor;
+class DiskMonitor;
+class GpuMonitor;
+class NpuMonitor;
 
 /**
  * @brief Expand monitor view frame
@@ -41,6 +44,17 @@ private:
     MemoryMonitor *m_memoryMonitor {};
     // Network monitor view
     NetworkMonitor *m_networkMonitor {};
+    // Disk monitor view
+    DiskMonitor *m_diskMonitor {};
+    // One card per GPU / NPU device, rebuilt when the device list changes
+    QList<GpuMonitor *> m_gpuMonitors;
+    QList<NpuMonitor *> m_npuMonitors;
+
+    void rebuildGpuCards();
+    void rebuildNpuCards();
+    void ensureContainers();
+    QWidget *m_gpuContainer = nullptr;
+    QWidget *m_npuContainer = nullptr;
 };
 
 #endif  // MONITOR_EXPAND_VIEW_H

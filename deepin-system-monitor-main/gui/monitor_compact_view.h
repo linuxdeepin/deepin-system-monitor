@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -7,6 +7,8 @@
 #define MONITOR_COMPACT_VIEW_H
 
 #include <DFrame>
+#include <QVBoxLayout>
+#include <QWidget>
 
 DWIDGET_USE_NAMESPACE
 
@@ -14,6 +16,8 @@ class CompactCpuMonitor;
 class CompactMemoryMonitor;
 class CompactNetworkMonitor;
 class CompactDiskMonitor;
+class CompactGpuMonitor;
+class CompactNpuMonitor;
 
 /**
  * @brief Compact view frame
@@ -45,6 +49,15 @@ private:
     CompactNetworkMonitor *m_networkMonitor {};
     // Compact disk view instance
     CompactDiskMonitor *m_diskMonitor {};
+    // One card per GPU / NPU device, rebuilt when the device list changes
+    QList<CompactGpuMonitor *> m_gpuMonitors;
+    QList<CompactNpuMonitor *> m_npuMonitors;
+    QWidget *m_gpuContainer = nullptr;
+    QWidget *m_npuContainer = nullptr;
+
+    void rebuildGpuCards();
+    void rebuildNpuCards();
+    void ensureContainers();
 };
 
 #endif  // MONITOR_COMPACT_VIEW_H

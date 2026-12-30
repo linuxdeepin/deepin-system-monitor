@@ -222,9 +222,11 @@ void CompactNetworkMonitor::paintEvent(QPaintEvent *)
     framePen.setWidth(penSize);
     painter.setPen(framePen);
 
-    int gridX = rect().x() + penSize;
+    // Match the GPU / NPU card: 10px side margins so every compact chart
+    // has the same width
+    int gridX = rect().x() + 10;
     int gridY = rect().y() + crect42.bottom() + margin;
-    int gridWidth = this->width() - 2 * penSize;
+    int gridWidth = this->width() - 20;
     int gridHeight = renderMaxHeight + renderMaxHeight + 4 * penSize;
 
     QPainterPath framePath;
@@ -274,7 +276,7 @@ void CompactNetworkMonitor::paintEvent(QPaintEvent *)
     painter.setPen(QPen(sentBrush, networkCurveWidth));
     painter.drawPath(uploadPath);
 
-    setFixedHeight(chartRect.bottom() + 2 * penSize);
+    setFixedHeight(qMax(chartRect.bottom() + 2 * penSize, 160));
 }
 
 void CompactNetworkMonitor::changeTheme(DGuiApplicationHelper::ColorType themeType)

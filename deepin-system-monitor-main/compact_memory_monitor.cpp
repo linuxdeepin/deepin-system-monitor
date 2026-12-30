@@ -45,7 +45,9 @@ CompactMemoryMonitor::CompactMemoryMonitor(QWidget *parent)
 
     int statusBarMaxWidth = common::getStatusBarMaxWidth();
     setFixedWidth(statusBarMaxWidth);
-    ringCenterPointerX = rect().width() - outsideRingRadius - 4;
+    // Keep the ring clear of the card edge: 10px side margin, consistent
+    // with the chart margins of the other cards
+    ringCenterPointerX = rect().width() - outsideRingRadius - 10;
 
     setFixedHeight(150);
 
@@ -291,7 +293,7 @@ void CompactMemoryMonitor::paintEvent(QPaintEvent *)
                      QString("%1%").arg(QString::number(memPercent * 100, 'f', 1)));
 
     setFixedHeight(
-        std::max(swapStatRect.y() + swapStatRect.height(), rect().y() + ringCenterPointerY * 2));
+        std::max({swapStatRect.y() + swapStatRect.height(), rect().y() + ringCenterPointerY * 2, 100}));
 }
 
 void CompactMemoryMonitor::mouseReleaseEvent(QMouseEvent *event)

@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "cpu_detail_widget.h"
+#include "dialog/systemprotectionsetting.h"
 #include "model/cpu_info_model.h"
 #include "smooth_curve_generator.h"
 #include "common/common.h"
@@ -82,6 +83,24 @@ void CPUDetailGrapTableItem::setColor(QColor color)
     update();
 }
 
+void CPUDetailGrapTableItem::setThresholdVisible(bool visible)
+{
+    m_thresholdVisible = visible;
+    update();
+}
+
+void CPUDetailGrapTableItem::setThresholdValue(int value)
+{
+    m_thresholdValue = value;
+    update();
+}
+
+void CPUDetailGrapTableItem::setMaxDataCount(int count)
+{
+    m_maxDataCount = count;
+    update();
+}
+
 void CPUDetailGrapTableItem::updateStat()
 {
     qCDebug(app) << "CPUDetailGrapTableItem::updateStat";
@@ -99,7 +118,7 @@ void CPUDetailGrapTableItem::updateStat()
             m_cpuPercents.insert(0, m_cpuInfomodel->cpuAllPercent() / 100.0);
         }
     }
-    while (m_cpuPercents.count() > 31)
+    while (m_cpuPercents.count() > m_maxDataCount + 1)
         m_cpuPercents.pop_back();
 
     update();
@@ -191,6 +210,16 @@ void CPUDetailGrapTableItem::drawNormalMode(QPainter &painter)
         }
 
         painter.drawPath(Painterpath);
+    }
+
+    // Draw threshold reference line when alarm is enabled
+    if (m_thresholdVisible) {
+        painter.save();
+        QPen thresholdPen(QColor(255, 0, 0), 1, Qt::DashLine, Qt::RoundCap, Qt::RoundJoin);
+        painter.setPen(thresholdPen);
+        int y = graphicRect.bottom() - static_cast<int>(graphicRect.height() * m_thresholdValue / 100.0);
+        painter.drawLine(graphicRect.left(), y, graphicRect.right(), y);
+        painter.restore();
     }
 }
 
@@ -381,6 +410,24 @@ CPUDetailWidget::CPUDetailWidget(QWidget *parent) : BaseDetailViewWidget(parent)
 
     connect(dynamic_cast<QGuiApplication *>(DApplication::instance()), &DApplication::fontChanged,
             this, &CPUDetailWidget::detailFontChanged);
+
+    // Connect alarm switch to threshold line display
+    auto *sps = SystemProtectionSetting::instance();
+    if (sps) {
+        auto *dsettings = sps->getDSettingPointor();
+        if (dsettings) {
+            QVariant alarmVal = dsettings->getOption("setting.systemprotection.alarm_switch");
+            m_graphicsTable->setThresholdVisible(alarmVal.toBool());
+            QVariant cpuThresholdVal = dsettings->getOption("setting.systemprotection.alarm_cpu_usage");
+            m_graphicsTable->setThresholdValue(cpuThresholdVal.toInt());
+        }
+        connect(sps, &SystemProtectionSetting::thresholdVisibleChanged,
+                m_graphicsTable, &CPUDetailGrapTable::setThresholdVisible);
+        connect(sps, &SystemProtectionSetting::thresholdValueChanged,
+                m_graphicsTable, &CPUDetailGrapTable::setThresholdValue);
+        connect(sps, &SystemProtectionSetting::maxDataCountChanged,
+                m_graphicsTable, &CPUDetailGrapTable::setMaxDataCount);
+    }
 }
 
 void CPUDetailWidget::detailFontChanged(const QFont &font)
@@ -423,6 +470,33 @@ void CPUDetailGrapTable::setMutliCoreMode(bool isMutliCoreMode)
     } else {
         qCDebug(app) << "Switching to single-core layout";
         setSingleModeLayout(m_cpuInfoModel);
+    }
+}
+
+void CPUDetailGrapTable::setThresholdVisible(bool visible)
+{
+    qCDebug(app) << "CPUDetailGrapTable::setThresholdVisible" << visible;
+    auto items = findChildren<CPUDetailGrapTableItem*>();
+    for (auto *item : items) {
+        item->setThresholdVisible(visible);
+    }
+}
+
+void CPUDetailGrapTable::setThresholdValue(int value)
+{
+    qCDebug(app) << "CPUDetailGrapTable::setThresholdValue" << value;
+    auto items = findChildren<CPUDetailGrapTableItem*>();
+    for (auto *item : items) {
+        item->setThresholdValue(value);
+    }
+}
+
+void CPUDetailGrapTable::setMaxDataCount(int count)
+{
+    qCDebug(app) << "CPUDetailGrapTable::setMaxDataCount" << count;
+    auto items = findChildren<CPUDetailGrapTableItem*>();
+    for (auto *item : items) {
+        item->setMaxDataCount(count);
     }
 }
 
