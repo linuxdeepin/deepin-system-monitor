@@ -5,6 +5,7 @@
 
 //self
 #include "application.h"
+#include "app_event_guard.h"
 
 //dependence
 #include "common/thread_manager.h"
@@ -32,8 +33,17 @@ using namespace core::system;
 /***************************************STUB begin*********************************************/
 namespace {
 // Application 构造函数已在测试入口 main() 中执行（qApp 即 Application 实例）。
-// event 分发会真正启动后台线程；线程启动本身保留真实行为（验证 isRunning），
-// 但打桩其监控作业入口，阻断 DesktopManager DBus 扫描与真实 /proc 轮询（离屏环境下崩溃）。
+// event 分发验证策略：恢复真实 Application::event 以验证分发路径，但以计数桩
+// 拦截 QThread::start——只断言"分发生效、线程被请求启动"，不让真实监控线程
+// 运行。真实线程的活动（NetifPacketCapture 5s 定时器、进程表刷新等）会在后续
+// 套件投递延迟事件并打在已销毁对象上（竞态段错误，见集群多轮复现）。
+static int g_threadStartCount = 0;
+static void stub_QThread_start(QThread *)
+{
+    ++g_threadStartCount;
+}
+
+// 监控作业入口打桩兜底：即使线程意外启动，也不进入真实作业（离屏环境下崩溃）。
 static void stub_SystemMonitor_startMonitorJob(SystemMonitor *)
 {
 }
@@ -43,22 +53,6 @@ static void stub_NetifMonitor_handleNetData(NetifMonitor *)
 }
 }  // namespace
 /***************************************STUB end***********************************************/
-
-namespace {
-// 有界自旋等待：线程从 start() 到真正进入 Running 存在竞态窗口
-// （QThreadPrivate 在新线程内才置 running 标志），满载全量运行时窗口更大，
-// 以固定 msleep 断言 isRunning 会偶发失败。
-static bool waitThreadRunning(QThread *thread, int timeoutMs)
-{
-    const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(timeoutMs);
-    while (std::chrono::steady_clock::now() < deadline) {
-        if (thread->isRunning())
-            return true;
-        QThread::msleep(10);
-    }
-    return thread->isRunning();
-}
-}  // namespace
 
 // 分支清单（源自 application.cpp / application.h）:
 // 1. ctor: 注册三个元类型 + ThreadManager::instance()->attach(SystemMonitorThread/NetifMonitorThread)
@@ -86,6 +80,13 @@ public:
     virtual void SetUp() override
     {
         // Arrange: 测试入口 main() 已创建唯一 Application 实例（qApp），经 dynamic_cast 取出
+        // 其余套件用进程级守卫吞掉了监控启动事件（见 app_event_guard.h）；本套件要验证
+        // 真实事件分发，临时还原真实 Application::event；同时以计数桩拦截 QThread::start，
+        // 只断言"分发生效、线程被请求启动"，不让真实线程运行（真实线程的定时器与延迟
+        // 事件会穿透到后续套件，打在已销毁对象上引发竞态段错误）。TearDown 再重新打守卫。
+        app_event_guard::restoreReal();
+        g_threadStartCount = 0;
+        m_startStub.set((void (QThread::*)(QThread::Priority))ADDR(QThread, start), stub_QThread_start);
         m_stub.set(ADDR(SystemMonitor, startMonitorJob), stub_SystemMonitor_startMonitorJob);
         m_stub.set(ADDR(NetifMonitor, handleNetData), stub_NetifMonitor_handleNetData);
         m_app = dynamic_cast<Application *>(QCoreApplication::instance());
@@ -95,21 +96,15 @@ public:
 
     virtual void TearDown() override
     {
-        // 事件测试中启动的线程恢复停止态，避免影响后续用例与进程退出
-        auto *sysThread = ThreadManager::instance()->thread<SystemMonitorThread>(BaseThread::kSystemMonitorThread);
-        if (sysThread && sysThread->isRunning()) {
-            sysThread->quit();
-            sysThread->wait(1000);
-        }
-        auto *netThread = ThreadManager::instance()->thread<NetifMonitorThread>(BaseThread::kNetifMonitorThread);
-        // NetifMonitorThread::run 为一次性执行（handleNetData 后自然结束），仅需等待
-        if (netThread && netThread->isRunning())
-            netThread->wait(1000);
+        // QThread::start 已被拦截，真实线程从未运行，无需 quit/wait；
+        // 重新打上进程级守卫，避免迟到的启动事件在后续套件启动真实线程
+        app_event_guard::installSwallow();
     }
 
 protected:
     Application *m_app = nullptr;
     Stub m_stub;
+    Stub m_startStub; // QThread::start 计数桩载体（夹具级，随用例还原）
 };
 
 // ───────────────────────── ctor（经入口 main 已执行）─────────────────────────
@@ -199,15 +194,13 @@ TEST_F(ApplicationTest, Event_MonitorStartEventType_StartsSystemMonitorThread)
     // Arrange: 构造 kMonitorStartEventType 自定义事件
     MonitorStartEvent event;
 
-    // Act: 同步分发到 Application::event（线程启动，监控作业已打桩为空）
+    // Act: 同步分发到 Application::event（QThread::start 已计数拦截）
     QCoreApplication::sendEvent(m_app, &event);
 
-    // Assert: 系统监视线程已被启动（有界等待进入 Running，容忍调度竞态）
+    // Assert: 分发生效——SystemMonitorThread 被请求启动（同步直调，计数确定）
     auto *sysThread = ThreadManager::instance()->thread<SystemMonitorThread>(BaseThread::kSystemMonitorThread);
     EXPECT_NE(sysThread, nullptr);
-    const bool running = waitThreadRunning(sysThread, 3000);
-    EXPECT_TRUE(running);
-    EXPECT_TRUE(sysThread->isRunning());
+    EXPECT_EQ(g_threadStartCount, 1);
 }
 
 TEST_F(ApplicationTest, Event_NetifStartEventType_StartsNetifMonitorThread)
@@ -215,23 +208,13 @@ TEST_F(ApplicationTest, Event_NetifStartEventType_StartsNetifMonitorThread)
     // Arrange: 构造 kNetifStartEventType 自定义事件
     NetifStartEvent event;
 
-    // Act: 同步分发到 Application::event（run 为一次性执行，作业已打桩为空）
+    // Act: 同步分发到 Application::event（QThread::start 已计数拦截）
     QCoreApplication::sendEvent(m_app, &event);
 
-    // Assert: 网卡监视线程已被启动（有界等待进入 Running；run 为一次性执行，
-    // 已打桩为空的任务可能令线程极快结束，isFinished 同样算启动成功）
+    // Assert: 分发生效——NetifMonitorThread 被请求启动，且注册关系未被扰动
     auto *netThread = ThreadManager::instance()->thread<NetifMonitorThread>(BaseThread::kNetifMonitorThread);
     EXPECT_NE(netThread, nullptr);
-    const auto started = [&] {
-        const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(3000);
-        while (std::chrono::steady_clock::now() < deadline) {
-            if (netThread->isRunning() || netThread->isFinished())
-                return true;
-            QThread::msleep(10);
-        }
-        return netThread->isRunning() || netThread->isFinished();
-    }();
-    EXPECT_TRUE(started);
+    EXPECT_EQ(g_threadStartCount, 1);
     EXPECT_EQ(netThread, ThreadManager::instance()->thread<NetifMonitorThread>(BaseThread::kNetifMonitorThread));
 }
 
@@ -245,12 +228,10 @@ TEST_F(ApplicationTest, Event_UnknownCustomType_DoesNotDisturbSubsequentDispatch
     MonitorStartEvent startEvent;
     QCoreApplication::sendEvent(m_app, &startEvent);
 
-    // Assert: 未知事件未干扰事件管线，后续启动事件仍正常生效（有界等待）
+    // Assert: 未知事件未干扰事件管线，后续启动事件仍正常生效（计数确定）
     auto *sysThread = ThreadManager::instance()->thread<SystemMonitorThread>(BaseThread::kSystemMonitorThread);
     EXPECT_NE(sysThread, nullptr);
-    const bool running = waitThreadRunning(sysThread, 3000);
-    EXPECT_TRUE(running);
-    EXPECT_TRUE(sysThread->isRunning());
+    EXPECT_EQ(g_threadStartCount, 1);
 }
 
 // ───────────────────────── setMainWindow/mainWindow ─────────────────────────

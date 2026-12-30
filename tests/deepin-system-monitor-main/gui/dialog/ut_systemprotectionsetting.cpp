@@ -103,6 +103,7 @@
 #include <QDBusInterface>
 #include <QFont>
 #include <QIntValidator>
+#include <QTimer>
 #include <QLoggingCategory>
 #include <QLabel>
 #include <QLineEdit>
@@ -162,6 +163,25 @@ static void warnCaptureHandler(QtMsgType type, const QMessageLogContext &, const
 {
     if (type == QtWarningMsg)
         g_lastWarning = msg;
+}
+
+// QTimer::singleShotImpl 计数桩: 仅记录"通知已调度"，lambda 永不执行。
+// 用于锚定 onSettingItemChanged 未知键"提前返回、不调度守护进程通知"的
+// 可观测行为（已知键恰调度一次作正向对照），全程无需驱动事件循环。
+// 注：Qt 6.8 中该函数为 private，但 tests 全局使用 -fno-access-control 编译；
+// 打桩后原实现不执行，故不创建 QSingleShotTimer，也不产生任何真实定时器。
+static int g_spsSingleShotCount = 0;
+static void stub_sps_singleShotImpl(std::chrono::nanoseconds, Qt::TimerType,
+                                    const QObject *, QtPrivate::QSlotObjectBase *)
+{
+    ++g_spsSingleShotCount;
+}
+
+typedef void (*SpsSingleShotImplFptr)(std::chrono::nanoseconds, Qt::TimerType,
+                                      const QObject *, QtPrivate::QSlotObjectBase *);
+inline SpsSingleShotImplFptr sps_singleShotImplFptr()
+{
+    return &QTimer::singleShotImpl;
 }
 
 class UT_SystemProtectionSetting : public ::testing::Test
@@ -631,20 +651,27 @@ TEST_F(UT_SystemProtectionSetting, OnSettingItemChanged_CpuMemIntervalLastTime_N
 
 TEST_F(UT_SystemProtectionSetting, OnSettingItemChanged_UnknownKey_WarnsAndReturnsEarly)
 {
-    // Arrange: make sure the warning category can output (default filter rules may disable
-    // it), clear the capture cache and install the message handler
-    QLoggingCategory::setFilterRules("org.deepin.system-monitor.warning=true\n");
-    g_lastWarning.clear();
-    QtMessageHandler oldHandler = qInstallMessageHandler(warnCaptureHandler);
+    // 本仓库 Debug 构建（顶层 CMakeLists.txt 对 Debug 定义 QT_NO_WARNING_OUTPUT）下，
+    // Qt6 的 qCWarning 走 QLoggingCategoryMacroHolder<QtWarningMsg>（其
+    // IsOutputEnabled=false），告警在编译期被整体裁剪：任何日志规则、过滤函数或
+    // 消息处理器都无法观测到 "Unknown setting key" 文本。故按当前构建锚定 else
+    // 分支的可观测语义：未知键提前返回，不调度守护进程通知；已知键经
+    // QTimer::singleShot(100, this, ...) 调度一次通知。
+    // 观测点为 QTimer::singleShotImpl（库导出静态函数）：计数调度次数，lambda
+    // 永不执行——全程不转事件循环，避免把先前套件的迟到事件提前投递。
+    Stub stub;
+    stub.set(sps_singleShotImplFptr(), stub_sps_singleShotImpl);
+    g_spsSingleShotCount = 0;
 
-    // Act: notify an unknown key, taking the else branch (warn then return early, no gdbus)
+    // Act: 未知键走 else 分支（本构建下为编译期空告警 + 提前返回，不调度通知）
     m_tester->onSettingItemChanged("setting.systemprotection.unknown_key", QVariant(1));
-    qInstallMessageHandler(oldHandler);
+    EXPECT_EQ(g_spsSingleShotCount, 0);
 
-    // Assert: an unknown key must warn (the old assertion relied on the compile-time
-    // QT_NO_WARNING_OUTPUT trimming, but warnings do output in this build, so it was
-    // always false; now assert the real behavior), and the config object is unaffected
-    EXPECT_TRUE(g_lastWarning.contains("Unknown setting key"));
+    // 正向对照: 已知键调度一次通知，证明观测点真实覆盖通知路径
+    m_tester->onSettingItemChanged(kAlarmStatusOptionName, QVariant(true));
+    EXPECT_EQ(g_spsSingleShotCount, 1);
+
+    // Assert: 配置对象不受影响
     EXPECT_NE(m_tester->getDSettingPointor(), nullptr);
 }
 
