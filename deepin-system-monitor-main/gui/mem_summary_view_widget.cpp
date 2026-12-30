@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -6,9 +6,13 @@
 #include "mem_summary_view_widget.h"
 #include "system/device_db.h"
 #include "system/mem.h"
+#include "system/hwmon_reader.h"
 #include "common/common.h"
 #include "base/base_detail_item_delegate.h"
 #include "ddlog.h"
+
+#include <cmath>
+#include <limits>
 
 #include <QHeaderView>
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
@@ -35,12 +39,22 @@ public:
     explicit DeailTableModel(QObject *parent = nullptr);
     virtual ~DeailTableModel();
 
+    // Memory temperature; NaN when unavailable or no sensor
+    static double memTemperature()
+    {
+        auto *db = DeviceDB::instance();
+        if (db && db->hwmonReader())
+            return db->hwmonReader()->readMemTemperature();
+        return std::numeric_limits<double>::quiet_NaN();
+    }
+
 private:
     MemInfo *m_memInfo;
 
 protected:
     int rowCount(const QModelIndex &) const
     {
+        // Rows 0-6: two fields per row, the last row is Slab | Temperature
         return 7;
     }
 
@@ -106,6 +120,8 @@ protected:
             case 6:
                 if (column == 0)
                     return QApplication::translate("DeailTableModel", "Slab");
+                else if (column == 1)
+                    return QApplication::translate("DeailTableModel", "Temperature");
                 break;
             default:
                 break;
@@ -152,6 +168,12 @@ protected:
             case 6:
                 if (column == 0)
                     return formatUnit_memory_disk(m_memInfo->slab() << 10, B, 1);
+                else if (column == 1) {
+                    // Show "--" like the other fields when memory temperature is unavailable
+                    double temp = memTemperature();
+                    return std::isnan(temp) ? QStringLiteral("--")
+                                            : QString::number(temp, 'f', 1) + " °C";
+                }
                 break;
             default:
                 break;

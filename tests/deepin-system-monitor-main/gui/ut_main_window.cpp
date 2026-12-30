@@ -193,6 +193,12 @@ void stub_singleShot(int msec, const QObject *receiver, const char *member)
     ++s_stubSingleShotCount;
     s_stubSingleShotMsec = msec;
 }
+// Stub QDBusConnection::asyncCall: onKillProcess's killWindow would really kill the focused window
+static QDBusPendingCall stub_dbusAsyncCall(QDBusConnection *, const QDBusMessage &, int)
+{
+    return QDBusPendingCall::fromCompletedCall(QDBusMessage());
+}
+
 static bool stub_keyevent_matches(QKeyEvent *kev, QKeySequence::StandardKey key)
 {
     Q_UNUSED(kev);
@@ -468,9 +474,12 @@ TEST_F(UT_MainWindow, OnKillProcess_KWinRegistered_HidesWindowForPick)
     s_stubServiceRegisteredResult = true;
     typedef QDBusReply<bool> (*fptr_reg)(QDBusConnectionInterface *, const QString &);
     typedef void (*fptr_ss)(int, const QObject *, const char *);
+    typedef QDBusPendingCall (*fptr_async)(QDBusConnection *, const QDBusMessage &, int);
     Stub stub;
     stub.set((fptr_reg)&QDBusConnectionInterface::isServiceRegistered, stub_isServiceRegistered);
     stub.set((fptr_ss)&QTimer::singleShot, stub_singleShot);
+    // Intercept the killWindow sent after 300 ms so the focused window is not killed
+    stub.set((fptr_async)&QDBusConnection::asyncCall, stub_dbusAsyncCall);
     m_tester->show();
     QApplication::processEvents();
 
@@ -523,6 +532,9 @@ TEST_F(UT_MainWindow, EventFilter_FindKey_FocusesToolbarInput)
 TEST_F(UT_MainWindow, EventFilter_KillShortcut_EmitsKillProcessPerformed)
 {
     // Arrange（B19 分支）
+    // Disconnect killProcessPerformed -> onKillProcess: otherwise KWin would really receive killWindow,
+    // killing the focused window (the terminal running the tests)
+    QObject::disconnect(m_tester, &MainWindow::killProcessPerformed, m_tester, nullptr);
     QSignalSpy spy(m_tester, &MainWindow::killProcessPerformed);
     QObject watched;
     QKeyEvent event(QEvent::KeyPress, Qt::Key_K, Qt::ControlModifier | Qt::AltModifier);
@@ -674,4 +686,20 @@ TEST_F(UT_MainWindow, RaiseWindow_NoCrash_WindowFlag)
     // Assert：仍是独立窗口且未崩溃
     EXPECT_TRUE(m_tester->isWindow());
     EXPECT_NE(m_tester->m_toolbar, nullptr);
+}
+
+TEST_F(UT_MainWindow, CloseEvent_PersistsWindowPositionXY)
+{
+    // Rework v3: verify that window x/y position is persisted on close
+    // (previously only width/height were saved)
+    int expectX = m_tester->x();
+    int expectY = m_tester->y();
+
+    // Act: simulate close event
+    QCloseEvent closeEvent;
+    m_tester->closeEvent(&closeEvent);
+
+    // Assert: x/y saved to settings
+    EXPECT_EQ(m_tester->m_settings->getOption(kSettingKeyWindowX).toInt(), expectX);
+    EXPECT_EQ(m_tester->m_settings->getOption(kSettingKeyWindowY).toInt(), expectY);
 }

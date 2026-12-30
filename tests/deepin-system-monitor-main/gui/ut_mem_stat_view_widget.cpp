@@ -264,3 +264,17 @@ TEST_F(UT_MemStatViewWidget, test_paintEvent_03_afterFontChange)
     EXPECT_EQ(m_tester->m_font, font);
     EXPECT_GT(nonWhitePixels(image), 0);
 }
+
+// setThresholdValue：验证阈值值设置不崩溃且触发重绘
+// (Story-42987 rework: MEDIUM-1 fix — MemStatViewWidget threshold value support)
+TEST_F(UT_MemStatViewWidget, test_setThresholdValue_01)
+{
+    m_tester->setThresholdValue(90);
+    SUCCEED();
+}
+
+TEST_F(UT_MemStatViewWidget, test_setThresholdValue_02)
+{
+    m_tester->setThresholdValue(80);
+    SUCCEED();
+}

@@ -5,19 +5,19 @@
     <name>App.About</name>
     <message>
         <location filename="../main.cpp" line="165"/>
-        <location filename="../main.cpp" line="165"/>
+        <location filename="../main.cpp" line="169"/>
         <source>System Monitor</source>
         <translation>མ་ལག་ལྟ་སྲུང་ཆས།</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="157"/>
+        <location filename="../main.cpp" line="155"/>
         <source>System Monitor is a tool to monitor realtime system load, view and control processes and services running on your system.</source>
         <translation>མ་ལག་ལྟ་སྲུང་ཆས་ནི་མཁྲེགས་ཆས་ཐེག་ཁུར་དང་བྱ་རིམ་བཀོལ་སྤྱོད། མ་ལག་ཞབས་ཞུ་བཅས་ལ་དཔྱད་འཇལ་ལྟ་ཞིབ་དང་བཀོལ་སྤྱོད་དོ་དམ་བྱེད་པའི་མ་ལག་ཡོ་བྱད་ཅིག་རེད།</translation>
     </message>
 </context>
 <context>
     <name>BaseDetailViewWidget</name>
-<message>
+    <message>
         <location filename="../gui/base/base_detail_view_widget.cpp" line="35"/>
         <location filename="../gui/base/base_detail_view_widget.cpp" line="47"/>
         <source>Overall utilization</source>
@@ -33,12 +33,12 @@
 <context>
     <name>BlockDevItemWidget</name>
     <message>
-        <location filename="../gui/block_dev_item_widget.cpp" line="154"/>
+        <location filename="../gui/block_dev_item_widget.cpp" line="165"/>
         <source>Read</source>
         <translation>ཀློག་པ།</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_item_widget.cpp" line="158"/>
+        <location filename="../gui/block_dev_item_widget.cpp" line="169"/>
         <source>Write</source>
         <translation>འབྲི་བ།</translation>
     </message>
@@ -46,8 +46,8 @@
 <context>
     <name>CPUDetailGrapTableItem</name>
     <message>
-        <location filename="../gui/cpu_detail_widget.cpp" line="168"/>
-        <location filename="../gui/cpu_detail_widget.cpp" line="285"/>
+        <location filename="../gui/cpu_detail_widget.cpp" line="187"/>
+        <location filename="../gui/cpu_detail_widget.cpp" line="314"/>
         <source>60 seconds</source>
         <translation>སྐར་ཆ་60</translation>
     </message>
@@ -55,7 +55,7 @@
 <context>
     <name>CPUInfoModel</name>
     <message>
-        <location filename="../model/cpu_info_model.cpp" line="49"/>
+        <location filename="../model/cpu_info_model.cpp" line="60"/>
         <source>%1 days %2 hours %3 minutes</source>
         <translation>ཉིན་%1དང་ཆུ་ཚོད་%2སྐར་མ་%3</translation>
     </message>
@@ -63,124 +63,297 @@
 <context>
     <name>CPUSummaryTableModel</name>
     <message>
-        <location filename="../gui/cpu_summary_view_widget.h" line="91"/>
+        <location filename="../gui/cpu_summary_view_widget.h" line="92"/>
         <source>Utilization</source>
         <translation>བེད་སྤྱད་ཚད།</translation>
     </message>
     <message>
-        <location filename="../gui/cpu_summary_view_widget.h" line="93"/>
+        <location filename="../gui/cpu_summary_view_widget.h" line="94"/>
         <source>Frequency</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../gui/cpu_summary_view_widget.h" line="98"/>
+        <location filename="../gui/cpu_summary_view_widget.h" line="99"/>
         <source>Max frequency</source>
         <translation>Frequency</translation>
     </message>
     <message>
-        <location filename="../gui/cpu_summary_view_widget.h" line="100"/>
+        <location filename="../gui/cpu_summary_view_widget.h" line="101"/>
         <source>Average frequency</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../gui/cpu_summary_view_widget.h" line="104"/>
+        <location filename="../gui/cpu_summary_view_widget.h" line="105"/>
         <source>Up time</source>
         <translation>འཁོར་སྐྱོད་དུས་ཡུན།</translation>
     </message>
     <message>
-        <location filename="../gui/cpu_summary_view_widget.h" line="106"/>
+        <location filename="../gui/cpu_summary_view_widget.h" line="107"/>
         <source>Sockets</source>
         <translation>འཇུག་ཤུར།</translation>
     </message>
     <message>
-        <location filename="../gui/cpu_summary_view_widget.h" line="110"/>
+        <location filename="../gui/cpu_summary_view_widget.h" line="111"/>
         <source>Logical processors</source>
         <translation>གཏན་ཚིགས་ཐག་གཅོད་ཆས།</translation>
     </message>
     <message>
-        <location filename="../gui/cpu_summary_view_widget.h" line="112"/>
+        <location filename="../gui/cpu_summary_view_widget.h" line="113"/>
         <source>Virtualization</source>
         <translation>རྟོག་བཟོ་ཅན།</translation>
     </message>
     <message>
-        <location filename="../gui/cpu_summary_view_widget.h" line="116"/>
+        <location filename="../gui/cpu_summary_view_widget.h" line="117"/>
         <source>L1i cache</source>
         <translation>L1གསོག་ཉར།</translation>
     </message>
     <message>
-        <location filename="../gui/cpu_summary_view_widget.h" line="118"/>
+        <location filename="../gui/cpu_summary_view_widget.h" line="119"/>
         <source>L1d cache</source>
         <translation>L1གསོག་ཉར།</translation>
     </message>
     <message>
-        <location filename="../gui/cpu_summary_view_widget.h" line="122"/>
+        <location filename="../gui/cpu_summary_view_widget.h" line="123"/>
         <source>L2 cache</source>
         <translation>L2 གསོག་ཉར།</translation>
     </message>
     <message>
-        <location filename="../gui/cpu_summary_view_widget.h" line="124"/>
+        <location filename="../gui/cpu_summary_view_widget.h" line="125"/>
         <source>L3 cache</source>
         <translation>L3གསོག་ཉར།</translation>
     </message>
     <message>
-        <location filename="../gui/cpu_summary_view_widget.h" line="128"/>
+        <location filename="../gui/cpu_summary_view_widget.h" line="129"/>
         <source>Load average</source>
         <translation>སྣོན་འཇུག་དོ་མཉམ།</translation>
     </message>
     <message>
-        <location filename="../gui/cpu_summary_view_widget.h" line="130"/>
+        <location filename="../gui/cpu_summary_view_widget.h" line="131"/>
         <source>File descriptors</source>
         <translation>ཡིག་ཆ་ཞིབ་འབྲིའི་རྟགས།</translation>
     </message>
     <message>
-        <location filename="../gui/cpu_summary_view_widget.h" line="134"/>
+        <location filename="../gui/cpu_summary_view_widget.h" line="135"/>
         <source>Processes</source>
         <translation>བྱ་རིམ་བརྒྱུད་རིམ།</translation>
     </message>
     <message>
-        <location filename="../gui/cpu_summary_view_widget.h" line="136"/>
+        <location filename="../gui/cpu_summary_view_widget.h" line="137"/>
         <source>Threads</source>
         <translation>སྐུད་རིམ་གྲངས་ཀ</translation>
     </message>
     <message>
-        <location filename="../gui/cpu_summary_view_widget.h" line="140"/>
+        <location filename="../gui/cpu_summary_view_widget.h" line="141"/>
         <source>Host name</source>
         <translation>རྩིས་འཁོར་ཨ་མའི་མིང་།</translation>
     </message>
     <message>
-        <location filename="../gui/cpu_summary_view_widget.h" line="142"/>
+        <location filename="../gui/cpu_summary_view_widget.h" line="143"/>
         <source>OS type</source>
         <translation>རིགས་གྲས།</translation>
     </message>
     <message>
-        <location filename="../gui/cpu_summary_view_widget.h" line="146"/>
+        <location filename="../gui/cpu_summary_view_widget.h" line="147"/>
         <source>Version</source>
         <translation>པར་གཞི།</translation>
+    </message>
+    <message>
+        <location filename="../gui/cpu_summary_view_widget.h" line="149"/>
+        <source>Temperature</source>
+        <translation>CPU དྲོད་ཚད།</translation>
     </message>
 </context>
 <context>
     <name>Cancel</name>
     <message>
-        <location filename="../gui/accounts_widget.cpp" line="310"/>
+        <location filename="../gui/accounts_widget.cpp" line="314"/>
         <source>Cancel</source>
-        <translation type="unfinished">འདོར་བ།</translation>
+        <translation>འདོར་བ།</translation>
     </message>
 </context>
 <context>
     <name>ChartViewWidget</name>
     <message>
-        <location filename="../gui/chart_view_widget.cpp" line="321"/>
+        <location filename="../gui/chart_view_widget.cpp" line="377"/>
         <source>60 seconds</source>
         <translation>སྐར་ཆ་60</translation>
+    </message>
+    <message>
+        <location filename="../gui/chart_view_widget.cpp" line="908"/>
+        <location filename="../gui/chart_view_widget.cpp" line="916"/>
+        <source>Not ready</source>
+        <translation >གྲ་སྒྲིག་མེད།</translation>
+    </message>
+    <message>
+        <location filename="../gui/chart_view_widget.cpp" line="932"/>
+        <source>Snapshot</source>
+        <translation >དུས་མཚུངས་པར་རིས།</translation>
+    </message>
+    <message>
+        <location filename="../compact_gpu_monitor.cpp" line="144"/>
+        <location filename="../compact_npu_monitor.cpp" line="136"/>
+        <source>Driver not installed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../gui/gpu_detail_widget.cpp" line="34"/>
+        <source>GPU</source>
+        <translation>GPU</translation>
+    </message>
+    <message>
+        <location filename="../gui/npu_detail_widget.cpp" line="34"/>
+        <source>NPU</source>
+        <translation>NPU</translation>
     </message>
 </context>
 <context>
     <name>Common.Search</name>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="493"/>
-        <location filename="../gui/system_service_table_view.cpp" line="476"/>
+        <location filename="../gui/process_table_view.cpp" line="523"/>
+        <location filename="../gui/system_service_table_view.cpp" line="477"/>
         <source>No search results</source>
         <translation>འཚོལ་ཞིབ་བྱས་འབྲས་མེད།</translation>
+    </message>
+</context>
+<context>
+    <name>Compact.Monitor</name>
+    <message>
+        <location filename="../compact_comprehensive_monitor.cpp" line="116"/>
+        <source>Comprehensive Monitor (All Indicators)</source>
+        <translation >ཕྱོགས་བསྡུས་ལྟ་ཞིབ།（དམིགས་ཚད་ཡོངས）</translation>
+    </message>
+    <message>
+        <location filename="../compact_comprehensive_monitor.cpp" line="123"/>
+        <source>60s</source>
+        <translation >སྐར་ཆ་60</translation>
+    </message>
+    <message>
+        <location filename="../compact_comprehensive_monitor.cpp" line="133"/>
+        <source>Unified timeline · Overlay</source>
+        <translation>གཅིག་གྱུར་དུས་ཚོད་རྐྱེན་ · སྣོན་འགོད་འགྲེམས་སྟོན།</translation>
+    </message>
+</context>
+<context>
+    <name>ComprehensiveDetailView</name>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="132"/>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="744"/>
+        <source>Comprehensive Monitor</source>
+        <translation >ཕྱོགས་བསྡུས་ལྟ་ཞིབ།</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="137"/>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="150"/>
+        <source>Pause</source>
+        <translation >མཚམས་འཇོག</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="141"/>
+        <source>Export</source>
+        <translation >ཕྱིར་འདྲེན།</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="146"/>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="652"/>
+        <source>Export CSV</source>
+        <translation >CSV ཕྱིར་འདྲེན།</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="147"/>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="728"/>
+        <source>Export PNG</source>
+        <translation >PNG ཕྱིར་འདྲེན།</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="150"/>
+        <source>Resume</source>
+        <translation >མུ་མཐུད།</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="173"/>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="754"/>
+        <source>Window: %1s · Sample: %2s</source>
+        <translation type="unfinished">མིག་སྔའི་སྒེའུ་ཁུང་：%1སྐར་ཆ་ · མ་དཔེ་：%2སྐར་ཆ་</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="182"/>
+        <source>Resource utilization overlay (0~100%)</source>
+        <translation >ཐོན་ཁུངས་བེད་སྤྱོད་ཚད་སླེབས་ནས་མངོན་པ།（0~100%）</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="211"/>
+        <source>Please select at least one indicator</source>
+        <translation >ཉུང་མཐར་དམིགས་ཚད་གཅིག་གདམ་རོགས།</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="242"/>
+        <source>CPU</source>
+        <translation >CPU</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="245"/>
+        <source>Memory</source>
+        <translation >ནང་གསོག</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="253"/>
+        <source>GPU %1</source>
+        <translation >GPU %1</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="262"/>
+        <source>NPU %1</source>
+        <translation >NPU %1</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="266"/>
+        <source>Network</source>
+        <translation >དྲ་བ།</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="269"/>
+        <source>Disk</source>
+        <translation >སྡུད་སྡེར།</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="506"/>
+        <source>VRAM %1 / %2 GB</source>
+        <translation >མཐོང་སྣང་ནང་གསོག %1 / %2 GB</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="532"/>
+        <source>Memory %1 / %2 GB</source>
+        <translation >ནང་གསོག %1 / %2 GB</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="602"/>
+        <source>Current / Peak</source>
+        <translation >ད་ལྟའི / མཐོ་ཤོས།</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="628"/>
+        <source>Monitor window / Sample</source>
+        <translation >ལྟ་ཞིབ་སྒེའུ་ཁུང་ / མ་དཔེ།</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="631"/>
+        <source> (adjustable in settings)</source>
+        <translation >（སྒྲིག་འགོད་ཁྲོད་སྒྲིག་སླར་ཆོག）</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="637"/>
+        <source>Auto-saved indicator selection and view</source>
+        <translation >རང་འགུལ་གྱིས་དམིགས་ཚད་གདམ་ཀ་དང་ལྟ་རིས་ཉར་ཚགས་བྱས་ཟིན།</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="638"/>
+        <source>Not enabled</source>
+        <translation >མ་ཕྱེ།</translation>
+    </message>
+    <message>
+        <location filename="../gui/comprehensive_detail_view.cpp" line="697"/>
+        <source>Not ready</source>
+        <translation >གྲ་སྒྲིག་མེད།</translation>
     </message>
 </context>
 <context>
@@ -419,168 +592,267 @@
     <message>
         <location filename="../dbus/dbusalarmnotify.cpp" line="71"/>
         <source>View</source>
-        <translation type="unfinished">མཐོང་རིས།</translation>
+        <translation>མཐོང་རིས།</translation>
     </message>
 </context>
 <context>
     <name>DeailTableModel</name>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="67"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="86"/>
         <source>Used</source>
         <translation>སྤྱད་ཟིན།</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="69"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="88"/>
         <source>Available</source>
         <translation>སྤྱོད་རུང་བ།</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="73"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="92"/>
         <source>Shared</source>
         <translation>མཉམ་སྤྱོད་ནང་གསོག</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="75"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="94"/>
         <source>Cached</source>
         <translation>མྱུར་མགྱོགས་གསོག་ཉར།</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="79"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="98"/>
         <source>Buffers</source>
         <translation>གཞི་གྲངས་གསོག་ཉར།</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="81"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="100"/>
         <source>Cached swap</source>
         <translation>བརྗེ་གསོག་ཁུལ།</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="85"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="104"/>
         <source>Active</source>
         <translation>བྱེད་སྒོ།</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="87"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="106"/>
         <source>Inactive</source>
         <translation>གནས་སྐབས་བེད་སྤྱོད་མེད་པའི་བར་ཁུལ་ཡིག་ཆ།</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="91"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="110"/>
         <source>Dirty</source>
         <translation>བཙོག་ཤོག</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="93"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="112"/>
         <source>Mapped</source>
         <translation>རྟེན་འཕྲོ་ཆེ་ཆུང་།</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="97"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="116"/>
         <source>Total swap</source>
         <translation>བརྗེ་སའི་བར་སྟོང་ཆེ་ཆུང་།</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="99"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="118"/>
         <source>Free swap</source>
         <translation>སྤྱོད་རུང་བའི་བརྗེ་སྟོང་།</translation>
     </message>
     <message>
-        <location filename="../gui/mem_summary_view_widget.cpp" line="103"/>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="122"/>
         <source>Slab</source>
         <translation>གཞི་གྲངས་གྲུབ་ཚུལ་གསོག་ཉར།</translation>
+    </message>
+    <message>
+        <location filename="../gui/mem_summary_view_widget.cpp" line="124"/>
+        <source>Temperature</source>
+        <translation>དྲོད་ཚད།</translation>
     </message>
 </context>
 <context>
     <name>DeailTableModelBlock</name>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="70"/>
-        <source>Model</source>
-        <translation>བཟོ་རྟགས།</translation>
-    </message>
-    <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="72"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="89"/>
         <source>Read speed</source>
         <translation>ཀློག་པའི་མྱུར་ཚད།</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="76"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="91"/>
         <source>Write speed</source>
         <translation>འབྲི་བའི་མྱུར་ཚད།</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="78"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="95"/>
         <source>Capacity</source>
         <translation>ཤོང་ཚད།</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="82"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="97"/>
         <source>Sectors read</source>
         <translation>གཡབ་ཁུལ་ཀློག་གྲངས།</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="84"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="101"/>
         <source>Reads/s</source>
         <translation>སྐར་ཆ་རེར་ཀློག་པའི་སྤྱོད་ཐེངས།</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="88"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="103"/>
         <source>Sectors read/s</source>
         <translation>སྐར་ཆ་རེའི་གཡབ་ཁུལ་ཀློག་ཐེངས།</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="90"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="107"/>
         <source>Reads merged/s</source>
         <translation>སྐར་ཆ་རེར་ཟླ་སྒྲིལ་ནས་ཀློག་པའི་སྤྱོད་ཐེངས།</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="94"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="109"/>
         <source>Sectors written</source>
         <translation>གཡབ་ཁུལ་འབྲི་ཐེངས།</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="96"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="113"/>
         <source>Writes completed </source>
         <translation>བྲིས་ཚར་བའི་ཐེངས་གྲངས།</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="100"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="115"/>
         <source>Writes merged</source>
         <translation>ཟླ་སྒྲིལ་ནས་བྲིས་ཚར་བའི་ཐེངས་གྲངས།</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="102"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="119"/>
         <source>Writes/s</source>
         <translation>སྐར་ཆ་རེར་འབྲི་ཐེངས།</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="106"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="121"/>
         <source>Sectors written/s</source>
         <translation>སྐར་ཆ་རེའི་གཡབ་ཁུལ་འབྲི་ཐེངས།</translation>
     </message>
     <message>
-        <location filename="../gui/block_dev_summary_view_widget.cpp" line="108"/>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="125"/>
         <source>Writes merged/s</source>
         <translation>སྐར་ཆ་རེའི་ཟླ་སྒྲིལ་ནས་འབྲི་ཐེངས།</translation>
+    </message>
+    <message>
+        <location filename="../gui/block_dev_summary_view_widget.cpp" line="127"/>
+        <source>Temperature</source>
+        <translation>སྡུད་སྡེར་དྲོད་ཚད།</translation>
+    </message>
+</context>
+<context>
+    <name>Detail.Menu</name>
+    <message>
+        <location filename="../gui/detail_view_stacked_widget.cpp" line="250"/>
+        <source>Comprehensive Monitor</source>
+        <translation>ཕྱོགས་བསྡུས་ལྟ་ཞིབ།</translation>
     </message>
 </context>
 <context>
     <name>Error.Dialog</name>
     <message>
-        <location filename="../gui/dialog/error_dialog.cpp" line="73"/>
+        <location filename="../gui/dialog/error_dialog.cpp" line="75"/>
         <source>OK</source>
         <comment>button</comment>
         <translation>ཆོག</translation>
     </message>
 </context>
 <context>
+    <name>GpuSummaryTableModel</name>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="89"/>
+        <source>Memory usage</source>
+        <translation>ནང་གསེས་བེད་སྤྱོད་ཚད།</translation>
+    </message>
+    <message>
+        <location filename="../gpu_monitor.cpp" line="240"/>
+        <location filename="../gui/device_metric_fields.cpp" line="77"/>
+        <location filename="../gui/gpu_stat_view_widget.cpp" line="42"/>
+        <source>GPU utilization</source>
+        <translation>GPUབེད་སྤྱོད་ཚད།</translation>
+    </message>
+    <message>
+        <location filename="../compact_gpu_monitor.cpp" line="171"/>
+        <location filename="../gpu_monitor.cpp" line="241"/>
+        <source>Video memory</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="95"/>
+        <source>Used memory</source>
+        <translation>བེད་སྤྱད་ཟིན་པའི་ནང་གསེས།</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="100"/>
+        <source>Available memory</source>
+        <translation>བེད་སྤྱོད་ཆོག་པའི་ནང་གསེས།</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="106"/>
+        <source>Total memory</source>
+        <translation>ནང་གསེས་སྤྱི་འབོར།</translation>
+    </message>
+    <message>
+        <location filename="../gpu_monitor.cpp" line="307"/>
+        <location filename="../gui/device_metric_fields.cpp" line="111"/>
+        <location filename="../npu_monitor.cpp" line="307"/>
+        <source>Core frequency</source>
+        <translation>སྲོག་ཤིང་འཁྱོག་ཚད།</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="117"/>
+        <source>Memory frequency</source>
+        <translation>ནང་གསེས་འཁྱོག་ཚད།</translation>
+    </message>
+    <message>
+        <location filename="../gpu_monitor.cpp" line="304"/>
+        <location filename="../gui/device_metric_fields.cpp" line="83"/>
+        <location filename="../npu_monitor.cpp" line="304"/>
+        <source>Temperature</source>
+        <translation>GPU དྲོད་ཚད།</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="123"/>
+        <source>Power</source>
+        <translation>གློག་སྤྱོད་ཚད།</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="128"/>
+        <source>Fan speed</source>
+        <translation>རླུང་འདོན་མྱུར་ཚད།</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="135"/>
+        <source>GPU hotspot temperature</source>
+        <translation>GPU གནས་ཚུལ་དྲོད་ཚད།</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="143"/>
+        <source>Memory temperature</source>
+        <translation>དྲན་ཐོ་དྲོད་ཚད།</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="151"/>
+        <source>PCIe link</source>
+        <translation>PCIeའབྲེལ་མཐུད།</translation>
+    </message>
+    <message>
+        <location filename="../gui/gpu_stat_view_widget.cpp" line="43"/>
+        <location filename="../gui/gpu_stat_view_widget.cpp" line="126"/>
+        <source>Dedicated memory usage</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Help.Shortcut.System</name>
     <message>
-        <location filename="../common/common.cpp" line="32"/>
+        <location filename="../common/common.cpp" line="34"/>
         <source>System</source>
         <translation>མ་ལག</translation>
     </message>
     <message>
-        <location filename="../common/common.cpp" line="38"/>
+        <location filename="../common/common.cpp" line="40"/>
         <source>Display shortcuts</source>
         <translation>མྱུར་མཐེབ་འཆར་བ།</translation>
     </message>
@@ -588,50 +860,50 @@
 <context>
     <name>Kill.Process.Dialog</name>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="173"/>
+        <location filename="../gui/process_table_view.cpp" line="178"/>
         <source>Ending this process may cause data loss.
 Are you sure you want to continue?</source>
         <translation>བརྒྱུད་རིམ་མཇུག་སྒྲིལ་་བྱས་ན་གཞི་གྲངས་བོར་བའི་ཉེན་ཁ་ཡོད། 
 ཁྱེད་ཀྱིས་བདམས་པའི་བརྒྱུད་རིམ་མཇུག་སྒྲིལ་རྒྱུ་གཏན་འཁེལ་ལམ།</translation>
     </message>
     <message>
-        <location filename="../gui/process_page_widget.cpp" line="530"/>
-        <location filename="../gui/process_table_view.cpp" line="172"/>
-        <location filename="../gui/process_table_view.cpp" line="379"/>
+        <location filename="../gui/process_page_widget.cpp" line="486"/>
+        <location filename="../gui/process_table_view.cpp" line="177"/>
+        <location filename="../gui/process_table_view.cpp" line="409"/>
         <source>End process</source>
         <translation>བརྒྱུད་རིམ་མཇུག་སྒྲིལ་བ།</translation>
     </message>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="380"/>
+        <location filename="../gui/process_table_view.cpp" line="410"/>
         <source>Force ending this process may cause data loss.
 Are you sure you want to continue?</source>
         <translation>བཙན་ཐབས་ཀྱིས་བརྒྱུད་རིམ་མཇུག་སྒྲིལ་་བྱས་ན་གཞི་གྲངས་བོར་བའི་ཉེན་ཁ་ཡོད། 
 ཁྱེད་ཀྱིས་བདམས་པའི་བརྒྱུད་རིམ་མཇུག་སྒྲིལ་རྒྱུ་གཏན་འཁེལ་ལམ།</translation>
     </message>
     <message>
-        <location filename="../gui/process_page_widget.cpp" line="531"/>
+        <location filename="../gui/process_page_widget.cpp" line="487"/>
         <source>Force ending this application may cause data loss.
 Are you sure you want to continue?</source>
         <translation>བཙན་ཐབས་ཀྱིས་ཉེར་སྤྱོད་མཇུག་སྒྲིལ་་བྱས་ན་གཞི་གྲངས་བོར་བའི་ཉེན་ཁ་ཡོད། 
 ཁྱེད་ཀྱིས་བདམས་པའི་ཉེར་སྤྱོད་མཇུག་སྒྲིལ་རྒྱུ་གཏན་འཁེལ་ལམ།</translation>
     </message>
     <message>
-        <location filename="../gui/process_page_widget.cpp" line="539"/>
-        <location filename="../gui/process_table_view.cpp" line="179"/>
-        <location filename="../gui/process_table_view.cpp" line="387"/>
+        <location filename="../gui/process_page_widget.cpp" line="495"/>
+        <location filename="../gui/process_table_view.cpp" line="184"/>
+        <location filename="../gui/process_table_view.cpp" line="417"/>
         <source>Cancel</source>
         <comment>button</comment>
         <translation>འདོར་བ།</translation>
     </message>
     <message>
-        <location filename="../gui/process_page_widget.cpp" line="540"/>
-        <location filename="../gui/process_table_view.cpp" line="388"/>
+        <location filename="../gui/process_page_widget.cpp" line="496"/>
+        <location filename="../gui/process_table_view.cpp" line="418"/>
         <source>Force End</source>
         <comment>button</comment>
         <translation>བཙན་ཐབས་ཀྱིས་མཇུག་སྒྲིལ་བ།</translation>
     </message>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="180"/>
+        <location filename="../gui/process_table_view.cpp" line="185"/>
         <source>End</source>
         <comment>button</comment>
         <translation>བརྒྱུད་རིམ་མཇུག་སྒྲིལ་བ།</translation>
@@ -640,7 +912,7 @@ Are you sure you want to continue?</source>
 <context>
     <name>Logout</name>
     <message>
-        <location filename="../gui/accounts_widget.cpp" line="311"/>
+        <location filename="../gui/accounts_widget.cpp" line="315"/>
         <source>Logout</source>
         <translation>ཕྱིར་འོང་</translation>
     </message>
@@ -648,7 +920,7 @@ Are you sure you want to continue?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../gui/main_window.cpp" line="217"/>
+        <location filename="../gui/main_window.cpp" line="224"/>
         <source>Settings</source>
         <translation>སྒྲིག་འགོད།</translation>
     </message>
@@ -656,7 +928,7 @@ Are you sure you want to continue?</source>
 <context>
     <name>MemStatViewWidget</name>
     <message>
-        <location filename="../gui/mem_stat_view_widget.cpp" line="52"/>
+        <location filename="../gui/mem_stat_view_widget.cpp" line="73"/>
         <source>Size</source>
         <translation>ཤོང་ཚད་ཆེ་ཆུང་།</translation>
     </message>
@@ -664,28 +936,28 @@ Are you sure you want to continue?</source>
 <context>
     <name>NetInfoDetailItemDelegate</name>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="157"/>
         <location filename="../gui/netif_summary_view_widget.h" line="159"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="161"/>
         <source>IP address:</source>
         <translation>IPགནས་ཡུལ།</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="157"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="159"/>
         <source>Netmask:</source>
         <translation>བུ་དྲའི་ཡིབ་ཨང་།</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="157"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="159"/>
         <source>Broadcast:</source>
         <translation>རླུང་འཕྲིན།</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="159"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="161"/>
         <source>Prefixlen:</source>
         <translation>ཡིབ་ཨང་རིང་ཚད།</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="159"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="161"/>
         <source>Scope:</source>
         <translation>ཁོངས།</translation>
     </message>
@@ -693,127 +965,209 @@ Are you sure you want to continue?</source>
 <context>
     <name>NetInfoModel</name>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="293"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="295"/>
         <source>Connection type</source>
         <translation>སྦྲེལ་མཐུད་རིགས།</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="301"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="303"/>
         <source>ESSID</source>
         <translation>ཞབས་ཞུ་འཕྲུལ་ཆས་ཀྱི་ཨང་གྲངས་གཞན།</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="307"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="309"/>
         <source>Link quality</source>
         <translation>བརྡ་རྟགས་སྤུས་ཚད།</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="312"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="314"/>
         <source>Signal strength</source>
         <translation>བརྡ་རྟགས་བྱང་ཚད།</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="317"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="323"/>
         <source>Noise level</source>
         <translation>སུར་སྒྲའི་རིམ་པ།</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="323"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="330"/>
         <source>MAC</source>
         <translation>MAC</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="328"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="335"/>
         <source>Bandwidth</source>
         <translation>མྱུར་ཚད།</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="333"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="340"/>
         <source>RX packets</source>
         <translation>ལེན་ཁུག་གི་གྲངས།</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="338"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="345"/>
         <source>RX bytes</source>
         <translation>ཁྱོན་དང་ལེན་བྱས་ཚད།</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="343"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="350"/>
         <source>RX errors</source>
         <translation>ནོར་བའི་ཁུག་མ་དང་ལེན།</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="348"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="355"/>
         <source>RX dropped</source>
         <translation>གཡུག་པའི་ཁུག་མ་དང་ལེན།</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="353"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="360"/>
         <source>RX overruns</source>
         <translation>དང་ལེན།FIFO</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="358"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="365"/>
         <source>RX frame</source>
         <translation>ཁག་བགོས་ནོར་བ།</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="363"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="370"/>
         <source>TX packets</source>
         <translation>ཁུག་མ་སྐྱེལ་སྤྲོད་ཀྱི་གྲངས་ཚད།</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="368"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="375"/>
         <source>TX bytes</source>
         <translation>ཁྱོན་བསྐུར་བ།</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="373"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="380"/>
         <source>TX errors</source>
         <translation>ནོར་བའི་ཁུག་མ་བསྐུར་བ།</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="383"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="390"/>
         <source>TX overruns</source>
         <translation>བསྐུར་བ།FIFO</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="388"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="395"/>
         <source>TX carrier</source>
         <translation>རླབས་ཐེག་ཟད་གྲོན།</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="267"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="401"/>
+        <source>Temperature</source>
+        <translation>དྲོད་ཚད།</translation>
+    </message>
+    <message>
         <location filename="../gui/netif_summary_view_widget.h" line="269"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="271"/>
         <source>IPv4</source>
         <translation>IPv4</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="282"/>
         <location filename="../gui/netif_summary_view_widget.h" line="284"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="286"/>
         <source>IPv6</source>
         <translation>IPv6</translation>
     </message>
     <message>
-        <location filename="../gui/netif_summary_view_widget.h" line="378"/>
+        <location filename="../gui/netif_summary_view_widget.h" line="385"/>
         <source>TX dropped</source>
         <translation>གཡུག་པའི་ཁུག་མ་བསྐུར་བ།</translation>
     </message>
 </context>
 <context>
+    <name>NpuSummaryTableModel</name>
+    <message>
+        <location filename="../compact_npu_monitor.cpp" line="154"/>
+        <location filename="../gui/device_metric_fields.cpp" line="172"/>
+        <location filename="../gui/npu_stat_view_widget.cpp" line="43"/>
+        <location filename="../gui/npu_stat_view_widget.cpp" line="126"/>
+        <location filename="../npu_monitor.cpp" line="241"/>
+        <source>Memory usage</source>
+        <translation>ནང་གསེས་བེད་སྤྱོད་ཚད།</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="162"/>
+        <location filename="../gui/npu_stat_view_widget.cpp" line="42"/>
+        <location filename="../npu_monitor.cpp" line="240"/>
+        <source>Compute utilization</source>
+        <translation>རྩིས་རྒྱག་བེད་སྤྱོད་ཚད།</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="177"/>
+        <source>Used memory</source>
+        <translation>བེད་སྤྱད་ཟིན་པའི་ནང་གསེས།</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="182"/>
+        <source>Available memory</source>
+        <translation>བེད་སྤྱོད་ཆོག་པའི་ནང་གསེས།</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="187"/>
+        <source>Total memory</source>
+        <translation>ནང་གསེས་སྤྱི་འབོར།</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="192"/>
+        <source>Realtime frequency</source>
+        <translation>དངོས་ཚད་འཁྱོག་ཚད།</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="197"/>
+        <source>Memory bandwidth</source>
+        <translation>ནང་གསེས་འགྲོ་ལམ་ཞེང་ཚད།</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="200"/>
+        <source>Memory type</source>
+        <translation>ནང་གསེས་རིགས་དབྱིབས།</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="203"/>
+        <source>Power</source>
+        <translation>གློག་སྤྱོད་ཚད།</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="208"/>
+        <source>PCIe link</source>
+        <translation>PCIeའབྲེལ་མཐུད།</translation>
+    </message>
+    <message>
+        <location filename="../gui/device_metric_fields.cpp" line="167"/>
+        <source>Temperature</source>
+        <translation>NPU དྲོད་ཚད།</translation>
+    </message>
+</context>
+<context>
+    <name>PerformanceMonitorPage</name>
+    <message>
+        <location filename="../gui/performance_monitor_page.cpp" line="248"/>
+        <source>Export CSV</source>
+        <translation >CSV ཕྱིར་འདྲེན།</translation>
+    </message>
+    <message>
+        <location filename="../gui/performance_monitor_page.cpp" line="274"/>
+        <source>Export PNG</source>
+        <translation >PNG ཕྱིར་འདྲེན།</translation>
+    </message>
+</context>
+<context>
     <name>Process.Attributes.Dialog</name>
     <message>
-        <location filename="../gui/process_attribute_dialog.cpp" line="143"/>
+        <location filename="../gui/process_attribute_dialog.cpp" line="144"/>
         <source>Command line</source>
         <translation>བཀའི་ཕྲེང་།</translation>
     </message>
     <message>
-        <location filename="../gui/process_attribute_dialog.cpp" line="148"/>
+        <location filename="../gui/process_attribute_dialog.cpp" line="149"/>
         <source>Start time</source>
         <translation>འགོ་སློང་དུས་ཚོད།</translation>
     </message>
     <message>
-        <location filename="../gui/process_attribute_dialog.cpp" line="138"/>
+        <location filename="../gui/process_attribute_dialog.cpp" line="139"/>
         <source>Name</source>
         <translation>མིང་།</translation>
     </message>
@@ -829,9 +1183,9 @@ Are you sure you want to continue?</source>
 <context>
     <name>Process.Graph.Title</name>
     <message>
-        <location filename="../gui/detail_view_stacked_widget.cpp" line="183"/>
-        <location filename="../gui/mem_detail_view_widget.cpp" line="25"/>
-        <location filename="../gui/mem_stat_view_widget.cpp" line="107"/>
+        <location filename="../gui/detail_view_stacked_widget.cpp" line="256"/>
+        <location filename="../gui/mem_detail_view_widget.cpp" line="28"/>
+        <location filename="../gui/mem_stat_view_widget.cpp" line="134"/>
         <location filename="../memory_monitor.cpp" line="177"/>
         <source>Memory</source>
         <translation>ནང་གསོག</translation>
@@ -846,42 +1200,44 @@ Are you sure you want to continue?</source>
 <context>
     <name>Process.Graph.View</name>
     <message>
-        <location filename="../compact_cpu_monitor.cpp" line="203"/>
+        <location filename="../compact_cpu_monitor.cpp" line="199"/>
+        <location filename="../cpu_monitor.cpp" line="196"/>
         <location filename="../cpu_monitor.cpp" line="205"/>
-        <location filename="../cpu_monitor.cpp" line="205"/>
-        <location filename="../gui/cpu_detail_widget.cpp" line="371"/>
-        <location filename="../gui/detail_view_stacked_widget.cpp" line="182"/>
+        <location filename="../gui/cpu_detail_widget.cpp" line="402"/>
+        <location filename="../gui/detail_view_stacked_widget.cpp" line="254"/>
         <source>CPU</source>
         <translation>ཐག་གཅོད་ཆས།</translation>
     </message>
     <message>
-        <location filename="../compact_disk_monitor.cpp" line="153"/>
+        <location filename="../compact_disk_monitor.cpp" line="179"/>
+        <location filename="../disk_monitor.cpp" line="191"/>
         <source>Disk read</source>
         <translation>སྡུད་སྡེར་ཀློག་ལེན།</translation>
     </message>
     <message>
-        <location filename="../compact_disk_monitor.cpp" line="154"/>
+        <location filename="../compact_disk_monitor.cpp" line="180"/>
+        <location filename="../disk_monitor.cpp" line="193"/>
         <source>Disk write</source>
         <translation>སྡུད་སྡེར་འབྲི་བ།</translation>
     </message>
     <message>
         <location filename="../compact_memory_monitor.cpp" line="191"/>
-        <location filename="../memory_monitor.cpp" line="203"/>
+        <location filename="../memory_monitor.cpp" line="208"/>
         <source>Memory</source>
         <translation>ནང་གསོག</translation>
     </message>
     <message>
         <location filename="../compact_memory_monitor.cpp" line="203"/>
         <location filename="../compact_memory_monitor.cpp" line="210"/>
-        <location filename="../gui/mem_stat_view_widget.cpp" line="115"/>
-        <location filename="../memory_monitor.cpp" line="214"/>
-        <location filename="../memory_monitor.cpp" line="221"/>
+        <location filename="../gui/mem_stat_view_widget.cpp" line="142"/>
+        <location filename="../memory_monitor.cpp" line="219"/>
+        <location filename="../memory_monitor.cpp" line="226"/>
         <source>Swap</source>
         <translation>བརྗེ་སྤྲོད་བར་སྣང་།</translation>
     </message>
     <message>
         <location filename="../compact_memory_monitor.cpp" line="204"/>
-        <location filename="../memory_monitor.cpp" line="215"/>
+        <location filename="../memory_monitor.cpp" line="220"/>
         <source>Not enabled</source>
         <translation>སྤྱོད་འགོ་ཚུགས་མེད།</translation>
     </message>
@@ -898,8 +1254,8 @@ Are you sure you want to continue?</source>
         <translation>སྐྱེལ་འཇོག</translation>
     </message>
     <message>
-        <location filename="../gui/detail_view_stacked_widget.cpp" line="184"/>
-        <location filename="../gui/netif_detail_view_widget.cpp" line="28"/>
+        <location filename="../gui/detail_view_stacked_widget.cpp" line="258"/>
+        <location filename="../gui/netif_detail_view_widget.cpp" line="35"/>
         <location filename="../network_monitor.cpp" line="198"/>
         <source>Network</source>
         <translation>དྲ་བ།</translation>
@@ -923,16 +1279,33 @@ Are you sure you want to continue?</source>
         <translation>བསྐུར་བ།</translation>
     </message>
     <message>
+        <location filename="../disk_monitor.cpp" line="171"/>
         <location filename="../gui/block_dev_detail_view_widget.cpp" line="21"/>
-        <location filename="../gui/detail_view_stacked_widget.cpp" line="185"/>
+        <location filename="../gui/detail_view_stacked_widget.cpp" line="260"/>
         <source>Disks</source>
         <translation>སྡུད་སྡེར།</translation>
+    </message>
+    <message>
+        <location filename="../compact_gpu_monitor.cpp" line="117"/>
+        <location filename="../compact_gpu_monitor.cpp" line="140"/>
+        <location filename="../gpu_monitor.cpp" line="216"/>
+        <location filename="../gui/gpu_detail_widget.cpp" line="33"/>
+        <source>GPU</source>
+        <translation>GPU</translation>
+    </message>
+    <message>
+        <location filename="../compact_npu_monitor.cpp" line="118"/>
+        <location filename="../compact_npu_monitor.cpp" line="132"/>
+        <location filename="../gui/npu_detail_widget.cpp" line="33"/>
+        <location filename="../npu_monitor.cpp" line="216"/>
+        <source>NPU</source>
+        <translation>NPU</translation>
     </message>
 </context>
 <context>
     <name>Process.Loading</name>
     <message>
-        <location filename="../gui/process_page_widget.cpp" line="67"/>
+        <location filename="../gui/process_page_widget.cpp" line="62"/>
         <source>Loading</source>
         <translation>སྣོན་འཇུག</translation>
     </message>
@@ -940,54 +1313,54 @@ Are you sure you want to continue?</source>
 <context>
     <name>Process.Priority</name>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="633"/>
-        <location filename="../process/process.cpp" line="55"/>
+        <location filename="../gui/process_table_view.cpp" line="675"/>
+        <location filename="../process/process.cpp" line="56"/>
         <source>Very high</source>
         <translation>ཧ་ཅང་མཐོ།</translation>
     </message>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="641"/>
-        <location filename="../process/process.cpp" line="56"/>
+        <location filename="../gui/process_table_view.cpp" line="683"/>
+        <location filename="../process/process.cpp" line="57"/>
         <source>High</source>
         <translation>མཐོ།</translation>
     </message>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="649"/>
-        <location filename="../process/process.cpp" line="57"/>
+        <location filename="../gui/process_table_view.cpp" line="691"/>
+        <location filename="../process/process.cpp" line="58"/>
         <source>Normal</source>
         <translation>སྤྱིར་བཏང་།</translation>
     </message>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="657"/>
-        <location filename="../process/process.cpp" line="58"/>
+        <location filename="../gui/process_table_view.cpp" line="699"/>
+        <location filename="../process/process.cpp" line="59"/>
         <source>Low</source>
         <translation>དམའ།</translation>
     </message>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="665"/>
-        <location filename="../process/process.cpp" line="59"/>
+        <location filename="../gui/process_table_view.cpp" line="707"/>
+        <location filename="../process/process.cpp" line="60"/>
         <source>Very low</source>
         <translation>ཧ་ཅང་དམའ།</translation>
     </message>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="673"/>
-        <location filename="../process/process.cpp" line="60"/>
+        <location filename="../gui/process_table_view.cpp" line="715"/>
+        <location filename="../process/process.cpp" line="61"/>
         <source>Custom</source>
         <translation>རང་སྒྲུབ།</translation>
     </message>
     <message>
-        <location filename="../process/process.cpp" line="61"/>
+        <location filename="../process/process.cpp" line="62"/>
         <source>Invalid</source>
         <translation>ནུས་མེད།</translation>
     </message>
     <message>
-        <location filename="../process/process_db.cpp" line="199"/>
+        <location filename="../process/process_db.cpp" line="201"/>
         <source>PID: %1, Error: [%2] %3</source>
         <translation>བརྒྱུད་རིམ་ཨང་རྟགས། : %1, Error: [%2] %3</translation>
     </message>
     <message>
-        <location filename="../process/process_db.cpp" line="156"/>
-        <location filename="../process/process_db.cpp" line="196"/>
+        <location filename="../process/process_db.cpp" line="158"/>
+        <location filename="../process/process_db.cpp" line="198"/>
         <source>Failed to change process priority</source>
         <translation>བརྒྱུད་རིམ་གྱི་སྔོན་རིམ་བསྒྱུར་མི་ཐུབ།</translation>
     </message>
@@ -995,17 +1368,17 @@ Are you sure you want to continue?</source>
 <context>
     <name>Process.Show.Mode</name>
     <message>
-        <location filename="../gui/process_page_widget.cpp" line="61"/>
+        <location filename="../gui/process_page_widget.cpp" line="56"/>
         <source>Applications</source>
         <translation>ཉེར་སྤྱོད་བྱ་རིམ།</translation>
     </message>
     <message>
-        <location filename="../gui/process_page_widget.cpp" line="63"/>
+        <location filename="../gui/process_page_widget.cpp" line="58"/>
         <source>My processes</source>
         <translation>ངའི་བརྒྱུད་རིམ།</translation>
     </message>
     <message>
-        <location filename="../gui/process_page_widget.cpp" line="65"/>
+        <location filename="../gui/process_page_widget.cpp" line="60"/>
         <source>All processes</source>
         <translation>བརྒྱུད་རིམ་ཚང་མ།</translation>
     </message>
@@ -1013,32 +1386,34 @@ Are you sure you want to continue?</source>
 <context>
     <name>Process.Signal</name>
     <message>
-        <location filename="../process/process_db.cpp" line="267"/>
+        <location filename="../process/process_db.cpp" line="303"/>
         <source>Failed to pause process</source>
         <translation>བརྒྱུད་རིམ་མཚམས་འཇོག་བྱེད་མི་ཐུབ།</translation>
     </message>
     <message>
-        <location filename="../process/process_db.cpp" line="270"/>
+        <location filename="../process/process_db.cpp" line="306"/>
         <source>Failed to resume process</source>
         <translation>བརྒྱུད་རིམ་སླར་གསོ་བྱེད་མི་ཐུབ།</translation>
     </message>
     <message>
-        <location filename="../process/process_db.cpp" line="273"/>
+        <location filename="../process/process_db.cpp" line="246"/>
+        <location filename="../process/process_db.cpp" line="309"/>
         <source>Failed to kill process</source>
         <translation>བཙན་ཐབས་ཀྱིས་བརྒྱུད་རིམ་མཇུག་སྒྲིལ་མི་ཐུབ།</translation>
     </message>
     <message>
-        <location filename="../process/process_db.cpp" line="276"/>
+        <location filename="../process/process_db.cpp" line="312"/>
         <source>Unknown error</source>
         <translation>མི་ཤེས་པའི་ནོར་འཁྲུལ།</translation>
     </message>
     <message>
-        <location filename="../process/process_db.cpp" line="337"/>
+        <location filename="../process/process_db.cpp" line="373"/>
         <source>Failed in sending signal to process</source>
         <translation>བརྒྱུད་རིམ་དུ་བརྡ་རྟགས་བསྐུར་མི་ཐུབ།</translation>
     </message>
     <message>
-        <location filename="../process/process_db.cpp" line="264"/>
+        <location filename="../process/process_db.cpp" line="245"/>
+        <location filename="../process/process_db.cpp" line="300"/>
         <source>Failed to end process</source>
         <translation>བརྒྱུད་རིམ་མཇུག་སྒྲིལ་བྱེད་མི་ཐུབ།</translation>
     </message>
@@ -1046,7 +1421,7 @@ Are you sure you want to continue?</source>
 <context>
     <name>Process.Summary</name>
     <message>
-        <location filename="../gui/process_page_widget.cpp" line="58"/>
+        <location filename="../gui/process_page_widget.cpp" line="53"/>
         <source>(%1 applications and %2 processes are running)</source>
         <translation>（ཉེར་སྤྱོད་བྱ་རིམ་%1དང་མ་ལག་བརྒྱུད་རིམ་%2བཀོལ་སྤྱོད་བྱེད་བཞིན་ཡོད།）</translation>
     </message>
@@ -1054,19 +1429,20 @@ Are you sure you want to continue?</source>
 <context>
     <name>Process.Table</name>
     <message>
-        <location filename="../model/process_table_model.cpp" line="269"/>
+        <location filename="../model/process_table_model.cpp" line="278"/>
         <source>No response</source>
         <translation>ཡ་ལན་མེད།</translation>
     </message>
     <message>
-        <location filename="../model/process_table_model.cpp" line="275"/>
+        <location filename="../model/process_table_model.cpp" line="284"/>
         <source>Suspend</source>
         <translation>སྐབས་འཇོག</translation>
     </message>
     <message>
-        <location filename="../process/process_name.cpp" line="90"/>
-        <location filename="../process/process_name.cpp" line="99"/>
-        <location filename="../process/process_name.cpp" line="104"/>
+        <location filename="../process/process_name.cpp" line="93"/>
+        <location filename="../process/process_name.cpp" line="102"/>
+        <location filename="../process/process_name.cpp" line="105"/>
+        <location filename="../process/process_name.cpp" line="110"/>
         <source>Tray</source>
         <translation>འདེགས་སྡེར།</translation>
     </message>
@@ -1074,42 +1450,42 @@ Are you sure you want to continue?</source>
 <context>
     <name>Process.Table.Context.Menu</name>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="680"/>
+        <location filename="../gui/process_table_view.cpp" line="722"/>
         <source>View command location</source>
         <translation>བཀའ་ཡོད་སའི་ས་གནས་ལྟ་བཤེར་བྱེད་པ།</translation>
     </message>
     <message>
-        <location filename="../common/common.cpp" line="83"/>
-        <location filename="../gui/process_table_view.cpp" line="684"/>
+        <location filename="../common/common.cpp" line="85"/>
+        <location filename="../gui/process_table_view.cpp" line="726"/>
         <source>Properties</source>
         <translation>ངོ་བོ།</translation>
     </message>
     <message>
-        <location filename="../common/common.cpp" line="66"/>
-        <location filename="../gui/process_table_view.cpp" line="608"/>
+        <location filename="../common/common.cpp" line="68"/>
+        <location filename="../gui/process_table_view.cpp" line="642"/>
         <source>End process</source>
         <translation>བརྒྱུད་རིམ་མཇུག་སྒྲིལ་བ།</translation>
     </message>
     <message>
-        <location filename="../common/common.cpp" line="78"/>
-        <location filename="../gui/process_table_view.cpp" line="620"/>
+        <location filename="../common/common.cpp" line="80"/>
+        <location filename="../gui/process_table_view.cpp" line="654"/>
         <source>Resume process</source>
         <translation>བརྒྱུད་རིམ་མུ་མཐུད་སྤྱོད་པ།</translation>
     </message>
     <message>
-        <location filename="../common/common.cpp" line="89"/>
-        <location filename="../gui/process_table_view.cpp" line="691"/>
+        <location filename="../common/common.cpp" line="91"/>
+        <location filename="../gui/process_table_view.cpp" line="733"/>
         <source>Kill process</source>
         <translation>བཙན་ཐབས་ཀྱིས་བརྒྱུད་རིམ་མཇུག་སྒྲིལ་བ།</translation>
     </message>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="627"/>
+        <location filename="../gui/process_table_view.cpp" line="669"/>
         <source>Change priority</source>
         <translation>སྔོན་རིམ་བསྒྱུར་བ།</translation>
     </message>
     <message>
-        <location filename="../common/common.cpp" line="72"/>
-        <location filename="../gui/process_table_view.cpp" line="614"/>
+        <location filename="../common/common.cpp" line="74"/>
+        <location filename="../gui/process_table_view.cpp" line="648"/>
         <source>Suspend process</source>
         <translation>བརྒྱུད་རིམ་མཚམས་འཇོག་པ།</translation>
     </message>
@@ -1117,18 +1493,18 @@ Are you sure you want to continue?</source>
 <context>
     <name>Process.Table.Custom.Priority.Dialog</name>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="1052"/>
+        <location filename="../gui/process_table_view.cpp" line="1160"/>
         <source>Custom Priority</source>
         <translation>རང་སྒྲུབ་སྔོན་རིམ།</translation>
     </message>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="1085"/>
+        <location filename="../gui/process_table_view.cpp" line="1193"/>
         <source>Cancel</source>
         <comment>button</comment>
         <translation>འདོར་བ།</translation>
     </message>
     <message>
-        <location filename="../gui/process_table_view.cpp" line="1087"/>
+        <location filename="../gui/process_table_view.cpp" line="1195"/>
         <source>Change</source>
         <comment>button</comment>
         <translation>བསྒྱུར་བ།</translation>
@@ -1205,7 +1581,7 @@ Are you sure you want to continue?</source>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../system/cpu_set.cpp" line="426"/>
+        <location filename="../system/cpu_set.cpp" line="457"/>
         <source>Not support</source>
         <translation>རྒྱབ་སྐྱོར་མེད་པ།</translation>
     </message>
@@ -1252,105 +1628,105 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="33"/>
         <source>Process columns</source>
-        <translation type="unfinished"></translation>
+        <translation>བརྒྱུད་རིམ་གྲལ་ཐོ།</translation>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="34"/>
         <source>Service columns</source>
-        <translation type="unfinished"></translation>
+        <translation>ཞབས་ཞུ་གྲལ་ཐོ།</translation>
     </message>
     <message>
         <location filename="../gui/dialog/settingsdialog.cpp" line="35"/>
         <source>User columns</source>
-        <translation type="unfinished"></translation>
+        <translation>སྤྱོད་མཁན་གྲལ་ཐོ།</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="42"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="59"/>
         <source>CPU</source>
         <translation>ལས་སྣོན་ཆས།</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="43"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="60"/>
         <source>User</source>
         <translation>སྤྱོད་མཁན།</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="44"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="61"/>
         <source>Memory</source>
         <translation>ནང་གསོག</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="45"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="62"/>
         <source>Share Memory</source>
         <translation>མཉམ་སྤྱོད་ནང་གསོག</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="46"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="63"/>
         <source>Virtual Memory</source>
         <translation>རྫུན་བཟོའི་ནང་གསོག</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="47"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="64"/>
         <source>Upload</source>
         <translation>ཡར་སྐྱེལ།</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="48"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="65"/>
         <source>Download</source>
         <translation>མར་ཕབ།</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="49"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="66"/>
         <source>Disk Read</source>
         <translation>ཁབ་ལེན་གཟེར་མ་ཀློག་པ།</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="50"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="67"/>
         <source>Disk Write</source>
         <translation>ཁབ་ལེན་གཟེར་མ་འབྲི་བ།</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="51"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="68"/>
         <source>PID</source>
         <translation>འཕྲུལ་སྒོ་ཨང་།</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="52"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="69"/>
         <source>Nice</source>
         <translation>Nice</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="53"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="70"/>
         <source>Priority</source>
         <translation>སྔོན་རིམ།</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="55"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="72"/>
         <source>Load State</source>
         <translation>ནང་གསོག་མངོན་པ།</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="56"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="73"/>
         <source>Active State</source>
         <translation>འགོ་ཚུགས་གནས་སྟངས།</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="57"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="74"/>
         <source>Sub State</source>
         <translation>འཁོར་སྐྱོད་གནས་སྟངས།</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="58"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="75"/>
         <source>State</source>
         <translation>སྤྱོད་འགོ་ཚུགས་ཐབས།</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="59"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="76"/>
         <source>Description</source>
         <translation>འགྲེལ་བཤད།</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/settingsdialog.cpp" line="60"/>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="77"/>
         <source>Startup Mode</source>
         <translation>འགོ་ཚུགས་ཐབས།</translation>
     </message>
@@ -1363,6 +1739,89 @@ Are you sure you want to continue?</source>
         <location filename="../gui/dialog/settingsdialog.cpp" line="31"/>
         <source>Users Columns</source>
         <translation>སྤྱོད་མཁན་གྲལ་ཐོ།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="45"/>
+        <source>Monitor Settings</source>
+        <translation>ལྟ་ཞིབ་ཚད་ལེན་སྒྲིག་འགོད།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="46"/>
+        <source>Monitor Duration</source>
+        <translation>ལྟ་ཞིབ་ཚད་ལེན་དུས་ཡུན།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="47"/>
+        <source>Sample Interval</source>
+        <translation>མ་དཔེ་འཚོལ་ཚད།</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="41"/>
+        <source>GPU warning threshold (%)</source>
+        <translation>GPUབེད་སྤྱོད་(%)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="42"/>
+        <source>NPU warning threshold (%)</source>
+        <translation>NPUབེད་སྤྱོད་(%)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="43"/>
+        <source>Temperature warning threshold (°C)</source>
+        <translation>དྲོད་ཚད་ཉེན་བརྡའི་ཚད་གཞི (°C)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="48"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="763"/>
+        <source>1 minute</source>
+        <translation>སྐར་མ་1</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="49"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="764"/>
+        <source>5 minutes</source>
+        <translation>སྐར་མ་5</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="50"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="765"/>
+        <source>15 minutes</source>
+        <translation>སྐར་མ་15</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="51"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="766"/>
+        <source>30 minutes</source>
+        <translation>སྐར་མ་30</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="52"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="767"/>
+        <source>60 minutes</source>
+        <translation>སྐར་མ་60</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="53"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="825"/>
+        <source>1 second</source>
+        <translation>སྐར་ཆ་1</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="54"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="826"/>
+        <source>2 seconds</source>
+        <translation>སྐར་ཆ་2</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="55"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="827"/>
+        <source>5 seconds</source>
+        <translation>སྐར་ཆ་5</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialog/settingsdialog.cpp" line="56"/>
+        <source>Remember last monitoring layout, indicator selection and preference settings</source>
+        <translation>མཐའ་མའི་ལྟ་ཞིབ་ཚད་ལེན་གྱི་ཁ་བཀོད་དང་། དམིགས་ཚད་འདེམས་རྟགས། དགའ་མོས་སྒྲིག་འགོད་བཅས་དྲན་གསོ།</translation>
     </message>
 </context>
 <context>
@@ -1381,19 +1840,19 @@ Are you sure you want to continue?</source>
 <context>
     <name>Service.Instance.Name.Dialog</name>
     <message>
-        <location filename="../gui/system_service_table_view.cpp" line="157"/>
-        <location filename="../gui/system_service_table_view.cpp" line="224"/>
-        <location filename="../gui/system_service_table_view.cpp" line="292"/>
+        <location filename="../gui/system_service_table_view.cpp" line="158"/>
+        <location filename="../gui/system_service_table_view.cpp" line="225"/>
+        <location filename="../gui/system_service_table_view.cpp" line="293"/>
         <source>Service instance name</source>
         <translation>ཞབས་ཞུ་དངོས་དཔེའི་མིང་།</translation>
     </message>
     <message>
-        <location filename="../gui/service_name_sub_input_dialog.cpp" line="38"/>
+        <location filename="../gui/service_name_sub_input_dialog.cpp" line="40"/>
         <source>OK</source>
         <translation>ཆོག</translation>
     </message>
     <message>
-        <location filename="../gui/service_name_sub_input_dialog.cpp" line="39"/>
+        <location filename="../gui/service_name_sub_input_dialog.cpp" line="41"/>
         <source>Cancel</source>
         <translation>འདོར་བ།</translation>
     </message>
@@ -1401,41 +1860,41 @@ Are you sure you want to continue?</source>
 <context>
     <name>Service.Table.Context.Menu</name>
     <message>
-        <location filename="../common/common.cpp" line="118"/>
-        <location filename="../gui/system_service_table_view.cpp" line="562"/>
+        <location filename="../common/common.cpp" line="120"/>
+        <location filename="../gui/system_service_table_view.cpp" line="572"/>
         <source>Refresh</source>
         <translation>གསར་འདོན།</translation>
     </message>
     <message>
-        <location filename="../common/common.cpp" line="103"/>
-        <location filename="../gui/system_service_table_view.cpp" line="542"/>
+        <location filename="../common/common.cpp" line="105"/>
+        <location filename="../gui/system_service_table_view.cpp" line="545"/>
         <source>Start</source>
         <translation>འགོ་སློང་།</translation>
     </message>
     <message>
-        <location filename="../common/common.cpp" line="108"/>
-        <location filename="../gui/system_service_table_view.cpp" line="547"/>
+        <location filename="../common/common.cpp" line="110"/>
+        <location filename="../gui/system_service_table_view.cpp" line="551"/>
         <source>Stop</source>
         <translation>མཚམས་འཇོག</translation>
     </message>
     <message>
-        <location filename="../common/common.cpp" line="113"/>
-        <location filename="../gui/system_service_table_view.cpp" line="552"/>
+        <location filename="../common/common.cpp" line="115"/>
+        <location filename="../gui/system_service_table_view.cpp" line="557"/>
         <source>Restart</source>
         <translation>བསྐྱར་སློང་།</translation>
     </message>
     <message>
-        <location filename="../gui/system_service_table_view.cpp" line="558"/>
+        <location filename="../gui/system_service_table_view.cpp" line="564"/>
         <source>Auto</source>
         <translation>རང་འགུལ།</translation>
     </message>
     <message>
-        <location filename="../gui/system_service_table_view.cpp" line="559"/>
+        <location filename="../gui/system_service_table_view.cpp" line="568"/>
         <source>Manual</source>
         <translation>ལག་སྒུལ།</translation>
     </message>
     <message>
-        <location filename="../gui/system_service_table_view.cpp" line="557"/>
+        <location filename="../gui/system_service_table_view.cpp" line="563"/>
         <source>Startup type</source>
         <translation>འགོ་སློང་ཐབས་སྒྲིག་འགོད།</translation>
     </message>
@@ -1486,18 +1945,18 @@ Are you sure you want to continue?</source>
 <context>
     <name>SystemProtectionSetting</name>
     <message>
-        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="135"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="150"/>
         <source>Settings</source>
         <translation>སྒྲིག་འགོད།</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="355"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="370"/>
         <source>(Modifiable)</source>
         <translation>（གྲངས་ཚད་བཅོས་ཆོག）</translation>
     </message>
     <message>
-        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="470"/>
-        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="470"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="550"/>
+        <location filename="../gui/dialog/systemprotectionsetting.cpp" line="671"/>
         <source>Range: %1-%2</source>
         <translation>གྲངས་ཚད་ཀྱི་ཁྱབ་ཁོངས། %1-%2</translation>
     </message>
@@ -1505,23 +1964,23 @@ Are you sure you want to continue?</source>
 <context>
     <name>Title.Bar.Context.Menu</name>
     <message>
-        <location filename="../common/common.cpp" line="59"/>
-        <location filename="../gui/main_window.cpp" line="165"/>
+        <location filename="../common/common.cpp" line="61"/>
+        <location filename="../gui/main_window.cpp" line="169"/>
         <source>Force end application</source>
         <translation>བཙན་ཐབས་ཀྱིས་ཉེར་སྤྱོད་བྱ་རིམ་མཇུག་སྒྲིལ་བ།</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.cpp" line="183"/>
+        <location filename="../gui/main_window.cpp" line="187"/>
         <source>Expand</source>
         <translation>ལྷོད་པོ།</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.cpp" line="186"/>
+        <location filename="../gui/main_window.cpp" line="190"/>
         <source>Compact</source>
         <translation>དམ་པོ།</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.cpp" line="178"/>
+        <location filename="../gui/main_window.cpp" line="182"/>
         <source>View</source>
         <translation>མཐོང་རིས།</translation>
     </message>
@@ -1529,8 +1988,8 @@ Are you sure you want to continue?</source>
 <context>
     <name>Title.Bar.Search</name>
     <message>
-        <location filename="../common/common.cpp" line="44"/>
-        <location filename="../gui/toolbar.cpp" line="95"/>
+        <location filename="../common/common.cpp" line="46"/>
+        <location filename="../gui/toolbar.cpp" line="121"/>
         <source>Search</source>
         <translation>འཚོལ་ཞིབ།</translation>
     </message>
@@ -1538,38 +1997,67 @@ Are you sure you want to continue?</source>
 <context>
     <name>Title.Bar.Switch</name>
     <message>
-        <location filename="../common/common.cpp" line="53"/>
-        <location filename="../gui/main_window.cpp" line="265"/>
-        <location filename="../gui/main_window.cpp" line="265"/>
-        <location filename="../gui/toolbar.cpp" line="45"/>
+        <location filename="../common/common.cpp" line="55"/>
+        <location filename="../gui/main_window.cpp" line="272"/>
+        <location filename="../gui/main_window.cpp" line="312"/>
+        <location filename="../gui/toolbar.cpp" line="49"/>
         <source>Processes</source>
         <translation>བྱ་རིམ་བརྒྱུད་རིམ།</translation>
     </message>
     <message>
-        <location filename="../common/common.cpp" line="98"/>
-        <location filename="../gui/main_window.cpp" line="265"/>
-        <location filename="../gui/main_window.cpp" line="265"/>
-        <location filename="../gui/main_window.cpp" line="265"/>
-        <location filename="../gui/toolbar.cpp" line="53"/>
+        <location filename="../common/common.cpp" line="100"/>
+        <location filename="../gui/main_window.cpp" line="272"/>
+        <location filename="../gui/main_window.cpp" line="312"/>
+        <location filename="../gui/main_window.cpp" line="322"/>
+        <location filename="../gui/toolbar.cpp" line="68"/>
         <source>Services</source>
         <translation>མ་ལག་ཞབས་ཞུ།</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.cpp" line="298"/>
-        <location filename="../gui/toolbar.cpp" line="60"/>
+        <location filename="../gui/main_window.cpp" line="322"/>
+        <location filename="../gui/toolbar.cpp" line="77"/>
         <source>Users</source>
         <translation>རྒྱུན་ཆེད</translation>
     </message>
-        <message>
-        <location filename="../gui/toolbar.cpp" line="50"/>
+    <message>
+        <location filename="../gui/toolbar.cpp" line="59"/>
         <source>Performance</source>
         <translation>ལས་ཆོད་ལྟ་ཞིབ།</translation>
     </message>
 </context>
 <context>
+    <name>Toolbar.Perf</name>
+    <message>
+        <location filename="../gui/toolbar.cpp" line="124"/>
+        <location filename="../gui/toolbar.cpp" line="345"/>
+        <source>Pause</source>
+        <translation>མཚམས་འཇོག</translation>
+    </message>
+    <message>
+        <location filename="../gui/toolbar.cpp" line="344"/>
+        <source>Resume</source>
+        <translation>མུ་མཐུད</translation>
+    </message>
+    <message>
+        <location filename="../gui/toolbar.cpp" line="132"/>
+        <source>Export</source>
+        <translation>ཕྱིར་འདོན</translation>
+    </message>
+    <message>
+        <location filename="../gui/toolbar.cpp" line="138"/>
+        <source>Export CSV</source>
+        <translation>CSV ཕྱིར་འདོན</translation>
+    </message>
+    <message>
+        <location filename="../gui/toolbar.cpp" line="139"/>
+        <source>Export PNG</source>
+        <translation>PNG ཕྱིར་འདོན</translation>
+    </message>
+</context>
+<context>
     <name>User.Account.Operation</name>
     <message>
-        <location filename="../gui/accounts_widget.cpp" line="102"/>
+        <location filename="../gui/accounts_widget.cpp" line="106"/>
         <source>Edit account information</source>
         <translation>རྒྱུན་ཆེད་གོང་གི་ཆ་འགོད་བཟོ་</translation>
     </message>
@@ -1577,15 +2065,14 @@ Are you sure you want to continue?</source>
 <context>
     <name>User.Account.Type</name>
     <message>
-        <location filename="../gui/accounts_widget.cpp" line="152"/>
+        <location filename="../gui/accounts_widget.cpp" line="156"/>
         <source>Administrator</source>
         <translation>དཔེ་སྤྱི་གི་དཔེ་</translation>
     </message>
     <message>
-        <location filename="../gui/accounts_widget.cpp" line="152"/>
+        <location filename="../gui/accounts_widget.cpp" line="156"/>
         <source>Standard User</source>
         <translation>རྒྱུན་ཆེད་སྤྱི་</translation>
     </message>
 </context>
-
 </TS>

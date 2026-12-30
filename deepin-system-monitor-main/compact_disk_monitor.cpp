@@ -9,6 +9,9 @@
 #include "system/system_monitor.h"
 #include "system/device_db.h"
 #include "system/diskio_info.h"
+#include "system/hwmon_reader.h"
+#include "system/block_device_info_db.h"
+#include "gui/compact_card_style.h"
 #include "ddlog.h"
 
 #include <DApplication>
@@ -24,6 +27,9 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QMouseEvent>
+
+#include <cmath>
+#include <limits>
 
 DWIDGET_USE_NAMESPACE
 DGUI_USE_NAMESPACE
@@ -59,6 +65,26 @@ CompactDiskMonitor::CompactDiskMonitor(QWidget *parent)
     connect(dynamic_cast<QGuiApplication *>(DApplication::instance()), &DApplication::fontChanged,
             this, &CompactDiskMonitor::changeFont);
 }
+
+namespace {
+
+// First readable disk temperature across block devices; NaN when none is available
+double firstDiskTemperature()
+{
+    auto *db = DeviceDB::instance();
+    if (!db || !db->hwmonReader() || !db->blockDeviceInfoDB())
+        return std::numeric_limits<double>::quiet_NaN();
+
+    const auto devices = db->blockDeviceInfoDB()->deviceList();
+    for (const BlockDevice &device : devices) {
+        const double temperature = db->hwmonReader()->readDiskTemperature(QString::fromUtf8(device.deviceName()));
+        if (!std::isnan(temperature))
+            return temperature;
+    }
+    return std::numeric_limits<double>::quiet_NaN();
+}
+
+} // namespace
 
 CompactDiskMonitor::~CompactDiskMonitor()
 {
@@ -185,6 +211,11 @@ void CompactDiskMonitor::paintEvent(QPaintEvent *)
     painter.drawText(rcol2, Qt::AlignLeft | Qt::AlignVCenter, rstat);
     painter.drawText(wcol2, Qt::AlignLeft | Qt::AlignVCenter, wstat);
 
+    // Temperature: right aligned on the first row, consistent with the CPU / GPU / NPU cards
+    CompactCard::drawTemperature(painter, QRect(0, rcol1.y(), rect().width(), rcol1.height()),
+                                 CompactCard::temperatureText(firstDiskTemperature()),
+                                 m_statFont, statColor);
+
     // Draw background grid.
     painter.setRenderHint(QPainter::Antialiasing, false);
 
@@ -244,7 +275,7 @@ void CompactDiskMonitor::paintEvent(QPaintEvent *)
     painter.setPen(QPen(m_diskWriteColor, diskCurveWidth));
     painter.drawPath(writePath);
 
-    setFixedHeight(gridFrame.bottom() + 2 * penSize);
+    setFixedHeight(qMax(gridFrame.bottom() + 2 * penSize, 120));
 }
 
 void CompactDiskMonitor::changeFont(const QFont &font)

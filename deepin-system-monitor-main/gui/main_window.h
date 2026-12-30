@@ -143,6 +143,12 @@ private:
     QWidget *m_focusedWidget = nullptr;
 
     DBusForSystemoMonitorPluginServce *m_pDbusService;
+
+    /*!
+     * @brief rememberLayoutEnabled 检查"记忆上次监控布局"开关是否启用
+     * @return 开关启用返回 true，禁用或未就绪时返回 true（默认启用）
+     */
+    bool rememberLayoutEnabled() const;
 };
 
 #endif  // MAIN_WINDOW_H

@@ -86,10 +86,16 @@ set(HPP_GLOBAL
     cpu_monitor.h
     memory_monitor.h
     network_monitor.h
+    disk_monitor.h
+    gpu_monitor.h
+    npu_monitor.h
+    compact_comprehensive_monitor.h
     compact_cpu_monitor.h
     compact_memory_monitor.h
     compact_network_monitor.h
     compact_disk_monitor.h
+    compact_gpu_monitor.h
+    compact_npu_monitor.h
     smooth_curve_generator.h
     settings.h
     detailwidgetmanager.h
@@ -120,10 +126,16 @@ set(CPP_GLOBAL
     cpu_monitor.cpp
     memory_monitor.cpp
     network_monitor.cpp
+    disk_monitor.cpp
+    gpu_monitor.cpp
+    npu_monitor.cpp
+    compact_comprehensive_monitor.cpp
     compact_cpu_monitor.cpp
     compact_memory_monitor.cpp
     compact_network_monitor.cpp
     compact_disk_monitor.cpp
+    compact_gpu_monitor.cpp
+    compact_npu_monitor.cpp
     smooth_curve_generator.cpp
     settings.cpp
     detailwidgetmanager.cpp
@@ -198,7 +210,8 @@ set(HPP_MODEL
     model/model_manager.h
     model/accounts_info_model.h
     model/user.h
-
+    model/gpu_info_model.h
+    model/npu_info_model.h
 )
 set(CPP_MODEL
     model/system_service_table_model.cpp
@@ -219,6 +232,8 @@ set(CPP_MODEL
     model/model_manager.cpp
     model/accounts_info_model.cpp
     model/user.cpp
+    model/gpu_info_model.cpp
+    model/npu_info_model.cpp
 )
 
 set(HPP_GUI
@@ -257,6 +272,7 @@ set(HPP_GUI
     gui/netif_summary_view_widget.h
     gui/detail_view_stacked_widget.h
     gui/chart_view_widget.h
+    gui/comprehensive_detail_view.h
     gui/block_dev_stat_view_widget.h
     gui/animation_stackedwidget.h
     gui/cpu_detail_widget.h
@@ -268,6 +284,15 @@ set(HPP_GUI
     gui/accounts_widget.h
     gui/onlineicon.h
     gui/user_list_view.h
+    gui/gpu_detail_widget.h
+    gui/npu_detail_widget.h
+    gui/gpu_stat_view_widget.h
+    gui/npu_stat_view_widget.h
+    gui/gpu_summary_table.h
+    gui/device_metric_fields.h
+    gui/device_summary_table_model.h
+    gui/compact_card_style.h
+    gui/npu_summary_table.h
 )
 set(CPP_GUI
     gui/base/base_detail_item_delegate.cpp
@@ -305,6 +330,7 @@ set(CPP_GUI
     gui/netif_item_view_widget.cpp
     gui/detail_view_stacked_widget.cpp
     gui/chart_view_widget.cpp
+    gui/comprehensive_detail_view.cpp
     gui/animation_stackedwidget.cpp
     gui/cpu_detail_widget.cpp
     gui/cpu_summary_view_widget.cpp
@@ -317,6 +343,15 @@ set(CPP_GUI
     gui/accounts_widget.cpp
     gui/onlineicon.cpp
     gui/user_list_view.cpp
+    gui/gpu_detail_widget.cpp
+    gui/npu_detail_widget.cpp
+    gui/gpu_stat_view_widget.cpp
+    gui/npu_stat_view_widget.cpp
+    gui/gpu_summary_table.cpp
+    gui/device_metric_fields.cpp
+    gui/device_summary_table_model.cpp
+    gui/compact_card_style.cpp
+    gui/npu_summary_table.cpp
 )
 
 set(HPP_PROCESS
@@ -399,6 +434,20 @@ set(HPP_SYSTEM
     system/wireless.h
     system/diskio_info.h
     system/net_info.h
+    system/gpu_info.h
+    system/npu_info.h
+    system/hwmon_reader.h
+    system/provider/i_device_data_provider.h
+    system/provider/device_stat.h
+    system/provider/data_provider_registry.h
+    system/provider/sysfs_gpu_provider.h
+    system/provider/sysfs_npu_provider.h
+    system/provider/nvml_gpu_provider.h
+    system/provider/pci_enumerate_provider.h
+    system/provider/device_stat_merger.h
+    system/provider/provider_factory.h
+    system/provider/radeon_drm_provider.h
+    system/provider/stub_multi_device_provider.h
 )
 set(CPP_SYSTEM
     system/system_monitor.cpp
@@ -427,6 +476,18 @@ set(CPP_SYSTEM
     system/wireless.cpp
     system/diskio_info.cpp
     system/net_info.cpp
+    system/gpu_info.cpp
+    system/npu_info.cpp
+    system/hwmon_reader.cpp
+    system/provider/data_provider_registry.cpp
+    system/provider/sysfs_gpu_provider.cpp
+    system/provider/sysfs_npu_provider.cpp
+    system/provider/nvml_gpu_provider.cpp
+    system/provider/pci_enumerate_provider.cpp
+    system/provider/device_stat_merger.cpp
+    system/provider/provider_factory.cpp
+    system/provider/radeon_drm_provider.cpp
+    system/provider/stub_multi_device_provider.cpp
 )
 
 set(HPP_WM

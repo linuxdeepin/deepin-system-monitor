@@ -12,6 +12,8 @@
 #include "ui_common.h"
 #include "common/common.h"
 #include "detail_view_stacked_widget.h"
+#include "comprehensive_detail_view.h"
+#include "chart_view_widget.h"
 #include "detailwidgetmanager.h"
 #include "ddlog.h"
 
@@ -21,10 +23,16 @@
 #include <DStackedWidget>
 
 #include <QHBoxLayout>
+#include <QScrollArea>
+#include <QPalette>
 #include <QVBoxLayout>
 #include <QShowEvent>
 #include <QHideEvent>
 #include <QTimer>
+#include <QDateTime>
+#include <QFileDialog>
+#include <QFile>
+#include <QDir>
 
 DWIDGET_USE_NAMESPACE
 
@@ -93,11 +101,38 @@ void PerformanceMonitorPage::onLoadLeftDataWidgetDelay()
 {
     qCDebug(app) << "PerformanceMonitorPage onLoadLeftDataWidgetDelay";
     m_compactView = new MonitorCompactView(m_views);
-
     m_expandView = new MonitorExpandView(m_views);
 
-    m_views->insertWidget(kDisplayModeCompact, m_compactView);
-    m_views->insertWidget(kDisplayModeExpand, m_expandView);
+    // Wrap both monitor views in scroll areas: many GPUs / NPUs produce more
+    // cards than fit the sidebar, the user scrolls through them instead of
+    // the cards shrinking or overflowing
+    m_compactScroll = new QScrollArea(m_views);
+    m_compactScroll->setWidget(m_compactView);
+    m_compactScroll->setWidgetResizable(true);
+    m_compactScroll->setFrameShape(QFrame::NoFrame);
+    m_compactScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    m_compactScroll->setObjectName("CompactMonitorScroll");
+
+    m_expandScroll = new QScrollArea(m_views);
+    m_expandScroll->setWidget(m_expandView);
+    m_expandScroll->setWidgetResizable(true);
+    m_expandScroll->setFrameShape(QFrame::NoFrame);
+    m_expandScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    m_expandScroll->setObjectName("ExpandMonitorScroll");
+
+    auto makeTransparent = [](QScrollArea *scroll) {
+        QPalette pal = scroll->palette();
+        pal.setColor(QPalette::Window, Qt::transparent);
+        scroll->setPalette(pal);
+        scroll->viewport()->setPalette(pal);
+        scroll->widget()->setAutoFillBackground(false);
+        scroll->widget()->setPalette(pal);
+    };
+    makeTransparent(m_compactScroll);
+    makeTransparent(m_expandScroll);
+
+    m_views->insertWidget(kDisplayModeCompact, m_compactScroll);
+    m_views->insertWidget(kDisplayModeExpand, m_expandScroll);
 
     const QVariant &mode = Settings::instance()->getOption(kSettingKeyDisplayMode, kDisplayModeCompact);
     m_views->setCurrentIndex(qBound(0, mode.toInt(), m_views->count() - 1));
@@ -127,7 +162,6 @@ void PerformanceMonitorPage::onDetailJumpRequested(const QString &msgCode)
         return;
     }
     if (m_compactView == nullptr || m_expandView == nullptr) {
-        // Monitor views not created yet (within the 5ms window after construction): queue
         qCDebug(app) << "monitor views not ready, queue detail jump:" << msgCode;
         m_pendingDetailJump = msgCode;
         return;
@@ -135,6 +169,11 @@ void PerformanceMonitorPage::onDetailJumpRequested(const QString &msgCode)
     m_pendingDetailJump.clear();
     m_rightStackView->onDbusSendMsgChangeDetailInfoWidget(msgCode);
     m_detailReady = true;
+    // Persist subview (gated by remember_layout)
+    QVariant rememberVal = Settings::instance()->getOption("remember_layout", true);
+    if (rememberVal.toBool()) {
+        Settings::instance()->setOption(kSettingKeyPerfSubview, msgCode);
+    }
 }
 
 void PerformanceMonitorPage::flushPendingDetailJump()
@@ -154,11 +193,16 @@ void PerformanceMonitorPage::ensureDetailPage()
     if (m_detailReady) {
         return;
     }
-    // Create the detail page on first show of this page: CPUDetailWidget builds
-    // per-core chart items that refresh every second; creating it unconditionally at
-    // startup would charge users who never open this page for it
     qCDebug(app) << "creating detail page on first show";
-    m_rightStackView->onDetailInfoClicked();
+    // Default to comprehensive monitor (or restore last subview if remember_layout is on)
+    Settings *s = Settings::instance();
+    QVariant rememberVal = s->getOption("remember_layout", true);
+    QString msgCode = MSG_COMP;
+    if (rememberVal.toBool()) {
+        QVariant subView = s->getOption(kSettingKeyPerfSubview, MSG_COMP);
+        msgCode = subView.toString().isEmpty() ? MSG_COMP : subView.toString();
+    }
+    m_rightStackView->onDbusSendMsgChangeDetailInfoWidget(msgCode);
     m_detailReady = true;
 }
 
@@ -168,6 +212,71 @@ void PerformanceMonitorPage::showEvent(QShowEvent *event)
     QWidget::showEvent(event);
     flushPendingDetailJump();
     ensureDetailPage();
+}
+
+void PerformanceMonitorPage::onPauseRequested(bool paused)
+{
+    qCDebug(app) << "PerformanceMonitorPage pause requested:" << paused;
+    if (m_rightStackView == nullptr) return;
+    auto *current = m_rightStackView->currentWidget();
+    if (auto *compView = qobject_cast<ComprehensiveDetailView *>(current)) {
+        compView->setPaused(paused);
+    } else {
+        // For non-comprehensive detail pages, find all ChartViewWidget children and pause them
+        auto charts = current->findChildren<ChartViewWidget *>();
+        for (auto *chart : charts) {
+            chart->setPaused(paused);
+        }
+    }
+}
+
+void PerformanceMonitorPage::onExportCsvRequested()
+{
+    qCDebug(app) << "PerformanceMonitorPage export CSV requested";
+    if (m_rightStackView == nullptr) return;
+    auto *current = m_rightStackView->currentWidget();
+    if (auto *compView = qobject_cast<ComprehensiveDetailView *>(current)) {
+        compView->onExportCsv();
+        return;
+    }
+    // For non-comprehensive detail pages, export from the first chart
+    auto charts = current->findChildren<ChartViewWidget *>();
+    if (!charts.isEmpty()) {
+        QString defaultName = QStringLiteral("system_monitor_detail_%1.csv")
+            .arg(QDateTime::currentDateTime().toString("yyyyMMdd_HHmmss"));
+        QString path = QFileDialog::getSaveFileName(current,
+            tr("Export CSV"), QDir::homePath() + "/" + defaultName,
+            QStringLiteral("CSV Files (*.csv)"));
+        if (path.isEmpty()) return;
+        QByteArray csv = charts.first()->exportCsvEnhanced("Detail", 1);
+        QFile file(path);
+        if (file.open(QIODevice::WriteOnly)) {
+            file.write(csv);
+            file.close();
+        }
+    }
+}
+
+void PerformanceMonitorPage::onExportPngRequested()
+{
+    qCDebug(app) << "PerformanceMonitorPage export PNG requested";
+    if (m_rightStackView == nullptr) return;
+    auto *current = m_rightStackView->currentWidget();
+    if (auto *compView = qobject_cast<ComprehensiveDetailView *>(current)) {
+        compView->onExportPng();
+        return;
+    }
+    auto charts = current->findChildren<ChartViewWidget *>();
+    if (!charts.isEmpty()) {
+        QString defaultName = QStringLiteral("system_monitor_detail_%1.png")
+            .arg(QDateTime::currentDateTime().toString("yyyyMMdd_HHmmss"));
+        QString path = QFileDialog::getSaveFileName(current,
+            tr("Export PNG"), QDir::homePath() + "/" + defaultName,
+            QStringLiteral("PNG Files (*.png)"));
+        if (path.isEmpty()) return;
+        QPixmap pix = charts.first()->exportPngEnhanced("Detail", 60, 1);
+        pix.save(path, "PNG");
+    }
 }
 
 void PerformanceMonitorPage::hideEvent(QHideEvent *event)

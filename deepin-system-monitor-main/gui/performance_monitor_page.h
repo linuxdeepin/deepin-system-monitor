@@ -18,6 +18,7 @@ DWIDGET_USE_NAMESPACE
 
 class MonitorCompactView;
 class MonitorExpandView;
+class QScrollArea;
 class DetailViewStackedWidget;
 class QShowEvent;
 class QHideEvent;
@@ -46,6 +47,8 @@ public:
     //! Whether the right-side detail page has been created (for unit tests and debugging)
     bool isDetailPageReady() const { return m_detailReady; }
 
+    DetailViewStackedWidget *rightStackView() const { return m_rightStackView; }
+
 public Q_SLOTS:
     void switchDisplayMode(int mode);
 
@@ -57,6 +60,10 @@ public Q_SLOTS:
      * queued here and flushed once the view is ready.
      */
     void onDetailJumpRequested(const QString &msgCode);
+
+    void onPauseRequested(bool paused);
+    void onExportCsvRequested();
+    void onExportPngRequested();
 
 private Q_SLOTS:
     void onLoadLeftDataWidgetDelay();
@@ -73,6 +80,9 @@ private:
     DetailViewStackedWidget *m_rightStackView = nullptr;
     MonitorExpandView *m_expandView = nullptr;
     MonitorCompactView *m_compactView = nullptr;
+    // Scroll wrappers so a machine with many GPU / NPU cards can scroll the sidebar
+    QScrollArea *m_compactScroll = nullptr;
+    QScrollArea *m_expandScroll = nullptr;
     // Detail jumps queued before the monitor view was ready (MSG_CPU/MSG_MEM/MSG_NET/MSG_DISK)
     QString m_pendingDetailJump;
     bool m_detailReady = false;

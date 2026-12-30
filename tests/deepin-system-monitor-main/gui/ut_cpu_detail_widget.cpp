@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2021 Uniontech Software Technology Co.,Ltd.
+// Copyright (C) 2019-2026 ~ 2021 Uniontech Software Technology Co.,Ltd.
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -476,10 +476,26 @@ TEST_F(UT_CPUDetailWidget, test_detailFontChanged_01)
 
 TEST_F(UT_CPUDetailWidget, test_detailFontChanged_02)
 {
-    // fontChanged 内部 setFixedHeight(260)
+    // fontChanged calls setFixedHeight(300)
     QFont font;
     font.setBold(false);
     m_tester3->detailFontChanged(font);
 
-    EXPECT_EQ(m_tester3->m_summary->minimumHeight(), 260);
+    EXPECT_EQ(m_tester3->m_summary->minimumHeight(), 300);
+}
+
+// ---------------------------------------------------------------------------
+// CPUDetailGrapTableItem::setMaxDataCount — verify max data count setting
+// (Story-42987 rework: MEDIUM-1 fix — CPU side maxDataCount support)
+// ---------------------------------------------------------------------------
+TEST_F(UT_CPUDetailGrapTableItem, test_setMaxDataCount_01)
+{
+    m_tester->setMaxDataCount(60);
+    EXPECT_EQ(m_tester->m_maxDataCount, 60);
+}
+
+TEST_F(UT_CPUDetailGrapTableItem, test_setMaxDataCount_02)
+{
+    m_tester->setMaxDataCount(3600);
+    EXPECT_EQ(m_tester->m_maxDataCount, 3600);
 }

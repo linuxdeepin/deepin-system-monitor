@@ -139,10 +139,21 @@ void MainWindow::onLoadStatusChanged(bool loading)
 void MainWindow::initUI()
 {
     qCDebug(app) << "initUI";
-    // default window size
-    int width = m_settings->getOption(kSettingKeyWindowWidth, WINDOW_MIN_WIDTH).toInt();
-    int height = m_settings->getOption(kSettingKeyWindowHeight, WINDOW_MIN_HEIGHT).toInt();
+    // default window size — restore from settings only if remember layout is enabled
+    int width = WINDOW_MIN_WIDTH;
+    int height = WINDOW_MIN_HEIGHT;
+    if (rememberLayoutEnabled()) {
+        width = m_settings->getOption(kSettingKeyWindowWidth, WINDOW_MIN_WIDTH).toInt();
+        height = m_settings->getOption(kSettingKeyWindowHeight, WINDOW_MIN_HEIGHT).toInt();
+    }
     resize(width, height);
+    if (rememberLayoutEnabled()) {
+        int x = m_settings->getOption(kSettingKeyWindowX, -1).toInt();
+        int y = m_settings->getOption(kSettingKeyWindowY, -1).toInt();
+        if (x >= 0 && y >= 0) {
+            move(x, y);
+        }
+    }
 
     // set titlebar icon
     titlebar()->setIcon(QIcon::fromTheme("deepin-system-monitor"));
@@ -189,8 +200,11 @@ void MainWindow::initUI()
     modeMenu->addAction(expandModeAction);
     modeMenu->addAction(compactModeAction);
 
-    // load display mode backup setting
-    int mode = m_settings->getOption(kSettingKeyDisplayMode).toInt();
+    // load display mode backup setting — only if remember layout is enabled
+    int mode = kDisplayModeExpand;
+    if (rememberLayoutEnabled()) {
+        mode = m_settings->getOption(kSettingKeyDisplayMode).toInt();
+    }
     qCDebug(app) << "Loading display mode:" << mode;
     if (mode == kDisplayModeExpand) {
         qCDebug(app) << "Loading expand mode";
@@ -275,10 +289,27 @@ void MainWindow::initConnections()
     connect(m_toolbar, &Toolbar::perfMonitorTabButtonClicked, this, [=]() {
         qCDebug(app) << "Switching to performance monitor page";
         m_toolbar->clearSearchText();
+        m_toolbar->setPerfButtonsVisible(true);
         m_pages->setCurrentWidget(m_perfMonitorPage);
 
         m_tbShadow->raise();
         m_tbShadow->show();
+    });
+
+    // Connect perf monitor pause/export signals
+    connect(m_toolbar, &Toolbar::pauseRequested, m_perfMonitorPage, &PerformanceMonitorPage::onPauseRequested);
+    connect(m_toolbar, &Toolbar::exportCsvRequested, m_perfMonitorPage, &PerformanceMonitorPage::onExportCsvRequested);
+    connect(m_toolbar, &Toolbar::exportPngRequested, m_perfMonitorPage, &PerformanceMonitorPage::onExportPngRequested);
+
+    // Hide perf buttons when switching away from perf monitor page
+    connect(m_toolbar, &Toolbar::procTabButtonClicked, this, [=]() {
+        m_toolbar->setPerfButtonsVisible(false);
+    });
+    connect(m_toolbar, &Toolbar::serviceTabButtonClicked, this, [=]() {
+        m_toolbar->setPerfButtonsVisible(false);
+    });
+    connect(m_toolbar, &Toolbar::accountProcTabButtonClicked, this, [=]() {
+        m_toolbar->setPerfButtonsVisible(false);
     });
 
     // display mode (Expand/Compact) controls the performance monitor page's view switch
@@ -341,10 +372,14 @@ void MainWindow::closeEvent(QCloseEvent *event)
 {
     // qCDebug(app) << "MainWindow close event";
     PERF_PRINT_BEGIN("POINT-02", "");
-    // save new size to backup settings instace
-    m_settings->setOption(kSettingKeyWindowWidth, width());
-    m_settings->setOption(kSettingKeyWindowHeight, height());
-    m_settings->flush();
+    // save new size to backup settings — only if remember layout is enabled
+    if (rememberLayoutEnabled()) {
+        m_settings->setOption(kSettingKeyWindowWidth, width());
+        m_settings->setOption(kSettingKeyWindowHeight, height());
+        m_settings->setOption(kSettingKeyWindowX, x());
+        m_settings->setOption(kSettingKeyWindowY, y());
+        m_settings->flush();
+    }
 
     DMainWindow::closeEvent(event);
 }
@@ -414,12 +449,14 @@ void MainWindow::onDetailInfoByDbus(QString msgCode)
         m_procPage->switchCurrentNoFilterPage();
         m_tbShadow->raise();
         m_tbShadow->show();
-        if (CPUPerformance == CPUMaxFreq::High) {
-            qCDebug(app) << "CPUPerformance is High";
-            m_settings->setOption(kSettingKeyProcessTabIndex, kNoFilter);
-        } else {
-            qCDebug(app) << "CPUPerformance is Low";
-            m_settings->setOption(kSettingKeyProcessTabIndex, kFilterApps);
+        if (rememberLayoutEnabled()) {
+            if (CPUPerformance == CPUMaxFreq::High) {
+                qCDebug(app) << "CPUPerformance is High";
+                m_settings->setOption(kSettingKeyProcessTabIndex, kNoFilter);
+            } else {
+                qCDebug(app) << "CPUPerformance is Low";
+                m_settings->setOption(kSettingKeyProcessTabIndex, kFilterApps);
+            }
         }
     } else {
         qCDebug(app) << "Switching to performance monitor page";
@@ -434,6 +471,22 @@ void MainWindow::onDetailInfoByDbus(QString msgCode)
     }
 }
 
+bool MainWindow::rememberLayoutEnabled() const
+{
+    qCDebug(app) << "rememberLayoutEnabled";
+    DSettings *dsettings = SystemProtectionSetting::instance()->getDSettingPointor();
+    if (!dsettings) {
+        qCWarning(app) << "DSettings not ready, defaulting to remember layout enabled";
+        return true;
+    }
+    QVariant val = dsettings->getOption("setting.monitor_settings.remember_layout");
+    if (!val.isValid()) {
+        qCDebug(app) << "remember_layout option not valid, defaulting to true";
+        return true;
+    }
+    return val.toBool();
+}
+
 void MainWindow::popupSettingsDialog()
 {
     qCDebug(app) << "popupSettingsDialog";
@@ -444,7 +497,13 @@ void MainWindow::popupSettingsDialog()
     dialog->widgetFactory()->registerWidget("cpualarmcritical", SystemProtectionSetting::createAlarmUsgaeSettingHandle);
     dialog->widgetFactory()->registerWidget("memalarmcritical", SystemProtectionSetting::createAlarmUsgaeSettingHandle);
     dialog->widgetFactory()->registerWidget("intervalalarmcritical", SystemProtectionSetting::createAlarmIntervalSettingHandle);
+    dialog->widgetFactory()->registerWidget("gpualarmcritical", SystemProtectionSetting::createAlarmUsgaeSettingHandle);
+    dialog->widgetFactory()->registerWidget("npualarmcritical", SystemProtectionSetting::createAlarmUsgaeSettingHandle);
+    dialog->widgetFactory()->registerWidget("tempalarmcritical", SystemProtectionSetting::createAlarmUsgaeSettingHandle);
+    dialog->widgetFactory()->registerWidget("monitordurationcombo", SystemProtectionSetting::createMonitorDurationComboHandle);
+    dialog->widgetFactory()->registerWidget("sampleintervalcombo", SystemProtectionSetting::createSampleIntervalComboHandle);
     dialog->widgetFactory()->registerWidget("columndisplaycheck", SystemProtectionSetting::createColumnDisplayCheckHandle);
+    dialog->widgetFactory()->registerWidget("rememberlayoutswitch", SystemProtectionSetting::createRememberLayoutSwitchHandle);
 
     // 连接Setting Dialog 和 Setting json 文件（后台根据json格式创建conf文件）
     SystemProtectionSetting::instance()->onUpdateNewBackend();
@@ -471,6 +530,12 @@ void MainWindow::onKillProcess()
         hide();
         QTimer::singleShot(300,this,[this](){
             qCDebug(app) << "Sending kill window request to KWin";
+#ifdef ENABLE_AUTO_UNIT_TEST
+            // Never send a real killWindow from unit tests: it would kill the
+            // currently focused window (the terminal running the tests)
+            qCDebug(app) << "Skip killWindow in unit test environment";
+            return;
+#endif
             auto message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"),
                                                         QStringLiteral("/KWin"),
                                                         QStringLiteral("org.kde.KWin"),

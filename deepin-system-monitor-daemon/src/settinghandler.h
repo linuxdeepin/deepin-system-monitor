@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2011 ~ 2023 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2011-2026 ~ 2023 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -20,6 +20,9 @@ DTK_USE_NAMESPACE
 #define AlarmMemUsageOptionName "setting.systemprotection.alarm_memory_usage"
 #define AlarmIntervalOptionName "setting.systemprotection.alarm_interval"
 #define AlarmLastTimeOptionName "setting.systemprotection.alarm_last_time"
+#define AlarmGpuUsageOptionName "setting.systemprotection.alarm_gpu_usage"
+#define AlarmNpuUsageOptionName "setting.systemprotection.alarm_npu_usage"
+#define AlarmTemperatureOptionName "setting.systemprotection.alarm_temperature"
 
 class SettingHandler : public QObject
 {

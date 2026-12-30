@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2026 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2026 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -8,9 +8,13 @@
 #include "system/cpu_set.h"
 #include "cpu_list_model.h"
 #include "system/device_db.h"
+#include "system/hwmon_reader.h"
 #include "system/system_monitor.h"
 #include "system/sys_info.h"
 #include "ddlog.h"
+
+#include <cmath>
+#include <limits>
 
 #include <QApplication>
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
@@ -58,6 +62,14 @@ QString CPUInfoModel::uptime() const
              .arg(hours)
              .arg(mins);
     return buffer;
+}
+
+double CPUInfoModel::cpuTemperature() const
+{
+    auto *db = DeviceDB::instance();
+    if (db && db->hwmonReader())
+        return db->hwmonReader()->readCpuTemperature();
+    return std::numeric_limits<double>::quiet_NaN();
 }
 
 SysInfo *CPUInfoModel::sysInfo()

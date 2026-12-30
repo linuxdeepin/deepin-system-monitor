@@ -7,6 +7,7 @@
 
 #include "smooth_curve_generator.h"
 #include "common/common.h"
+#include "gui/compact_card_style.h"
 #include "process/process_db.h"
 #include "system/device_db.h"
 #include "model/cpu_info_model.h"
@@ -185,14 +186,9 @@ void CompactCpuMonitor::paintEvent(QPaintEvent *)
     QColor frameColor  = palette.color(DPalette::TextTips);
     frameColor.setAlphaF(0.3);
 
-#ifndef THEME_FALLBACK_COLOR
-    QColor cpuColor = palette.color(DPalette::TextTitle);
-#else
-    QColor cpuColor = palette.color(DPalette::Text);
-#endif
-
-    QColor statColor = palette.color(DPalette::TextTips);
-    QColor sectionColor {"#0081FF"};
+    QColor cpuColor = CompactCard::titleColor(palette);
+    QColor statColor = CompactCard::statColor(palette);
+    QColor sectionColor = CompactCard::sectionColor();
 
     int spacing = 4;
 
@@ -233,6 +229,11 @@ void CompactCpuMonitor::paintEvent(QPaintEvent *)
     painter.setPen(statColor);
     painter.setFont(m_statFont);
     painter.drawText(statRect, Qt::AlignLeft | Qt::AlignVCenter, cpuStatText);
+
+    // Temperature: right aligned on the title row, consistent with the other side cards
+    CompactCard::drawTemperature(painter, QRect(0, cpuRect.y(), rect().width(), cpuRect.height()),
+                                 CompactCard::temperatureText(m_cpuInfomodel->cpuTemperature()),
+                                 m_statFont, statColor);
 
     // draw grid
     QPen framePen;
@@ -333,7 +334,7 @@ void CompactCpuMonitor::paintEvent(QPaintEvent *)
         painter.drawPath(Painterpath);
     }
 
-    setFixedHeight(gridFrame.y() + gridFrame.height() + penSize);
+    setFixedHeight(qMax(gridFrame.y() + gridFrame.height() + penSize, 140));
 }
 
 void CompactCpuMonitor::changeFont(const QFont &font)

@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -12,7 +12,11 @@
 
 // Display mode enum
 enum DisplayMode { kDisplayModeCompact = 0, kDisplayModeExpand };
-enum DisplayModuleIndex {kDisPlayCPUIndex = 1, kDisPlayMemoryIndex = 2, kDisPlayNetIfIndex = 3, kDisPlayBlockIndex = 4};
+enum DisplayModuleIndex {kDisPlayComprehensiveIndex = 0, kDisPlayCPUIndex = 1, kDisPlayMemoryIndex = 2, kDisPlayNetIfIndex = 3, kDisPlayBlockIndex = 4, kDisPlayGPUIndex = 5, kDisPlayNPUIndex = 6};
+
+// Comprehensive monitor msgCode and sentinel constants
+const QString MSG_COMP = {"MSG_COMP"};
+const QString kPerfOverviewCheckedAll = {"all"};
 
 /**
  * @brief Format QColor to human friendly text

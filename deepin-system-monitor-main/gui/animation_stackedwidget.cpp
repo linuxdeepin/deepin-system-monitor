@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -6,6 +6,7 @@
 #include "ddlog.h"
 
 #include <QPainter>
+#include <QTimer>
 
 using namespace DDLog;
 
@@ -81,28 +82,23 @@ void AnimationStackedWidget::setCurrent(QWidget *widget)
 
 void AnimationStackedWidget::setCurrentWidget(int &index, int beginWidth)
 {
+    Q_UNUSED(beginWidth)
     qCDebug(app) << "setCurrentWidget";
-    //如果正在动画，那么退出
-    if (m_IsAnimation) {
-        qCDebug(app) << "Animation in progress, skipping setCurrentWidget";
-        return;
-    }
-    //如果索引为当前索引则退出
+    // Direct switch without animation to avoid animation-finished signal
+    // reliability issues (MUL-11463: animation could get stuck with
+    // m_IsAnimation permanently true, blocking all subsequent page switches)
     if (index == currentIndex()) {
-        qCDebug(app) << "Index is same as current, no animation needed";
+        qCDebug(app) << "Index is same as current, no switch needed";
         emit signalIsFinished();
         return;
     }
-    qCDebug(app) << "Starting animation to index:" << index << "with begin width:" << beginWidth;
-    m_IsAnimation = true;
+    m_IsAnimation = false;
     m_NextIndex = index;
-    //隐藏当前的widget
     this->widget(currentIndex())->hide();
-    m_Animation->setStartValue(beginWidth);
-    m_Animation->setEndValue(0);
-    m_Animation->setDuration(m_Duration);
-    m_Animation->start();
-    qCDebug(app) << "setCurrentWidget finished";
+    setCurrentIndex(index);
+    this->widget(index)->show();
+    emit signalIsFinished();
+    qCDebug(app) << "setCurrentWidget finished, switched to index:" << index;
 }
 
 int AnimationStackedWidget::getBeginValue()

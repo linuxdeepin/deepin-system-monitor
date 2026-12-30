@@ -20,6 +20,7 @@
 
 #include "toolbar.h"
 #include "performance_monitor_page.h"
+#include "comprehensive_detail_view.h"
 #include "process_table_view.h"
 #include "system_service_table_view.h"
 #include "column_display_sync.h"
@@ -223,13 +224,13 @@ TEST_F(UT_ColumnDisplayConfig, PerformanceMonitorPage_DetailPageCreatedLazilyOnS
     // the detail page)
     QTest::qWait(30);
     EXPECT_FALSE(page->isDetailPageReady());
-    EXPECT_TRUE(page->findChildren<CPUDetailWidget *>().isEmpty());
+    EXPECT_TRUE(page->findChildren<ComprehensiveDetailView *>().isEmpty());
 
     page->show();
     QTest::qWait(30);
     EXPECT_TRUE(page->isDetailPageReady());
-    EXPECT_FALSE(page->findChildren<CPUDetailWidget *>().isEmpty())
-            << "首次显示性能页应创建默认的 CPU 详情页";
+    EXPECT_FALSE(page->findChildren<ComprehensiveDetailView *>().isEmpty())
+            << "首次显示性能页应创建默认的综合监控详情页";
 
     // Leave the page and release the detail page (restore the release-when-done
     // memory policy)
@@ -238,7 +239,7 @@ TEST_F(UT_ColumnDisplayConfig, PerformanceMonitorPage_DetailPageCreatedLazilyOnS
     page->hide();
     QTest::qWait(30);
     EXPECT_FALSE(page->isDetailPageReady());
-    EXPECT_TRUE(page->findChildren<CPUDetailWidget *>().isEmpty());
+    EXPECT_TRUE(page->findChildren<ComprehensiveDetailView *>().isEmpty());
     delete page;
 }
 

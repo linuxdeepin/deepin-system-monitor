@@ -1,4 +1,4 @@
-// Copyright (C) 2011 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2011-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -12,10 +12,14 @@
 const QString kSettingKeyDisplayMode = {"display_mode"};
 const QString kSettingKeyWindowWidth = {"window_width"};
 const QString kSettingKeyWindowHeight = {"window_height"};
+const QString kSettingKeyWindowX = {"window_x"};
+const QString kSettingKeyWindowY = {"window_y"};
 const QString kSettingKeyProcessTabIndex = {"process_tab_index_new"};
 const QString kSettingKeyProcessAttributeDialogWidth = {"process_attribute_dialog_width"};
 const QString kSettingKeyProcessAttributeDialogHeight = {"process_attribute_dialog_height"};
 const QString kSettingKeyTimePeriod = {"time_period"};
+const QString kSettingKeyPerfSubview = {"perf_subview"};
+const QString kSettingKeyPerfOverviewChecked = {"perf_overview_checked"};
 
 class QSettings;
 class Settings

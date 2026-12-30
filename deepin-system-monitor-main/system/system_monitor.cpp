@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -74,8 +74,22 @@ void SystemMonitor::startMonitorJob()
     common::init::global_init();
 
     m_basictimer.stop();
-    m_basictimer.start(1000, Qt::VeryCoarseTimer, this);
+    m_basictimer.start(m_sampleInterval * 1000, Qt::VeryCoarseTimer, this);
     updateSystemMonitorInfo();
+}
+
+void SystemMonitor::setSampleInterval(int seconds)
+{
+    qCDebug(app) << "Setting sample interval to" << seconds << "seconds";
+    if (seconds < 1) {
+        qCWarning(app) << "Invalid sample interval" << seconds << ", using 1 second";
+        seconds = 1;
+    }
+    m_sampleInterval = seconds;
+    if (m_basictimer.isActive()) {
+        m_basictimer.stop();
+        m_basictimer.start(m_sampleInterval * 1000, Qt::VeryCoarseTimer, this);
+    }
 }
 static uint cnt = 0 ;
 void SystemMonitor::timerEvent(QTimerEvent *event)

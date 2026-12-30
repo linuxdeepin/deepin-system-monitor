@@ -11,6 +11,7 @@
 #include "system/block_device_info_db.h"
 //#include "netif_info_db.h"
 #include "system/net_info.h"
+#include "system/hwmon_reader.h"
 #include "common/thread_manager.h"
 #include "system/system_monitor.h"
 #include "system/system_monitor_thread.h"
@@ -29,6 +30,7 @@ DeviceDB::DeviceDB()
     m_netInfo = new NetInfo();
     m_diskIoInfo = new DiskIOInfo();
     m_blkDevInfoDB = new BlockDeviceInfoDB();
+    m_hwmonReader = new HwmonReader();
 }
 
 DeviceDB::~DeviceDB()
@@ -52,6 +54,10 @@ DeviceDB::~DeviceDB()
     if (m_netInfo) {
         delete m_netInfo;
         m_netInfo  = nullptr;
+    }
+    if (m_hwmonReader) {
+        delete m_hwmonReader;
+        m_hwmonReader = nullptr;
     }
 }
 
@@ -93,6 +99,11 @@ BlockDeviceInfoDB *DeviceDB::blockDeviceInfoDB()
 NetInfo *DeviceDB::netInfo()
 {
     return m_netInfo;
+}
+
+HwmonReader *DeviceDB::hwmonReader()
+{
+    return m_hwmonReader;
 }
 
 } // namespace system

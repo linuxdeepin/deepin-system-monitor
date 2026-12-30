@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -30,6 +30,8 @@
 #include "common/thread_manager.h"
 #include "system/system_monitor_thread.h"
 #include "system/netif_info_db.h"
+#include "system/hwmon_reader.h"
+#include <cmath>
 
 using namespace core::system;
 using namespace common::format;
@@ -392,6 +394,22 @@ public:
             // 载波损耗
             stInfo.strKey = QApplication::translate("NetInfoModel", "TX carrier");
             stInfo.strValue = QString("%1").arg(stNetifInfo->txCarrier());
+            m_listInfo << stInfo;
+
+            // 温度
+            stInfo.eType = ShowInfo::Normal;
+            stInfo.strKey = QApplication::translate("NetInfoModel", "Temperature");
+            QString ifaceName = QString::fromUtf8(stNetifInfo->ifname());
+            auto *hwmon = DeviceDB::instance()->hwmonReader();
+            if (hwmon) {
+                double temp = hwmon->readNetifTemperature(ifaceName);
+                // Show "--" like the other fields when NIC temperature is unavailable
+                stInfo.strValue = std::isnan(temp)
+                    ? QStringLiteral("--")
+                    : QString::number(temp, 'f', 1) + " °C";
+            } else {
+                stInfo.strValue = QStringLiteral("--");
+            }
             m_listInfo << stInfo;
         }
         endResetModel();
