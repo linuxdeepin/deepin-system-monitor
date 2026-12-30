@@ -254,8 +254,10 @@ public:
             // signal callbacks to partially-destructed child widgets
             m_tester->hide();
             m_tester->deleteLater();
-            // Process events to allow deferred deletion to complete
-            QCoreApplication::processEvents();
+            // 强制派发 DeferredDelete：仅 processEvents() 不会处理 deleteLater 投递的
+            // 延后销毁事件，残留的 27 个 MainWindow 会拖到后续套件的事件循环里集中销毁
+            //（上千个控件析构耗时数秒并饿死定时器，污染其它套件用例）
+            QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
             QCoreApplication::processEvents();
             m_tester = nullptr;
         }

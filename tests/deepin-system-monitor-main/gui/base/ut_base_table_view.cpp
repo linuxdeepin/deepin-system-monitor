@@ -627,7 +627,7 @@ TEST_F(BaseTableViewTest, ViewportEvent_HoverLeave_ClearsHoverAndUpdatesRegion)
                            g_updateRect = r;
                        }
                    });
-    QEvent ev(QEvent::HoverLeave);
+    QHoverEvent ev(QEvent::HoverLeave, QPointF(-1, -1), QPointF(-1, -1));
 
     // Act
     bool ok = m_tester->viewportEvent(&ev);

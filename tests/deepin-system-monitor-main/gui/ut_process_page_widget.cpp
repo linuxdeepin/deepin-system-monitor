@@ -493,17 +493,19 @@ TEST_F(UT_ProcessPageWidget, test_showWindowKiller_01)
 
 TEST_F(UT_ProcessPageWidget, test_createWindowKiller_01)
 {
-    // 真实执行 createWindowKiller（WMInfo 窗口树构建打桩）→ 预览组件创建
+    // 通过公开入口 showWindowKiller() 真实执行 createWindowKiller
+    //（WMInfo 窗口树构建打桩）→ 预览组件创建；showMinimized 打桩计数
     auto buildWindowTreeSchema = get_private_fun::WMInfobuildWindowTreeSchema();
     auto findDockWindows = get_private_fun::WMInfofindDockWindows();
     Stub stub;
     stub.set(buildWindowTreeSchema, stub_ppw_wm_buildWindowTreeSchema);
     stub.set(findDockWindows, stub_ppw_wm_findDockWindows);
+    stub.set(ADDR(MainWindow, showMinimized), stub_ppw_showMinimized);
 
-    auto createWindowKiller = get_private_fun::ProcessPageWidgetcreateWindowKiller();
-    (m_tester->*createWindowKiller)();
+    m_tester->showWindowKiller();
 
     ASSERT_NE(m_tester->m_xwkillPreview, nullptr);
+    EXPECT_TRUE(g_ppw_showMinimizedCalled);
     // 清理预览组件（其析构依赖 gApp->mainWindow()，夹具已设置）
     delete m_tester->m_xwkillPreview;
     m_tester->m_xwkillPreview = nullptr;

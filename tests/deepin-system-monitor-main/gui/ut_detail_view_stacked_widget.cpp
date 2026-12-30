@@ -121,10 +121,13 @@ public:
     virtual void TearDown()
     {
         m_stub.reset(get_private_fun::AnimationStackedWidgetsetCurrentWidget());
-        m_widget->deleteLater();
         if (m_tester) {
             delete m_tester;
             m_tester = nullptr;
+        }
+        // m_widget 可能已被 m_tester 作为子控件析构，QPointer 会自动置空，避免悬空访问
+        if (m_widget) {
+            delete m_widget;
         }
     }
 
@@ -136,7 +139,7 @@ public:
 
 protected:
     DetailViewStackedWidget *m_tester;
-    QWidget *m_widget;
+    QPointer<QWidget> m_widget;
     Stub m_stub;
 };
 
@@ -167,8 +170,8 @@ TEST_F(UT_DetailViewStackedWidget, Dtor_WithDetailPages_CleansUp)
     delete m_tester;
     m_tester = nullptr;
 
-    // Assert：独立 widget 仍可正常回收（无重复释放）
-    EXPECT_NE(m_widget, nullptr);
+    // Assert：m_widget 为 m_tester 子控件，随父对象一起销毁，QPointer 自动置空（无重复释放）
+    EXPECT_TRUE(m_widget.isNull());
 }
 
 TEST_F(UT_DetailViewStackedWidget, AddProcessWidget_EmptyStack_InsertsAtTop)

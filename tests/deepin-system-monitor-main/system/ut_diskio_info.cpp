@@ -5,6 +5,7 @@
 //self
 #include "system/diskio_info.h"
 #include "system/sys_info.h"
+#include "system/private/sys_info_p.h"
 
 //gtest
 #include "stub.h"
@@ -46,10 +47,12 @@ static int stub_access(const char *, int)
 }
 
 // SysInfo::uptime —— 固定时钟
+// 注意：SysInfo::uptime() 在头文件中内联，-O2 下直接内联展开，stub 其符号无效；
+// 改为直接写入 SysInfo 实例的 d->uptime（测试目标以 -fno-access-control 编译）
 static timeval g_uptime = { 0, 0 };
-static timeval stub_SysInfo_uptime()
+static void applySysInfoUptime()
 {
-    return g_uptime;
+    SysInfo::instance()->d->uptime = g_uptime;
 }
 
 /***************************************STUB end***********************************************/
@@ -144,7 +147,7 @@ TEST_F(UT_DiskIOInfo, test_readDiskIOStats_parsesBlockDev)
     Stub stub;
     stub.set(fopen, stub_fopen);
     stub.set(access, stub_access);
-    stub.set(ADDR(SysInfo, uptime), stub_SysInfo_uptime);
+    applySysInfoUptime();
     // Act
     m_tester->readDiskIOStats();
     // Assert: 两台设备均入当前快照，字段解析正确
@@ -172,7 +175,7 @@ TEST_F(UT_DiskIOInfo, test_readDiskIOStats_partitionFiltered)
     Stub stub;
     stub.set(fopen, stub_fopen);
     stub.set(access, stub_access);
-    stub.set(ADDR(SysInfo, uptime), stub_SysInfo_uptime);
+    applySysInfoUptime();
     g_accessDeny = true;
     // Act
     m_tester->readDiskIOStats();
@@ -190,7 +193,7 @@ TEST_F(UT_DiskIOInfo, test_readDiskIOStats_fopenFail)
     g_fopenFail = true;
     Stub stub;
     stub.set(fopen, stub_fopen);
-    stub.set(ADDR(SysInfo, uptime), stub_SysInfo_uptime);
+    applySysInfoUptime();
     // Act
     m_tester->readDiskIOStats();
     // Assert
@@ -209,8 +212,8 @@ TEST_F(UT_DiskIOInfo, test_readDiskIOStats_shiftsHistory)
     Stub stub;
     stub.set(fopen, stub_fopen);
     stub.set(access, stub_access);
-    stub.set(ADDR(SysInfo, uptime), stub_SysInfo_uptime);
     g_uptime = timeval { 100, 0 };
+    applySysInfoUptime();
     writeDiskstats(QStringList() << statsLine("sda", 100, 200, 50, 100, 3, 60));
     // Act: 第一次采集
     m_tester->readDiskIOStats();
@@ -218,6 +221,7 @@ TEST_F(UT_DiskIOInfo, test_readDiskIOStats_shiftsHistory)
     EXPECT_EQ(m_tester->m_diskIoStatMap[DiskIOInfo::kCurrentStat]["sda"]->read_sectors, 200u);
     // Act: 第二次采集（内容变为 300）
     g_uptime = timeval { 102, 0 };
+    applySysInfoUptime();
     writeDiskstats(QStringList() << statsLine("sda", 120, 300, 60, 150, 4, 70));
     m_tester->readDiskIOStats();
     // Assert: 上轮 200 前移为历史，当前为 300
@@ -294,7 +298,7 @@ TEST_F(UT_DiskIOInfo, test_update_computesBps)
     Stub stub;
     stub.set(fopen, stub_fopen);
     stub.set(access, stub_access);
-    stub.set(ADDR(SysInfo, uptime), stub_SysInfo_uptime);
+    applySysInfoUptime();
     // Act: 第一次 update（历史为空 → 全量差分，interval 回退 1）
     m_tester->update();
     // Assert: read = 200*512；write = (100+60)*512
