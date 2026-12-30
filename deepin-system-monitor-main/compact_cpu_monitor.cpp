@@ -242,10 +242,11 @@ void CompactCpuMonitor::paintEvent(QPaintEvent *)
     framePen.setWidth(penSize);
     painter.setPen(framePen);
 
-    int gridX = rect().x() + penSize;
+    // Match the GPU / NPU card: 10px side margins so every compact chart
+    // has the same width
+    int gridX = rect().x() + 10;
     int gridY = cpuRect.y() + cpuRect.height() + 10;
-    int gridWidth =
-        rect().width() - 3 - ((rect().width() - 3 - penSize) % (gridSize + penSize)) - penSize;
+    int gridWidth = rect().width() - 20;
     int gridHeight = cpuRenderMaxHeight + 8 * penSize;
 
     painter.setRenderHint(QPainter::Antialiasing, false);

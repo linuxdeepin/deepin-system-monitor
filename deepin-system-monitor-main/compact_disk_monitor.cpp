@@ -225,9 +225,11 @@ void CompactDiskMonitor::paintEvent(QPaintEvent *)
     framePen.setWidth(penSize);
     painter.setPen(framePen);
 
-    int gridX = rect().x() + penSize;
+    // Match the GPU / NPU card: 10px side margins so every compact chart
+    // has the same width
+    int gridX = rect().x() + 10;
     int gridY = rect().y() + wcol1.y() + wcol1.height() + margin;
-    int gridWidth = this->width() - 2 * penSize;
+    int gridWidth = this->width() - 20;
     int gridHeight = renderMaxHeight + renderMaxHeight + 4 * penSize;
 
     QPainterPath framePath;

@@ -68,7 +68,9 @@ DiskMonitor::DiskMonitor(QWidget *parent)
 
     int statusBarMaxWidth = common::getStatusBarMaxWidth();
     setFixedWidth(statusBarMaxWidth);
-    m_ringCenterPointerX = rect().width() - m_outsideRingRadius;
+    // Keep the ring clear of the card edge: 10px side margin, consistent
+    // with the chart margins of the other cards
+    m_ringCenterPointerX = rect().width() - m_outsideRingRadius - 10;
     setFixedHeight(160);
 
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)

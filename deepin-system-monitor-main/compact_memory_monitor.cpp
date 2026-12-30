@@ -45,7 +45,9 @@ CompactMemoryMonitor::CompactMemoryMonitor(QWidget *parent)
 
     int statusBarMaxWidth = common::getStatusBarMaxWidth();
     setFixedWidth(statusBarMaxWidth);
-    ringCenterPointerX = rect().width() - outsideRingRadius - 4;
+    // Keep the ring clear of the card edge: 10px side margin, consistent
+    // with the chart margins of the other cards
+    ringCenterPointerX = rect().width() - outsideRingRadius - 10;
 
     setFixedHeight(150);
 
