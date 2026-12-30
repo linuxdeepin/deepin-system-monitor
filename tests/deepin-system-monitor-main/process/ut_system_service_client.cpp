@@ -151,6 +151,9 @@ public:
         m_stub.set(ADDR(QDBusConnection, systemBus), stub_systemBus);
         m_stub.set(ADDR(SystemServiceClient, connectToService), stub_connectToService);
         m_tester = new SystemServiceClient();
+        // 隔离真实系统总线广播：宿主机若恰好有 SystemMonitorSystemServer 注册/注销，
+        // watcher 会自动触发 connectToService，导致依赖调用计数的用例抖动
+        QObject::disconnect(m_tester->m_serviceWatcher, nullptr, m_tester, nullptr);
     }
 
     virtual void TearDown()

@@ -550,7 +550,8 @@ TEST_F(SystemMonitorPluginTest, CardWindow_Qml_CompactPreferMemory_Hysteresis)
     EXPECT_FALSE(preferMemory());
 }
 
-// 图标尺寸跟随任务栏高度：round(h*0.8) 夹取在 [24, 32]（与邮箱卡片同公式）
+// 图标尺寸按 QML 现行公式计算：contentHeight = max(24, cardHeight - inset*2)
+// （cardHeight=max(30,h)，inset=max(4,round(0.16*cardHeight))），iconSize 夹取 [22,34]
 TEST_F(SystemMonitorPluginTest, CardWindow_Qml_IconSize_ClampedToTaskbarRange)
 {
     // Arrange
@@ -561,16 +562,16 @@ TEST_F(SystemMonitorPluginTest, CardWindow_Qml_IconSize_ClampedToTaskbarRange)
     ASSERT_NE(root, nullptr);
 
     // Act/Assert: 高度→图标尺寸映射，两端夹取生效
-    root->setHeight(25);   // round 20 → 下限 24（紧凑态实测 25 高）
+    root->setHeight(25);   // contentHeight=24 → 21 → 下限 22
+    EXPECT_EQ(root->property("iconSize").toInt(), 22);
+    root->setHeight(30);   // contentHeight=24 → 21 → 22
+    EXPECT_EQ(root->property("iconSize").toInt(), 22);
+    root->setHeight(40);   // contentHeight=28 → 24
     EXPECT_EQ(root->property("iconSize").toInt(), 24);
-    root->setHeight(30);   // round 24 → 24
-    EXPECT_EQ(root->property("iconSize").toInt(), 24);
-    root->setHeight(40);   // round 32 → 32
-    EXPECT_EQ(root->property("iconSize").toInt(), 32);
-    root->setHeight(45);   // round 36 → 上限 32
-    EXPECT_EQ(root->property("iconSize").toInt(), 32);
-    root->setHeight(64);   // round 51 → 32
-    EXPECT_EQ(root->property("iconSize").toInt(), 32);
+    root->setHeight(45);   // contentHeight=31 → 27
+    EXPECT_EQ(root->property("iconSize").toInt(), 27);
+    root->setHeight(64);   // contentHeight=44 → 38 → 上限 34
+    EXPECT_EQ(root->property("iconSize").toInt(), 34);
 }
 
 // ---- 生命周期 ----
