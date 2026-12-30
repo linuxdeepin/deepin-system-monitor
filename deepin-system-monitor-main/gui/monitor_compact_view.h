@@ -12,6 +12,7 @@
 
 DWIDGET_USE_NAMESPACE
 
+class CompactComprehensiveMonitor;
 class CompactCpuMonitor;
 class CompactMemoryMonitor;
 class CompactNetworkMonitor;
@@ -41,6 +42,8 @@ signals:
     void signalDetailInfoByDbus(QString);
 
 private:
+    // Compact comprehensive view instance
+    CompactComprehensiveMonitor *m_compMonitor {};
     // Compact cpu view instance
     CompactCpuMonitor *m_cpuMonitor {};
     // Compact memory view instance

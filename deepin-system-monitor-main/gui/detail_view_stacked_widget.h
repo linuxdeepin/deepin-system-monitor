@@ -16,6 +16,7 @@
 /**
  * @brief Detail view stacked widget (main content stacked area)
  */
+class ComprehensiveDetailView;
 class MemDetailViewWidget;
 class NetifDetailViewWidget;
 class BlockDevDetailViewWidget;
@@ -47,6 +48,7 @@ private:
     QString m_lastDteailWidgetName;
 
     QWidget *m_processWidget = nullptr;
+    ComprehensiveDetailView *m_compDetailWidget = nullptr;
     QWidget *m_cpudetailWidget = nullptr;
     QWidget *m_memDetailWidget = nullptr;
     QWidget *m_netifDetailWidget = nullptr;
@@ -54,6 +56,7 @@ private:
     GPUDetailWidget *m_gpuDetailWidget = nullptr;
     NPUDetailWidget *m_npuDetailWidget = nullptr;
 
+    QAction *compAct = nullptr;
     QAction *cpuAct = nullptr;
     QAction *memAct = nullptr;
     QAction *netifAct = nullptr;

@@ -34,8 +34,12 @@ BlockDevItemWidget::BlockDevItemWidget(QWidget *parent) : QWidget(parent)
     qCDebug(app) << "BlockDevItemWidget constructor";
     m_memChartWidget = new ChartViewWidget(ChartViewWidget::ChartViewTypes::MEM_CHART, this);
     m_memChartWidget->setSpeedAxis(true);
+    m_memChartWidget->setCrosshairEnabled(true);
+    m_memChartWidget->setZoomEnabled(true);
     m_memChartWidget->setData1Color(readColor);
     m_memChartWidget->setData2Color(writeColor);
+    m_memChartWidget->setData1Label(tr("Read"));
+    m_memChartWidget->setData2Label(tr("Write"));
 
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
     connect(DApplicationHelper::instance(), &DApplicationHelper::fontChanged,

@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2026 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2026 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -577,4 +577,36 @@ TEST_F(UT_DetailViewStackedWidget, OnSwitchPageFinished_OnDetailPage_RecordsWidg
     // Assert：记录当前详情页对象名，详情页保留
     EXPECT_EQ(m_tester->m_lastDteailWidgetName, QString("MemDetailViewWidget"));
     EXPECT_NE(m_tester->m_memDetailWidget, nullptr);
+}
+
+// ===== Tests for MSG_COMP comprehensive monitor support =====
+
+TEST_F(UT_DetailViewStackedWidget, OnDbusSendMsg_COMP_CreatesCompDetail)
+{
+    addProcessPage();
+
+    m_tester->onDbusSendMsgChangeDetailInfoWidget("MSG_COMP");
+
+    EXPECT_NE(m_tester->m_compDetailWidget, nullptr);
+}
+
+TEST_F(UT_DetailViewStackedWidget, OnDbusSendMsg_COMP_CompatCaseInsensitive)
+{
+    addProcessPage();
+
+    m_tester->onDbusSendMsgChangeDetailInfoWidget("msg_comp");
+
+    EXPECT_NE(m_tester->m_compDetailWidget, nullptr);
+}
+
+TEST_F(UT_DetailViewStackedWidget, OnDbusSendMsg_COMP_ReusesExisting)
+{
+    addProcessPage();
+
+    m_tester->onDbusSendMsgChangeDetailInfoWidget("MSG_COMP");
+    auto *first = m_tester->m_compDetailWidget;
+    ASSERT_NE(first, nullptr);
+
+    m_tester->onDbusSendMsgChangeDetailInfoWidget("MSG_COMP");
+    EXPECT_EQ(m_tester->m_compDetailWidget, first);
 }

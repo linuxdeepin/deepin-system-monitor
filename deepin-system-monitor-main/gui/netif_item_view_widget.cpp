@@ -39,6 +39,10 @@ NetifItemViewWidget::NetifItemViewWidget(QWidget *parent, const QByteArray &mac)
     m_ChartWidget->setData1Color(m_recvColor);
     m_ChartWidget->setData2Color(m_sentColor);
     m_ChartWidget->setSpeedAxis(true);
+    m_ChartWidget->setCrosshairEnabled(true);
+    m_ChartWidget->setZoomEnabled(true);
+    m_ChartWidget->setData1Label(DApplication::translate("Process.Graph.Title", "Receive"));
+    m_ChartWidget->setData2Label(DApplication::translate("Process.Graph.View", "Send"));
     updateWidgetGeometry();
 }
 

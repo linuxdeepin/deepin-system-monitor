@@ -89,6 +89,7 @@ set(HPP_GLOBAL
     disk_monitor.h
     gpu_monitor.h
     npu_monitor.h
+    compact_comprehensive_monitor.h
     compact_cpu_monitor.h
     compact_memory_monitor.h
     compact_network_monitor.h
@@ -128,6 +129,7 @@ set(CPP_GLOBAL
     disk_monitor.cpp
     gpu_monitor.cpp
     npu_monitor.cpp
+    compact_comprehensive_monitor.cpp
     compact_cpu_monitor.cpp
     compact_memory_monitor.cpp
     compact_network_monitor.cpp
@@ -270,6 +272,7 @@ set(HPP_GUI
     gui/netif_summary_view_widget.h
     gui/detail_view_stacked_widget.h
     gui/chart_view_widget.h
+    gui/comprehensive_detail_view.h
     gui/block_dev_stat_view_widget.h
     gui/animation_stackedwidget.h
     gui/cpu_detail_widget.h
@@ -327,6 +330,7 @@ set(CPP_GUI
     gui/netif_item_view_widget.cpp
     gui/detail_view_stacked_widget.cpp
     gui/chart_view_widget.cpp
+    gui/comprehensive_detail_view.cpp
     gui/animation_stackedwidget.cpp
     gui/cpu_detail_widget.cpp
     gui/cpu_summary_view_widget.cpp

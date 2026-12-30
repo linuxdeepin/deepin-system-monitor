@@ -1,4 +1,4 @@
-// Copyright (C) 2011 ~ 2026 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2011-2026 ~ 2026 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -10,6 +10,8 @@
 #include <DSearchEdit>
 #include <DWidget>
 #include "dialog/custombuttonbox.h"
+#include <DPushButton>
+#include <DMenu>
 
 DWIDGET_USE_NAMESPACE
 
@@ -59,6 +61,9 @@ public:
 
     void setProcessButtonChecked(bool checked);
     void setPerfMonitorButtonChecked(bool checked);
+
+    void setPerfButtonsVisible(bool visible);
+    void togglePause();
 
 public Q_SLOTS:
     /**
@@ -116,6 +121,10 @@ Q_SIGNALS:
      */
     void perfMonitorTabButtonClicked();
 
+    void pauseRequested(bool paused);
+    void exportCsvRequested();
+    void exportPngRequested();
+
 private:
     // Button group
     CustomButtonBox *m_switchFuncTabBtnGrp {nullptr};
@@ -137,6 +146,12 @@ private:
     QString searchTextCache;
 
     QWidget *m_spaceItem {nullptr};
+
+    // Performance monitor toolbar buttons
+    DPushButton *m_pauseBtn {nullptr};
+    DPushButton *m_exportBtn {nullptr};
+    DMenu *m_exportMenu {nullptr};
+    bool m_perfPaused {false};
 };
 
 #endif

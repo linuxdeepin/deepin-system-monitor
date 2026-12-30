@@ -8,6 +8,7 @@
 #include "model/gpu_info_model.h"
 #include "model/npu_info_model.h"
 
+#include "compact_comprehensive_monitor.h"
 #include "compact_cpu_monitor.h"
 #include "compact_disk_monitor.h"
 #include "compact_gpu_monitor.h"
@@ -36,6 +37,8 @@ MonitorCompactView::MonitorCompactView(QWidget *parent)
     // set no frame borders
     setFrameStyle(DFrame::NoFrame);
 
+    // comprehensive monitor view instance
+    m_compMonitor = new CompactComprehensiveMonitor(this);
     // cpu monitor view instance
     m_cpuMonitor = new CompactCpuMonitor(this);
     // memory monitor view instance
@@ -55,6 +58,8 @@ MonitorCompactView::MonitorCompactView(QWidget *parent)
 #endif
     layout->setSpacing(10);
     layout->addStretch(1);
+    layout->addWidget(m_compMonitor, 0, Qt::AlignHCenter);
+    layout->addStretch(2);
     layout->addWidget(m_cpuMonitor, 0, Qt::AlignHCenter);
     layout->addStretch(2);
     layout->addWidget(m_memoryMonitor, 0, Qt::AlignHCenter);
@@ -91,6 +96,7 @@ MonitorCompactView::MonitorCompactView(QWidget *parent)
     });
 
     //点击左侧区域触发跳转
+    connect(m_compMonitor, &CompactComprehensiveMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
     connect(m_cpuMonitor, &CompactCpuMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
     connect(m_memoryMonitor, &CompactMemoryMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
     connect(m_networkMonitor, &CompactNetworkMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);

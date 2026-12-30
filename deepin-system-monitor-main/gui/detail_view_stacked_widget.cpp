@@ -8,6 +8,7 @@
 #include "model/gpu_info_model.h"
 #include "model/npu_info_model.h"
 #include "system/provider/device_stat.h"
+#include "comprehensive_detail_view.h"
 #include "cpu_detail_widget.h"
 #include "mem_detail_view_widget.h"
 #include "netif_detail_view_widget.h"
@@ -33,6 +34,10 @@ DetailViewStackedWidget::DetailViewStackedWidget(QWidget *parent) : AnimationSta
 DetailViewStackedWidget::~DetailViewStackedWidget()
 {
     // qCDebug(app) << "DetailViewStackedWidget destructor";
+    if (m_compDetailWidget) {
+        delete m_compDetailWidget;
+        m_compDetailWidget = nullptr;
+    }
     if (m_processWidget) {
         // qCDebug(app) << "Deleting process widget";
         delete m_processWidget;
@@ -96,6 +101,17 @@ void DetailViewStackedWidget::onDbusSendMsgChangeDetailInfoWidget(QString msgCod
     const int sep = msgCode.indexOf(QLatin1Char(':'));
     const QString baseCode = sep < 0 ? msgCode : msgCode.left(sep);
     const int deviceIndex = sep < 0 ? -1 : msgCode.mid(sep + 1).toInt();
+
+    if (baseCode.compare(QString("MSG_COMP"), Qt::CaseInsensitive) == 0) {
+        qCDebug(app) << "Switching to Comprehensive Monitor page";
+        if (m_compDetailWidget == nullptr) {
+            m_compDetailWidget = new ComprehensiveDetailView(this);
+            m_compDetailWidget->setObjectName("ComprehensiveDetailView");
+            this->insertWidget(0, m_compDetailWidget);
+        }
+        this->setCurrent(m_compDetailWidget);
+        return;
+    }
 
     if (baseCode.compare(QString("MSG_GPU"), Qt::CaseInsensitive) == 0) {
         qCDebug(app) << "Switching to GPU page, device" << deviceIndex;
@@ -231,6 +247,10 @@ void DetailViewStackedWidget::onShowPerformMenu(QPoint pos)
         m_menu = new DMenu(this);
         m_menu->setObjectName("Menu");
         m_menu->setAccessibleName("Menu");
+        compAct = m_menu->addAction(DApplication::translate("Detail.Menu", "Comprehensive Monitor"));
+        compAct->setObjectName("CompAct");
+        compAct->setCheckable(true);
+        m_menu->addSeparator();
         cpuAct = m_menu->addAction(DApplication::translate("Process.Graph.View", "CPU"));
         cpuAct->setObjectName("CpuAct");
         memAct = m_menu->addAction(DApplication::translate("Process.Graph.Title", "Memory"));
@@ -251,7 +271,9 @@ void DetailViewStackedWidget::onShowPerformMenu(QPoint pos)
     // device, labelled "GPU: <model>" / "NPU: <model>" (hot plug / slow probe)
     rebuildDeviceMenuEntries();
 
-    if (this->currentWidget() == m_cpudetailWidget) {
+    if (m_compDetailWidget && this->currentWidget() == m_compDetailWidget) {
+        if (compAct) compAct->setChecked(true);
+    } else if (this->currentWidget() == m_cpudetailWidget) {
         qCDebug(app) << "Current widget is CPU, checking CPU action";
         cpuAct->setChecked(true);
     } else if (this->currentWidget() == m_memDetailWidget) {
@@ -271,7 +293,15 @@ void DetailViewStackedWidget::onShowPerformMenu(QPoint pos)
     }
 
     QAction *resAct = m_menu->exec(pos);
-    if (resAct == cpuAct) {
+    if (resAct != nullptr && resAct == compAct) {
+        qCDebug(app) << "Comprehensive action triggered";
+        if (m_compDetailWidget == nullptr) {
+            m_compDetailWidget = new ComprehensiveDetailView(this);
+            m_compDetailWidget->setObjectName("ComprehensiveDetailView");
+            this->insertWidget(0, m_compDetailWidget);
+        }
+        this->setCurrent(m_compDetailWidget);
+    } else if (resAct == cpuAct) {
         qCDebug(app) << "CPU action triggered";
         if (m_cpudetailWidget == nullptr) {
             qCDebug(app) << "CPU detail widget is null, creating new one";
@@ -401,6 +431,7 @@ void DetailViewStackedWidget::rebuildDeviceMenuEntries()
 void DetailViewStackedWidget::deleteDetailPage()
 {
     qCDebug(app) << "Deleting all detail pages";
+    DELETE_PAGE(m_compDetailWidget);
     DELETE_PAGE(m_cpudetailWidget);
     DELETE_PAGE(m_memDetailWidget);
     DELETE_PAGE(m_netifDetailWidget);
