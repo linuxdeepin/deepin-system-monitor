@@ -57,6 +57,7 @@
 #include "main_window.h"
 #include "toolbar.h"
 #include "application.h"
+#include "app_event_guard.h"
 #include "wm/wm_info.h"
 #include "process/process_set.h"
 #include "process/process_db.h"
@@ -140,16 +141,8 @@ void stub_ppw_wm_findDockWindows()
     return;
 }
 
-// 吞掉监控线程启动事件：ProcessPageWidget 测试链路会 postEvent 启动 SystemMonitor/
-// NetifMonitor 工作线程，线程与静态对象在进程退出时的析构竞态会导致段错误，
-// 测试不依赖真实监控数据（onAppAndProcCountUpdated 直接驱动），故打桩拦截
-bool stub_ppw_appEvent(Application *self, QEvent *event)
-{
-    if (event && (event->type() == kMonitorStartEventType || event->type() == kNetifStartEventType)) {
-        return true;
-    }
-    return self->QApplication::event(event);
-}
+// 吞掉监控线程启动事件的桩由 app_event_guard.h 统一提供（进程级守卫，
+// ApplicationTest 之外全程生效，见该头文件说明）。
 
 // 离屏环境下窗口未激活，setFocus 不改变 QApplication::focusWidget()，
 // 改用计数桩验证焦点转移行为（eventFilter 内为无参 setFocus()，即带 reason 重载）
@@ -178,18 +171,12 @@ public:
         wm.m_toolbar = &toolbar;
         gApp->setMainWindow(&wm);
 
-        // 拦截 Application::event 中的线程启动分支（见 stub_ppw_appEvent 注释）。
-        // 进程级一次性打桩（Stub 对象有意保留至进程结束）：事件投递时机晚于
-        // 单个测试体，若用局部 Stub 会在测试间被还原，监控线程仍可能在退出
-        // 阶段启动并与静态对象析构竞态导致段错误、丢失 gcda。
-        static bool s_appEventStubbed = false;
-        if (!s_appEventStubbed) {
-            auto *appEventStub = new Stub();
-            typedef bool (*appEventFptr)(Application *, QEvent *);
-            appEventFptr fptr_appEvent = (appEventFptr)&Application::event;
-            appEventStub->set(fptr_appEvent, stub_ppw_appEvent);
-            s_appEventStubbed = true;
-        }
+        // 拦截 Application::event 中的线程启动分支：进程级安装吞事件守卫（幂等）。
+        // 事件投递时机晚于单个测试体，若用例级 Stub 在用例间还原，迟到的启动事件
+        // 会命中真实 Application::event 启动监控线程，与静态对象析构竞态导致段错误；
+        // 守卫全程吞掉启动事件，ApplicationTest 自行在 SetUp/TearDown 临时还原/重装
+        // （见 app_event_guard.h）。
+        app_event_guard::installSwallow();
 
         g_ppw_createWindowKillerCount = 0;
         g_ppw_killProcessCalled = false;

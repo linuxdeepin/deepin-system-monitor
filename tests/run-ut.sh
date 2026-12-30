@@ -111,6 +111,11 @@ if command -v lcov >/dev/null 2>&1 && [ "${LCOV_MAJOR:-0}" -ge 2 ] 2>/dev/null; 
     genhtml -o "$workdir/report/html" "$workdir/coverage.info" >/dev/null
 else
     GCOVR_BIN="$(command -v gcovr || echo "$HOME/.local/bin/gcovr")"
+    if [ ! -x "$GCOVR_BIN" ]; then
+        # 部分节点既无 lcov 2.x 也未安装 gcovr：跳过覆盖率汇总，不影响 UT
+        # 结果（ut-summary.json 在后续步骤独立生成），避免整个脚本以 127 失败。
+        echo "[WARN] lcov < 2 且 gcovr 未安装，跳过覆盖率汇总（不影响 UT 结果）。"
+    else
     GCOVR_ARGS=(--root "$PROJECT_ROOT" --object-directory "$workdir"
         --filter '.*deepin-system-monitor-main/.*'
         --exclude '.*tests/.*' --exclude '.*3rdparty/.*'
@@ -123,6 +128,7 @@ else
     mkdir -p "$workdir/report/html"
     "$GCOVR_BIN" "${GCOVR_ARGS[@]}" --html-details \
         "$workdir/report/html/index.html" --html-self-contained >/dev/null
+    fi
 fi
 
 # ---------- step 6: ut-summary.json ----------
