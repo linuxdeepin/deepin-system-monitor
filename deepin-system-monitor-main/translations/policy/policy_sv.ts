@@ -4,7 +4,7 @@
 		<message>
 			<location filename="com.deepin.pkexec.deepin-system-monitor.renice!message" line="0"/>
 			<source>Authentication is required to change process priority</source>
-			<translation>Autentisering krävs för att ändra processprioritet.</translation>
+			<translation>Autentisering krävs för att ändra processprioritet</translation>
 		</message>
 		<message>
 			<location filename="com.deepin.pkexec.deepin-system-monitor.renice!description" line="0"/>
