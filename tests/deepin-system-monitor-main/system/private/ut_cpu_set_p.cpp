@@ -128,16 +128,16 @@ TEST_F(UT_CPUSetPrivate, CopyConstructor_InfoList_Copied)
     EXPECT_EQ(copy.m_infos.first().coreID().toStdString(), std::string("2"));
 }
 
-TEST_F(UT_CPUSetPrivate, CopyConstructor_DoesNotCopyCpusageTotal_RecordedGap)
+TEST_F(UT_CPUSetPrivate, CopyConstructor_CopiesCpusageTotal)
 {
     // Arrange
     m_tester->cpusageTotal[kLastStat] = 100ULL;
     m_tester->cpusageTotal[kCurrentStat] = 500ULL;
     // Act
     CPUSetPrivate copy(*m_tester);
-    // Assert: cpusageTotal 未纳入拷贝构造（记录现状，副本保持零）
-    EXPECT_EQ(copy.cpusageTotal[kLastStat], 0ULL);
-    EXPECT_EQ(copy.cpusageTotal[kCurrentStat], 0ULL);
+    // Assert: cpusageTotal 随拷贝构造逐项复制，副本与源一致
+    EXPECT_EQ(copy.cpusageTotal[kLastStat], 100ULL);
+    EXPECT_EQ(copy.cpusageTotal[kCurrentStat], 500ULL);
     EXPECT_EQ(m_tester->cpusageTotal[kCurrentStat], 500ULL);
 }
 

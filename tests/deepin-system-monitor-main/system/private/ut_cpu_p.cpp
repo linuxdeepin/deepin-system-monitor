@@ -78,7 +78,7 @@ TEST_F(UT_CPUInfoPrivate, CopyConstructor_ScalarIntegers_Copied)
     EXPECT_EQ(copy.drawer_id, 3);
 }
 
-TEST_F(UT_CPUInfoPrivate, CopyConstructor_StringFields_NotCopied_RecordedGap)
+TEST_F(UT_CPUInfoPrivate, CopyConstructor_StringFields_Copied)
 {
     // Arrange
     m_tester->m_core_id = 3;
@@ -88,12 +88,12 @@ TEST_F(UT_CPUInfoPrivate, CopyConstructor_StringFields_NotCopied_RecordedGap)
     m_tester->m_cache_size = "1 MB";
     // Act
     CPUInfoPrivate copy(*m_tester);
-    // Assert: 拷贝构造未复制 QString 字段（现状缺陷，保持默认值，待标红报告）
-    EXPECT_EQ(copy.m_core_id, -1);
-    EXPECT_EQ(copy.m_vendor_id.toStdString(), std::string(""));
-    EXPECT_EQ(copy.m_model_name.toStdString(), std::string(""));
-    EXPECT_EQ(copy.m_cpu_freq.toStdString(), std::string(""));
-    EXPECT_EQ(copy.m_cache_size.toStdString(), std::string(""));
+    // Assert: 拷贝构造逐字段复制 QString/字符串元数据（源对象不受影响）
+    EXPECT_EQ(copy.m_core_id, 3);
+    EXPECT_EQ(copy.m_vendor_id.toStdString(), std::string("GenuineIntel"));
+    EXPECT_EQ(copy.m_model_name.toStdString(), std::string("Intel Xeon"));
+    EXPECT_EQ(copy.m_cpu_freq.toStdString(), std::string("2500"));
+    EXPECT_EQ(copy.m_cache_size.toStdString(), std::string("1 MB"));
     EXPECT_EQ(m_tester->m_vendor_id.toStdString(), std::string("GenuineIntel"));
 }
 

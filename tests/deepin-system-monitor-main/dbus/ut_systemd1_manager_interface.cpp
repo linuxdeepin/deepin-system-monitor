@@ -133,11 +133,15 @@ static QList<QVariant> makeUnitsArgs()
     QDBusArgument arg;
     arg.beginArray(qMetaTypeId<UnitInfo>());
     arg.beginStructure();
+    // 注意：qDBusRegisterMetaType<UnitInfo> 推出的结构签名是 a(sssssssuss)，
+    // 两个路径字段在 operator<< 里按 QString 写入；此处必须与之一致写成 QString，
+    // 否则 Qt 会在写入期校验类型不符而 qFatal 中止（对象路径仅作为字符串值传递，
+    // 由被侧 operator>> 读回同名字符串）。
     arg << QStringLiteral("ut.service") << QStringLiteral("UT Unit") << QStringLiteral("loaded")
         << QStringLiteral("active") << QStringLiteral("running") << QStringLiteral("-")
-        << QDBusObjectPath(QStringLiteral("/org/freedesktop/systemd1/unit/ut_2eservice"))
+        << QStringLiteral("/org/freedesktop/systemd1/unit/ut_2eservice")
         << quint32(7) << QStringLiteral("start")
-        << QDBusObjectPath(QStringLiteral("/org/freedesktop/systemd1/job/777"));
+        << QStringLiteral("/org/freedesktop/systemd1/job/777");
     arg.endStructure();
     arg.endArray();
     return QList<QVariant>{QVariant::fromValue<QDBusArgument>(arg)};
@@ -378,7 +382,7 @@ TEST_F(UT_Systemd1ManagerInterface, ListUnits_OnWrongReplySignature_KeepsResultE
 // B3: 成功回复 a(ssssssouso) → 解析出单元列表
 TEST_F(UT_Systemd1ManagerInterface, ListUnits_OnValidReply_ParsesUnitList)
 {
-    // Arrange: 受控成功回复 + a(ssssssouso) 载荷；读原语回灌一条记录
+    // Arrange: 受控成功回复 + a(ssssssouso) 签名；读原语回灌一条记录
     Stub stub;
     applyReplyStub(stub);
     applyArgumentReadPrimitives(stub);
@@ -518,22 +522,29 @@ TEST_F(UT_Systemd1ManagerInterface, EnableUnitFiles_OnDisconnectedBus_SetsDBusEr
 }
 
 // B2/B4: 成功回复 → TODO 空实现，结果保持默认
-TEST_F(UT_Systemd1ManagerInterface, EnableUnitFiles_OnValidReply_KeepsDefaultResult)
+TEST_F(UT_Systemd1ManagerInterface, EnableUnitFiles_OnValidReply_ParsesInstallInfo)
 {
-    // Arrange: 受控成功回复（成功分支为 TODO，不解析）
+    // Arrange: 受控成功回复（签名匹配 ba(sss)）+ 读原语回灌一条变更记录
     Stub stub;
     applyReplyStub(stub);
+    applyArgumentReadPrimitives(stub);
     g_msgType = QDBusMessage::ReplyMessage;
     g_msgSignature = QStringLiteral("ba(sss)");
-    g_msgArguments.clear();
+    g_msgArguments = QList<QVariant>{QVariant(true), makeUnitFilesArgs().at(0)};
+    g_fedAtEnd << false;
+    g_fedStrings << QStringLiteral("enable") << QStringLiteral("ut.service")
+                 << QStringLiteral("/etc/systemd/system");
 
     // Act: 调用
     const auto result = m_tester->EnableUnitFiles(QStringList() << QStringLiteral("ut.service"),
                                                   true, false);
-    // Assert: 无错误且结果为默认构造
+    // Assert: 无错误、install 信息被读回、变更记录解析出一条
     EXPECT_EQ(result.first.getCode(), ErrorContext::kErrorTypeNoError);
-    EXPECT_FALSE(result.second.hasInstallInfo);
-    EXPECT_TRUE(result.second.changes.isEmpty());
+    EXPECT_TRUE(result.second.hasInstallInfo);
+    ASSERT_EQ(result.second.changes.size(), 1);
+    EXPECT_EQ(result.second.changes.at(0)->type, QStringLiteral("enable"));
+    EXPECT_EQ(result.second.changes.at(0)->fileName, QStringLiteral("ut.service"));
+    EXPECT_EQ(result.second.changes.at(0)->destination, QStringLiteral("/etc/systemd/system"));
 }
 
 // ---- DisableUnitFiles ----
@@ -549,19 +560,26 @@ TEST_F(UT_Systemd1ManagerInterface, DisableUnitFiles_OnDisconnectedBus_SetsDBusE
 }
 
 // B2/B4: 成功回复 → TODO 空实现，结果保持默认
-TEST_F(UT_Systemd1ManagerInterface, DisableUnitFiles_OnValidReply_KeepsDefaultResult)
+TEST_F(UT_Systemd1ManagerInterface, DisableUnitFiles_OnValidReply_ParsesChanges)
 {
-    // Arrange: 受控成功回复（成功分支为 TODO，不解析）
+    // Arrange: 受控成功回复（签名匹配 a(sss)）+ 读原语回灌一条变更记录
     Stub stub;
     applyReplyStub(stub);
+    applyArgumentReadPrimitives(stub);
     g_msgType = QDBusMessage::ReplyMessage;
     g_msgSignature = QStringLiteral("a(sss)");
-    g_msgArguments.clear();
+    g_msgArguments = makeUnitFilesArgs();
+    g_fedAtEnd << false;
+    g_fedStrings << QStringLiteral("disable") << QStringLiteral("ut.service")
+                 << QStringLiteral("/etc/systemd/system");
 
     // Act: 调用
     const auto result = m_tester->DisableUnitFiles(QStringList() << QStringLiteral("ut.service"),
                                                    false);
-    // Assert: 无错误且结果为默认构造
+    // Assert: 无错误、变更记录解析出一条
     EXPECT_EQ(result.first.getCode(), ErrorContext::kErrorTypeNoError);
-    EXPECT_TRUE(result.second.changes.isEmpty());
+    ASSERT_EQ(result.second.changes.size(), 1);
+    EXPECT_EQ(result.second.changes.at(0)->type, QStringLiteral("disable"));
+    EXPECT_EQ(result.second.changes.at(0)->fileName, QStringLiteral("ut.service"));
+    EXPECT_EQ(result.second.changes.at(0)->destination, QStringLiteral("/etc/systemd/system"));
 }

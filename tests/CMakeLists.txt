@@ -831,6 +831,56 @@ list(APPEND UT_CPP
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_block_dev_detail_view_widget.cpp)
 # --- end APPENDED block ------------------------------------------------------
 
+# --- APPENDED (coverage-gap re-include: existing dead test TUs, no existing lines changed) ---
+# 以下测试 TU 长期被 UT_LEGACY_EXCLUDE 整目录排除，未参与编译运行（死代码）。
+# 逐文件核实 Qt6 编译 + 运行后重新纳入主测试目标，以补足函数覆盖率缺口。
+list(APPEND UT_CPP
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/wm/ut_wm_atom.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/wm/ut_wm_connection.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/wm/ut_wm_info.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/wm/ut_wm_window_list.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/wm/ut_wm_window_tree.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/service/ut_service_manager.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/service/ut_service_manager_worker.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/service/ut_system_service_entry.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/service/ut_system_service_entry_data.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/ut_cpu.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/ut_diskio_info.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/ut_mem.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/ut_netif.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/ut_netif_packet_capture.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/ut_netif_packet_parser.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/ut_nl_addr.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/ut_nl_hwaddr.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/ut_sys_info.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/ut_system_monitor_thread.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/ut_udev.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/ut_udev_device.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/private/ut_block_device_p.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/private/ut_cpu_p.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/private/ut_cpu_set_p.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/private/ut_mem_p.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/system/private/ut_sys_info_p.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/base/ut_base_detail_item_delegate.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/base/ut_base_table_view.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/dialog/ut_custombuttonbox.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_cpu_detail_widget.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_kill_process_confirm_dialog.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_priority_slider.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_process_attribute_dialog.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_ui_common.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_user_page_widget.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/dbus/ut_dbusforsystemomonitorpluginservce.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/dbus/ut_dbus_properties_interface.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/dbus/ut_systemd1_manager_interface.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/model/ut_model_manager.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/model/ut_system_service_sort_filter_proxy_model.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/process/ut_gui_apps_cache.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/process/ut_process_icon_cache.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/process/ut_process_name_cache.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/process/ut_tray_apps_cache.cpp)
+# --- end APPENDED block ------------------------------------------------------
+
 add_executable(${PROJECT_NAME_TEST}
     ${UT_CPP}
     ${APP_HPP}

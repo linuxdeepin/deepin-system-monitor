@@ -640,11 +640,11 @@ TEST_F(UT_NetifPacketParser, parsePacket_IPv4UDPSmallLength_Success_023)
     EXPECT_EQ(payload->payload, 44u);
 }
 
-// IPv6/TCP 传输层截断（caplen 恰为以太头长：v6 路径 ip_hdr_len=0，th_off 位域使
-// tcp_hdr_len=0，截断阈值为 eth+0+0）=> false
-TEST_F(UT_NetifPacketParser, parsePacket_IPv6TCPTruncatedAtTransport_ReturnsFalse_024)
+// IPv6/TCP 截断：caplen(14) < eth + sizeof(ip6_hdr)(54)，在 v6 头部完整性检查处
+// 提前返回，族/协议字段均未赋值
+TEST_F(UT_NetifPacketParser, parsePacket_IPv6TCPTruncatedAtIp6Header_ReturnsFalse_024)
 {
-    // Arrange：完整 114 字节包，caplen 压到 14
+    // Arrange：完整 IPv6+TCP 包，caplen 压到 14（仅以太头）
     auto pkt = buildIPv6Packet({6 /*TCP*/}, 40);
     pcap_pkthdr hdr;
     fillHdr(hdr, sizeof(ether_header));
@@ -653,16 +653,16 @@ TEST_F(UT_NetifPacketParser, parsePacket_IPv6TCPTruncatedAtTransport_ReturnsFals
     // Act
     bool ok = m_tester->parsePacket(&hdr, pkt.data(), payload);
 
-    // Assert：v6 族在传输层截断判定前已赋值
+    // Assert：在 v6 头长度检查处返回 false，payload 保持默认（族/协议未赋值）
     EXPECT_FALSE(ok);
-    EXPECT_EQ(payload->sa_family, AF_INET6);
-    EXPECT_EQ(payload->proto, IPPROTO_TCP);
+    EXPECT_EQ(payload->sa_family, 0);
+    EXPECT_EQ(payload->proto, 0);
 }
 
-// IPv6/UDP 传输层截断（ulen=udp_hdr_len=8，阈值 eth+0+8）=> false
-TEST_F(UT_NetifPacketParser, parsePacket_IPv6UDPTruncatedAtTransport_ReturnsFalse_025)
+// IPv6/UDP 截断：caplen(22) < eth + sizeof(ip6_hdr)(54)，同样在 v6 头检查处提前返回
+TEST_F(UT_NetifPacketParser, parsePacket_IPv6UDPTruncatedAtIp6Header_ReturnsFalse_025)
 {
-    // Arrange：完整包，caplen 压到 22（恰为阈值）
+    // Arrange：完整 IPv6+UDP 包，caplen 压到 22（以太头 + UDP 头）
     auto pkt = buildIPv6Packet({17 /*UDP*/}, 40);
     pcap_pkthdr hdr;
     fillHdr(hdr, sizeof(ether_header) + sizeof(struct udphdr));
@@ -671,8 +671,8 @@ TEST_F(UT_NetifPacketParser, parsePacket_IPv6UDPTruncatedAtTransport_ReturnsFals
     // Act
     bool ok = m_tester->parsePacket(&hdr, pkt.data(), payload);
 
-    // Assert
+    // Assert：提前返回 false，payload 保持默认
     EXPECT_FALSE(ok);
-    EXPECT_EQ(payload->sa_family, AF_INET6);
-    EXPECT_EQ(payload->proto, IPPROTO_UDP);
+    EXPECT_EQ(payload->sa_family, 0);
+    EXPECT_EQ(payload->proto, 0);
 }
