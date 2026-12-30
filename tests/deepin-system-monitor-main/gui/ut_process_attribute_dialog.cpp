@@ -158,14 +158,18 @@ TEST_F(UT_ProcessAttributeDialog, ResizeItemWidget_PlainCall_FixesLabelSizes)
     // Arrange: 夹具已构造默认对话框
     ASSERT_NE(m_tester1, nullptr);
 
+    // Arrange: 先显示使文档/布局高度就绪（未显示时 QTextDocument 高度为 0）
+    m_tester1->show();
+
     // Act: 直接调用条目尺寸重算
     m_tester1->resizeItemWidget();
 
-    // Assert: 标签宽度等于文本渲染宽度, 命令行滚动条复位, 开始时间文本有高度
+    // Assert: 标签宽度等于文本渲染宽度, 命令行滚动条复位, 开始时间文本与名称文本等高（同源 textHeight）
     EXPECT_EQ(m_tester1->m_procNameLabel->width(),
               m_tester1->m_procNameLabel->fontMetrics().horizontalAdvance(m_tester1->m_procNameLabel->text()));
     EXPECT_EQ(m_tester1->m_procCmdText->verticalScrollBar()->value(), 0);
     EXPECT_GT(m_tester1->m_procStartText->height(), 0);
+    EXPECT_EQ(m_tester1->m_procStartText->height(), m_tester1->m_procNameText->height());
 }
 
 TEST_F(UT_ProcessAttributeDialog, EventFilter_ShowEvent_ResizeItemWidgets)

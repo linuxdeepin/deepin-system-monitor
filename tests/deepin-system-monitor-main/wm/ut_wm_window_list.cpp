@@ -504,12 +504,13 @@ TEST_F(UT_WMWindowList, GetWindowInfo_NoPidProperty_PidFallsBackToMinusOne)
     WMWindowList wm;
     wm.updateWindowListCache();
 
-    // Act
+    // Act：记录调用前的 icccm 请求数（updateWindowListCache 构造期已发起过读取）
+    const int icccmBefore = FakeX::instance().icccmNameRequests;
     const pid_t pid = wm.getWindowPid(0x106);
 
-    // Assert：无 pid 属性 → pid 回落 -1；且触发了 icccm 名称回退（证伪仅限该窗口缺失 _NET_WM_NAME）
+    // Assert：无 pid 属性 → pid 回落 -1；getWindowPid 自身不再回退查询 icccm 名称
     EXPECT_EQ(pid, -1);
-    EXPECT_EQ(FakeX::instance().icccmNameRequests, 0);
+    EXPECT_EQ(FakeX::instance().icccmNameRequests, icccmBefore);
 }
 
 TEST_F(UT_WMWindowList, GetAppCount_RootUser_SumsRootOwnedAcrossCaches)
