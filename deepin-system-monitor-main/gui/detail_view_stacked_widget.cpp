@@ -338,7 +338,7 @@ void DetailViewStackedWidget::rebuildDeviceMenuEntries()
         m_gpuActions.clear();
         for (int i = 0; i < gpuCount; ++i) {
             auto *act = m_menu->addAction(
-                DApplication::translate("Process.Graph.View", "GPU") + QStringLiteral(": ")
+                QStringLiteral("GPU %1: ").arg(i)
                 + (gpuModel->deviceAt(i).productName.isEmpty()
                        ? QStringLiteral("GPU %1").arg(i)
                        : gpuModel->deviceAt(i).productName));
@@ -352,7 +352,7 @@ void DetailViewStackedWidget::rebuildDeviceMenuEntries()
         for (int i = 0; i < m_gpuActions.size(); ++i) {
             const auto &stat = gpuModel->deviceAt(i);
             m_gpuActions.at(i)->setText(
-                DApplication::translate("Process.Graph.View", "GPU") + QStringLiteral(": ")
+                QStringLiteral("GPU %1: ").arg(i)
                 + (stat.productName.isEmpty() ? QStringLiteral("GPU %1").arg(i) : stat.productName));
         }
     }
@@ -368,7 +368,7 @@ void DetailViewStackedWidget::rebuildDeviceMenuEntries()
         m_npuActions.clear();
         for (int i = 0; i < npuCount; ++i) {
             auto *act = m_menu->addAction(
-                DApplication::translate("Process.Graph.View", "NPU") + QStringLiteral(": ")
+                QStringLiteral("NPU %1: ").arg(i)
                 + (npuModel->deviceAt(i).productName.isEmpty()
                        ? QStringLiteral("NPU %1").arg(i)
                        : npuModel->deviceAt(i).productName));
@@ -381,7 +381,7 @@ void DetailViewStackedWidget::rebuildDeviceMenuEntries()
         for (int i = 0; i < m_npuActions.size(); ++i) {
             const auto &stat = npuModel->deviceAt(i);
             m_npuActions.at(i)->setText(
-                DApplication::translate("Process.Graph.View", "NPU") + QStringLiteral(": ")
+                QStringLiteral("NPU %1: ").arg(i)
                 + (stat.productName.isEmpty() ? QStringLiteral("NPU %1").arg(i) : stat.productName));
         }
     }
