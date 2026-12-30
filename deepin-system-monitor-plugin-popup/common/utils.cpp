@@ -71,9 +71,11 @@ QPixmap getDesktopFileIcon(std::string desktopFile, int iconSize)
     QString iconName;
     bool foundIconLine = false;
 
-    while (!in.eof()) {
-        std::string line;
-        std::getline(in, line);
+    // 用 getline 的返回值作为循环条件：打开失败或读到末尾都会退出循环
+    // （原先 while (!in.eof()) 在文件不存在时 eofbit 恒为 false，getline 变成
+    // no-op，导致死循环）。
+    std::string line;
+    while (std::getline(in, line)) {
         iconName = QString::fromStdString(line);
 
         if (iconName.startsWith("Icon")) {
