@@ -29,9 +29,14 @@ using namespace common::format;
 DWIDGET_USE_NAMESPACE
 
 CompactNpuMonitor::CompactNpuMonitor(QWidget *parent)
-    : QWidget(parent), m_model(new NPUInfoModel(this))
+    : CompactNpuMonitor(0, parent)
 {
-    qCDebug(app) << "CompactNpuMonitor constructor";
+}
+
+CompactNpuMonitor::CompactNpuMonitor(int deviceIndex, QWidget *parent)
+    : QWidget(parent), m_model(new NPUInfoModel(this)), m_deviceIndex(deviceIndex)
+{
+    qCDebug(app) << "CompactNpuMonitor constructor, deviceIndex:" << deviceIndex;
     setObjectName("CompactNpuMonitor");
     setAccessibleName("CompactNpuMonitor");
 
@@ -62,7 +67,7 @@ void CompactNpuMonitor::changeFont(const QFont &font)
 void CompactNpuMonitor::updateStatus()
 {
     if (m_model->deviceCount() > 0) {
-        DeviceStat stat = m_model->deviceAt(0);
+        DeviceStat stat = m_model->deviceAt(qBound(0, m_deviceIndex, m_model->deviceCount() - 1));
         if (stat.valid) {
             m_visible = true;
             m_currentStat = stat;
@@ -110,9 +115,11 @@ void CompactNpuMonitor::paintEvent(QPaintEvent *event)
     const int titleX = CompactCard::drawSectionDot(painter, 10, titleRow, CompactCard::sectionColor());
     painter.setPen(CompactCard::titleColor(palette));
     painter.setFont(m_titleFont);
+    QString titleText = DApplication::translate("Process.Graph.View", "NPU");
+    if (m_model->deviceCount() > 1)
+        titleText += QStringLiteral(" %1").arg(m_deviceIndex);
     painter.drawText(QRect(titleX, titleTop, width() - titleX - 10, titleHeight),
-                     Qt::AlignLeft | Qt::AlignVCenter,
-                     DApplication::translate("Process.Graph.View", "NPU"));
+                     Qt::AlignLeft | Qt::AlignVCenter, titleText);
     CompactCard::drawTemperature(painter, titleRow,
                                  CompactCard::temperatureText(m_currentStat.temperature),
                                  m_statFont, CompactCard::statColor(palette));
@@ -222,7 +229,7 @@ void CompactNpuMonitor::resizeEvent(QResizeEvent *event)
 void CompactNpuMonitor::mouseReleaseEvent(QMouseEvent *ev)
 {
     Q_UNUSED(ev)
-    emit clicked("MSG_NPU");
+    emit clicked(QStringLiteral("MSG_NPU:%1").arg(m_deviceIndex));
 }
 
 void CompactNpuMonitor::mouseMoveEvent(QMouseEvent *event)

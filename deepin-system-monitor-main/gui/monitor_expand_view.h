@@ -46,10 +46,15 @@ private:
     NetworkMonitor *m_networkMonitor {};
     // Disk monitor view
     DiskMonitor *m_diskMonitor {};
-    // GPU monitor view
-    GpuMonitor *m_gpuMonitor {};
-    // NPU monitor view
-    NpuMonitor *m_npuMonitor {};
+    // One card per GPU / NPU device, rebuilt when the device list changes
+    QList<GpuMonitor *> m_gpuMonitors;
+    QList<NpuMonitor *> m_npuMonitors;
+
+    void rebuildGpuCards();
+    void rebuildNpuCards();
+    void ensureContainers();
+    QWidget *m_gpuContainer = nullptr;
+    QWidget *m_npuContainer = nullptr;
 };
 
 #endif  // MONITOR_EXPAND_VIEW_H

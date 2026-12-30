@@ -5,6 +5,9 @@
 
 #include "monitor_expand_view.h"
 
+#include "model/gpu_info_model.h"
+#include "model/npu_info_model.h"
+
 #include "cpu_monitor.h"
 #include "memory_monitor.h"
 #include "network_monitor.h"
@@ -41,10 +44,7 @@ MonitorExpandView::MonitorExpandView(QWidget *parent)
     m_networkMonitor = new NetworkMonitor(this);
     // disk monitor view
     m_diskMonitor = new DiskMonitor(this);
-    // gpu monitor view
-    m_gpuMonitor = new GpuMonitor(this);
-    // npu monitor view
-    m_npuMonitor = new NpuMonitor(this);
+    // gpu / npu monitor cards are created per device (see rebuildGpuCards)
 
 
     // monitor view layout
@@ -64,10 +64,23 @@ MonitorExpandView::MonitorExpandView(QWidget *parent)
     layout->addStretch(2);
     layout->addWidget(m_diskMonitor, 0, Qt::AlignHCenter);
     layout->addStretch(2);
-    layout->addWidget(m_gpuMonitor, 0, Qt::AlignHCenter);
+    // Containers that host one card per GPU / NPU
+    m_gpuContainer = new QWidget(this);
+    m_gpuContainer->setObjectName("GpuCardsContainer");
+    layout->addWidget(m_gpuContainer, 0, Qt::AlignHCenter);
     layout->addStretch(2);
-    layout->addWidget(m_npuMonitor, 0, Qt::AlignHCenter);
+    m_npuContainer = new QWidget(this);
+    m_npuContainer->setObjectName("NpuCardsContainer");
+    layout->addWidget(m_npuContainer, 0, Qt::AlignHCenter);
     layout->addStretch(1);
+
+    ensureContainers();
+    rebuildGpuCards();
+    rebuildNpuCards();
+
+    // Rebuild the cards when the device list changes (hot plug, stub vars)
+    connect(GPUInfoModel::instance(), &GPUInfoModel::modelUpdated, this, &MonitorExpandView::rebuildGpuCards);
+    connect(NPUInfoModel::instance(), &NPUInfoModel::modelUpdated, this, &MonitorExpandView::rebuildNpuCards);
     // set monitor view layout
     setLayout(layout);
 
@@ -82,6 +95,59 @@ MonitorExpandView::MonitorExpandView(QWidget *parent)
     connect(m_memoryMonitor, &MemoryMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
     connect(m_networkMonitor, &NetworkMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
     connect(m_diskMonitor, &DiskMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
-    connect(m_gpuMonitor, &GpuMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
-    connect(m_npuMonitor, &NpuMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
+    // GPU / NPU card click connections are made per card in rebuildGpuCards / rebuildNpuCards
+}
+
+void MonitorExpandView::ensureContainers()
+{
+    if (m_gpuContainer->layout() == nullptr) {
+        auto *gpuLayout = new QVBoxLayout(m_gpuContainer);
+        gpuLayout->setContentsMargins(0, 0, 0, 0);
+        gpuLayout->setSpacing(10);
+    }
+    if (m_npuContainer->layout() == nullptr) {
+        auto *npuLayout = new QVBoxLayout(m_npuContainer);
+        npuLayout->setContentsMargins(0, 0, 0, 0);
+        npuLayout->setSpacing(10);
+    }
+}
+
+void MonitorExpandView::rebuildGpuCards()
+{
+    ensureContainers();
+    const int count = GPUInfoModel::instance()->deviceCount();
+
+    if (m_gpuMonitors.size() == count)
+        return;
+
+    while (m_gpuMonitors.size() > count)
+        delete m_gpuMonitors.takeLast();
+    while (m_gpuMonitors.size() < count) {
+        auto *card = new GpuMonitor(m_gpuMonitors.size(), m_gpuContainer);
+        connect(card, &GpuMonitor::clicked,
+                &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
+        m_gpuContainer->layout()->addWidget(card);
+        m_gpuMonitors.append(card);
+    }
+    m_gpuContainer->setVisible(count > 0);
+}
+
+void MonitorExpandView::rebuildNpuCards()
+{
+    ensureContainers();
+    const int count = NPUInfoModel::instance()->deviceCount();
+
+    if (m_npuMonitors.size() == count)
+        return;
+
+    while (m_npuMonitors.size() > count)
+        delete m_npuMonitors.takeLast();
+    while (m_npuMonitors.size() < count) {
+        auto *card = new NpuMonitor(m_npuMonitors.size(), m_npuContainer);
+        connect(card, &NpuMonitor::clicked,
+                &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
+        m_npuContainer->layout()->addWidget(card);
+        m_npuMonitors.append(card);
+    }
+    m_npuContainer->setVisible(count > 0);
 }

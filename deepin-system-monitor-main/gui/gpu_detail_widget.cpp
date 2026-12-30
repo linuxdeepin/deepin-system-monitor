@@ -10,7 +10,6 @@
 
 #include <DApplication>
 #include <QApplication>
-#include <QSignalBlocker>
 #include <QSizePolicy>
 
 using namespace DDLog;
@@ -21,21 +20,16 @@ GPUDetailWidget::GPUDetailWidget(QWidget *parent)
     qCDebug(app) << "GPUDetailWidget constructor";
     setObjectName("GPUDetailWidget");
 
-    // Device selector for multi-GPU; hidden when only one device exists
-    m_deviceCombo = new DComboBox(this);
-    m_deviceCombo->setObjectName("GPUDeviceCombo");
-    m_deviceCombo->setAccessibleName("GPUDeviceCombo");
-    m_deviceCombo->setVisible(false);
-
     m_graphicsTable = new GPUStatViewWidget(m_model, this);
     m_summary = new GPUSummaryTable(m_model, this);
     m_summary->setObjectName("GPUSummary");
     m_summary->setAccessibleName("GPUSummary");
 
-    m_centralLayout->addWidget(m_deviceCombo);
     m_centralLayout->addWidget(m_graphicsTable);
     m_centralLayout->addWidget(m_summary);
 
+    // Title is the device category; the detail text next to it shows the
+    // concrete model (same layout as the CPU page), refreshed by onModelUpdated
     setTitle(DApplication::translate("Process.Graph.View", "GPU"));
     setDetail(DApplication::translate("ChartViewWidget", "GPU"));
 
@@ -44,34 +38,36 @@ GPUDetailWidget::GPUDetailWidget(QWidget *parent)
     connect(dynamic_cast<QGuiApplication *>(DApplication::instance()), &DApplication::fontChanged,
             this, &GPUDetailWidget::detailFontChanged);
     connect(m_model, &GPUInfoModel::modelUpdated, this, &GPUDetailWidget::onModelUpdated);
-    connect(m_deviceCombo, QOverload<int>::of(&DComboBox::currentIndexChanged),
-            this, &GPUDetailWidget::onDeviceIndexChanged);
+
 }
 
 void GPUDetailWidget::onModelUpdated()
 {
-    const int count = m_model->deviceCount();
-    QStringList names;
-    for (int i = 0; i < count; ++i) {
-        const core::system::DeviceStat stat = m_model->deviceAt(i);
-        names << (stat.productName.isEmpty() ? QStringLiteral("GPU %1").arg(i + 1) : stat.productName);
+    // Detail text (right of the title) shows the selected device's model,
+    // the same way the CPU page shows the CPU model name
+    const int index = m_summary->deviceIndex();
+    if (index >= 0 && index < m_model->deviceCount()) {
+        const auto &stat = m_model->deviceAt(index);
+        setDetail(stat.productName.isEmpty()
+                  ? QStringLiteral("GPU %1").arg(index)
+                  : stat.productName);
     }
-    // Leave the combo untouched when the device list is unchanged so the user selection is kept
-    if (names == m_comboNames)
-        return;
-
-    m_comboNames = names;
-    const QSignalBlocker blocker(m_deviceCombo);
-    m_deviceCombo->clear();
-    m_deviceCombo->addItems(names);
-    m_deviceCombo->setCurrentIndex(qBound(0, m_summary->deviceIndex(), qMax(0, count - 1)));
-    m_deviceCombo->setVisible(count > 1);
 }
 
-void GPUDetailWidget::onDeviceIndexChanged(int index)
+int GPUDetailWidget::currentDeviceIndex() const
 {
+    return m_summary ? m_summary->deviceIndex() : 0;
+}
+
+void GPUDetailWidget::selectDevice(int index)
+{
+    if (index < 0)
+        return;
+    if (m_summary->deviceIndex() == index)
+        return;
     m_graphicsTable->setDeviceIndex(index);
     m_summary->setDeviceIndex(index);
+    onModelUpdated();
 }
 
 void GPUDetailWidget::detailFontChanged(const QFont &font)

@@ -7,6 +7,8 @@
 #define MONITOR_COMPACT_VIEW_H
 
 #include <DFrame>
+#include <QVBoxLayout>
+#include <QWidget>
 
 DWIDGET_USE_NAMESPACE
 
@@ -47,8 +49,15 @@ private:
     CompactNetworkMonitor *m_networkMonitor {};
     // Compact disk view instance
     CompactDiskMonitor *m_diskMonitor {};
-    CompactGpuMonitor *m_gpuMonitor {};
-    CompactNpuMonitor *m_npuMonitor {};
+    // One card per GPU / NPU device, rebuilt when the device list changes
+    QList<CompactGpuMonitor *> m_gpuMonitors;
+    QList<CompactNpuMonitor *> m_npuMonitors;
+    QWidget *m_gpuContainer = nullptr;
+    QWidget *m_npuContainer = nullptr;
+
+    void rebuildGpuCards();
+    void rebuildNpuCards();
+    void ensureContainers();
 };
 
 #endif  // MONITOR_COMPACT_VIEW_H

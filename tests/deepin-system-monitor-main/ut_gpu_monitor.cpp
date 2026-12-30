@@ -116,7 +116,7 @@ TEST_F(UT_GpuMonitor, MouseRelease_LeftButton_EmitsClickedMsgGpu)
                       Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
     call_private_fun::GpuMonitormouseReleaseEvent(*m_tester, &event);
     ASSERT_EQ(spy.count(), 1);
-    EXPECT_EQ(spy.at(0).at(0).toString(), QString("MSG_GPU"));
+    EXPECT_EQ(spy.at(0).at(0).toString(), QString("MSG_GPU:0"));
 }
 
 TEST_F(UT_GpuMonitor, MouseRelease_RightButton_EmitsNothing)

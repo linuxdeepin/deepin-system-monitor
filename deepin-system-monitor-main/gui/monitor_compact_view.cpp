@@ -5,6 +5,9 @@
 
 #include "monitor_compact_view.h"
 
+#include "model/gpu_info_model.h"
+#include "model/npu_info_model.h"
+
 #include "compact_cpu_monitor.h"
 #include "compact_disk_monitor.h"
 #include "compact_gpu_monitor.h"
@@ -41,8 +44,7 @@ MonitorCompactView::MonitorCompactView(QWidget *parent)
     m_networkMonitor = new CompactNetworkMonitor(this);
     // disk monitor view instance
     m_diskMonitor = new CompactDiskMonitor(this);
-    m_gpuMonitor = new CompactGpuMonitor(this);
-    m_npuMonitor = new CompactNpuMonitor(this);
+    // gpu / npu monitor cards are created per device (see rebuildGpuCards)
 
     // vertical layout to hold monitor instances
     QVBoxLayout *layout = new QVBoxLayout(this);
@@ -61,10 +63,23 @@ MonitorCompactView::MonitorCompactView(QWidget *parent)
     layout->addStretch(2);
     layout->addWidget(m_diskMonitor, 0, Qt::AlignHCenter);
     layout->addStretch(2);
-    layout->addWidget(m_gpuMonitor, 0, Qt::AlignHCenter);
+    // Containers that host one card per GPU / NPU
+    m_gpuContainer = new QWidget(this);
+    m_gpuContainer->setObjectName("GpuCardsContainer");
+    layout->addWidget(m_gpuContainer, 0, Qt::AlignHCenter);
     layout->addStretch(2);
-    layout->addWidget(m_npuMonitor, 0, Qt::AlignHCenter);
+    m_npuContainer = new QWidget(this);
+    m_npuContainer->setObjectName("NpuCardsContainer");
+    layout->addWidget(m_npuContainer, 0, Qt::AlignHCenter);
     layout->addStretch(1);
+
+    ensureContainers();
+    rebuildGpuCards();
+    rebuildNpuCards();
+
+    // Rebuild the cards when the device list changes (hot plug, stub vars)
+    connect(GPUInfoModel::instance(), &GPUInfoModel::modelUpdated, this, &MonitorCompactView::rebuildGpuCards);
+    connect(NPUInfoModel::instance(), &NPUInfoModel::modelUpdated, this, &MonitorCompactView::rebuildNpuCards);
 
     // set frame layout
     setLayout(layout);
@@ -80,6 +95,60 @@ MonitorCompactView::MonitorCompactView(QWidget *parent)
     connect(m_memoryMonitor, &CompactMemoryMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
     connect(m_networkMonitor, &CompactNetworkMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
     connect(m_diskMonitor, &CompactDiskMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
-    connect(m_gpuMonitor, &CompactGpuMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
-    connect(m_npuMonitor, &CompactNpuMonitor::clicked, &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
+    // GPU / NPU card click connections are made per card in rebuildGpuCards / rebuildNpuCards
+}
+
+void MonitorCompactView::ensureContainers()
+{
+    if (m_gpuContainer->layout() == nullptr) {
+        auto *gpuLayout = new QVBoxLayout(m_gpuContainer);
+        gpuLayout->setContentsMargins(0, 0, 0, 0);
+        gpuLayout->setSpacing(10);
+    }
+    if (m_npuContainer->layout() == nullptr) {
+        auto *npuLayout = new QVBoxLayout(m_npuContainer);
+        npuLayout->setContentsMargins(0, 0, 0, 0);
+        npuLayout->setSpacing(10);
+    }
+}
+
+void MonitorCompactView::rebuildGpuCards()
+{
+    ensureContainers();
+    const int count = GPUInfoModel::instance()->deviceCount();
+
+    // Reuse existing cards when the count matches; only rebuild on change
+    if (m_gpuMonitors.size() == count)
+        return;
+
+    while (m_gpuMonitors.size() > count)
+        delete m_gpuMonitors.takeLast();
+    while (m_gpuMonitors.size() < count) {
+        auto *card = new CompactGpuMonitor(m_gpuMonitors.size(), m_gpuContainer);
+        connect(card, &CompactGpuMonitor::clicked,
+                &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
+        m_gpuContainer->layout()->addWidget(card);
+        m_gpuMonitors.append(card);
+    }
+    m_gpuContainer->setVisible(count > 0);
+}
+
+void MonitorCompactView::rebuildNpuCards()
+{
+    ensureContainers();
+    const int count = NPUInfoModel::instance()->deviceCount();
+
+    if (m_npuMonitors.size() == count)
+        return;
+
+    while (m_npuMonitors.size() > count)
+        delete m_npuMonitors.takeLast();
+    while (m_npuMonitors.size() < count) {
+        auto *card = new CompactNpuMonitor(m_npuMonitors.size(), m_npuContainer);
+        connect(card, &CompactNpuMonitor::clicked,
+                &DetailWidgetManager::getInstance(), &DetailWidgetManager::jumpDetailWidget);
+        m_npuContainer->layout()->addWidget(card);
+        m_npuMonitors.append(card);
+    }
+    m_npuContainer->setVisible(count > 0);
 }

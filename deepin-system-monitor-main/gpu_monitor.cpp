@@ -33,9 +33,14 @@ const int gridSize = 10;
 const int pointsNumber = 30;
 
 GpuMonitor::GpuMonitor(QWidget *parent)
-    : QWidget(parent), m_model(new GPUInfoModel(this))
+    : GpuMonitor(0, parent)
 {
-    qCDebug(app) << "GpuMonitor created";
+}
+
+GpuMonitor::GpuMonitor(int deviceIndex, QWidget *parent)
+    : QWidget(parent), m_model(new GPUInfoModel(this)), m_deviceIndex(deviceIndex)
+{
+    qCDebug(app) << "GpuMonitor created, deviceIndex:" << deviceIndex;
     int statusBarMaxWidth = common::getStatusBarMaxWidth();
     setFixedWidth(statusBarMaxWidth);
     setFixedHeight(180);
@@ -158,7 +163,7 @@ void GpuMonitor::updateStatus()
         return;
     }
 
-    const DeviceStat stat = m_model->deviceAt(0);
+    const DeviceStat stat = m_model->deviceAt(qBound(0, m_deviceIndex, m_model->deviceCount() - 1));
     m_currentStat = stat;
     m_visible = stat.valid;
 
@@ -209,6 +214,8 @@ void GpuMonitor::paintEvent(QPaintEvent *)
 
     QFontMetrics fmSection(m_sectionFont);
     QString sectionTitle = DApplication::translate("Process.Graph.View", "GPU");
+    if (m_model->deviceCount() > 1)
+        sectionTitle += QStringLiteral(" %1").arg(m_deviceIndex);
 
     int iconSize = 24;
 
@@ -348,7 +355,7 @@ void GpuMonitor::paintEvent(QPaintEvent *)
 void GpuMonitor::mouseReleaseEvent(QMouseEvent *ev)
 {
     if (ev->button() == Qt::LeftButton)
-        emit clicked("MSG_GPU");
+        emit clicked(QStringLiteral("MSG_GPU:%1").arg(m_deviceIndex));
 }
 
 void GpuMonitor::mouseMoveEvent(QMouseEvent *event)

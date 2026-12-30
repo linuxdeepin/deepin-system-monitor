@@ -7,8 +7,6 @@
 
 #include "base/base_detail_view_widget.h"
 
-#include <DComboBox>
-
 class GPUInfoModel;
 class GPUStatViewWidget;
 class GPUSummaryTable;
@@ -20,20 +18,22 @@ class GPUDetailWidget : public BaseDetailViewWidget
 public:
     explicit GPUDetailWidget(QWidget *parent = nullptr);
 
+    // Select which device the page shows (multi-GPU); -1 keeps the current
+    void selectDevice(int index);
+    // Device currently shown (for menu check marks)
+    int currentDeviceIndex() const;
+
 public slots:
-    // Sync the multi-GPU combo when the device list changes
+    // Refresh the title with the selected device model
     void onModelUpdated();
 
 private slots:
     void detailFontChanged(const QFont &font);
-    void onDeviceIndexChanged(int index);
 
 private:
     GPUInfoModel *m_model;
     GPUStatViewWidget *m_graphicsTable;
     GPUSummaryTable *m_summary;
-    DComboBox *m_deviceCombo = nullptr;
-    QStringList m_comboNames;
 };
 
 #endif // GPU_DETAIL_WIDGET_H

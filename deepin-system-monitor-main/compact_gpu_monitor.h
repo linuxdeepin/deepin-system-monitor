@@ -18,7 +18,11 @@ class CompactGpuMonitor : public QWidget
 
 public:
     explicit CompactGpuMonitor(QWidget *parent = nullptr);
+    // deviceIndex: which GPU this card represents (multi-GPU sidebars)
+    explicit CompactGpuMonitor(int deviceIndex, QWidget *parent = nullptr);
     ~CompactGpuMonitor();
+
+    int deviceIndex() const { return m_deviceIndex; }
 
 signals:
     void clicked(QString msgCode);
@@ -47,6 +51,7 @@ private:
     QFont m_statFont;
 
     GPUInfoModel *m_model;
+    int m_deviceIndex = 0;
     bool m_visible = false;
     core::system::DeviceStat m_currentStat;
 };

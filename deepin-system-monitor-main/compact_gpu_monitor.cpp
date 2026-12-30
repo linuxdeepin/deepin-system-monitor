@@ -29,9 +29,14 @@ using namespace common::format;
 DWIDGET_USE_NAMESPACE
 
 CompactGpuMonitor::CompactGpuMonitor(QWidget *parent)
-    : QWidget(parent), m_model(new GPUInfoModel(this))
+    : CompactGpuMonitor(0, parent)
 {
-    qCDebug(app) << "CompactGpuMonitor constructor";
+}
+
+CompactGpuMonitor::CompactGpuMonitor(int deviceIndex, QWidget *parent)
+    : QWidget(parent), m_model(new GPUInfoModel(this)), m_deviceIndex(deviceIndex)
+{
+    qCDebug(app) << "CompactGpuMonitor constructor, deviceIndex:" << deviceIndex;
     setObjectName("CompactGpuMonitor");
     setAccessibleName("CompactGpuMonitor");
 
@@ -62,7 +67,7 @@ void CompactGpuMonitor::changeFont(const QFont &font)
 void CompactGpuMonitor::updateStatus()
 {
     if (m_model->deviceCount() > 0) {
-        DeviceStat stat = m_model->deviceAt(0);
+        DeviceStat stat = m_model->deviceAt(qBound(0, m_deviceIndex, m_model->deviceCount() - 1));
         if (stat.valid) {
             m_visible = true;
             m_currentStat = stat;
@@ -103,12 +108,15 @@ void CompactGpuMonitor::paintEvent(QPaintEvent *event)
 #endif
     auto palette = dAppHelper->applicationPalette();
 
-    // Title row: section dot + utilization label + utilization value (same pattern as the CPU card)
+    // Title row: section dot + "GPU" (+ index on multi-GPU) + utilization value,
+    // the same pattern as the CPU card ("CPU 0.0%")
     const int titleTop = 5;
     const int titleHeight = 30;
     const QRect titleRow(0, titleTop, rect().width(), titleHeight);
     const int titleX = CompactCard::drawSectionDot(painter, 10, titleRow, CompactCard::sectionColor());
-    const QString titleText = DApplication::translate("GpuSummaryTableModel", "GPU utilization");
+    QString titleText = DApplication::translate("Process.Graph.View", "GPU");
+    if (m_model->deviceCount() > 1)
+        titleText += QStringLiteral(" %1").arg(m_deviceIndex);
     painter.setPen(CompactCard::titleColor(palette));
     painter.setFont(m_titleFont);
     painter.drawText(QRect(titleX, titleTop, width() - titleX - 10, titleHeight),
@@ -240,7 +248,7 @@ void CompactGpuMonitor::resizeEvent(QResizeEvent *event)
 void CompactGpuMonitor::mouseReleaseEvent(QMouseEvent *ev)
 {
     Q_UNUSED(ev)
-    emit clicked("MSG_GPU");
+    emit clicked(QStringLiteral("MSG_GPU:%1").arg(m_deviceIndex));
 }
 
 void CompactGpuMonitor::mouseMoveEvent(QMouseEvent *event)

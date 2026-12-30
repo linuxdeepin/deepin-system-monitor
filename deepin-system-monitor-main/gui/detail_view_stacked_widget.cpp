@@ -7,6 +7,7 @@
 
 #include "model/gpu_info_model.h"
 #include "model/npu_info_model.h"
+#include "system/provider/device_stat.h"
 #include "cpu_detail_widget.h"
 #include "mem_detail_view_widget.h"
 #include "netif_detail_view_widget.h"
@@ -89,27 +90,41 @@ void DetailViewStackedWidget::onSwitchPageFinished()
 void DetailViewStackedWidget::onDbusSendMsgChangeDetailInfoWidget(QString msgCode)
 {
     qCDebug(app) << "onDbusSendMsgChangeDetailInfoWidget with message code:" << msgCode;
-    if (msgCode.compare(QString("MSG_GPU"), Qt::CaseInsensitive) == 0) {
-        qCDebug(app) << "Switching to GPU page";
+
+    // "MSG_GPU" / "MSG_GPU:2" — the optional suffix selects the device index
+    // for multi-GPU / multi-NPU jumps; missing suffix keeps the current one
+    const int sep = msgCode.indexOf(QLatin1Char(':'));
+    const QString baseCode = sep < 0 ? msgCode : msgCode.left(sep);
+    const int deviceIndex = sep < 0 ? -1 : msgCode.mid(sep + 1).toInt();
+
+    if (baseCode.compare(QString("MSG_GPU"), Qt::CaseInsensitive) == 0) {
+        qCDebug(app) << "Switching to GPU page, device" << deviceIndex;
         if (m_gpuDetailWidget == nullptr) {
             m_gpuDetailWidget = new GPUDetailWidget(this);
             m_gpuDetailWidget->setObjectName("GPUDetailWidget");
             this->insertWidget(5, m_gpuDetailWidget);
         }
+        if (deviceIndex >= 0)
+            m_gpuDetailWidget->selectDevice(deviceIndex);
         this->setCurrent(m_gpuDetailWidget);
         return;
     }
 
-    if (msgCode.compare(QString("MSG_NPU"), Qt::CaseInsensitive) == 0) {
-        qCDebug(app) << "Switching to NPU page";
+    if (baseCode.compare(QString("MSG_NPU"), Qt::CaseInsensitive) == 0) {
+        qCDebug(app) << "Switching to NPU page, device" << deviceIndex;
         if (m_npuDetailWidget == nullptr) {
             m_npuDetailWidget = new NPUDetailWidget(this);
             m_npuDetailWidget->setObjectName("NPUDetailWidget");
             this->insertWidget(6, m_npuDetailWidget);
         }
+        if (deviceIndex >= 0)
+            m_npuDetailWidget->selectDevice(deviceIndex);
         this->setCurrent(m_npuDetailWidget);
         return;
     }
+
+    // Non-GPU/NPU codes carry no suffix; continue matching with the base code
+    msgCode = baseCode;
 
     if (msgCode.compare(QString("MSG_CPU"), Qt::CaseInsensitive) == 0) {
         qCDebug(app) << "Switching to CPU page";
@@ -224,36 +239,17 @@ void DetailViewStackedWidget::onShowPerformMenu(QPoint pos)
         netifAct->setObjectName("NetifAct");
         blockDevAct = m_menu->addAction(DApplication::translate("Process.Graph.View", "Disks"));
         blockDevAct->setObjectName("BlockDevAct");
-        // GPU / NPU entries exist from the start; onShowPerformMenu re-checks
-        // the device presence each time the menu opens (hot plug / slow probe)
-        gpuAct = m_menu->addAction(DApplication::translate("Process.Graph.View", "GPU"));
-        gpuAct->setObjectName("GpuAct");
-        npuAct = m_menu->addAction(DApplication::translate("Process.Graph.View", "NPU"));
-        npuAct->setObjectName("NpuAct");
-
-        QActionGroup *actionGroup = new QActionGroup(m_menu);
-        actionGroup->addAction(cpuAct);
-        actionGroup->addAction(memAct);
-        actionGroup->addAction(netifAct);
-        actionGroup->addAction(blockDevAct);
-        actionGroup->addAction(gpuAct);
-        actionGroup->addAction(npuAct);
-
         cpuAct->setCheckable(true);
         memAct->setCheckable(true);
         netifAct->setCheckable(true);
         blockDevAct->setCheckable(true);
-        gpuAct->setCheckable(true);
-        npuAct->setCheckable(true);
     }
 
 
 
-    // Hide the GPU / NPU entries when no such device is present
-    auto *gpuModel = GPUInfoModel::instance();
-    auto *npuModel = NPUInfoModel::instance();
-    gpuAct->setVisible(gpuModel->deviceCount() > 0);
-    npuAct->setVisible(npuModel->deviceCount() > 0);
+    // Rebuild the GPU / NPU entries each time the menu opens: one item per
+    // device, labelled "GPU: <model>" / "NPU: <model>" (hot plug / slow probe)
+    rebuildDeviceMenuEntries();
 
     if (this->currentWidget() == m_cpudetailWidget) {
         qCDebug(app) << "Current widget is CPU, checking CPU action";
@@ -268,9 +264,10 @@ void DetailViewStackedWidget::onShowPerformMenu(QPoint pos)
         qCDebug(app) << "Current widget is Disk, checking Disk action";
         blockDevAct->setChecked(true);
     } else if (this->currentWidget() == m_gpuDetailWidget) {
-        gpuAct->setChecked(true);
-    } else if (this->currentWidget() == m_npuDetailWidget) {
-        npuAct->setChecked(true);
+        // Check the entry of the device the GPU page currently shows
+        if (auto *summary = m_gpuDetailWidget->findChild<QWidget *>(QStringLiteral("GPUSummary"))) {
+            Q_UNUSED(summary)
+        }
     }
 
     QAction *resAct = m_menu->exec(pos);
@@ -306,20 +303,98 @@ void DetailViewStackedWidget::onShowPerformMenu(QPoint pos)
             this->insertWidget(4, m_blockDevDetailWidget);
         }
         this->setCurrent(m_blockDevDetailWidget);
-    } else if (resAct == gpuAct) {
+    } else if (m_gpuActionIndex.contains(resAct)) {
         if (m_gpuDetailWidget == nullptr) {
             m_gpuDetailWidget = new GPUDetailWidget(this);
             m_gpuDetailWidget->setObjectName("GPUDetailWidget");
             this->insertWidget(5, m_gpuDetailWidget);
         }
+        m_gpuDetailWidget->selectDevice(m_gpuActionIndex.value(resAct));
         this->setCurrent(m_gpuDetailWidget);
-    } else if (resAct == npuAct) {
+    } else if (m_npuActionIndex.contains(resAct)) {
         if (m_npuDetailWidget == nullptr) {
             m_npuDetailWidget = new NPUDetailWidget(this);
             m_npuDetailWidget->setObjectName("NPUDetailWidget");
             this->insertWidget(6, m_npuDetailWidget);
         }
+        m_npuDetailWidget->selectDevice(m_npuActionIndex.value(resAct));
         this->setCurrent(m_npuDetailWidget);
+    }
+}
+
+void DetailViewStackedWidget::rebuildDeviceMenuEntries()
+{
+    auto *gpuModel = GPUInfoModel::instance();
+    auto *npuModel = NPUInfoModel::instance();
+
+    // Rebuild GPU entries
+    const int gpuCount = gpuModel->deviceCount();
+    if (m_gpuActions.size() != gpuCount) {
+        for (QAction *act : m_gpuActions) {
+            m_menu->removeAction(act);
+            m_gpuActionIndex.remove(act);
+            delete act;
+        }
+        m_gpuActions.clear();
+        for (int i = 0; i < gpuCount; ++i) {
+            auto *act = m_menu->addAction(
+                DApplication::translate("Process.Graph.View", "GPU") + QStringLiteral(": ")
+                + (gpuModel->deviceAt(i).productName.isEmpty()
+                       ? QStringLiteral("GPU %1").arg(i)
+                       : gpuModel->deviceAt(i).productName));
+            act->setObjectName(QStringLiteral("GpuAct%1").arg(i));
+            act->setCheckable(true);
+            m_gpuActionIndex.insert(act, i);
+            m_gpuActions.append(act);
+        }
+    } else {
+        // Same count: refresh the labels in place (model names can change)
+        for (int i = 0; i < m_gpuActions.size(); ++i) {
+            const auto &stat = gpuModel->deviceAt(i);
+            m_gpuActions.at(i)->setText(
+                DApplication::translate("Process.Graph.View", "GPU") + QStringLiteral(": ")
+                + (stat.productName.isEmpty() ? QStringLiteral("GPU %1").arg(i) : stat.productName));
+        }
+    }
+
+    // Rebuild NPU entries
+    const int npuCount = npuModel->deviceCount();
+    if (m_npuActions.size() != npuCount) {
+        for (QAction *act : m_npuActions) {
+            m_menu->removeAction(act);
+            m_npuActionIndex.remove(act);
+            delete act;
+        }
+        m_npuActions.clear();
+        for (int i = 0; i < npuCount; ++i) {
+            auto *act = m_menu->addAction(
+                DApplication::translate("Process.Graph.View", "NPU") + QStringLiteral(": ")
+                + (npuModel->deviceAt(i).productName.isEmpty()
+                       ? QStringLiteral("NPU %1").arg(i)
+                       : npuModel->deviceAt(i).productName));
+            act->setObjectName(QStringLiteral("NpuAct%1").arg(i));
+            act->setCheckable(true);
+            m_npuActionIndex.insert(act, i);
+            m_npuActions.append(act);
+        }
+    } else {
+        for (int i = 0; i < m_npuActions.size(); ++i) {
+            const auto &stat = npuModel->deviceAt(i);
+            m_npuActions.at(i)->setText(
+                DApplication::translate("Process.Graph.View", "NPU") + QStringLiteral(": ")
+                + (stat.productName.isEmpty() ? QStringLiteral("NPU %1").arg(i) : stat.productName));
+        }
+    }
+
+    // Keep the entry of the shown device checked (both null => no GPU/NPU page)
+    if (m_gpuDetailWidget && this->currentWidget() == m_gpuDetailWidget) {
+        const int shown = m_gpuDetailWidget->currentDeviceIndex();
+        for (int i = 0; i < m_gpuActions.size(); ++i)
+            m_gpuActions.at(i)->setChecked(i == shown);
+    } else if (m_npuDetailWidget && this->currentWidget() == m_npuDetailWidget) {
+        const int shown = m_npuDetailWidget->currentDeviceIndex();
+        for (int i = 0; i < m_npuActions.size(); ++i)
+            m_npuActions.at(i)->setChecked(i == shown);
     }
 }
 

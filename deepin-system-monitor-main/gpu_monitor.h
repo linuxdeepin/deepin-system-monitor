@@ -30,7 +30,11 @@ class GpuMonitor : public QWidget
 
 public:
     explicit GpuMonitor(QWidget *parent = nullptr);
+    // deviceIndex: which GPU this card represents (multi-GPU sidebars)
+    explicit GpuMonitor(int deviceIndex, QWidget *parent = nullptr);
     ~GpuMonitor() override;
+
+    int deviceIndex() const { return m_deviceIndex; }
 
 signals:
     void clicked(QString msgCode);
@@ -75,6 +79,7 @@ private:
     int m_renderMaxHeight = 20;
 
     core::system::DeviceStat m_currentStat;
+    int m_deviceIndex = 0;
     bool m_visible = false;
     bool m_hasUtilization = false;
 

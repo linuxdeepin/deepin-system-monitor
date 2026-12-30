@@ -18,7 +18,11 @@ class CompactNpuMonitor : public QWidget
 
 public:
     explicit CompactNpuMonitor(QWidget *parent = nullptr);
+    // deviceIndex: which NPU this card represents (multi-NPU sidebars)
+    explicit CompactNpuMonitor(int deviceIndex, QWidget *parent = nullptr);
     ~CompactNpuMonitor();
+
+    int deviceIndex() const { return m_deviceIndex; }
 
 signals:
     void clicked(QString msgCode);
@@ -47,6 +51,7 @@ private:
     QFont m_statFont;
 
     NPUInfoModel *m_model;
+    int m_deviceIndex = 0;
     bool m_visible = false;
     core::system::DeviceStat m_currentStat;
 };

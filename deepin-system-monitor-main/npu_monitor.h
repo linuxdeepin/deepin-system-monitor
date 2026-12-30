@@ -30,7 +30,11 @@ class NpuMonitor : public QWidget
 
 public:
     explicit NpuMonitor(QWidget *parent = nullptr);
+    // deviceIndex: which NPU this card represents (multi-NPU sidebars)
+    explicit NpuMonitor(int deviceIndex, QWidget *parent = nullptr);
     ~NpuMonitor() override;
+
+    int deviceIndex() const { return m_deviceIndex; }
 
 signals:
     void clicked(QString msgCode);
@@ -75,6 +79,7 @@ private:
     int m_renderMaxHeight = 20;
 
     core::system::DeviceStat m_currentStat;
+    int m_deviceIndex = 0;
     bool m_visible = false;
     bool m_hasUtilization = false;
 

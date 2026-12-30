@@ -116,7 +116,7 @@ TEST_F(UT_NpuMonitor, MouseRelease_LeftButton_EmitsClickedMsgGpu)
                       Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
     call_private_fun::NpuMonitormouseReleaseEvent(*m_tester, &event);
     ASSERT_EQ(spy.count(), 1);
-    EXPECT_EQ(spy.at(0).at(0).toString(), QString("MSG_NPU"));
+    EXPECT_EQ(spy.at(0).at(0).toString(), QString("MSG_NPU:0"));
 }
 
 TEST_F(UT_NpuMonitor, MouseRelease_RightButton_EmitsNothing)
