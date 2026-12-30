@@ -291,7 +291,7 @@ void CompactMemoryMonitor::paintEvent(QPaintEvent *)
                      QString("%1%").arg(QString::number(memPercent * 100, 'f', 1)));
 
     setFixedHeight(
-        std::max(swapStatRect.y() + swapStatRect.height(), rect().y() + ringCenterPointerY * 2));
+        std::max({swapStatRect.y() + swapStatRect.height(), rect().y() + ringCenterPointerY * 2, 100}));
 }
 
 void CompactMemoryMonitor::mouseReleaseEvent(QMouseEvent *event)

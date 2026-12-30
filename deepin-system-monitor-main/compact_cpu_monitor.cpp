@@ -334,7 +334,7 @@ void CompactCpuMonitor::paintEvent(QPaintEvent *)
         painter.drawPath(Painterpath);
     }
 
-    setFixedHeight(gridFrame.y() + gridFrame.height() + penSize);
+    setFixedHeight(qMax(gridFrame.y() + gridFrame.height() + penSize, 140));
 }
 
 void CompactCpuMonitor::changeFont(const QFont &font)

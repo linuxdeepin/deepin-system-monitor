@@ -22,6 +22,7 @@
 
 #include <QHBoxLayout>
 #include <QScrollArea>
+#include <QPalette>
 #include <QVBoxLayout>
 #include <QShowEvent>
 #include <QHideEvent>
@@ -112,6 +113,17 @@ void PerformanceMonitorPage::onLoadLeftDataWidgetDelay()
     m_expandScroll->setFrameShape(QFrame::NoFrame);
     m_expandScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     m_expandScroll->setObjectName("ExpandMonitorScroll");
+
+    auto makeTransparent = [](QScrollArea *scroll) {
+        QPalette pal = scroll->palette();
+        pal.setColor(QPalette::Window, Qt::transparent);
+        scroll->setPalette(pal);
+        scroll->viewport()->setPalette(pal);
+        scroll->widget()->setAutoFillBackground(false);
+        scroll->widget()->setPalette(pal);
+    };
+    makeTransparent(m_compactScroll);
+    makeTransparent(m_expandScroll);
 
     m_views->insertWidget(kDisplayModeCompact, m_compactScroll);
     m_views->insertWidget(kDisplayModeExpand, m_expandScroll);

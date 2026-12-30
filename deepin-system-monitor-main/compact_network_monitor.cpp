@@ -274,7 +274,7 @@ void CompactNetworkMonitor::paintEvent(QPaintEvent *)
     painter.setPen(QPen(sentBrush, networkCurveWidth));
     painter.drawPath(uploadPath);
 
-    setFixedHeight(chartRect.bottom() + 2 * penSize);
+    setFixedHeight(qMax(chartRect.bottom() + 2 * penSize, 160));
 }
 
 void CompactNetworkMonitor::changeTheme(DGuiApplicationHelper::ColorType themeType)

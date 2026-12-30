@@ -42,9 +42,9 @@ CompactGpuMonitor::CompactGpuMonitor(int deviceIndex, QWidget *parent)
 
     int statusBarMaxWidth = common::getStatusBarMaxWidth();
     setFixedWidth(statusBarMaxWidth);
-    setFixedHeight(160);
 
     pointsNumber = int(statusBarMaxWidth / 10);
+    setFixedHeight(160);
 
     changeFont(DApplication::font());
     connect(dynamic_cast<QGuiApplication *>(DApplication::instance()), &DApplication::fontChanged,
@@ -238,6 +238,7 @@ void CompactGpuMonitor::paintEvent(QPaintEvent *event)
         painter.drawPath(path);
         painter.setClipping(false);
     }
+
 }
 
 void CompactGpuMonitor::resizeEvent(QResizeEvent *event)

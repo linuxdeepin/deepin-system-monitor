@@ -275,7 +275,7 @@ void CompactDiskMonitor::paintEvent(QPaintEvent *)
     painter.setPen(QPen(m_diskWriteColor, diskCurveWidth));
     painter.drawPath(writePath);
 
-    setFixedHeight(gridFrame.bottom() + 2 * penSize);
+    setFixedHeight(qMax(gridFrame.bottom() + 2 * penSize, 120));
 }
 
 void CompactDiskMonitor::changeFont(const QFont &font)

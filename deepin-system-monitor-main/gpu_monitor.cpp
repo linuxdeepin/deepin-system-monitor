@@ -264,6 +264,13 @@ void GpuMonitor::paintEvent(QPaintEvent *)
                   fmSubContent.height());
     QRect crect22(crect12.x(), crect21.y(), crect12.width(), crect21.height());
 
+    QRect crect31(contentRect.x(), crect21.y() + crect21.height() + spacing, crect11.width(),
+                  crect11.height());
+    QRect crect32(crect12.x(), crect31.y(), crect12.width(), crect11.height());
+    QRect crect41(contentRect.x(), crect31.y() + crect31.height(), crect11.width(),
+                  crect21.height());
+    QRect crect42(crect12.x(), crect41.y(), crect12.width(), crect21.height());
+
     // One indicator dot per column, placed right before its title
     QRectF r1Ind(0, crect11.y() + qCeil((crect11.height() - bulletSize) / 2.), bulletSize,
                  bulletSize);
@@ -284,6 +291,27 @@ void GpuMonitor::paintEvent(QPaintEvent *)
                      fmSubContent.elidedText(utilContent, Qt::ElideRight, crect21.width()));
     painter.drawText(crect22, Qt::AlignLeft | Qt::AlignVCenter,
                      fmSubContent.elidedText(memContent, Qt::ElideRight, crect22.width()));
+
+    const QString tempText = DeviceStat::isNaN(m_currentStat.temperature)
+            ? QStringLiteral("--")
+            : QString::number(m_currentStat.temperature, 'f', 1) + " °C";
+    const QString freqText = DeviceStat::isNaN(m_currentStat.coreFrequency)
+            ? QStringLiteral("--")
+            : QString::number(m_currentStat.coreFrequency) + " MHz";
+    painter.setPen(m_ltextColor);
+    painter.setFont(m_contentFont);
+    painter.drawText(crect31, Qt::AlignLeft | Qt::AlignVCenter,
+                     fmContent.elidedText(QApplication::translate("GpuSummaryTableModel", "Temperature"),
+                                          Qt::ElideRight, crect31.width()));
+    painter.drawText(crect32, Qt::AlignLeft | Qt::AlignVCenter,
+                     fmContent.elidedText(QApplication::translate("GpuSummaryTableModel", "Core frequency"),
+                                          Qt::ElideRight, crect32.width()));
+    painter.setPen(m_summaryColor);
+    painter.setFont(m_subContentFont);
+    painter.drawText(crect41, Qt::AlignLeft | Qt::AlignVCenter,
+                     fmSubContent.elidedText(tempText, Qt::ElideRight, crect41.width()));
+    painter.drawText(crect42, Qt::AlignLeft | Qt::AlignVCenter,
+                     fmSubContent.elidedText(freqText, Qt::ElideRight, crect42.width()));
 
     QPainterPath path1;
     path1.addEllipse(r1Ind);
