@@ -54,7 +54,9 @@ MonitorExpandView::MonitorExpandView(QWidget *parent)
 #else
     layout->setContentsMargins(0, 0, 0, 0);
 #endif
-    layout->setSpacing(0);
+    // Same spacing as the compact view (10) so the card gaps look identical
+    // in both modes
+    layout->setSpacing(10);
     layout->addStretch(1);
     layout->addWidget(m_cpuMonitor, 0, Qt::AlignHCenter);
     layout->addStretch(2);

@@ -329,7 +329,9 @@ void GpuMonitor::paintEvent(QPaintEvent *)
     painter.setPen(framePen);
 
     int gridX = rect().x() + penSize;
-    int gridY = rect().y() + crect22.bottom() + margin;
+    // The chart starts below the last text row, matching the network card
+    // (crect22 would sit under the temperature / frequency rows)
+    int gridY = rect().y() + crect42.bottom() + margin;
     int gridWidth = this->width() - 2 * penSize;
     int gridHeight = m_renderMaxHeight + m_renderMaxHeight + 4 * penSize;
 
