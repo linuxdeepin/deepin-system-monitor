@@ -193,6 +193,21 @@ void stub_singleShot(int msec, const QObject *receiver, const char *member)
     ++s_stubSingleShotCount;
     s_stubSingleShotMsec = msec;
 }
+// Qt6 下 QTimer::singleShot(interval, receiver, lambda) 走内联的
+// QTimer::singleShotImpl(int, TimerType, receiver, slotObject)，不经过
+// singleShot(int, QObject*, const char*) 入口，因此旧桩拦不住 onKillProcess
+// 里 300ms/1000ms 的 lambda 定时器（会延迟到后续用例触发，真的向 KWin 发
+// killWindow 杀掉当前焦点窗口）。这里按 singleShotImpl 真实地址打桩，接管
+// 槽对象所有权并直接释放（不创建任何真实定时器）。
+static void stub_singleShotImpl(int msec, Qt::TimerType timerType, const QObject *receiver,
+                               QtPrivate::QSlotObjectBase *slotObj)
+{
+    Q_UNUSED(msec);
+    Q_UNUSED(timerType);
+    Q_UNUSED(receiver);
+    if (slotObj)
+        slotObj->destroyIfLastRef();
+}
 // 拦截 QDBusConnection::asyncCall：onKillProcess 的 killWindow 会真的杀掉当前焦点窗口
 static QDBusPendingCall stub_dbusAsyncCall(QDBusConnection *, const QDBusMessage &, int)
 {
@@ -218,9 +233,18 @@ public:
         // 吞掉监控启动事件：见 stub_appEvent 注释
         typedef bool (*fptr_event)(Application *, QEvent *);
         m_stub.set((fptr_event)&Application::event, stub_appEvent);
+        // 吞掉所有 lambda 形式的 QTimer::singleShot：既阻止 showEvent 的 5ms 监控
+        // 启动定时器在后续用例里真正触发，也阻止 onKillProcess 的 300ms/1000ms
+        // 定时器在用例结束后真的向 KWin 发 killWindow（杀掉跑单测的终端）
+        typedef void (*fptr_singleShotImpl)(int, Qt::TimerType, const QObject *, QtPrivate::QSlotObjectBase *);
+        m_stub.set((fptr_singleShotImpl)&QTimer::singleShotImpl, stub_singleShotImpl);
         m_tester = new MainWindow();
         gApp->setMainWindow(m_tester);
         m_tester->initDisplay();
+        // initDisplay()->initUI() 会 connect killProcessPerformed -> onKillProcess。
+        // 任何用例（Ctrl+Alt+K 快捷键 / 标题栏菜单项）只要发射该信号，就会真的
+        // 走 kill 流程；夹具级断开，保证单测永不惊动真实窗口管理器。
+        QObject::disconnect(m_tester, &MainWindow::killProcessPerformed, m_tester, nullptr);
     }
 
     virtual void TearDown()
@@ -390,11 +414,13 @@ TEST_F(UT_MainWindow, OnStartMonitorJob_PostsMonitorAndNetEvents)
     stub.set((fptr_post)&QCoreApplication::postEvent, stub_postEvent);
     s_stubPostEventCount = 0;
 
-    // Act
+    // Act：只统计本次 onStartMonitorJob 自己投递的事件数（全量跑套件时，
+    // 期间可能有其它 Qt/DTK 后台 postEvent 混入，绝对计数会抖动）
+    const int beforeJob = s_stubPostEventCount;
     m_tester->onStartMonitorJob();
 
     // Assert：恰好投递 MonitorStartEvent 与 NetifStartEvent 两个事件
-    EXPECT_EQ(s_stubPostEventCount, 2);
+    EXPECT_EQ(s_stubPostEventCount - beforeJob, 2);
 }
 
 TEST_F(UT_MainWindow, OnDetailInfoByDbus_ProcessMsg_SwitchesToProcessPage)
@@ -531,10 +557,8 @@ TEST_F(UT_MainWindow, EventFilter_FindKey_FocusesToolbarInput)
 
 TEST_F(UT_MainWindow, EventFilter_KillShortcut_EmitsKillProcessPerformed)
 {
-    // Arrange（B19 分支）
-    // 断开 killProcessPerformed -> onKillProcess：否则会真的给 KWin 发 killWindow，
-    // 把当前获得焦点的窗口（跑单测的终端）杀掉
-    QObject::disconnect(m_tester, &MainWindow::killProcessPerformed, m_tester, nullptr);
+    // Arrange（B19 分支；夹具 SetUp 已断开 killProcessPerformed -> onKillProcess，
+    // 因此这里发射信号不会再惊动 KWin）
     QSignalSpy spy(m_tester, &MainWindow::killProcessPerformed);
     QObject watched;
     QKeyEvent event(QEvent::KeyPress, Qt::Key_K, Qt::ControlModifier | Qt::AltModifier);
