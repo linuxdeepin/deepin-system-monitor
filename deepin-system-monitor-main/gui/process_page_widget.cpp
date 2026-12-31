@@ -17,7 +17,6 @@
 #include "process/process_set.h"
 #include "process/process_db.h"
 #include "wm/wm_window_list.h"
-#include "detail_view_stacked_widget.h"
 #include "common/eventlogutils.h"
 
 #include <DApplication>
@@ -96,13 +95,10 @@ void ProcessPageWidget::initUI()
     // content margin
     int margin = 10;
 
-    m_rightStackView = new DetailViewStackedWidget(this);
-
     // tool area background
     auto *tw = new QWidget(this);
     // content area background
     m_processWidget = new QWidget(this);
-    m_rightStackView->addProcessWidget(m_processWidget);
 
     // right ====> tab button + process table
     auto *contentlayout = new QVBoxLayout(m_processWidget);
@@ -235,11 +231,11 @@ void ProcessPageWidget::initUI()
     contentlayout->addWidget(m_loadingAndProcessTB, 1);
     m_processWidget->setLayout(contentlayout);
 
-    // fill main content area (full width, no left performance bar)
+    // fill main content area (full width, no right detail stack view)
     QHBoxLayout *layout = new QHBoxLayout(this);
     layout->setContentsMargins(10, 10, 9, 9);
     layout->setSpacing(0);
-    layout->addWidget(m_rightStackView);
+    layout->addWidget(m_processWidget);
     setLayout(layout);
 
     setAutoFillBackground(false);
@@ -377,7 +373,7 @@ bool ProcessPageWidget::eventFilter(QObject *obj, QEvent *event)
 void ProcessPageWidget::switchProcessPage()
 {
     qCDebug(app) << "ProcessPageWidget switchProcessPage";
-    m_rightStackView->onSwitchProcessPage();
+    // Process page is now full-width with no detail stack; nothing to switch
 }
 
 void ProcessPageWidget::switchCurrentNoFilterPage()

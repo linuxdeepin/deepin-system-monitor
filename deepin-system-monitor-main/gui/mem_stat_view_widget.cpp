@@ -35,6 +35,15 @@ MemStatViewWidget::MemStatViewWidget(QWidget *parent) : QWidget(parent)
     m_memChartWidget->setData1Color(memoryColor);
     m_swapChartWidget->setData1Color(swapColor);
 
+    m_memChartWidget->setCrosshairEnabled(true);
+    m_memChartWidget->setZoomEnabled(true);
+    m_swapChartWidget->setCrosshairEnabled(true);
+    m_swapChartWidget->setZoomEnabled(true);
+    m_memChartWidget->setLinkedCharts({m_swapChartWidget});
+    m_swapChartWidget->setLinkedCharts({m_memChartWidget});
+    m_memChartWidget->setData1Label(DApplication::translate("Process.Graph.Title", "Memory"));
+    m_swapChartWidget->setData1Label(DApplication::translate("Process.Graph.View", "Swap"));
+
     m_memInfo = DeviceDB::instance()->memInfo();
 }
 

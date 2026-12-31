@@ -124,6 +124,7 @@ set(CPP_GLOBAL
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/disk_monitor.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gpu_monitor.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/npu_monitor.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_comprehensive_monitor.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_cpu_monitor.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_memory_monitor.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/compact_network_monitor.cpp
@@ -326,6 +327,7 @@ set(CPP_GUI
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/netif_item_view_widget.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/detail_view_stacked_widget.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/chart_view_widget.cpp
+    ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/comprehensive_detail_view.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/animation_stackedwidget.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/cpu_detail_widget.cpp
     ${CMAKE_HOME_DIRECTORY}/${PROJECT_NAME}-main/gui/cpu_summary_view_widget.cpp
@@ -736,6 +738,8 @@ list(APPEND UT_CPP
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_process_page_widget.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_system_service_table_view.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_detail_view_stacked_widget.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/ut_comprehensive_detail_view.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/ut_compact_comprehensive_monitor.cpp
     ${CMAKE_CURRENT_LIST_DIR}/deepin-system-monitor-main/gui/dialog/ut_systemprotectionsetting.cpp)
 
 # --- APPENDED (V-T43 gui autotest re-include task, no existing lines changed) ----

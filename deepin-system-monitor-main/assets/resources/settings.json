@@ -80,6 +80,20 @@
                             "name": "Remember last monitoring layout, indicator selection and preference settings",
                             "type": "rememberlayoutswitch",
                             "default": true
+                        },
+                        {
+                            "key": "perf_subview",
+                            "name": "Last Performance Sub-view",
+                            "type": "string",
+                            "default": "MSG_COMP",
+                            "hide": true
+                        },
+                        {
+                            "key": "perf_overview_checked",
+                            "name": "Comprehensive Monitor Checked Indicators",
+                            "type": "string",
+                            "default": "all",
+                            "hide": true
                         }
                     ]
                 },
@@ -313,5 +327,9 @@
                 }
             ]
         }
-    ]
+    ],
+    "monitor_settings": {
+        "perf_subview": "MSG_COMP",
+        "perf_overview_checked": "all"
+    }
 }

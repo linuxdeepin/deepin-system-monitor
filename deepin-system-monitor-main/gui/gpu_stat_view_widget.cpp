@@ -37,6 +37,15 @@ GPUStatViewWidget::GPUStatViewWidget(GPUInfoModel *model, QWidget *parent)
     m_chart1->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
     m_chart2->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
+    m_chart1->setCrosshairEnabled(true);
+    m_chart1->setZoomEnabled(true);
+    m_chart2->setCrosshairEnabled(true);
+    m_chart2->setZoomEnabled(true);
+    m_chart1->setLinkedCharts({m_chart2});
+    m_chart2->setLinkedCharts({m_chart1});
+    m_chart1->setData1Label(QApplication::translate("GpuSummaryTableModel", "GPU utilization"));
+    m_chart2->setData1Label(QApplication::translate("GpuSummaryTableModel", "Dedicated memory usage"));
+
     m_chart1Title = new QLabel(this);
     m_chart2Title = new QLabel(this);
     m_chart1Title->setText(QApplication::translate("GpuSummaryTableModel", "GPU utilization"));

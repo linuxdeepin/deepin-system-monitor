@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2021 Uniontech Software Technology Co.,Ltd.
+// Copyright (C) 2019-2026 ~ 2021 Uniontech Software Technology Co.,Ltd.
 // SPDX-FileCopyrightText: 2022 - 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -34,8 +34,12 @@ BlockDevItemWidget::BlockDevItemWidget(QWidget *parent) : QWidget(parent)
     qCDebug(app) << "BlockDevItemWidget constructor";
     m_memChartWidget = new ChartViewWidget(ChartViewWidget::ChartViewTypes::MEM_CHART, this);
     m_memChartWidget->setSpeedAxis(true);
+    m_memChartWidget->setCrosshairEnabled(true);
+    m_memChartWidget->setZoomEnabled(true);
     m_memChartWidget->setData1Color(readColor);
     m_memChartWidget->setData2Color(writeColor);
+    m_memChartWidget->setData1Label(tr("Read"));
+    m_memChartWidget->setData2Label(tr("Write"));
 
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
     connect(DApplicationHelper::instance(), &DApplicationHelper::fontChanged,

@@ -687,3 +687,19 @@ TEST_F(UT_MainWindow, RaiseWindow_NoCrash_WindowFlag)
     EXPECT_TRUE(m_tester->isWindow());
     EXPECT_NE(m_tester->m_toolbar, nullptr);
 }
+
+TEST_F(UT_MainWindow, CloseEvent_PersistsWindowPositionXY)
+{
+    // Rework v3: verify that window x/y position is persisted on close
+    // (previously only width/height were saved)
+    int expectX = m_tester->x();
+    int expectY = m_tester->y();
+
+    // Act: simulate close event
+    QCloseEvent closeEvent;
+    m_tester->closeEvent(&closeEvent);
+
+    // Assert: x/y saved to settings
+    EXPECT_EQ(m_tester->m_settings->getOption(kSettingKeyWindowX).toInt(), expectX);
+    EXPECT_EQ(m_tester->m_settings->getOption(kSettingKeyWindowY).toInt(), expectY);
+}

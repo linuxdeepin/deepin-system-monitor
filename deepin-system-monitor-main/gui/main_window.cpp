@@ -147,6 +147,13 @@ void MainWindow::initUI()
         height = m_settings->getOption(kSettingKeyWindowHeight, WINDOW_MIN_HEIGHT).toInt();
     }
     resize(width, height);
+    if (rememberLayoutEnabled()) {
+        int x = m_settings->getOption(kSettingKeyWindowX, -1).toInt();
+        int y = m_settings->getOption(kSettingKeyWindowY, -1).toInt();
+        if (x >= 0 && y >= 0) {
+            move(x, y);
+        }
+    }
 
     // set titlebar icon
     titlebar()->setIcon(QIcon::fromTheme("deepin-system-monitor"));
@@ -282,10 +289,27 @@ void MainWindow::initConnections()
     connect(m_toolbar, &Toolbar::perfMonitorTabButtonClicked, this, [=]() {
         qCDebug(app) << "Switching to performance monitor page";
         m_toolbar->clearSearchText();
+        m_toolbar->setPerfButtonsVisible(true);
         m_pages->setCurrentWidget(m_perfMonitorPage);
 
         m_tbShadow->raise();
         m_tbShadow->show();
+    });
+
+    // Connect perf monitor pause/export signals
+    connect(m_toolbar, &Toolbar::pauseRequested, m_perfMonitorPage, &PerformanceMonitorPage::onPauseRequested);
+    connect(m_toolbar, &Toolbar::exportCsvRequested, m_perfMonitorPage, &PerformanceMonitorPage::onExportCsvRequested);
+    connect(m_toolbar, &Toolbar::exportPngRequested, m_perfMonitorPage, &PerformanceMonitorPage::onExportPngRequested);
+
+    // Hide perf buttons when switching away from perf monitor page
+    connect(m_toolbar, &Toolbar::procTabButtonClicked, this, [=]() {
+        m_toolbar->setPerfButtonsVisible(false);
+    });
+    connect(m_toolbar, &Toolbar::serviceTabButtonClicked, this, [=]() {
+        m_toolbar->setPerfButtonsVisible(false);
+    });
+    connect(m_toolbar, &Toolbar::accountProcTabButtonClicked, this, [=]() {
+        m_toolbar->setPerfButtonsVisible(false);
     });
 
     // display mode (Expand/Compact) controls the performance monitor page's view switch
@@ -352,6 +376,8 @@ void MainWindow::closeEvent(QCloseEvent *event)
     if (rememberLayoutEnabled()) {
         m_settings->setOption(kSettingKeyWindowWidth, width());
         m_settings->setOption(kSettingKeyWindowHeight, height());
+        m_settings->setOption(kSettingKeyWindowX, x());
+        m_settings->setOption(kSettingKeyWindowY, y());
         m_settings->flush();
     }
 

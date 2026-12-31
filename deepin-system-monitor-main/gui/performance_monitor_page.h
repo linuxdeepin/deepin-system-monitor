@@ -47,6 +47,8 @@ public:
     //! Whether the right-side detail page has been created (for unit tests and debugging)
     bool isDetailPageReady() const { return m_detailReady; }
 
+    DetailViewStackedWidget *rightStackView() const { return m_rightStackView; }
+
 public Q_SLOTS:
     void switchDisplayMode(int mode);
 
@@ -58,6 +60,10 @@ public Q_SLOTS:
      * queued here and flushed once the view is ready.
      */
     void onDetailJumpRequested(const QString &msgCode);
+
+    void onPauseRequested(bool paused);
+    void onExportCsvRequested();
+    void onExportPngRequested();
 
 private Q_SLOTS:
     void onLoadLeftDataWidgetDelay();

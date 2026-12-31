@@ -13,6 +13,8 @@
 
 #include <DButtonBox>
 #include <DSearchEdit>
+#include <DPushButton>
+#include <DMenu>
 
 #include <QDebug>
 #include <QEvent>
@@ -118,11 +120,41 @@ Toolbar::Toolbar(QWidget *parent)
     searchEdit->setFixedWidth(360);
     searchEdit->setPlaceHolder(DApplication::translate("Title.Bar.Search", "Search"));
 
+    // Performance monitor pause/export buttons (hidden by default)
+    m_pauseBtn = new DPushButton(DApplication::translate("Toolbar.Perf", "Pause"), this);
+    m_pauseBtn->setObjectName("PerfPauseBtn");
+    m_pauseBtn->setFixedSize(64, 28);
+    m_pauseBtn->setVisible(false);
+    connect(m_pauseBtn, &DPushButton::clicked, this, [this]() {
+        togglePause();
+    });
+
+    m_exportBtn = new DPushButton(DApplication::translate("Toolbar.Perf", "Export"), this);
+    m_exportBtn->setObjectName("PerfExportBtn");
+    m_exportBtn->setFixedSize(64, 28);
+    m_exportBtn->setVisible(false);
+
+    m_exportMenu = new DMenu(this);
+    m_exportMenu->addAction(DApplication::translate("Toolbar.Perf", "Export CSV"));
+    m_exportMenu->addAction(DApplication::translate("Toolbar.Perf", "Export PNG"));
+    connect(m_exportBtn, &DPushButton::clicked, this, [this]() {
+        m_exportMenu->exec(m_exportBtn->mapToGlobal(QPoint(0, m_exportBtn->height())));
+    });
+    connect(m_exportMenu, &DMenu::triggered, this, [this](QAction *act) {
+        if (act->text().contains("CSV")) {
+            Q_EMIT exportCsvRequested();
+        } else if (act->text().contains("PNG")) {
+            Q_EMIT exportPngRequested();
+        }
+    });
+
     // add widgets into layout
     layout->addWidget(m_switchFuncTabBtnGrp, 0, Qt::AlignLeft);
     layout->addStretch();
     layout->addWidget(searchEdit, 0, Qt::AlignHCenter);
     layout->addStretch();
+    layout->addWidget(m_pauseBtn, 0, Qt::AlignVCenter);
+    layout->addWidget(m_exportBtn, 0, Qt::AlignVCenter);
 
 
     // timer instance, handle search process only after timed out
@@ -295,4 +327,22 @@ void Toolbar::setPerfMonitorButtonChecked(bool checked)
         qCDebug(app) << "Setting perf monitor button unchecked";
         m_perfMonitorBtn->setChecked(false);
     }
+}
+
+void Toolbar::setPerfButtonsVisible(bool visible)
+{
+    qCDebug(app) << "Setting perf buttons visible:" << visible;
+    if (m_pauseBtn) m_pauseBtn->setVisible(visible);
+    if (m_exportBtn) m_exportBtn->setVisible(visible);
+}
+
+void Toolbar::togglePause()
+{
+    m_perfPaused = !m_perfPaused;
+    if (m_pauseBtn) {
+        m_pauseBtn->setText(m_perfPaused
+            ? DApplication::translate("Toolbar.Perf", "Resume")
+            : DApplication::translate("Toolbar.Perf", "Pause"));
+    }
+    Q_EMIT pauseRequested(m_perfPaused);
 }

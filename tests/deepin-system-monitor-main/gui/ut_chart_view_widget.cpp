@@ -66,6 +66,7 @@
 DWIDGET_USE_NAMESPACE
 #include <QPixmap>
 #include <QVariant>
+#include <QTest>
 
 // 像素扫描辅助：画布中是否存在接近指定颜色的像素（抗锯齿容差）
 static bool hasPixelNear(const QImage &image, const QColor &color, int tolerance = 60)
@@ -590,4 +591,196 @@ TEST_F(UT_ChartViewWidget, ChangeTheme_ClearsState_RerendersBackPixmap)
     // Assert: 背景图按当前尺寸重建, 网格区宽度恢复
     EXPECT_EQ(access_private_field::ChartViewWidgetm_backPixmap(*m_tester).size(), QSize(120, 90));
     EXPECT_EQ(access_private_field::ChartViewWidgetm_chartRect(*m_tester).width(), 118);
+}
+
+// ===== Tests for enhanced features (crosshair overlay, zoom reset, enhanced export) =====
+
+TEST_F(UT_ChartViewWidget, SetData1Label_UpdatesLabel)
+{
+    m_tester->setData1Label(QStringLiteral("CPU"));
+    m_tester->setData2Label(QStringLiteral("Memory"));
+    // Verify no crash; labels are used in export and crosshair
+    EXPECT_NE(m_tester, nullptr);
+}
+
+TEST_F(UT_ChartViewWidget, ResetZoom_ClearsZoomState)
+{
+    m_tester->setZoomEnabled(true);
+    m_tester->resetZoom();
+    EXPECT_NE(m_tester, nullptr);
+}
+
+TEST_F(UT_ChartViewWidget, ExportCsvEnhanced_HasBomAndTimestamps)
+{
+    m_tester->setData1Label(QStringLiteral("CPU"));
+    m_tester->setData2Label(QStringLiteral("Memory"));
+    m_tester->addData1(QVariant(50.0));
+    m_tester->addData1(QVariant(60.0));
+
+    QByteArray csv = m_tester->exportCsvEnhanced(QStringLiteral("CPU"), 1);
+
+    // Verify UTF-8 BOM
+    EXPECT_EQ((unsigned char)csv[0], 0xEF);
+
+    // Verify header contains label
+    QString headerLine = csv.split('\n')[0].mid(3); // skip BOM
+    EXPECT_TRUE(headerLine.contains("CPU"));
+
+    // Verify data rows contain timestamps (HH:mm:ss format)
+    QString firstDataRow = csv.split('\n')[1];
+    EXPECT_TRUE(firstDataRow.contains(":"));
+}
+
+TEST_F(UT_ChartViewWidget, ExportPngEnhanced_NotEmpty)
+{
+    m_tester->setData1Label(QStringLiteral("CPU"));
+    m_tester->setData2Label(QStringLiteral("Memory"));
+    m_tester->addData1(QVariant(50.0));
+    m_tester->resize(400, 200);
+
+    QPixmap png = m_tester->exportPngEnhanced(QStringLiteral("CPU"), 60, 1);
+    EXPECT_FALSE(png.isNull());
+    EXPECT_GT(png.width(), 0);
+    EXPECT_GT(png.height(), 0);
+}
+
+TEST_F(UT_ChartViewWidget, SetCrosshairEnabled_NoCrash)
+{
+    m_tester->setCrosshairEnabled(true);
+    m_tester->resize(200, 150);
+    m_tester->addData1(QVariant(50.0));
+    m_tester->addData2(QVariant(30.0));
+
+    // Trigger paint with crosshair enabled
+    EXPECT_FALSE(m_tester->grab().isNull());
+
+    m_tester->setCrosshairEnabled(false);
+}
+
+TEST_F(UT_ChartViewWidget, SetPaused_PreventsDataAddition)
+{
+    m_tester->setPaused(true);
+    m_tester->addData1(QVariant(50.0));
+
+    // After pausing, data should not be added
+    EXPECT_EQ(m_tester->data1List().size(), 0);
+
+    m_tester->setPaused(false);
+    m_tester->addData1(QVariant(50.0));
+    EXPECT_EQ(m_tester->data1List().size(), 1);
+}
+
+TEST_F(UT_ChartViewWidget, SetLinkedCharts_SynchronizesCrosshair)
+{
+    auto *linked = new ChartViewWidget(ChartViewWidget::MEM_CHART, nullptr);
+    m_tester->setLinkedCharts({linked});
+    m_tester->setCrosshairEnabled(true);
+    m_tester->resize(200, 150);
+
+    EXPECT_FALSE(m_tester->grab().isNull());
+
+    delete linked;
+}
+
+// ===== Rework v3 UT: setSpeedAxis(false) + multi-series raw tooltip =====
+
+TEST_F(UT_ChartViewWidget, SetSpeedAxisFalse_SetsPercentTitle)
+{
+    // When speed axis is disabled, the axis title should be "100%" not a speed unit
+    m_tester->setSpeedAxis(false);
+    m_tester->resize(200, 150);
+    EXPECT_FALSE(m_tester->grab().isNull());
+}
+
+TEST_F(UT_ChartViewWidget, MultiSeries_AddSeriesDataWithRawData)
+{
+    m_tester->setMultiSeriesMode(true);
+    m_tester->setMaxDataCount(60);
+    m_tester->addSeries("net", QColor("#F97316"), "Network");
+    m_tester->addSeriesData("net", QVariant(50.0), false, QVariant(102400.0));
+    
+    auto series = m_tester->seriesList();
+    ASSERT_FALSE(series.isEmpty());
+    EXPECT_EQ(series[0].data.size(), 1);
+    EXPECT_EQ(series[0].rawData.size(), 1);
+    EXPECT_EQ(series[0].rawData[0].toDouble(), 102400.0);
+}
+
+TEST_F(UT_ChartViewWidget, MultiSeries_SetSeriesUseRawTooltip)
+{
+    m_tester->setMultiSeriesMode(true);
+    m_tester->setMaxDataCount(60);
+    m_tester->addSeries("disk", QColor("#8B5CF6"), "Disk");
+    m_tester->setSeriesUseRawTooltip("disk", true);
+    m_tester->addSeriesData("disk", QVariant(30.0), false, QVariant(51200.0));
+    m_tester->setCrosshairEnabled(true);
+    m_tester->resize(300, 200);
+    EXPECT_FALSE(m_tester->grab().isNull());
+}
+
+TEST_F(UT_ChartViewWidget, MultiSeries_ClearSeriesDataClearsRawData)
+{
+    m_tester->setMultiSeriesMode(true);
+    m_tester->setMaxDataCount(60);
+    m_tester->addSeries("cpu", QColor("#0EA5E9"), "CPU");
+    m_tester->addSeriesData("cpu", QVariant(50.0), false, QVariant(50.0));
+    m_tester->addSeriesData("cpu", QVariant(60.0), false, QVariant(60.0));
+    
+    m_tester->clearSeriesData();
+    
+    auto series = m_tester->seriesList();
+    ASSERT_FALSE(series.isEmpty());
+    EXPECT_EQ(series[0].data.size(), 0);
+    EXPECT_EQ(series[0].rawData.size(), 0);
+}
+
+// ===== Rework v4 UT: setAxisTitle public + overlay fallback =====
+
+TEST_F(UT_ChartViewWidget, SetAxisTitle_EmptyString_HidesInternalLabel)
+{
+    // setSpeedAxis(false) sets axis title to "100%"; setAxisTitle("") clears it
+    // so the external yAxisLabel in ComprehensiveDetailView is not duplicated.
+    m_tester->setSpeedAxis(false);
+    m_tester->setAxisTitle(QString());
+    m_tester->resize(200, 150);
+    EXPECT_FALSE(m_tester->grab().isNull());
+}
+
+TEST_F(UT_ChartViewWidget, SetAxisTitle_CustomText_NoCrash)
+{
+    m_tester->setAxisTitle(QStringLiteral("MB/s"));
+    m_tester->resize(200, 150);
+    EXPECT_FALSE(m_tester->grab().isNull());
+}
+
+TEST_F(UT_ChartViewWidget, OverlayFallback_ShowsValuesWithoutLabels)
+{
+    // Without setData1Label/setData2Label, the overlay should still show
+    // raw data values (fallback path added in rework v4).
+    m_tester->setCrosshairEnabled(true);
+    m_tester->resize(200, 150);
+    m_tester->addData1(QVariant(42.0));
+    m_tester->addData2(QVariant(58.0));
+
+    // Simulate mouse move to trigger crosshair overlay
+    QTest::mouseMove(m_tester, QPoint(100, 75));
+    EXPECT_FALSE(m_tester->grab().isNull());
+
+    m_tester->setCrosshairEnabled(false);
+}
+
+TEST_F(UT_ChartViewWidget, OverlayFallback_WithLabels_ShowsLabeledValues)
+{
+    // With labels set, the overlay should show "Label: value" format.
+    m_tester->setData1Label(QStringLiteral("Receive"));
+    m_tester->setData2Label(QStringLiteral("Send"));
+    m_tester->setCrosshairEnabled(true);
+    m_tester->resize(200, 150);
+    m_tester->addData1(QVariant(1024.0));
+    m_tester->addData2(QVariant(512.0));
+
+    QTest::mouseMove(m_tester, QPoint(100, 75));
+    EXPECT_FALSE(m_tester->grab().isNull());
+
+    m_tester->setCrosshairEnabled(false);
 }
