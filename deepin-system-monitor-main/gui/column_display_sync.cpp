@@ -53,7 +53,9 @@ void ColumnDisplaySync::migrateFromHeaderSnapshot()
         auto *option = systemMonitorSettings::columnOption(
                 m_keyPrefix + QString::number(entry.optIndex));
         if (option == nullptr) {
-            continue;
+            qCWarning(app) << "missing column option during migration, marker not written:"
+                           << m_keyPrefix + QString::number(entry.optIndex);
+            return;
         }
         // Legacy versions stored column visibility only in the header snapshot: backfill
         // DSettings from it after upgrade so json defaults never overwrite user choices

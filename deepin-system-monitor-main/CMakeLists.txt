@@ -96,13 +96,10 @@ set(HPP_GLOBAL
     logger.h
     ddlog.h
 )
-# 静态截图钩子（调试/验证用，DM_SHOT_* 环境变量门控，见 tool/shot_hook.h）
+# 静态截图钩子（调试/验证用，DM_SHOT_* 环境变量门控，见 tool/shot_hook.h），仅 Debug 构建可编入
 option(ENABLE_SHOT_HOOK "Enable env-gated static screenshot hook (debug/verification only)" OFF)
-# Release/MinSizeRel 构建（包括 debian/rules 的 -DCMAKE_BUILD_TYPE=Release）
-# 一律不编入调试钩子，避免绕过单实例/环境变量跳转等调试入口进入发行包
-if(ENABLE_SHOT_HOOK AND CMAKE_BUILD_TYPE MATCHES "^(Release|MinSizeRel|RelWithDebInfo)$")
-    message(WARNING "ENABLE_SHOT_HOOK is ignored for CMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}; "
-                    "use a Debug build for screenshot hooks")
+if(ENABLE_SHOT_HOOK AND NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
+    message(WARNING "ENABLE_SHOT_HOOK requires CMAKE_BUILD_TYPE=Debug, hook disabled")
     set(ENABLE_SHOT_HOOK OFF)
 endif()
 set(SHOT_HOOK_SRC "")
