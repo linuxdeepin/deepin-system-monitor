@@ -99,6 +99,25 @@ if ! ls /usr/lib/*/qt6/plugins/styles/libchameleon.so >/dev/null 2>&1; then
         || echo "WARNING: failed to install dde-qt6integration; DStyle-dependent tests may crash"
 fi
 
+# ---- 环境准备：补齐 UT_ServiceManager 依赖的宿主机可执行文件存在性 ----
+# service_manager.cpp 的 setServiceStartupMode 只做 stat(/usr/bin/pkexec)、
+# stat(/usr/bin/systemctl) 存在性校验，后续真实执行路径在单测中已全部打桩。
+# CI 最小容器通常未装 policykit-1(pkexec)/systemd(systemctl)，两个路径缺失会让
+# UT_ServiceManager.setServiceStartupMode_* 12 个用例在第一步 stat 就提前返回失败
+# （Gerrit-unittest-check #2062）。已有真实文件的桌面/集群环境自动跳过；仅在
+# 目录可写时补最小占位文件（不执行其内容），不改动已存在的系统文件。
+for hostbin in /usr/bin/pkexec /usr/bin/systemctl; do
+    if [ ! -e "${hostbin}" ]; then
+        if [ -w "$(dirname "${hostbin}")" ]; then
+            : > "${hostbin}"
+            chmod 0755 "${hostbin}" 2>/dev/null || true
+            echo "INFO: created placeholder ${hostbin} for UT_ServiceManager stat checks"
+        else
+            echo "WARNING: ${hostbin} missing and $(dirname "${hostbin}") not writable; UT_ServiceManager setServiceStartupMode_* tests may fail"
+        fi
+    fi
+done
+
 # 重置历史覆盖率计数
 # CI 镜像 lcov 为 2.x：对 gcov 计数器与源码不一致（inconsistent/mismatch）
 # 直接报错中断，任一阶段失败都会导致覆盖率无法产出。
@@ -214,6 +233,10 @@ for entry in "${MODULE_UTS[@]}"; do
         m_fail=$(echo "${m_root}" | grep -oE ' failures="[0-9]+"' | grep -oE '[0-9]+')
         echo ">>> module UT ${m_name}: ${m_total} tests, ${m_fail} failures (rc=${m_rc})"
         if [ "${m_fail:-0}" -ne 0 ]; then
+            # 模块日志未回显到控制台，这里把失败用例名打印出来便于 CI 定位
+            echo "----- failed tests (${m_name}) -----"
+            grep -E '^\[  FAILED  \]' "./report/${m_name}.log" 2>/dev/null | head -20 || true
+            echo "----- end failed tests -----"
             test_exit_code=1
         fi
     else
