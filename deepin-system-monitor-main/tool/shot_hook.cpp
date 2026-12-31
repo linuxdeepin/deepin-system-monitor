@@ -585,7 +585,9 @@ private:
     {
         QWidget *dlg = visibleDialog();
         if (dlg == nullptr) {
-            SHOTLOG << "[shot] no visible dialog, nothing saved";
+            SHOTLOG << "[shot] no visible dialog, aborting shot run";
+            closePopups();
+            QCoreApplication::quit();
             return;
         }
         QString base = currentShotPath();

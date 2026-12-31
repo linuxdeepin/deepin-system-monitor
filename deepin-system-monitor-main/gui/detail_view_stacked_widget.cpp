@@ -82,10 +82,8 @@ void DetailViewStackedWidget::onDbusSendMsgChangeDetailInfoWidget(QString msgCod
             qCDebug(app) << "CPU detail widget is null, creating new one";
             m_cpudetailWidget = new CPUDetailWidget(this);
             this->insertWidget(1, m_cpudetailWidget);
-        } else {
-            qCDebug(app) << "Setting current widget to CPU detail widget";
-            this->setCurrent(m_cpudetailWidget);
         }
+        this->setCurrent(m_cpudetailWidget);
         return;
     }
 
@@ -95,10 +93,8 @@ void DetailViewStackedWidget::onDbusSendMsgChangeDetailInfoWidget(QString msgCod
             qCDebug(app) << "Network detail widget is null, creating new one";
             m_netifDetailWidget = new NetifDetailViewWidget(this);
             this->insertWidget(3, m_netifDetailWidget);
-        } else {
-            qCDebug(app) << "Setting current widget to Network detail widget";
-            this->setCurrent(m_netifDetailWidget);
         }
+        this->setCurrent(m_netifDetailWidget);
         return;
     }
 
@@ -108,10 +104,8 @@ void DetailViewStackedWidget::onDbusSendMsgChangeDetailInfoWidget(QString msgCod
             qCDebug(app) << "Memory detail widget is null, creating new one";
             m_memDetailWidget = new MemDetailViewWidget(this);
             this->insertWidget(2, m_memDetailWidget);
-        } else {
-            qCDebug(app) << "Setting current widget to Memory detail widget";
-            this->setCurrent(m_memDetailWidget);
         }
+        this->setCurrent(m_memDetailWidget);
         return;
     }
 
@@ -121,10 +115,8 @@ void DetailViewStackedWidget::onDbusSendMsgChangeDetailInfoWidget(QString msgCod
             qCDebug(app) << "Disk detail widget is null, creating new one";
             m_blockDevDetailWidget = new BlockDevDetailViewWidget(this);
             this->insertWidget(4, m_blockDevDetailWidget);
-        } else {
-            qCDebug(app) << "Setting current widget to Disk detail widget";
-            this->setCurrent(m_blockDevDetailWidget);
         }
+        this->setCurrent(m_blockDevDetailWidget);
         return;
     }
 }
