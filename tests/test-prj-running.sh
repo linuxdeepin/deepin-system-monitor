@@ -99,6 +99,25 @@ if ! ls /usr/lib/*/qt6/plugins/styles/libchameleon.so >/dev/null 2>&1; then
         || echo "WARNING: failed to install dde-qt6integration; DStyle-dependent tests may crash"
 fi
 
+# ---- 环境准备：补齐 dde-shell-plugin 卡片 QML 测试所需运行时模块 ----
+# 6 个 CardWindow_* 用例经 QQuickView 加载 qrc:/systemmonitor/SystemMonitorCard.qml，
+# 依赖 QtQuick / Layouts / Window / Effects 与 org.deepin.dtk QML 模块。CI 最小容器
+# 只装了 qt6-declarative-dev 的库/头文件，没有 QML 运行时插件包，QQuickView 加载
+# 失败（#2065 dde-shell-plugin 6 failures）。已安装的跳过；逐个尝试，失败仅告警。
+for qmlpkg in libdtk6declarative qml6-module-qtqml qml6-module-qtqml-models \
+              qml6-module-qtqml-workerscript qml6-module-qtquick \
+              qml6-module-qtquick-window qml6-module-qtquick-layouts \
+              qml6-module-qtquick-controls qml6-module-qtquick-effects \
+              qml6-module-qt5compat-graphicaleffects; do
+    if ! dpkg -s "${qmlpkg}" >/dev/null 2>&1; then
+        if apt-get install -y --no-install-recommends "${qmlpkg}" >/dev/null 2>&1; then
+            echo "INFO: installed ${qmlpkg} for dde-shell-plugin QML tests"
+        else
+            echo "WARNING: failed to install ${qmlpkg}; QML card tests may fail"
+        fi
+    fi
+done
+
 # ---- 环境准备：补齐 UT_ServiceManager 依赖的宿主机可执行文件存在性 ----
 # service_manager.cpp 的 setServiceStartupMode 只做 stat(/usr/bin/pkexec)、
 # stat(/usr/bin/systemctl) 存在性校验，后续真实执行路径在单测中已全部打桩。
