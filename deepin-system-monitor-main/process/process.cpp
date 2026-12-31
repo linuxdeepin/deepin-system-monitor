@@ -305,14 +305,26 @@ bool Process::readStat()
         print_errno(errno, QString("read %1 failed").arg(path));
         return !ok;
     }
+    if (sz == 0) {
+        qCWarning(app) << "Empty stat file for process" << d->pid;
+        return !ok;
+    }
     buf.data()[sz] = '\0';
 
     // get process name between (...)
     begin = strchr(buf.data(), '(');
+    if (!begin) {
+        qCWarning(app) << "Invalid stat file format for process" << d->pid;
+        return !ok;
+    }
     begin += 1;
 
     pos = strrchr(buf.data(), ')');
-    if (!pos) {
+    if (!pos || pos < begin) {
+        qCWarning(app) << "Invalid stat file format for process" << d->pid;
+        return !ok;
+    }
+    if (pos + 1 >= buf.data() + sz) {
         qCWarning(app) << "Invalid stat file format for process" << d->pid;
         return !ok;
     }
@@ -418,6 +430,7 @@ void Process::readEnviron()
 {
     qCDebug(app) << "Reading environ for pid" << d->pid;
     const size_t sz = 1024;
+    const size_t maxEnvironSize = 64 * 1024;
     char path[128] {};
     ssize_t nb;
     QByteArray sbuf {};
@@ -440,8 +453,14 @@ void Process::readEnviron()
     }
 
     while ((nb = read(fd, buf, sz)) > 0) {
-        buf[nb] = '\0';
-        sbuf.append(buf, int(nb));
+        if (static_cast<size_t>(sbuf.size()) >= maxEnvironSize)
+            break;
+        const size_t remaining = maxEnvironSize - static_cast<size_t>(sbuf.size());
+        const size_t toAppend = static_cast<size_t>(nb) < remaining ? static_cast<size_t>(nb) : remaining;
+        buf[static_cast<size_t>(nb)] = '\0';
+        sbuf.append(buf, int(toAppend));
+        if (toAppend < static_cast<size_t>(nb))
+            break;
     }
     close(fd);
 

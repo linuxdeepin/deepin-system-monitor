@@ -18,6 +18,7 @@
 #include <QSharedDataPointer>
 
 //system
+#include <linux/ethtool.h>
 #include <linux/sockios.h>
 #include <linux/if_arp.h>
 #include <net/if.h>
@@ -82,7 +83,7 @@ static int g_stub_ioctl_ret = -1;
 static int g_stub_ioctl_request = 0;   // 需要注入数据的请求码
 static int g_stub_family = 0;          // SIOCGIFHWADDR 注入的 sa_family
 static unsigned char g_stub_mac[6] = {0};
-static int g_stub_ethtool_speed = 0;   // SIOCETHTOOL 注入的速率
+static uint32_t g_stub_ethtool_speed = 0;   // SIOCETHTOOL 注入的速率
 
 static int stub_socket(int domain, int type, int protocol)
 {
@@ -110,7 +111,8 @@ static int stub_ioctl_inject(int fd, unsigned long request, ...)
         memcpy(ifr->ifr_hwaddr.sa_data, g_stub_mac, sizeof(g_stub_mac));
     } else if (request == SIOCETHTOOL && ifr->ifr_data) {
         struct ethtool_cmd *ecmd = reinterpret_cast<struct ethtool_cmd *>(ifr->ifr_data);
-        ecmd->speed = static_cast<decltype(ecmd->speed)>(g_stub_ethtool_speed);
+        ecmd->speed = static_cast<decltype(ecmd->speed)>(g_stub_ethtool_speed & 0xffff);
+        ecmd->speed_hi = static_cast<decltype(ecmd->speed_hi)>(g_stub_ethtool_speed >> 16);
     }
     return g_stub_ioctl_ret;
 }
@@ -329,6 +331,26 @@ TEST_F(UT_NetifInfo, UpdateBrandInfo_EthtoolOk_SetsSpeed)
     // Assert
     EXPECT_EQ(m_tester->d->speed, 1000u);
     EXPECT_EQ(m_tester->speed(), 1000u);
+}
+
+// 品牌速率更新：高速网卡需组合 speed_hi 与 speed，避免只读取低 16 位
+TEST_F(UT_NetifInfo, UpdateBrandInfo_EthtoolHighSpeed_CombinesSpeedHi)
+{
+    // Arrange
+    Stub stub;
+    stub.set(socket, stub_socket);
+    stub.set(ioctl, stub_ioctl_inject);
+    g_stub_socket_fd = 99;
+    g_stub_ioctl_request = SIOCETHTOOL;
+    g_stub_ioctl_ret = 0;
+    g_stub_ethtool_speed = 100000;   // 100GbE，需要 speed_hi
+
+    // Act
+    m_tester->updateBrandInfo();
+
+    // Assert
+    EXPECT_EQ(m_tester->d->speed, 100000u);
+    EXPECT_EQ(m_tester->speed(), 100000u);
 }
 
 // 品牌速率更新：ioctl 失败时保持速率不变

@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "wm_info.h"
+#include "wm_property.h"
 #include "ddlog.h"
 #include <QDebug>
 
@@ -155,7 +156,10 @@ std::list<WMWindowArea> WMInfo::selectWindow(const QPoint &pos) const
     std::function<void(const struct wm_window_ext_t *)> scan_tree;
     scan_tree = [&](const struct wm_window_ext_t *parent) {
         for (auto &childWindowId : parent->children) {
-            auto &child = m_tree->cache[childWindowId];
+            auto cacheIt = m_tree->cache.find(childWindowId);
+            if (cacheIt == m_tree->cache.end() || !cacheIt->second)
+                continue;
+            auto &child = cacheIt->second;
 
             // check child first (top => bottom)
             if (child->children.length() > 0)
@@ -260,7 +264,10 @@ std::list<WMWindowArea> WMInfo::getHoveredByWindowList(WMWId wid, QRect &area) c
                 return;
             }
 
-            auto &child = m_tree->cache[childWindowId];
+            auto cacheIt = m_tree->cache.find(childWindowId);
+            if (cacheIt == m_tree->cache.end() || !cacheIt->second)
+                continue;
+            auto &child = cacheIt->second;
 
             // check child first (top => bottom)
             if (child->children.length() > 0)
@@ -365,12 +372,15 @@ void WMInfo::buildWindowTreeSchema()
 
     std::function<void(xcb_window_t)> build_tree;
     build_tree = [&](xcb_window_t parent) {
-        if (m_tree->cache.find(parent) == m_tree->cache.end())
+        auto parentIt = m_tree->cache.find(parent);
+        if (parentIt == m_tree->cache.end() || !parentIt->second)
             return;
 
-        auto &clist = m_tree->cache[parent]->children;
+        auto &clist = parentIt->second->children;
         for (auto &child : clist) {
             auto winfo = requestWindowExtInfo(conn, child);
+            if (!winfo)
+                continue;
             m_tree->cache[child] = std::move(winfo);
             build_tree(child);
         }
@@ -387,7 +397,10 @@ void WMInfo::findDockWindows()
     std::function<void(const struct wm_window_ext_t *)> scan_tree;
     scan_tree = [&](const struct wm_window_ext_t *parent) {
         for (auto &childWindowId : parent->children) {
-            auto &child = m_tree->cache[childWindowId];
+            auto cacheIt = m_tree->cache.find(childWindowId);
+            if (cacheIt == m_tree->cache.end() || !cacheIt->second)
+                continue;
+            auto &child = cacheIt->second;
 
             // check child first (top => bottom)
             if (child->children.length() > 0)
@@ -660,12 +673,12 @@ WMWindowExt WMInfo::requestWindowExtInfo(xcb_connection_t *conn, xcb_window_t wi
     winfo->windowId = window;
     // desktop
     XGetPropertyReply desktopReply(xcb_get_property_reply(conn, desktopCookie, nullptr));
+    winfo->desktop = -1;
     if (desktopReply && desktopReply->type != XCB_NONE) {
-        auto *desktop = reinterpret_cast<uint *>(xcb_get_property_value(desktopReply.get()));
-        Q_ASSERT(desktop != nullptr);
-        winfo->desktop = int(*desktop);
-    } else {
-        winfo->desktop = -1;
+        uint32_t desktop = 0;
+        if (readProperty32(desktopReply.get(), 0, &desktop)) {
+            winfo->desktop = static_cast<int>(desktop);
+        }
     }
     // window attributes
     XGetWindowAttributeReply attrReply(xcb_get_window_attributes_reply(conn, attrCookie, nullptr));
@@ -714,11 +727,15 @@ WMWindowExt WMInfo::requestWindowExtInfo(xcb_connection_t *conn, xcb_window_t wi
     }
     // window type
     XGetPropertyReply windowTypeReply(xcb_get_property_reply(conn, windowTypeCookie, nullptr));
-    if (windowTypeReply && windowTypeReply->type != XCB_NONE && windowTypeReply->value_len > 0) {
-        auto *atoms = reinterpret_cast<xcb_atom_t *>(xcb_get_property_value(windowTypeReply.get()));
-        Q_ASSERT(atoms != nullptr);
-        for (uint32_t i = 0; i < windowTypeReply->value_len; ++i) {
-            auto atomName = getAtomName(conn, atoms[i]);
+    if (windowTypeReply && windowTypeReply->type != XCB_NONE
+            && propertyHas32BitItems(windowTypeReply.get(), 1)) {
+        const uint32_t count = qMin(windowTypeReply->value_len, kMaxWindowPropertyAtoms);
+        for (uint32_t i = 0; i < count; ++i) {
+            uint32_t atom = 0;
+            if (!readProperty32(windowTypeReply.get(), i, &atom)) {
+                break;
+            }
+            auto atomName = getAtomName(conn, atom);
             if (atomName == "_NET_WM_WINDOW_TYPE_NORMAL") {
                 winfo->types << kNormalWindowType;
             } else if (atomName == "_NET_WM_WINDOW_TYPE_DESKTOP") {
@@ -754,11 +771,15 @@ WMWindowExt WMInfo::requestWindowExtInfo(xcb_connection_t *conn, xcb_window_t wi
     }
     // state
     XGetPropertyReply stateReply(xcb_get_property_reply(conn, stateCookie, nullptr));
-    if (stateReply && stateReply->type != XCB_NONE && stateReply->value_len > 0) {
-        auto *atoms = reinterpret_cast<xcb_atom_t *>(xcb_get_property_value(stateReply.get()));
-        Q_ASSERT(atoms != nullptr);
-        for (uint32_t i = 0; i < stateReply->value_len; ++i) {
-            auto atomName = getAtomName(conn, atoms[i]);
+    if (stateReply && stateReply->type != XCB_NONE
+            && propertyHas32BitItems(stateReply.get(), 1)) {
+        const uint32_t count = qMin(stateReply->value_len, kMaxWindowPropertyAtoms);
+        for (uint32_t i = 0; i < count; ++i) {
+            uint32_t atom = 0;
+            if (!readProperty32(stateReply.get(), i, &atom)) {
+                break;
+            }
+            auto atomName = getAtomName(conn, atom);
             if (atomName == "_NET_WM_STATE_MODAL") {
                 winfo->states << kModalState;
             } else if (atomName == "_NET_WM_STATE_STICKY") {
@@ -790,20 +811,31 @@ WMWindowExt WMInfo::requestWindowExtInfo(xcb_connection_t *conn, xcb_window_t wi
     }
     // PID
     XGetPropertyReply pidReply(xcb_get_property_reply(conn, pidCookie, nullptr));
+    winfo->pid = -1;
     if (pidReply && pidReply->type == XCB_ATOM_CARDINAL) {
-        auto *pid = reinterpret_cast<pid_t *>(xcb_get_property_value(pidReply.get()));
-        winfo->pid = *pid;
-    } else {
-        winfo->pid = -1;
+        uint32_t pid = 0;
+        if (readProperty32(pidReply.get(), 0, &pid)) {
+            winfo->pid = static_cast<pid_t>(pid);
+        }
     }
     // frame extends
     XGetPropertyReply frameExtentsReply(xcb_get_property_reply(conn, frameExtentsCookie, nullptr));
-    if (frameExtentsReply && frameExtentsReply->type == XCB_ATOM_CARDINAL && frameExtentsReply->value_len == 4) {
-        auto *frameExtents = reinterpret_cast<uint *>(xcb_get_property_value(frameExtentsReply.get()));
-        winfo->extents.left = frameExtents[0];
-        winfo->extents.right = frameExtents[1];
-        winfo->extents.top = frameExtents[2];
-        winfo->extents.bottom = frameExtents[3];
+    if (frameExtentsReply && frameExtentsReply->type == XCB_ATOM_CARDINAL
+            && propertyHas32BitItems(frameExtentsReply.get(), 4)
+            && frameExtentsReply->value_len == 4) {
+        uint32_t frameExtents[4] = {};
+        bool valid = true;
+        for (uint32_t i = 0; i < 4; ++i) {
+            valid = valid && readProperty32(frameExtentsReply.get(), i, &frameExtents[i]);
+        }
+        if (valid) {
+            winfo->extents.left = frameExtents[0];
+            winfo->extents.right = frameExtents[1];
+            winfo->extents.top = frameExtents[2];
+            winfo->extents.bottom = frameExtents[3];
+        } else {
+            winfo->extents = {};
+        }
     } else {
         winfo->extents = {};
     }

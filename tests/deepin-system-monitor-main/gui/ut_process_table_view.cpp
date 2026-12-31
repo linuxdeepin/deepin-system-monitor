@@ -451,6 +451,11 @@ static QByteArray ut_stub_qprocess_readAll_flatpak()
     return QString("Location: %1\n").arg(s_flatpakLocation).toLocal8Bit();
 }
 
+static QByteArray ut_stub_qprocess_readAll_flatpak_invalid()
+{
+    return QByteArray("error: no such ref\n");
+}
+
 // ---------- 其他 ----------
 static Toolbar *ut_toolbarTarget = nullptr;
 static bool ut_stub_toolbar_search_not_empty(void *)
@@ -917,6 +922,26 @@ TEST_F(UT_ProcessTableView, OpenExecDirWithFM_FlatpakAppId_OpensFlatpakBinPath)
     // Assert: Location/<app>/files/bin/<bin>（B18）
     EXPECT_EQ(s_openFilePathItemCalls, 1);
     EXPECT_EQ(s_openFilePathItemPath, dir.path() + "/files/bin/ut-game");
+}
+
+// openExecDirWithFM：flatpak info 输出缺少 Location 时安全返回，不越界访问 split 结果
+TEST_F(UT_ProcessTableView, OpenExecDirWithFM_FlatpakInfoWithoutLocation_DoesNotOpen)
+{
+    // Arrange
+    typedef void (QProcess::*start_t)(const QString &, const QStringList &, QIODevice::OpenMode);
+    Stub stub;
+    stub.set(static_cast<start_t>(&QProcess::start), ut_stub_qprocess_start);
+    stub.set(ADDR(QProcess, readAllStandardOutput), ut_stub_qprocess_readAll_flatpak_invalid);
+    stub.set(ADDR(Process, cmdlineString), ut_stub_process_cmdline_flatpak);
+    stub.set(ADDR(Process, environ), ut_stub_process_environ_flatpak);
+    stub.set(common::openFilePathItem, ut_stub_openFilePathItem);
+    m_tester->m_selectedPID = QVariant(pid_t(100000000));
+
+    // Act
+    m_tester->openExecDirWithFM();
+
+    // Assert
+    EXPECT_EQ(s_openFilePathItemCalls, 0);
 }
 
 // showProperties：无选中时不弹属性对话框

@@ -15,6 +15,7 @@
 #include <QRegularExpression>
 #include <QRegularExpressionMatch>
 
+#include <linux/ethtool.h>
 #include <linux/sockios.h>
 #include <netlink/addr.h>
 #include <netlink/route/link.h>
@@ -128,17 +129,24 @@ void NetifInfo::updateWirelessInfo() {
 
 void NetifInfo::updateBrandInfo() {
   qCDebug(app) << "Updating brand info for" << d->ifname;
-  struct ifreq ifr;
-  struct ethtool_cmd ecmd;
+  struct ifreq ifr {};
+  if (static_cast<size_t>(d->ifname.size()) >= sizeof(ifr.ifr_name)) {
+    qCWarning(app) << "Interface name too long for ethtool:" << d->ifname;
+    return;
+  }
 
-  ecmd.cmd = 0x00000001;
-  memset(&ifr, 0, sizeof(ifr));
-  strcpy(ifr.ifr_name, d->ifname);
+  struct ethtool_cmd ecmd {};
+  ecmd.cmd = ETHTOOL_GSET;
 
+  strncpy(ifr.ifr_name, d->ifname.constData(), sizeof(ifr.ifr_name) - 1);
   ifr.ifr_data = reinterpret_cast<caddr_t>(&ecmd);
   int fd = socket(PF_INET, SOCK_DGRAM, 0);
+  if (fd < 0) {
+    qCWarning(app) << "Failed to open socket for ethtool";
+    return;
+  }
   if (ioctl(fd, SIOCETHTOOL, &ifr) == 0) {
-    d->speed = ecmd.speed;
+    d->speed = (static_cast<uint32_t>(ecmd.speed_hi) << 16) | ecmd.speed;
     qCDebug(app) << "Got speed via ioctl:" << d->speed;
   }
   close(fd);

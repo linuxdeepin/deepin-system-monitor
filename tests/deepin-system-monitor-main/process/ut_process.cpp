@@ -126,6 +126,14 @@ ssize_t stub_readStat_read_nostat(int, void *buf, size_t)
     m_Sresult = "read";
     return 8;
 }
+// 注入缺少左括号的非法 stat 内容（readStat 空指针防御分支）
+ssize_t stub_readStat_read_noleftparen(int, void *buf, size_t)
+{
+    const char *line = "1234 ut-process) S 1 1";
+    strcpy(static_cast<char *>(buf), line);
+    m_Sresult = "read";
+    return static_cast<ssize_t>(strlen(line));
+}
 // 注入合法 stat 行（44 字段布局，与 Process::readStat 的 sscanf 位置一致）
 ssize_t stub_readStat_read_valid(int, void *buf, size_t)
 {
@@ -992,6 +1000,25 @@ TEST_F(UT_Process, ReadStat_MalformedContent_ReturnsFalse)
     const bool ok = m_tester->readStat();
 
     // Assert：解析失败返回 false
+    EXPECT_FALSE(ok);
+    EXPECT_EQ(m_Sresult, QString("read"));
+    EXPECT_EQ(m_tester->name(), QString());
+}
+
+TEST_F(UT_Process, ReadStat_MissingLeftParen_ReturnsFalse)
+{
+    // Arrange：注入缺少左括号的非法内容
+    Stub b1;
+    b1.set(open, stub_readStat_open1);
+    Stub b2;
+    b2.set(read, stub_readStat_read_noleftparen);
+    Stub b3;
+    b3.set(close, stub_readStat_close);
+
+    // Act
+    const bool ok = m_tester->readStat();
+
+    // Assert
     EXPECT_FALSE(ok);
     EXPECT_EQ(m_Sresult, QString("read"));
     EXPECT_EQ(m_tester->name(), QString());
