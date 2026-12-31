@@ -111,7 +111,14 @@ static int stub_pcap_activate_warn(pcap_t *) { return 1; }   // rc>0: 警告但�
 static int stub_pcap_activate_fail(pcap_t *) { return -1; }
 static int stub_pcap_setnonblock_ok(pcap_t *, int, char *) { return 0; }
 static int stub_pcap_setnonblock_fail(pcap_t *, int, char *) { return -1; }
-static void stub_pcap_close_count(pcap_t *) { ++g_pcapCloseCount; }
+// 只统计本套件构造的假句柄（0x1234）：pcap_close 为进程级全局桩，
+// 若测试进程内残留的 NetifMonitor/NelifPacketCapture 线程恰好在测试窗口内
+// 结束/分发，也会调用到该桩；不过滤会导致关闭次数偶发 +1（CI 容器中复现）
+static void stub_pcap_close_count(pcap_t *handle)
+{
+    if (handle == reinterpret_cast<pcap_t *>(0x1234))
+        ++g_pcapCloseCount;
+}
 static int stub_pcap_dispatch_idle(pcap_t *, int, pcap_handler, u_char *) { return 0; }
 static int stub_pcap_dispatch_error(pcap_t *, int, pcap_handler, u_char *) { return -1; }
 static int stub_pcap_dispatch_breakloop(pcap_t *, int, pcap_handler, u_char *) { return -2; }
