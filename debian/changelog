@@ -1,3 +1,31 @@
+deepin-system-monitor (6.5.54) unstable; urgency=medium
+
+  * chore: Update version to 6.5.54
+  * test(ut): filter pcap_close stub count by fake handle
+  * test(ut): install QML runtime modules for dde-shell card tests
+  * test(popup): make ApplyDK wrong-type appType assertion root-safe
+  * test(ut): create pkexec/systemctl placeholders for CI env
+  * fix(ut): stabilize sanitizer-run suites and stale expectations
+  * fix(ut): stub QTimer::singleShotImpl to keep MainWindow UT off KWin
+  * fix(popup): avoid endless loop in getDesktopFileIcon on missing file
+  * test(popup): add CPUSet/Utils/ProcessTableModel unit tests
+  * test(ut): re-include 45 stale main-module test TUs
+  * fix(ut): stop MainWindow UT from sending real killWindow to KWin
+  * test: fix app-event dispatch and protection unknown-key UTs
+  * fix(ut): include xwin_kill_preview_widget.h to fix incomplete-type delete
+  * fix(i18n): move list display strings to QObject context
+  * test(ut): strengthen list display tests and re-include stale gui UTs
+  * feat(gui): add column display settings and performance monitor tab
+  * [skip CI] Translate deepin-system-monitor.ts in pl
+  * [skip CI] Translate deepin-system-monitor.ts in sv
+  * [skip CI] Translate deepin-system-monitor-plugin-popup_en.ts in sv
+  * [skip CI] Translate desktop.ts in sv
+  * [skip CI] Translate deepin-system-monitor.ts in sv
+  * [skip CI] Translate policy.ts in sv
+  * fix(ut): install dde-qt6integration so containers get chameleon style
+
+ -- zhanghongyuan <zhanghongyuan@uniontech.com>  Thu, 31 Dec 2026 15:19:18 +0800
+
 deepin-system-monitor (6.5.53) unstable; urgency=medium
 
   * chore: Update version to 6.5.53
