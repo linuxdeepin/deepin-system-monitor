@@ -1225,6 +1225,9 @@ TEST_F(ProcessTest, ApplyDK_WrongTypeValues_ConversionFailsGracefully)
 {
     // Arrange：所有字段给不可转换类型 → toXxx() canConvert=false 分支 + 无崩溃
     stub_ext::StubExt local;
+    // euid 固定为非 0：bad QVariant → uid=0；CI 容器以 root 运行时真实 euid 也为 0，
+    // 会走 uid==euid 的当前用户分支，导致下方 appType 断言依赖运行用户身份
+    local.set_lamda(ADDR(ProcessDB, processEuid), [](ProcessDB *) -> uid_t { return 65534; });
     ProcFsSandbox sb(local);
     sb.setFile(QStringLiteral("cmdline"), "badtype-proc\0");
     QVariantMap map;
