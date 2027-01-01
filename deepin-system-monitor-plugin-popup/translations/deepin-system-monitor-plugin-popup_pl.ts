@@ -239,7 +239,7 @@
     <message>
         <location filename="../model/process_table_model.h" line="36"/>
         <source>Nice</source>
-        <translation>Poziom priorytetu(NI)</translation>
+        <translation>Poziom priorytetu (NI)</translation>
     </message>
     <message>
         <location filename="../model/process_table_model.h" line="38"/>
