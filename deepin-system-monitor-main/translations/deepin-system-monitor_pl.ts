@@ -407,12 +407,12 @@
     <message>
         <location filename="../dbus/dbusalarmnotify.cpp" line="39"/>
         <source>Your CPU usage is higher than %1%!</source>
-        <translation>Twoje użycie procesora przekracza %1%!</translation>
+        <translation>Użycie procesora przekracza %1%!</translation>
     </message>
     <message>
         <location filename="../dbus/dbusalarmnotify.cpp" line="51"/>
         <source>Your memory usage is higher than %1%!</source>
-        <translation>Twoje zużycie pamięci przekracza %1%!</translation>
+        <translation>Użycie pamięci przekracza %1%!</translation>
     </message>
     <message>
         <location filename="../dbus/dbusalarmnotify.cpp" line="71"/>
@@ -743,7 +743,7 @@ Czy na pewno chcesz kontynuować?</translation>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="348"/>
         <source>RX dropped</source>
-        <translation>Pominięte RX</translation>
+        <translation>Odrzucone RX</translation>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="353"/>
@@ -795,7 +795,7 @@ Czy na pewno chcesz kontynuować?</translation>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="378"/>
         <source>TX dropped</source>
-        <translation>Pominięte TX</translation>
+        <translation>Odrzucone TX</translation>
     </message>
 </context>
 <context>
@@ -821,7 +821,7 @@ Czy na pewno chcesz kontynuować?</translation>
     <message>
         <location filename="../gui/xwin_kill_preview_background_widget.cpp" line="152"/>
         <source>Click the application you want to end</source>
-        <translation>Kliknij aplikację, którą chcesz zabić</translation>
+        <translation>Kliknij aplikację, którą chcesz zakończyć</translation>
     </message>
 </context>
 <context>
@@ -1182,7 +1182,7 @@ Czy na pewno chcesz kontynuować?</translation>
     <message>
         <location filename="../model/process_table_model.h" line="36"/>
         <source>Nice</source>
-        <translation>Poziom priorytetu(NI)</translation>
+        <translation>Poziom priorytetu (NI)</translation>
     </message>
     <message>
         <location filename="../model/process_table_model.h" line="38"/>
