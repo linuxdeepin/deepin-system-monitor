@@ -1,6 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
-<TS version="2.1" language="pl">
+<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="pl">
 <context>
     <name>Common.Search</name>
     <message>
@@ -61,7 +59,7 @@
     <message>
         <location filename="../gui/memory_widget.cpp" line="211"/>
         <source>Not enabled</source>
-        <translation>Nie włączone</translation>
+        <translation>Wyłączony</translation>
     </message>
 </context>
 <context>
@@ -165,7 +163,7 @@
     <message>
         <location filename="../process/process_db.cpp" line="239"/>
         <source>Failed in sending signal to process</source>
-        <translation>Nie udało się wysłać sygnału do przetworzenia</translation>
+        <translation>Nie udało się wysłać sygnału do procesu</translation>
     </message>
 </context>
 <context>
