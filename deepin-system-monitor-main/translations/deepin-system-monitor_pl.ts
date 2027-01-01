@@ -25,7 +25,7 @@
         <location filename="../gui/base/base_detail_view_widget.cpp" line="43"/>
         <location filename="../gui/base/base_detail_view_widget.cpp" line="54"/>
         <source>Individual utilization</source>
-        <translation>Pojedyncze użycie</translation>
+        <translation>Użycie indywidualne</translation>
     </message>
 </context>
 <context>
@@ -753,7 +753,7 @@ Czy na pewno chcesz kontynuować?</translation>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="358"/>
         <source>RX frame</source>
-        <translation>Rama RX</translation>
+        <translation>Błędy ramek RX</translation>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="363"/>
@@ -778,7 +778,7 @@ Czy na pewno chcesz kontynuować?</translation>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="388"/>
         <source>TX carrier</source>
-        <translation>Dostawca TX</translation>
+        <translation>Błędy nośnej TX</translation>
     </message>
     <message>
         <location filename="../gui/netif_summary_view_widget.h" line="267"/>
@@ -881,7 +881,7 @@ Czy na pewno chcesz kontynuować?</translation>
         <location filename="../compact_memory_monitor.cpp" line="204"/>
         <location filename="../memory_monitor.cpp" line="215"/>
         <source>Not enabled</source>
-        <translation>Nie włączone</translation>
+        <translation>Wyłączony</translation>
     </message>
     <message>
         <location filename="../compact_network_monitor.cpp" line="158"/>
@@ -1033,7 +1033,7 @@ Czy na pewno chcesz kontynuować?</translation>
     <message>
         <location filename="../process/process_db.cpp" line="337"/>
         <source>Failed in sending signal to process</source>
-        <translation>Nie udało się wysłać sygnału do przetworzenia</translation>
+        <translation>Nie udało się wysłać sygnału do procesu</translation>
     </message>
     <message>
         <location filename="../process/process_db.cpp" line="264"/>
@@ -1253,7 +1253,7 @@ Czy na pewno chcesz kontynuować?</translation>
     <message>
         <location filename="../service/service_manager.cpp" line="408"/>
         <source>Error: Failed to set service startup type due to the crashed sub process.</source>
-        <translation>Błąd: Nie można ustawić typu uruchomienia usługi z powodu awarii pod-procesu.</translation>
+        <translation>Błąd: Nie można ustawić typu uruchomienia usługi z powodu awarii podprocesu.</translation>
     </message>
 </context>
 <context>
@@ -1328,7 +1328,7 @@ Czy na pewno chcesz kontynuować?</translation>
     <message>
         <location filename="../model/system_service_table_model.h" line="18"/>
         <source>Load</source>
-        <translation>Załadowany</translation>
+        <translation>Stan załadowania</translation>
     </message>
     <message>
         <location filename="../model/system_service_table_model.h" line="23"/>
