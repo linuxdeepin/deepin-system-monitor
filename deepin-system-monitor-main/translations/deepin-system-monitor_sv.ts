@@ -5,7 +5,7 @@
         <location filename="../main.cpp" line="101"/>
         <location filename="../main.cpp" line="105"/>
         <source>System Monitor</source>
-        <translation>Systemövervakaren</translation>
+        <translation>Systemövervakare</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="91"/>
