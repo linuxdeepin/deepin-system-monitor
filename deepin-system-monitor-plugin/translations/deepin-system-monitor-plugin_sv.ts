@@ -4,7 +4,7 @@
     <message>
         <location filename="../gui/monitor_plugin.cpp" line="45"/>
         <source>System Monitor</source>
-        <translation>Systemövervakaren</translation>
+        <translation>Systemövervakare</translation>
     </message>
 </context>
 <context>
